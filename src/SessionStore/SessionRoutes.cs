@@ -10,6 +10,10 @@ namespace Academy.SessionStore;
 /// </summary>
 public static class SessionRoutes
 {
+    // The statuses the rules produce (src/Rules/Rules.cs): playing, won (on the exit with every treasure) and lost
+    // (no moves left). Anything else is not a game state.
+    private static readonly string[] knownStatuses = ["playing", "won", "lost"];
+
     public static void Map(WebApplication app)
     {
         app.MapPost("/internal/sessions", Create);
@@ -22,8 +26,8 @@ public static class SessionRoutes
     {
         var request = await ReadBodyAsync<CreateSessionRequest>(context);
         if (request is null
-            || string.IsNullOrWhiteSpace(request.SessionId)
-            || string.IsNullOrWhiteSpace(request.BoardId)
+            || !IsValidId(request.SessionId)
+            || !IsValidId(request.BoardId)
             || !IsValidState(request.State))
         {
             return ErrorResponse.Create(context, 400, ErrorCodes.InvalidRequest, "Expected { sessionId, boardId, state, failAfterWrite }.");
@@ -75,9 +79,15 @@ public static class SessionRoutes
         return ErrorResponse.Create(context, 404, ErrorCodes.NotFound, "Session not found");
     }
 
-    // Reads the JSON body. Broken JSON is a 400, not a 500, so it returns null (the caller rejects it).
+    // Reads the JSON body. A body that is not JSON, or is not sent as JSON, is a 400, not a 500, so it returns null
+    // (the caller rejects it).
     private static async Task<T?> ReadBodyAsync<T>(HttpContext context) where T : class
     {
+        if (!context.Request.HasJsonContentType())
+        {
+            return null;
+        }
+
         try
         {
             return await context.Request.ReadFromJsonAsync<T>(JsonOptions.Web);
@@ -88,12 +98,33 @@ public static class SessionRoutes
         }
     }
 
+    // The ids come from another service, but they are still checked: the same safe-character rule as the request id.
+    private static bool IsValidId(string? id)
+    {
+        return id is not null && LabHeaders.IsSafeId(id);
+    }
+
     // JSON deserialisation does not enforce non-null fields, so every field the store will use is checked here.
     private static bool IsValidState(GameState? state)
     {
-        return state is not null
-            && state.Position is not null
-            && state.Collected is not null
-            && !string.IsNullOrWhiteSpace(state.Status);
+        if (state is null || state.Position is null || state.Collected is null)
+        {
+            return false;
+        }
+
+        if (!knownStatuses.Contains(state.Status))
+        {
+            return false;
+        }
+
+        foreach (var treasureId in state.Collected)
+        {
+            if (string.IsNullOrWhiteSpace(treasureId))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

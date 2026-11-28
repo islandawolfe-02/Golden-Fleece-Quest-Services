@@ -28,13 +28,27 @@ internal sealed class StoreHost : IAsyncDisposable
     /// <summary>Starts a host. trainingFailures turns on the store's own TRAINING_FAILURES switch.</summary>
     internal static StoreHost Start(bool trainingFailures)
     {
+        return StartWithSetting(trainingFailures ? "1" : "0");
+    }
+
+    /// <summary>Starts a migrated host that never sets TRAINING_FAILURES (the default of a real deployment).</summary>
+    internal static async Task<StoreHost> StartMigratedWithoutTrainingFailuresSettingAsync()
+    {
+        var host = StartWithSetting(null);
+        var exitCode = await MigrateCommand.RunAsync(host.Services, TextWriter.Null, TextWriter.Null);
+        Assert.Equal(0, exitCode);
+        return host;
+    }
+
+    private static StoreHost StartWithSetting(string? trainingFailuresSetting)
+    {
         var folder = Path.Combine(Path.GetTempPath(), "gfq-store-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
         var databasePath = Path.Combine(folder, "game.db");
         var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
             builder.UseSetting("GAME_DB", databasePath);
-            builder.UseSetting("TRAINING_FAILURES", trainingFailures ? "1" : "0");
+            builder.UseSetting("TRAINING_FAILURES", trainingFailuresSetting);
         });
         return new StoreHost(folder, factory, databasePath);
     }

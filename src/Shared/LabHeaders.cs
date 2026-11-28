@@ -13,6 +13,12 @@ public static partial class LabHeaders
     [GeneratedRegex("^[A-Za-z0-9._-]{1,64}$")]
     private static partial Regex SafeId();
 
+    /// <summary>True when the value is 1 to 64 letters, digits, dots, underscores or dashes (also used for session and board ids).</summary>
+    public static bool IsSafeId(string value)
+    {
+        return SafeId().IsMatch(value);
+    }
+
     /// <summary>
     /// Correlation: reuse a safe incoming X-Request-Id or generate one, store it in
     /// HttpContext.TraceIdentifier and echo it with the public lab headers.
