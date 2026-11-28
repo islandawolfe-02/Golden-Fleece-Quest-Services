@@ -35,10 +35,11 @@ wait_for_health() {
 dotnet build GoldenFleece.slnx -c Release -v quiet || exit 1
 
 # The session-store owns the database. The migration runs first, as the init container will do in the cluster.
-export GAME_DB="$WORK/game.db"
-dotnet src/SessionStore/bin/Release/net10.0/SessionStore.dll --migrate || exit 1
+# GAME_DB is given to the session-store commands only (inline), so game-api never sees the database path.
+DB_FILE="$WORK/game.db"
+GAME_DB="$DB_FILE" dotnet src/SessionStore/bin/Release/net10.0/SessionStore.dll --migrate || exit 1
 
-TRAINING_FAILURES=1 LAB_ENV=local \
+GAME_DB="$DB_FILE" TRAINING_FAILURES=1 LAB_ENV=local \
   dotnet src/SessionStore/bin/Release/net10.0/SessionStore.dll --urls "http://127.0.0.1:$STORE_PORT" >"$WORK/store.log" 2>&1 &
 HINT_PORT=$HINT_PORT HINT_MODE=success node hint-server/server.mjs >"$WORK/hint.log" 2>&1 &
 SESSION_STORE_URL="http://127.0.0.1:$STORE_PORT" HINT_URL="http://127.0.0.1:$HINT_PORT" TRAINING_FAILURES=1 LAB_ENV=local \

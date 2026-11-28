@@ -14,6 +14,7 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
 {
     private const string requestIdHeader = "X-Request-Id";
     private const string sessionsPath = "/internal/sessions";
+    private const string badResponsePrefix = "Bad store response:";
 
     /// <summary>Returns the stored session, or null when the id is unknown (or cannot be an id at all).</summary>
     public async Task<Session?> LoadAsync(string id, string requestId)
@@ -35,7 +36,13 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
         var stored = await response.Content.ReadFromJsonAsync<StoredSession>(JsonOptions.Web);
         if (stored is null)
         {
-            throw new InvalidOperationException("The session-store answered 200 with an empty body.");
+            throw new InvalidOperationException($"{badResponsePrefix} the body is empty.");
+        }
+
+        // JSON reading does not enforce non-null fields, so a store that sends {} would otherwise give a half-empty session.
+        if (stored.SessionId is null || stored.BoardId is null || stored.State is null)
+        {
+            throw new InvalidOperationException($"{badResponsePrefix} a required field is missing.");
         }
 
         return new Session(stored.SessionId, stored.BoardId, stored.State);
@@ -68,14 +75,20 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
         return request;
     }
 
-    // A 2xx is success. The store's SAVE_FAILED becomes the SaveFailure the error middleware already maps to
-    // 500 SAVE_FAILED; anything else is a defect or an outage and ends as 500 INTERNAL_ERROR.
+    // A 2xx is success. A 404 is a session that is gone (game-api's own 404 NOT_FOUND). The store's SAVE_FAILED
+    // becomes the SaveFailure the error middleware already maps to 500 SAVE_FAILED; anything else is a defect or an
+    // outage and ends as 500 INTERNAL_ERROR.
     // shortcut: an unreachable or slow store is also 500 INTERNAL_ERROR for now; step 11 turns it into 503 STORE_UNAVAILABLE.
     private static async Task ThrowIfFailedAsync(HttpResponseMessage response)
     {
         if (response.IsSuccessStatusCode)
         {
             return;
+        }
+
+        if (response.StatusCode == HttpStatusCode.NotFound)
+        {
+            throw new NotFoundFailure("The session-store does not know this session.");
         }
 
         var error = await ReadErrorAsync(response);
@@ -88,6 +101,8 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
         throw new InvalidOperationException($"The session-store answered {(int)response.StatusCode} ({code}).");
     }
 
+    // The error body is optional: a proxy may answer with an HTML page or an odd character set. Any body that cannot
+    // be read as our JSON error gives null, so the caller still reports the status code.
     private static async Task<ErrorBody?> ReadErrorAsync(HttpResponseMessage response)
     {
         try
@@ -95,6 +110,10 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
             return await response.Content.ReadFromJsonAsync<ErrorBody>(JsonOptions.Web);
         }
         catch (JsonException)
+        {
+            return null;
+        }
+        catch (NotSupportedException)
         {
             return null;
         }

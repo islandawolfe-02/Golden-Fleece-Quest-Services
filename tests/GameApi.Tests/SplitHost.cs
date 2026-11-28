@@ -74,6 +74,7 @@ internal sealed class SplitHost : IAsyncDisposable
         Store.Dispose();
         await gameFactory.DisposeAsync();
         await storeFactory.DisposeAsync();
+        // shortcut: pooled SQLite connections are not cleared before the delete (fine on Linux in WSL; clear all pools first if the tests ever run on Windows).
         Directory.Delete(folder, recursive: true);
     }
 }
