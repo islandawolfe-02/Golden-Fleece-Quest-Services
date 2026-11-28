@@ -12,6 +12,14 @@ public sealed class SessionRow
     public string SessionId { get; set; } = "";
     public string BoardId { get; set; } = "";
     public string StateJson { get; set; } = "";
+
+    // >>> P5 owned: O6, M2 adds two columns. Both are nullable so the previous image can still read and write the table.
+    /// <summary>The whole stored board as JSON. Null only on rows written before M2: those are the reference board.</summary>
+    public string? BoardJson { get; set; }
+
+    /// <summary>The seed the board was generated from (written from step 8). Never returned by any API.</summary>
+    public long? Seed { get; set; }
+    // <<< P5 owned
 }
 
 /// <summary>

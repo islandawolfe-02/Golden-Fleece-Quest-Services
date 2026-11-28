@@ -3,33 +3,19 @@ using Academy.Rules;
 
 namespace Academy.Api;
 
+// >>> P5 owned: O7, the envelope also carries the whole board (the browser draws walls and treasures from it).
+// The seed a generated board came from is never part of it.
 /// <summary>
-/// The session envelope returned by the API: a generated session ID, the board it uses and the
-/// authoritative state. JSON output is camelCase: { "sessionId", "boardId", "state", "id" }.
+/// The session envelope returned by the API: a generated session ID, the board it uses, the authoritative state
+/// and the board itself. JSON output is camelCase: { "sessionId", "boardId", "state", "board", "id" }.
 /// </summary>
-public sealed record Session(string SessionId, string BoardId, GameState State)
+public sealed record Session(string SessionId, string BoardId, GameState State, Board Board)
 {
     /// <summary>Alias required by API-CONTRACT.md (`id`); always equal to SessionId.</summary>
     [JsonPropertyName("id")]
     public string Id => SessionId;
 }
-
-/// <summary>The one board this release supports (same values as fixtures/board-reference.json).</summary>
-public static class ReferenceBoard
-{
-    public const string Id = "reference";
-
-    public static readonly Board Value = new(
-        Id: Id,
-        Name: "Reference treasure hunt",
-        Width: 3,
-        Height: 3,
-        Start: new Position(0, 0),
-        Walls: [new Position(1, 1)],
-        Treasures: [new Treasure("t1", 2, 0, 10)],
-        Exit: new Position(2, 2),
-        InitialMoves: 6);
-}
+// <<< P5 owned
 
 /// <summary>Rule adapter contract used by the routes. It knows nothing about HTTP or storage.</summary>
 public interface IGameRules

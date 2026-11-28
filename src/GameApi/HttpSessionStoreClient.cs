@@ -40,18 +40,18 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
         }
 
         // JSON reading does not enforce non-null fields, so a store that sends {} would otherwise give a half-empty session.
-        if (stored.SessionId is null || stored.BoardId is null || stored.State is null)
+        if (stored.SessionId is null || stored.BoardId is null || stored.State is null || stored.Board is null)
         {
             throw new InvalidOperationException($"{badResponsePrefix} a required field is missing.");
         }
 
-        return new Session(stored.SessionId, stored.BoardId, stored.State);
+        return new Session(stored.SessionId, stored.BoardId, stored.State, stored.Board);
     }
 
     /// <summary>Stores a new session.</summary>
     public async Task CreateAsync(Session session, string requestId)
     {
-        var body = new CreateSessionRequest(session.SessionId, session.BoardId, session.State, FailAfterWrite: false);
+        var body = new CreateSessionRequest(session.SessionId, session.BoardId, session.State, session.Board, FailAfterWrite: false);
         using var request = BuildRequest(HttpMethod.Post, sessionsPath, requestId);
         request.Content = JsonContent.Create(body, options: JsonOptions.Web);
         using var response = await http.SendAsync(request);

@@ -1,0 +1,58 @@
+using Academy.Rules;
+
+namespace Academy.SessionStore;
+
+/// <summary>
+/// Shape checks on a board and on a state, made where the data enters the store (JSON reading does not enforce
+/// non-null fields). Pure: no I/O.
+/// shortcut: only the shape and the numeric bounds are checked here. Whether walls, treasures and the exit make a
+/// winnable board is the BoardValidator's job (step 6), and the score is only checked to be at least 0.
+/// </summary>
+public static class BoardChecks
+{
+    /// <summary>True when every part of the board is present and its sizes are positive.</summary>
+    public static bool IsWellFormed(Board? board)
+    {
+        if (board is null || board.Id is null || board.Name is null)
+        {
+            return false;
+        }
+
+        if (board.Start is null || board.Exit is null || board.Walls is null || board.Treasures is null)
+        {
+            return false;
+        }
+
+        if (board.Width <= 0 || board.Height <= 0 || board.InitialMoves <= 0)
+        {
+            return false;
+        }
+
+        foreach (var wall in board.Walls)
+        {
+            if (wall is null)
+            {
+                return false;
+            }
+        }
+
+        foreach (var treasure in board.Treasures)
+        {
+            if (treasure is null || treasure.Id is null)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>True when the position is on the grid, the moves left are 0 to InitialMoves and the score is not negative.</summary>
+    public static bool StateFitsBoard(Board board, GameState state)
+    {
+        var onGrid = state.Position.X >= 0 && state.Position.X < board.Width
+            && state.Position.Y >= 0 && state.Position.Y < board.Height;
+        var movesInRange = state.MovesRemaining >= 0 && state.MovesRemaining <= board.InitialMoves;
+        return onGrid && movesInRange && state.Score >= 0;
+    }
+}

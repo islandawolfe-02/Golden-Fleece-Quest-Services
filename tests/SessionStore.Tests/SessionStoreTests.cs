@@ -27,7 +27,7 @@ public class SessionStoreTests
     private static string CreateBody(string id, bool failAfterWrite)
     {
         var flag = failAfterWrite ? "true" : "false";
-        return "{\"sessionId\":\"" + id + "\",\"boardId\":\"reference\",\"state\":" + startStateJson + ",\"failAfterWrite\":" + flag + "}";
+        return "{\"sessionId\":\"" + id + "\",\"boardId\":\"reference\",\"state\":" + startStateJson + ",\"board\":" + TestBoards.referenceJson + ",\"failAfterWrite\":" + flag + "}";
     }
 
     private static string MoveBody(bool failAfterWrite)
@@ -172,9 +172,9 @@ public class SessionStoreTests
     [Theory]
     [InlineData("{")]
     [InlineData("[]")]
-    [InlineData("""{"sessionId":"s-002","boardId":"reference","state":null,"failAfterWrite":false}""")]
-    [InlineData("""{"sessionId":"","boardId":"reference","state":{"position":{"x":0,"y":0},"movesRemaining":6,"score":0,"collected":[],"status":"playing"},"failAfterWrite":false}""")]
-    [InlineData("""{"sessionId":"s-002","boardId":"reference","failAfterWrite":false}""")]
+    [InlineData("{\"sessionId\":\"s-002\",\"boardId\":\"reference\",\"state\":null,\"board\":" + TestBoards.referenceJson + ",\"failAfterWrite\":false}")]
+    [InlineData("{\"sessionId\":\"\",\"boardId\":\"reference\",\"state\":{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\":6,\"score\":0,\"collected\":[],\"status\":\"playing\"},\"board\":" + TestBoards.referenceJson + ",\"failAfterWrite\":false}")]
+    [InlineData("{\"sessionId\":\"s-002\",\"boardId\":\"reference\",\"board\":" + TestBoards.referenceJson + ",\"failAfterWrite\":false}")]
     public async Task Malformed_create_body_returns_400_INVALID_REQUEST_and_stores_nothing(string body)
     {
         // Arrange
@@ -207,10 +207,10 @@ public class SessionStoreTests
         Assert.Equal(0, firstExit);
         Assert.Equal(0, secondExit);
         Assert.Equal(
-            $"Applied migrations: 20261010222958_InitialSessions\nDatabase: {host.DatabasePath}\n",
+            $"Applied migrations: 20261010222958_InitialSessions, 20261128181449_AddBoardJsonAndSeed\nDatabase: {host.DatabasePath}\n",
             firstOutput.ToString().ReplaceLineEndings("\n"));
         Assert.Equal(
-            $"No pending migrations. Applied: 20261010222958_InitialSessions\nDatabase: {host.DatabasePath}\n",
+            $"No pending migrations. Applied: 20261010222958_InitialSessions, 20261128181449_AddBoardJsonAndSeed\nDatabase: {host.DatabasePath}\n",
             secondOutput.ToString().ReplaceLineEndings("\n"));
     }
 

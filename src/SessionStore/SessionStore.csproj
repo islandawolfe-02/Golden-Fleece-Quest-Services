@@ -5,6 +5,8 @@
   <ItemGroup>
     <!-- SQLite via Entity Framework Core (the supplied pin). -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <!-- Design-time only (ADR 0014), so dotnet-ef can author migrations. Never copied to an image. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Shared\Shared.csproj" />

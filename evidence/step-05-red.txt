@@ -1,0 +1,174 @@
+Executed on work laptop (WSL, 2026-11-28). Parent SHA: 285b0dc (step 5 pre-fix commit; main is d4f8d16). Tree: step 5 tests only, uncommitted when run.
+== dotnet test SessionStore.Tests and GameApi.Tests (new step 5 tests)
+  Determining projects to restore...
+  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:01.99]     Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "negative position", stateJson: "{\"position\":{\"x\":-1,\"y\":0},\"movesRemaining\"···) [FAIL]
+[xUnit.net 00:00:02.32]     Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "position outside the board", stateJson: "{\"position\":{\"x\":4,\"y\":0},\"movesRemaining\""···) [FAIL]
+[xUnit.net 00:00:02.60]     Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "more moves than the board allows", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [FAIL]
+[xUnit.net 00:00:02.86]     Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "negative moves", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [FAIL]
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "negative position", stateJson: "{\"position\":{\"x\":-1,\"y\":0},\"movesRemaining\"···) [1 s]
+  Error Message:
+   negative position
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 177
+   at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 178
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "position outside the board", stateJson: "{\"position\":{\"x\":4,\"y\":0},\"movesRemaining\""···) [330 ms]
+  Error Message:
+   position outside the board
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 177
+   at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 178
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "more moves than the board allows", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [274 ms]
+  Error Message:
+   more moves than the board allows
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 177
+   at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 178
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "negative moves", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [262 ms]
+  Error Message:
+   negative moves
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 177
+   at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 178
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:03.17]     Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "negative score", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [FAIL]
+[xUnit.net 00:00:03.53]     Academy.SessionStore.Tests.BoardStorageTests.Old_schema_model_can_read_and_write_new_database [FAIL]
+[xUnit.net 00:00:03.84]     Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "position outside the board", stateJson: "{\"position\":{\"x\":4,\"y\":0},\"movesRemaining\""···) [FAIL]
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "negative score", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [305 ms]
+  Error Message:
+   negative score
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 177
+   at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 178
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Old_schema_model_can_read_and_write_new_database [364 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Old_schema_model_can_read_and_write_new_database() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 127
+   at Academy.SessionStore.Tests.BoardStorageTests.Old_schema_model_can_read_and_write_new_database() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 129
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "position outside the board", stateJson: "{\"position\":{\"x\":4,\"y\":0},\"movesRemaining\""···) [308 ms]
+  Error Message:
+   position outside the board
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 198
+   at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 199
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:05.36]     Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "negative moves", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [FAIL]
+[xUnit.net 00:00:05.61]     Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "more moves than the board allows", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [FAIL]
+[xUnit.net 00:00:05.92]     Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "negative position", stateJson: "{\"position\":{\"x\":-1,\"y\":0},\"movesRemaining\"···) [FAIL]
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "negative moves", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [1 s]
+  Error Message:
+   negative moves
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 198
+   at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 199
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "more moves than the board allows", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [253 ms]
+  Error Message:
+   more moves than the board allows
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 198
+   at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 199
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "negative position", stateJson: "{\"position\":{\"x\":-1,\"y\":0},\"movesRemaining\"···) [310 ms]
+  Error Message:
+   negative position
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 198
+   at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 199
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:06.72]     Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "negative score", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [FAIL]
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "negative score", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [798 ms]
+  Error Message:
+   negative score
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 198
+   at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 199
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:07.53]     Academy.SessionStore.Tests.BoardStorageTests.New_session_stores_its_board_and_returns_it_after_a_restart [FAIL]
+[xUnit.net 00:00:07.78]     Academy.SessionStore.Tests.BoardStorageTests.Row_from_supplied_schema_loads_as_reference [FAIL]
+[xUnit.net 00:00:08.03]     Academy.SessionStore.Tests.BoardStorageTests.Stored_seed_is_never_returned [FAIL]
+[xUnit.net 00:00:08.34]     Academy.SessionStore.Tests.BoardStorageTests.Create_without_a_board_is_400_and_stores_nothing [FAIL]
+  Failed Academy.SessionStore.Tests.BoardStorageTests.New_session_stores_its_board_and_returns_it_after_a_restart [807 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.New_session_stores_its_board_and_returns_it_after_a_restart() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 101
+   at Academy.SessionStore.Tests.BoardStorageTests.New_session_stores_its_board_and_returns_it_after_a_restart() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 101
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Row_from_supplied_schema_loads_as_reference [249 ms]
+  Error Message:
+   System.FormatException : Input string was not in a correct format. Failure to parse near offset 88. Expected an ASCII digit.
+  Stack Trace:
+     at System.String.FormatHelper(IFormatProvider provider, String format, ReadOnlySpan`1 args)
+   at Microsoft.EntityFrameworkCore.Storage.Internal.RawSqlCommandBuilder.Build(String sql, IEnumerable`1 parameters, IModel model)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Academy.SessionStore.Tests.BoardStorageTests.RunSqlAsync(StoreHost host, String sql) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 64
+   at Academy.SessionStore.Tests.BoardStorageTests.Row_from_supplied_schema_loads_as_reference() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 73
+   at Academy.SessionStore.Tests.BoardStorageTests.Row_from_supplied_schema_loads_as_reference() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 82
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Stored_seed_is_never_returned [243 ms]
+  Error Message:
+   System.FormatException : Input string was not in a correct format. Failure to parse near offset 103. Expected an ASCII digit.
+  Stack Trace:
+     at System.String.FormatHelper(IFormatProvider provider, String format, ReadOnlySpan`1 args)
+   at Microsoft.EntityFrameworkCore.Storage.Internal.RawSqlCommandBuilder.Build(String sql, IEnumerable`1 parameters, IModel model)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Academy.SessionStore.Tests.BoardStorageTests.RunSqlAsync(StoreHost host, String sql) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 64
+   at Academy.SessionStore.Tests.BoardStorageTests.Stored_seed_is_never_returned() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 152
+   at Academy.SessionStore.Tests.BoardStorageTests.Stored_seed_is_never_returned() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 162
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Create_without_a_board_is_400_and_stores_nothing [310 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: BadRequest
+Actual:   Created
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Create_without_a_board_is_400_and_stores_nothing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 214
+   at Academy.SessionStore.Tests.BoardStorageTests.Create_without_a_board_is_400_and_stores_nothing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 215
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:    15, Passed:     2, Skipped:     0, Total:    17, Duration: 8 s - SessionStore.Tests.dll (net10.0)
+exit=1
+  Determining projects to restore...
+  3 of 5 projects are up-to-date for restore.
+  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  GameApi.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:03.24]     Academy.Api.Tests.SplitSystemTests.Response_has_a_board_field_and_no_seed_field [FAIL]
+  Failed Academy.Api.Tests.SplitSystemTests.Response_has_a_board_field_and_no_seed_field [3 s]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at Academy.Api.Tests.SplitSystemTests.Response_has_a_board_field_and_no_seed_field() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/SplitSystemTests.cs:line 200
+   at Academy.Api.Tests.SplitSystemTests.Response_has_a_board_field_and_no_seed_field() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/SplitSystemTests.cs:line 205
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 3 s - GameApi.Tests.dll (net10.0)
+exit=1

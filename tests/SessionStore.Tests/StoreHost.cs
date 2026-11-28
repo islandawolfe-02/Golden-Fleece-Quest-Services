@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Data.Sqlite;
 using Xunit;
 
 namespace Academy.SessionStore.Tests;
@@ -9,19 +10,23 @@ namespace Academy.SessionStore.Tests;
 internal sealed class StoreHost : IAsyncDisposable
 {
     private readonly string folder;
-    private readonly WebApplicationFactory<Program> factory;
+    private readonly string? trainingFailuresSetting;
+    private readonly string? releaseLabelSetting;
+    private WebApplicationFactory<Program> factory;
 
-    private StoreHost(string folder, WebApplicationFactory<Program> factory, string databasePath)
+    private StoreHost(string folder, string databasePath, string? trainingFailuresSetting, string? releaseLabelSetting)
     {
         this.folder = folder;
-        this.factory = factory;
+        this.trainingFailuresSetting = trainingFailuresSetting;
+        this.releaseLabelSetting = releaseLabelSetting;
         DatabasePath = databasePath;
+        factory = BuildFactory(databasePath, trainingFailuresSetting, releaseLabelSetting);
         Client = factory.CreateClient();
     }
 
     internal string DatabasePath { get; }
 
-    internal HttpClient Client { get; }
+    internal HttpClient Client { get; private set; }
 
     internal IServiceProvider Services => factory.Services;
 
@@ -51,13 +56,17 @@ internal sealed class StoreHost : IAsyncDisposable
         var folder = Path.Combine(Path.GetTempPath(), "gfq-store-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
         var databasePath = Path.Combine(folder, "game.db");
-        var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+        return new StoreHost(folder, databasePath, trainingFailuresSetting, releaseLabelSetting);
+    }
+
+    private static WebApplicationFactory<Program> BuildFactory(string databasePath, string? trainingFailuresSetting, string? releaseLabelSetting)
+    {
+        return new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
             builder.UseSetting("GAME_DB", databasePath);
             builder.UseSetting("TRAINING_FAILURES", trainingFailuresSetting);
             builder.UseSetting("RELEASE_LABEL", releaseLabelSetting);
         });
-        return new StoreHost(folder, factory, databasePath);
     }
 
     /// <summary>Starts a host and applies the migrations, the way the init container does before the service runs.</summary>
@@ -67,6 +76,16 @@ internal sealed class StoreHost : IAsyncDisposable
         var exitCode = await MigrateCommand.RunAsync(host.Services, TextWriter.Null, TextWriter.Null);
         Assert.Equal(0, exitCode);
         return host;
+    }
+
+    /// <summary>Stops the service and starts a new one on the same database file, as a pod restart does.</summary>
+    internal async Task RestartAsync()
+    {
+        Client.Dispose();
+        await factory.DisposeAsync();
+        SqliteConnection.ClearAllPools();
+        factory = BuildFactory(DatabasePath, trainingFailuresSetting, releaseLabelSetting);
+        Client = factory.CreateClient();
     }
 
     public async ValueTask DisposeAsync()

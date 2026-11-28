@@ -20,9 +20,12 @@ public class StoreClientErrorTests
     private const string storeAddress = "http://session-store.test";
     private const string sessionsUrl = "/api/sessions";
 
+    // The reference board, written by hand (plan reference board).
+    private const string referenceBoardJson = """{"id":"reference","name":"Reference treasure hunt","width":3,"height":3,"start":{"x":0,"y":0},"walls":[{"x":1,"y":1}],"treasures":[{"id":"t1","x":2,"y":0,"value":10}],"exit":{"x":2,"y":2},"initialMoves":6}""";
+
     // A stored session the stub returns on GET: the reference start state.
     private const string storedSessionJson =
-        "{\"sessionId\":\"s1\",\"boardId\":\"reference\",\"state\":{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\":6,\"score\":0,\"collected\":[],\"status\":\"playing\"}}";
+        "{\"sessionId\":\"s1\",\"boardId\":\"reference\",\"state\":{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\":6,\"score\":0,\"collected\":[],\"status\":\"playing\"},\"board\":" + referenceBoardJson + "}";
 
     private sealed class StubHandler(Func<HttpRequestMessage, HttpResponseMessage> answer) : HttpMessageHandler
     {
@@ -46,7 +49,7 @@ public class StoreClientErrorTests
     private static Session ReferenceSession()
     {
         var state = new GameState(new Position(0, 0), 6, 0, [], "playing");
-        return new Session("s1", "reference", state);
+        return new Session("s1", "reference", state, Academy.Shared.ReferenceBoard.Value);
     }
 
     [Fact]

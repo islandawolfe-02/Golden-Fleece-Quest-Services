@@ -13,7 +13,7 @@ public static class SessionRoutes
     // The statuses the rules produce (src/Rules/Rules.cs): playing, won (on the exit with every treasure) and lost
     // (no moves left). Anything else is not a game state.
     // shortcut: these names are copied from src/Rules/Rules.cs (a supplied, unchanged file); share them when Rules is next changed.
-    // shortcut: no numeric bounds on position, movesRemaining or score yet; they belong with the board in step 5.
+    // The numeric bounds on position, movesRemaining and score are checked against the stored board (BoardChecks).
     private static readonly string[] knownStatuses = ["playing", "won", "lost"];
 
     public static void Map(WebApplication app)
@@ -30,12 +30,15 @@ public static class SessionRoutes
         if (request is null
             || !IsValidId(request.SessionId)
             || !IsValidId(request.BoardId)
-            || !IsValidState(request.State))
+            || !IsValidState(request.State)
+            || !BoardChecks.IsWellFormed(request.Board)
+            || request.Board.Id != request.BoardId
+            || !BoardChecks.StateFitsBoard(request.Board, request.State))
         {
-            return ErrorResponse.Create(context, 400, ErrorCodes.InvalidRequest, "Expected { sessionId, boardId, state, failAfterWrite }.");
+            return ErrorResponse.Create(context, 400, ErrorCodes.InvalidRequest, "Expected { sessionId, boardId, state, board, failAfterWrite } with a state that fits the board.");
         }
 
-        var session = new StoredSession(request.SessionId, request.BoardId, request.State);
+        var session = new StoredSession(request.SessionId, request.BoardId, request.State, request.Board);
         var created = await store.CreateAsync(session, request.FailAfterWrite && failures.Enabled);
         if (!created)
         {
@@ -74,6 +77,18 @@ public static class SessionRoutes
         if (request is null || !IsValidState(request.State))
         {
             return ErrorResponse.Create(context, 400, ErrorCodes.InvalidRequest, "Expected { state, failAfterWrite }.");
+        }
+
+        // The state must fit the board this session was created with, so the board is read first.
+        var current = await store.LoadAsync(id);
+        if (current is null)
+        {
+            return NotFound(context);
+        }
+
+        if (!BoardChecks.StateFitsBoard(current.Board, request.State))
+        {
+            return ErrorResponse.Create(context, 400, ErrorCodes.InvalidRequest, "The state does not fit the board of this session.");
         }
 
         var saved = await store.SaveMoveAsync(id, request.State, request.FailAfterWrite && failures.Enabled);

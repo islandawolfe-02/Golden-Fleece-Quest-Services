@@ -1,0 +1,25 @@
+Executed on work laptop (WSL, 2026-11-28). Parent SHA: 285b0dc. Tree: step 5, M2 authored, store code not yet changed (uncommitted). Added test for a board id that differs from the session boardId.
+  Determining projects to restore...
+  3 of 4 projects are up-to-date for restore.
+  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:02.43]     Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_board_whose_id_differs_from_the_boardId_is_400_and_stores_nothing [FAIL]
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_board_whose_id_differs_from_the_boardId_is_400_and_stores_nothing [1 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: BadRequest
+Actual:   Created
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_board_whose_id_differs_from_the_boardId_is_400_and_stores_nothing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 230
+   at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_board_whose_id_differs_from_the_boardId_is_400_and_stores_nothing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 231
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 1 s - SessionStore.Tests.dll (net10.0)
+exit=1

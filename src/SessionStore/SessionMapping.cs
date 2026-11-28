@@ -15,6 +15,7 @@ public static class SessionMapping
             SessionId = session.SessionId,
             BoardId = session.BoardId,
             StateJson = StateToJson(session.State),
+            BoardJson = JsonSerializer.Serialize(session.Board, JsonOptions.Web),
         };
     }
 
@@ -26,11 +27,34 @@ public static class SessionMapping
             throw new InvalidOperationException($"Session {row.SessionId} has empty state.");
         }
 
-        return new StoredSession(row.SessionId, row.BoardId, state);
+        return new StoredSession(row.SessionId, row.BoardId, state, ReadBoard(row));
     }
 
     public static string StateToJson(GameState state)
     {
         return JsonSerializer.Serialize(state, JsonOptions.Web);
+    }
+
+    // A row written before M2 has no stored board (BoardJson is null). It was always the reference board, so that
+    // is the only id accepted without one; any other id with no board means the data is damaged, which is an error.
+    private static Board ReadBoard(SessionRow row)
+    {
+        if (row.BoardJson is null)
+        {
+            if (row.BoardId == ReferenceBoard.Id)
+            {
+                return ReferenceBoard.Value;
+            }
+
+            throw new InvalidOperationException($"Session {row.SessionId} has no stored board and board '{row.BoardId}' is not the reference board.");
+        }
+
+        var board = JsonSerializer.Deserialize<Board>(row.BoardJson, JsonOptions.Web);
+        if (board is null)
+        {
+            throw new InvalidOperationException($"Session {row.SessionId} has an empty stored board.");
+        }
+
+        return board;
     }
 }

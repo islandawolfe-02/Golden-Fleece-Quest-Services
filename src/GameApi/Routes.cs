@@ -31,8 +31,10 @@ public static class Routes
             return Error(context, 400, "INVALID_REQUEST", "boardId must be a string.");
         if (boardId != ReferenceBoard.Id) return Error(context, 404, "NOT_FOUND", "Board not found");
 
+        // >>> P5 owned: O7, a reference session stores the reference board with it
         var session = new Session(Guid.NewGuid().ToString("N"), boardId,
-            rules.Start(ReferenceBoard.Value));
+            rules.Start(ReferenceBoard.Value), ReferenceBoard.Value);
+        // <<< P5 owned
 
         await store.CreateAsync(session, context.TraceIdentifier);
         return Results.Created($"/api/sessions/{session.SessionId}", session);
