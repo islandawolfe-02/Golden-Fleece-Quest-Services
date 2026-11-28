@@ -1,0 +1,24 @@
+using Academy.Rules;
+
+namespace Academy.Api.Boards;
+
+/// <summary>The fixed numbers of the 7 by 7 random board (ADR 0008 and 0010). The same for every new or reset session.</summary>
+public static class BoardConstants
+{
+    // The board is a square of this many cells per side; 49 cells is small enough that the BFS checks cost almost nothing.
+    public const int BoardSize = 7;
+
+    // Three treasures keep the best-route search to 3 x 2 x 1 = 6 orders, so a brute-force check is cheap (ADR 0010).
+    public const int TreasureCount = 3;
+
+    // About 20% of the 49 cells; a fixed count (not a percentage) so the difficulty stays the same every game.
+    public const int WallCount = 10;
+
+    // Slack added to the shortest route, so a good player has room for a few wrong turns (budget = shortest route + this).
+    public const int ExtraMovesAllowed = 10;
+
+    // The start and the exit are fixed in opposite corners, so the generator never has to place or avoid them.
+    public static readonly Position Start = new(0, 0);
+
+    public static readonly Position Exit = new(BoardSize - 1, BoardSize - 1);
+}

@@ -6,7 +6,8 @@ namespace Academy.SessionStore;
 /// Shape checks on a board and on a state, made where the data enters the store (JSON reading does not enforce
 /// non-null fields). Pure: no I/O.
 /// shortcut: only the shape and the numeric bounds are checked here. Whether walls, treasures and the exit make a
-/// winnable board is the BoardValidator's job (step 6), and the score is only checked to be at least 0.
+/// winnable board is the BoardValidator's job (step 6, in game-api, run when a board is made at New game in step 8; this
+/// service does not reference it), and the score is only checked to be at least 0.
 /// </summary>
 public static class BoardChecks
 {
