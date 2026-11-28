@@ -30,7 +30,9 @@ if (migrate) return await Plumbing.MigrateAsync(app);
 
 var environment = app.Configuration["LAB_ENV"] ?? "local";
 // >>> P5 owned: O3, read the label once for the header and the start-up log line
-var release = app.Configuration["RELEASE_LABEL"] ?? DefaultReleaseLabel;
+// An empty or blank value (Kubernetes `value: ""`) means "no label", so it also gets the default.
+var configuredLabel = app.Configuration["RELEASE_LABEL"];
+var release = string.IsNullOrWhiteSpace(configuredLabel) ? DefaultReleaseLabel : configuredLabel;
 // <<< P5 owned
 app.UseLabHeaders(release, environment);
 

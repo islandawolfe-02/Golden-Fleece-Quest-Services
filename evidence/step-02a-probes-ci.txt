@@ -1,0 +1,6 @@
+parent SHA: fc0415d. Executed on work laptop (WSL, 2026-11-28)
+$ CI=true bash scripts/run-tests.sh probes
+ok   probe NullableProbe: build failed with CS8600, as required
+ok   probe BraceProbe: build failed with IDE0011, as required
+ok   probe NamingProbe: build failed with IDE1006, as required
+exit 0

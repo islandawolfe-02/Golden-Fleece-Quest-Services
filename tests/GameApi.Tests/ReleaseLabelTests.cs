@@ -11,16 +11,14 @@ public class ReleaseLabelTests
     private const string releaseHeaderName = "X-Lab-Release";
     private const string releaseSettingName = "RELEASE_LABEL";
 
-    // Starts the game-api host in memory; a null label leaves RELEASE_LABEL unset.
-    private static async Task<string> ReadReleaseHeaderAsync(string? label)
+    // Starts the game-api host in memory with RELEASE_LABEL set explicitly, so a RELEASE_LABEL exported in the
+    // developer's or CI shell cannot change the result.
+    private static async Task<string> ReadReleaseHeaderAsync(string label)
     {
         // Arrange: the host reads RELEASE_LABEL from configuration, the same place an env var lands.
         await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
-            if (label != null)
-            {
-                builder.UseSetting(releaseSettingName, label);
-            }
+            builder.UseSetting(releaseSettingName, label);
         });
         using var client = factory.CreateClient();
 
@@ -39,10 +37,13 @@ public class ReleaseLabelTests
         Assert.Equal("v9.9.9", header);
     }
 
-    [Fact]
-    public async Task Release_label_defaults_to_unknown_when_not_set()
+    // An empty value is what Kubernetes gives for `value: ""`; it must mean "no label", not an empty header.
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    public async Task Release_label_defaults_to_unknown_when_empty_or_blank(string label)
     {
-        var header = await ReadReleaseHeaderAsync(null);
+        var header = await ReadReleaseHeaderAsync(label);
 
         Assert.Equal("unknown", header);
     }
