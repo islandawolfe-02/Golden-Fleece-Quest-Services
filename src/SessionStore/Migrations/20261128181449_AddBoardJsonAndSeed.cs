@@ -2,6 +2,7 @@
 
 #nullable disable
 
+// Why Academy.Api.Migrations (not Academy.SessionStore): it matches the supplied M1; EF finds migrations by assembly.
 namespace Academy.Api.Migrations
 {
     /// <inheritdoc />

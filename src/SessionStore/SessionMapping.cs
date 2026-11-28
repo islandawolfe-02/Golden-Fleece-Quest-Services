@@ -55,6 +55,12 @@ public static class SessionMapping
             throw new InvalidOperationException($"Session {row.SessionId} has an empty stored board.");
         }
 
+        // Damaged data (for example "{}") would deserialize with null members, so apply the same check as the create path.
+        if (!BoardChecks.IsWellFormed(board))
+        {
+            throw new InvalidOperationException($"Session {row.SessionId} has a stored board with missing or invalid parts.");
+        }
+
         return board;
     }
 }

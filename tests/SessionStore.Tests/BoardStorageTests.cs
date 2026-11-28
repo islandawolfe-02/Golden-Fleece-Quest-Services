@@ -23,7 +23,7 @@ public class BoardStorageTests
     private const string startStateJson = """{"position":{"x":0,"y":0},"movesRemaining":6,"score":0,"collected":[],"status":"playing"}""";
     private const string movedStateJson = """{"position":{"x":1,"y":0},"movesRemaining":5,"score":0,"collected":[],"status":"playing"}""";
 
-    // Each state is wrong for the 4 by 4 board with 9 moves (TestBoards.smallFourByFourJson), for the reason given.
+    // Each state is wrong for the 4 by 4 board with 9 moves and walls (2,1) and (1,3) (TestBoards.smallFourByFourJson), for the reason given.
     public static TheoryData<string, string> StatesThatDoNotFitTheBoard => new()
     {
         { "position outside the board", """{"position":{"x":4,"y":0},"movesRemaining":9,"score":0,"collected":[],"status":"playing"}""" },
@@ -31,6 +31,8 @@ public class BoardStorageTests
         { "more moves than the board allows", """{"position":{"x":0,"y":0},"movesRemaining":10,"score":0,"collected":[],"status":"playing"}""" },
         { "negative moves", """{"position":{"x":0,"y":0},"movesRemaining":-1,"score":0,"collected":[],"status":"playing"}""" },
         { "negative score", """{"position":{"x":0,"y":0},"movesRemaining":9,"score":-10,"collected":[],"status":"playing"}""" },
+        { "position on a wall (2,1)", """{"position":{"x":2,"y":1},"movesRemaining":9,"score":0,"collected":[],"status":"playing"}""" },
+        { "position missing", """{"movesRemaining":9,"score":0,"collected":[],"status":"playing"}""" },
     };
 
     private static StringContent Json(string json)

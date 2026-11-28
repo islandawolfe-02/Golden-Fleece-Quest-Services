@@ -1,6 +1,11 @@
 namespace Academy.Shared;
 
-/// <summary>The session-store could not be reached or did not answer in time; the error middleware maps it to 503 STORE_UNAVAILABLE.</summary>
-public sealed class StoreUnavailableFailure(string message) : Exception(message)
+/// <summary>
+/// The session-store could not be reached or did not answer in time; the error middleware maps it to 503 STORE_UNAVAILABLE.
+/// ResultUnknown is true after a timeout: the store may already have committed the write, so the message must not say
+/// "nothing was changed". It is false for a refused connection, where the request never reached the store.
+/// </summary>
+public sealed class StoreUnavailableFailure(string message, bool resultUnknown = false) : Exception(message)
 {
+    public bool ResultUnknown { get; } = resultUnknown;
 }
