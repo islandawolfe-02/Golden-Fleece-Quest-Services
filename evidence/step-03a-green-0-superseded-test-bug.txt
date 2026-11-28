@@ -1,0 +1,31 @@
+Step 3a GREEN. Executed on work laptop (WSL, 2026-11-28). Parent SHA 2729116; tree = working tree for the 3a commit.
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:10.52]     Academy.SessionStore.Tests.SessionStoreReviewFixTests.Create_that_loses_the_race_for_an_existing_id_returns_false_and_keeps_the_rival_row [FAIL]
+  Failed Academy.SessionStore.Tests.SessionStoreReviewFixTests.Create_that_loses_the_race_for_an_existing_id_returns_false_and_keeps_the_rival_row [361 ms]
+  Error Message:
+   System.FormatException : Input string was not in a correct format. Failure to parse near offset 87. Expected an ASCII digit.
+  Stack Trace:
+     at System.String.FormatHelper(IFormatProvider provider, String format, ReadOnlySpan`1 args)
+   at Microsoft.EntityFrameworkCore.Storage.Internal.RawSqlCommandBuilder.Build(String sql, IEnumerable`1 parameters, IModel model)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.InsertRivalRowInterceptor.SavingChangesAsync(DbContextEventData eventData, InterceptionResult`1 result, CancellationToken cancellationToken) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 121
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Academy.SessionStore.SqliteStore.CreateAsync(StoredSession session, Boolean failAfterWrite) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/SqliteStore.cs:line 42
+   at Academy.SessionStore.SqliteStore.CreateAsync(StoredSession session, Boolean failAfterWrite) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/SqliteStore.cs:line 53
+   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.Create_that_loses_the_race_for_an_existing_id_returns_false_and_keeps_the_rival_row() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 141
+   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.Create_that_loses_the_race_for_an_existing_id_returns_false_and_keeps_the_rival_row() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 146
+   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.Create_that_loses_the_race_for_an_existing_id_returns_false_and_keeps_the_rival_row() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 146
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:    37, Skipped:     0, Total:    38, Duration: 13 s - SessionStore.Tests.dll (net10.0)
+exit=1

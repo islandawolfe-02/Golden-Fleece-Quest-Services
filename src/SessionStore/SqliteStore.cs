@@ -37,7 +37,17 @@ public sealed class SqliteStore(GameDb db)
         }
 
         db.Sessions.Add(SessionMapping.ToRow(session));
-        await db.SaveChangesAsync();
+        try
+        {
+            await db.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            // Another request inserted this id between the check above and this write (the primary key refused it).
+            // The caller reports 409. The transaction is rolled back when it is disposed.
+            return false;
+        }
+
         ThrowIfRequested(failAfterWrite);
         await transaction.CommitAsync();
         return true;
