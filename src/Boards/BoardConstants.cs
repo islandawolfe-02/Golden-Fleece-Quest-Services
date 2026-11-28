@@ -11,8 +11,15 @@ public static class BoardConstants
     // Three treasures keep the best-route search to 3 x 2 x 1 = 6 orders, so a brute-force check is cheap (ADR 0010).
     public const int TreasureCount = 3;
 
+    // Each treasure is worth the same, so a full run scores 3 x 10 = 30 (ADR 0008), the number the win test checks.
+    public const int TreasureValue = 10;
+
     // About 20% of the 49 cells; a fixed count (not a percentage) so the difficulty stays the same every game.
     public const int WallCount = 10;
+
+    // Tries before giving up on random walls: a board is unsolvable only now and then, so 100 tries almost never run out,
+    // and 100 searches of a 49-cell grid still cost almost nothing (ADR 0010). After that the fallback board is used.
+    public const int MaximumGenerationAttempts = 100;
 
     // Slack added to the shortest route, so a good player has room for a few wrong turns (budget = shortest route + this).
     public const int ExtraMovesAllowed = 10;
