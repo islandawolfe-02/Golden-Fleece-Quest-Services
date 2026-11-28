@@ -1,2 +1,7 @@
+# Supplied migration M1 hashes (executed on work laptop (WSL, 2026-11-28))
+# A) as supplied (CRLF line endings, before .gitattributes eol=lf took effect):
 3749d32dd48ca367a7dbecc5cc81db2e1513eb4877b0be94322f4255692baea6  Api/Migrations/20261010222958_InitialSessions.cs
 3d0ae49b20701c41d09e2e70df753c64943af7244baa218ae6273f0cb1c4a1bf  Api/Migrations/20261010222958_InitialSessions.Designer.cs
+# B) as committed and checked out under .gitattributes (LF). Use these for the step 5 test:
+629cfa2c61f1364d092ded763d50d8acc5ae37e0eb2deb78be1df8efbdbe8bce  Api/Migrations/20261010222958_InitialSessions.cs
+9bcb16875ac66a4c58bddfd24ef7a1eab3f32a600f5b799415b601687b412792  Api/Migrations/20261010222958_InitialSessions.Designer.cs

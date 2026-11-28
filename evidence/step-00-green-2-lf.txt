@@ -1,0 +1,4 @@
+# LF working tree re-run, Rules.Tests (executed on work laptop (WSL, 2026-11-28))
+
+Passed!  - Failed:     0, Passed:    14, Skipped:     0, Total:    14, Duration: 189 ms - Rules.Tests.dll (net10.0)
+EXIT=0
