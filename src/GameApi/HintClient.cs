@@ -1,6 +1,7 @@
 using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 using Academy.Rules;
+using Academy.Shared;
 
 namespace Academy.Api;
 
@@ -17,7 +18,7 @@ public sealed class HintClient(HttpClient http, ILogger<HintClient> log)
         {
             using var request = new HttpRequestMessage(HttpMethod.Post, "/api/hint")
             {
-                Content = JsonContent.Create(new { board, state, stateVersion }, options: SessionMapping.Json),
+                Content = JsonContent.Create(new { board, state, stateVersion }, options: JsonOptions.Web),
             };
             request.Headers.Add("X-Request-Id", requestId);
             using var response = await http.SendAsync(request);

@@ -6,8 +6,6 @@
     <RootNamespace>Academy.Api</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <!-- SQLite via Entity Framework Core. Versions are pinned so every learner restores the same packages. -->
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
     <!-- Action spans: OpenTelemetry SDK with a small JSON exporter to the local collector bridge. -->
     <PackageReference Include="OpenTelemetry.Extensions.Hosting" />
   </ItemGroup>

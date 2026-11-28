@@ -33,13 +33,13 @@ public class ExemptionListTests
     private static readonly string[] exemptionHeaders =
     {
         "src/Rules/{Models,Rules}.cs",
-        "src/GameApi/{Contracts,GameDb,HintClient,MemoryStore,Plumbing,Program,Registrations,Routes,SqliteStore,Telemetry,TracedMemoryStore}.cs",
+        "src/GameApi/{Contracts,HintClient,Program,Routes,Telemetry}.cs",
         "tests/HttpRunner/{FixtureSupport,Program}.cs",
         "tests/Rules.Tests/FixtureParityTests.cs",
     };
 
     // EF Core writes every new migration, so it is marked generated and cannot be hand-fixed.
-    private const string generatedMigrationsHeader = "src/GameApi/Migrations/*.cs";
+    private const string generatedMigrationsHeader = "src/SessionStore/Migrations/*.cs";
     private static readonly string[] generatedPairs = { "generated_code=true" };
 
     private static readonly string[] preamblePairs = { "root=true" };
@@ -338,8 +338,8 @@ public class ExemptionListTests
     [InlineData("[*.cs]", "dotnet_diagnostic.IDE0011.severity = none # temp")]
     [InlineData("[*.cs]", "csharp_prefer_braces = when_multiline")]
     [InlineData("[*.cs]", "dotnet_analyzer_diagnostic.category-Style.severity = suggestion")]
-    [InlineData("[src/GameApi/Migrations/*.cs]", "dotnet_diagnostic.IDE0011.severity = none")]
-    [InlineData("[src/GameApi/Migrations/*.cs]", "csharp_prefer_braces = false")]
+    [InlineData("[src/SessionStore/Migrations/*.cs]", "dotnet_diagnostic.IDE0011.severity = none")]
+    [InlineData("[src/SessionStore/Migrations/*.cs]", "csharp_prefer_braces = false")]
     public void A_line_that_is_not_on_the_allowlist_is_rejected(string header, string line)
     {
         // Arrange
@@ -355,8 +355,8 @@ public class ExemptionListTests
     [Theory]
     [InlineData("src/Models/Extra.cs")]
     [InlineData("src/**/*.cs")]
-    [InlineData("src/GameApi/Migrations/**/*.cs")]
-    [InlineData("src/GameApi/Migrations/../Rules/*.cs")]
+    [InlineData("src/SessionStore/Migrations/**/*.cs")]
+    [InlineData("src/SessionStore/Migrations/../Rules/*.cs")]
     [InlineData("src/Rules/*.cs")]
     public void A_header_that_is_not_on_the_allowlist_is_rejected(string header)
     {

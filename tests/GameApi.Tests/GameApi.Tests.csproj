@@ -11,5 +11,10 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\GameApi\GameApi.csproj" />
+    <!-- The real session-store, started in memory next to game-api. Both define a Program class, so this one gets
+         the alias "store" (used as `extern alias store;`). -->
+    <ProjectReference Include="..\..\src\SessionStore\SessionStore.csproj">
+      <Aliases>store</Aliases>
+    </ProjectReference>
   </ItemGroup>
 </Project>

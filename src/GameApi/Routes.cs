@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Academy.Rules;
+using Academy.Shared;
 
 namespace Academy.Api;
 
@@ -17,7 +18,7 @@ public static class Routes
 
     public static IResult GetBoard(string id, HttpContext context) =>
         id == ReferenceBoard.Id
-            ? Results.Json(ReferenceBoard.Value, SessionMapping.Json)
+            ? Results.Json(ReferenceBoard.Value, JsonOptions.Web)
             : Error(context, 404, "NOT_FOUND", "Board not found");
 
     /// <summary>POST /api/sessions { "boardId": "reference" } -> 201 + Location + envelope.</summary>
@@ -33,14 +34,14 @@ public static class Routes
         var session = new Session(Guid.NewGuid().ToString("N"), boardId,
             rules.Start(ReferenceBoard.Value));
 
-        await store.SaveAsync(session);
+        await store.CreateAsync(session, context.TraceIdentifier);
         return Results.Created($"/api/sessions/{session.SessionId}", session);
     }
 
     /// <summary>GET /api/sessions/{id} -> 200 envelope or 404 NOT_FOUND.</summary>
     public static async Task<IResult> Get(string id, HttpContext context, ISessionStore store)
     {
-        var session = await store.LoadAsync(id);
+        var session = await store.LoadAsync(id, context.TraceIdentifier);
         return session is null
             ? Error(context, 404, "NOT_FOUND", "Session not found")
             : Results.Ok(session);
@@ -61,7 +62,7 @@ public static class Routes
         }
 
         // Supplied load of the authoritative session.
-        var session = await store.LoadAsync(id);
+        var session = await store.LoadAsync(id, context.TraceIdentifier);
         if (session is null) return Error(context, 404, "NOT_FOUND", "Session not found");
 
         // Supplied training-failure flag (TRAINING_FAILURES=1 and X-Training-Failure: after-write).
@@ -72,7 +73,7 @@ public static class Routes
         if (!result.Accepted) return Error(context, 409, result.Reason!, "Move rejected; confirmed state is unchanged.");
 
         var updated = session with { State = result.State };
-        await store.SaveAsync(updated, failAfterWrite);
+        await store.SaveAsync(updated, context.TraceIdentifier, failAfterWrite);
         return Results.Ok(updated);
     }
 
@@ -83,7 +84,7 @@ public static class Routes
     /// </summary>
     public static async Task<IResult> Hint(string id, HttpContext context, ISessionStore store, HintClient hints)
     {
-        var session = await store.LoadAsync(id);
+        var session = await store.LoadAsync(id, context.TraceIdentifier);
         if (session is null) return Error(context, 404, "NOT_FOUND", "Session not found");
 
         var stateVersion = ReferenceBoard.Value.InitialMoves - session.State.MovesRemaining;
@@ -96,8 +97,10 @@ public static class Routes
     }
 
     /// <summary>Every error carries code, message and the request's correlation ID.</summary>
+    // >>> P5 owned: O5, the one error shape now comes from src/Shared (ErrorBody moved there)
     public static IResult Error(HttpContext context, int status, string code, string message) =>
-        Results.Json(new ErrorBody(code, message, context.TraceIdentifier), SessionMapping.Json, statusCode: status);
+        ErrorResponse.Create(context, status, code, message);
+    // <<< P5 owned
 }
 
 /// <summary>Supplied parser: reads a JSON object body and checks field kinds.</summary>

@@ -1,12 +1,13 @@
 using System.Diagnostics;
 using Academy.Api;
+using Academy.Shared;
 
-// Supplied startup for the integrated Week 5 release (browser + API + rules + SQLite + hint + telemetry).
-//   STORE=sqlite GAME_DB=/data/game.db   TRAINING_FAILURES=1   HINT_URL=...   COLLECTOR_URL=...
-//   dotnet Api.dll --migrate     explicit migration, then exit (the container init step)
+// Supplied startup for the integrated Week 5 release (API + rules + hint + telemetry).
+// >>> P5 owned: O5, game-api has no database or migration step any more; the sessions live in the session-store
+//   SESSION_STORE_URL=...   TRAINING_FAILURES=1   HINT_URL=...   COLLECTOR_URL=...
+// <<< P5 owned
 
-var migrate = args.Contains("--migrate");
-var builder = WebApplication.CreateBuilder(args.Where(a => a != "--migrate").ToArray());
+var builder = WebApplication.CreateBuilder(args); // P5 owned: O5 (was: without the --migrate argument)
 
 // Structured logs: one JSON object per line on stdout (named template fields stay queryable).
 builder.Logging.ClearProviders();
@@ -16,18 +17,21 @@ builder.Logging.AddJsonConsole(options =>
     options.TimestampFormat = "yyyy-MM-ddTHH:mm:ss.fffZ";
 });
 
-builder.Services.AddGameServices(builder.Configuration);
+builder.Services.AddGameServices(); // P5 owned: O5 (the configuration is read when first needed)
 builder.Services.AddHintAdapter(builder.Configuration);
 Telemetry.Start(builder.Services, builder.Configuration);
 
 var app = builder.Build();
-if (migrate) return await Plumbing.MigrateAsync(app);
+
+// >>> P5 owned: O5, fail fast: without the store's address every request would fail, so stop at start-up and name the setting
+SessionStoreSettings.ReadUrl(app.Configuration);
+// <<< P5 owned
 
 var environment = app.Configuration["LAB_ENV"] ?? "local";
 // >>> P5 owned: O3, the release label comes from RELEASE_LABEL instead of a constant in the code
 // The image reports the label it was started with. The shared helper trims it and defaults to "unknown",
-// the same way in every service. (Fully named here only until Plumbing.cs is deleted in the same step: both define UseLabHeaders.)
-var release = Academy.Shared.ReleaseLabel.FromSetting(app.Configuration["RELEASE_LABEL"]);
+// the same way in every service.
+var release = ReleaseLabel.FromSetting(app.Configuration["RELEASE_LABEL"]);
 // <<< P5 owned
 app.UseLabHeaders(release, environment);
 
@@ -61,14 +65,14 @@ app.Use(async (context, next) =>
 
 app.UseErrorMapping();
 app.UseRequestGate();
-app.UseDefaultFiles();
-app.UseStaticFiles();
+// P5 owned: O17, the static files (UseDefaultFiles, UseStaticFiles) are gone: the web app is a separate service
 
 app.MapHealth();
 Routes.Map(app);
 
-app.Logger.LogInformation("Release {Release}; store {Store}; training failures {Failures}", release, // P5 owned: O3 (was the constant)
-    app.Configuration["STORE"] ?? "memory", app.Configuration["TRAINING_FAILURES"] == "1" ? "on" : "off");
+// P5 owned: O3 (was the constant) and O5 (the store is now the session-store service, logged by its address)
+app.Logger.LogInformation("Release {Release}; session-store {SessionStoreUrl}; training failures {Failures}", release,
+    app.Configuration[SessionStoreSettings.UrlSettingName], app.Configuration["TRAINING_FAILURES"] == "1" ? "on" : "off");
 await app.RunAsync();
 return 0;
 

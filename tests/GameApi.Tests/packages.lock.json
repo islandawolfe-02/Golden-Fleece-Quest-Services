@@ -536,6 +536,13 @@
       "rules": {
         "type": "Project"
       },
+      "sessionstore": {
+        "type": "Project",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Sqlite": "[10.0.12, )",
+          "Shared": "[1.0.0, )"
+        }
+      },
       "shared": {
         "type": "Project",
         "dependencies": {

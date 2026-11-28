@@ -1,0 +1,5 @@
+Executed on work laptop (WSL, 2026-11-28). Parent SHA: 7afd85f. M1 files in session-store versus the LF hashes recorded in evidence/step-00-supplied-hashes.txt (section B).
+629cfa2c61f1364d092ded763d50d8acc5ae37e0eb2deb78be1df8efbdbe8bce *src/SessionStore/Migrations/20261010222958_InitialSessions.cs
+9bcb16875ac66a4c58bddfd24ef7a1eab3f32a600f5b799415b601687b412792 *src/SessionStore/Migrations/20261010222958_InitialSessions.Designer.cs
+expected 629cfa2c61f1364d092ded763d50d8acc5ae37e0eb2deb78be1df8efbdbe8bce (.cs) and 9bcb16875ac66a4c58bddfd24ef7a1eab3f32a600f5b799415b601687b412792 (.Designer.cs): both match
+src/GameApi/Migrations exists: no

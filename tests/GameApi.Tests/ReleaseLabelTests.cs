@@ -10,6 +10,8 @@ public class ReleaseLabelTests
 {
     private const string releaseHeaderName = "X-Lab-Release";
     private const string releaseSettingName = "RELEASE_LABEL";
+    private const string storeAddressSettingName = "SESSION_STORE_URL";
+    private const string storeAddress = "http://session-store.test";
 
     // Starts the game-api host in memory with RELEASE_LABEL set explicitly, so a RELEASE_LABEL exported in the
     // developer's or CI shell cannot change the result.
@@ -19,6 +21,8 @@ public class ReleaseLabelTests
         await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
             builder.UseSetting(releaseSettingName, label);
+            // game-api needs an address for the session-store to start; nothing here calls it.
+            builder.UseSetting(storeAddressSettingName, storeAddress);
         });
         using var client = factory.CreateClient();
 
