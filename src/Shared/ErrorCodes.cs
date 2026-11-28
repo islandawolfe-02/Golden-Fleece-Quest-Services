@@ -7,5 +7,6 @@ public static class ErrorCodes
     public const string NotFound = "NOT_FOUND";
     public const string SessionExists = "SESSION_EXISTS";
     public const string SaveFailed = "SAVE_FAILED";
+    public const string StoreUnavailable = "STORE_UNAVAILABLE";
     public const string InternalError = "INTERNAL_ERROR";
 }

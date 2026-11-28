@@ -2,6 +2,7 @@ extern alias store;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Xunit;
 using StoreMigrateCommand = store::Academy.SessionStore.MigrateCommand;
 using StoreProgram = store::Program;
@@ -40,7 +41,7 @@ internal sealed class SplitHost : IAsyncDisposable
     /// <summary>Every call game-api made to the store.</summary>
     internal RecordingHandler Recorder { get; }
 
-    internal static async Task<SplitHost> StartAsync()
+    internal static async Task<SplitHost> StartAsync(ILoggerProvider? extraLogProvider = null)
     {
         var folder = Path.Combine(Path.GetTempPath(), "gfq-split-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
@@ -62,6 +63,10 @@ internal sealed class SplitHost : IAsyncDisposable
             builder.ConfigureTestServices(services =>
             {
                 services.AddHttpClient<ISessionStore, HttpSessionStoreClient>().ConfigurePrimaryHttpMessageHandler(() => recorder);
+                if (extraLogProvider is not null)
+                {
+                    services.AddLogging(logging => logging.AddProvider(extraLogProvider));
+                }
             });
         });
 
