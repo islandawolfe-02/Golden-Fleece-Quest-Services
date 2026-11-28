@@ -180,4 +180,28 @@ public class SplitSystemTests
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         Assert.Empty(host.Recorder.Calls);
     }
+
+    [Fact]
+    public async Task Response_has_a_board_field_and_no_seed_field()
+    {
+        // Arrange: the reference board, written by hand (3 by 3, wall (1,1), treasure t1 (2,0) worth 10, exit (2,2), 6 moves).
+        const string referenceBoardJson = """{"id":"reference","name":"Reference treasure hunt","width":3,"height":3,"start":{"x":0,"y":0},"walls":[{"x":1,"y":1}],"treasures":[{"id":"t1","x":2,"y":0,"value":10}],"exit":{"x":2,"y":2},"initialMoves":6}""";
+        await using var host = await SplitHost.StartAsync();
+
+        // Act
+        using var created = await host.Game.PostAsync(sessionsUrl, Json("{\"boardId\":\"reference\"}"));
+        var createdBody = await ReadJsonAsync(created);
+        var id = createdBody["sessionId"]!.GetValue<string>();
+        using var later = await host.Game.GetAsync($"{sessionsUrl}/{id}");
+        var laterBody = await ReadJsonAsync(later);
+        var stored = await ReadStoredAsync(host, id);
+
+        // Assert: the browser-facing create and GET, and the store, all carry the board and none carries a seed.
+        Assert.True(JsonNode.DeepEquals(JsonNode.Parse(referenceBoardJson), createdBody["board"]));
+        Assert.True(JsonNode.DeepEquals(JsonNode.Parse(referenceBoardJson), laterBody["board"]));
+        Assert.True(JsonNode.DeepEquals(JsonNode.Parse(referenceBoardJson), stored["board"]));
+        Assert.False(createdBody.AsObject().ContainsKey("seed"));
+        Assert.False(laterBody.AsObject().ContainsKey("seed"));
+        Assert.False(stored.AsObject().ContainsKey("seed"));
+    }
 }

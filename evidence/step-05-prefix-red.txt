@@ -1,0 +1,54 @@
+Executed on work laptop (WSL, 2026-11-28). Parent SHA: d4f8d16. Tree: step 5 pre-fixes, tests only, uncommitted when run.
+== dotnet test tests/GameApi.Tests/GameApi.Tests.csproj --filter StoreClientErrorTests
+Note: the plain text/html case already passes (a guard); the charset case, the 404 on save and the empty object fail.
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.26]     Academy.Api.Tests.StoreClientErrorTests.Store_200_with_an_empty_object_is_a_bad_store_response [FAIL]
+[xUnit.net 00:00:00.70]     Academy.Api.Tests.StoreClientErrorTests.Store_404_on_save_becomes_404_NOT_FOUND_through_game_api [FAIL]
+[xUnit.net 00:00:00.71]     Academy.Api.Tests.StoreClientErrorTests.Html_502_from_the_store_still_names_the_status_in_the_error(contentType: "text/html; charset=utf-7") [FAIL]
+  Failed Academy.Api.Tests.StoreClientErrorTests.Store_200_with_an_empty_object_is_a_bad_store_response [50 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.InvalidOperationException)
+  Stack Trace:
+     at Academy.Api.Tests.StoreClientErrorTests.Store_200_with_an_empty_object_is_a_bad_store_response() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreClientErrorTests.cs:line 104
+--- End of stack trace from previous location ---
+  Failed Academy.Api.Tests.StoreClientErrorTests.Store_404_on_save_becomes_404_NOT_FOUND_through_game_api [439 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: NotFound
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.StoreClientErrorTests.Store_404_on_save_becomes_404_NOT_FOUND_through_game_api() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreClientErrorTests.cs:line 75
+   at Academy.Api.Tests.StoreClientErrorTests.Store_404_on_save_becomes_404_NOT_FOUND_through_game_api() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreClientErrorTests.cs:line 76
+--- End of stack trace from previous location ---
+  Failed Academy.Api.Tests.StoreClientErrorTests.Html_502_from_the_store_still_names_the_status_in_the_error(contentType: "text/html; charset=utf-7") [1 ms]
+  Error Message:
+   Assert.Throws() Failure: Exception type was not an exact match
+Expected: typeof(System.InvalidOperationException)
+Actual:   typeof(System.NotSupportedException)
+---- System.NotSupportedException : Support for UTF-7 is disabled. See https://aka.ms/dotnet-warnings/SYSLIB0001 for more information.
+  Stack Trace:
+     at Academy.Api.Tests.StoreClientErrorTests.Html_502_from_the_store_still_names_the_status_in_the_error(String contentType) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreClientErrorTests.cs:line 91
+--- End of stack trace from previous location ---
+----- Inner Stack Trace -----
+   at System.Text.Encoding.GetEncoding(Int32 codepage)
+   at System.Net.Http.Json.JsonHelpers.GetEncoding(HttpContent content)
+   at System.Net.Http.Json.HttpContentJsonExtensions.GetContentStreamAsync(HttpContent content, CancellationToken cancellationToken)
+   at System.Net.Http.Json.HttpContentJsonExtensions.ReadFromJsonAsyncCore[T](HttpContent content, JsonSerializerOptions options, CancellationToken cancellationToken)
+   at Academy.Api.HttpSessionStoreClient.ReadErrorAsync(HttpResponseMessage response) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/HttpSessionStoreClient.cs:line 95
+   at Academy.Api.HttpSessionStoreClient.ThrowIfFailedAsync(HttpResponseMessage response) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/HttpSessionStoreClient.cs:line 81
+   at Academy.Api.HttpSessionStoreClient.SaveAsync(Session session, String requestId, Boolean failAfterWrite) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/HttpSessionStoreClient.cs:line 61
+
+Failed!  - Failed:     3, Passed:     1, Skipped:     0, Total:     4, Duration: 516 ms - GameApi.Tests.dll (net10.0)
+exit=1

@@ -4,6 +4,7 @@ namespace Academy.Api;
 // Plumbing.MapHealth checked the Sessions table). Step 16 adds the dependency checks.
 public static class HealthEndpoint
 {
+    // shortcut: process-only until step 16, so no readiness probe may use /health before then (it would say Healthy with the store down).
     private const string healthyText = "Healthy";
 
     /// <summary>/health and /healthz: 200 "Healthy" while the process runs.</summary>

@@ -47,7 +47,7 @@ public class SessionStoreStep3bTests
     {
         // Arrange: "\n" inside the JSON text is a newline after parsing.
         await using var host = await StoreHost.StartMigratedAsync(trainingFailures: false);
-        var body = "{\"sessionId\":\"abc\\n\",\"boardId\":\"reference\",\"state\":" + startStateJson + ",\"failAfterWrite\":false}";
+        var body = "{\"sessionId\":\"abc\\n\",\"boardId\":\"reference\",\"state\":" + startStateJson + ",\"board\":" + TestBoards.referenceJson + ",\"failAfterWrite\":false}";
 
         // Act
         using var response = await host.Client.PostAsync(sessionsUrl, Json(body));
@@ -89,7 +89,7 @@ public class SessionStoreStep3bTests
             .Options;
         await using var db = new GameDb(options);
         var store = new SqliteStore(db);
-        var session = new StoredSession("s-001", "reference", JsonNode.Parse(startStateJson)!.Deserialize<Academy.Rules.GameState>(JsonOptions.Web)!);
+        var session = new StoredSession("s-001", "reference", JsonNode.Parse(startStateJson)!.Deserialize<Academy.Rules.GameState>(JsonOptions.Web)!, Academy.Shared.ReferenceBoard.Value);
 
         // Act and Assert: the error reaches the caller, so the error mapping can answer 500.
         await Assert.ThrowsAsync<DbUpdateException>(() => store.CreateAsync(session, failAfterWrite: false));

@@ -36,7 +36,7 @@ public class SessionStoreReviewFixTests
 
     private static string CreateBody(string id, string board, string stateJson)
     {
-        return "{\"sessionId\":\"" + id + "\",\"boardId\":\"" + board + "\",\"state\":" + stateJson + ",\"failAfterWrite\":false}";
+        return "{\"sessionId\":\"" + id + "\",\"boardId\":\"" + board + "\",\"state\":" + stateJson + ",\"board\":" + TestBoards.referenceJson + ",\"failAfterWrite\":false}";
     }
 
     private static string MoveBody(string stateJson)
@@ -139,7 +139,7 @@ public class SessionStoreReviewFixTests
             .Options;
         await using var db = new GameDb(options);
         var store = new SqliteStore(db);
-        var session = new StoredSession(sessionId, "reference", JsonNode.Parse(startStateJson)!.Deserialize<Academy.Rules.GameState>(JsonOptions.Web)!);
+        var session = new StoredSession(sessionId, "reference", JsonNode.Parse(startStateJson)!.Deserialize<Academy.Rules.GameState>(JsonOptions.Web)!, Academy.Shared.ReferenceBoard.Value);
 
         // Act
         var created = await store.CreateAsync(session, failAfterWrite: false);

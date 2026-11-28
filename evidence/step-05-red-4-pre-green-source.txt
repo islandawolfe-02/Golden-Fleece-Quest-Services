@@ -1,0 +1,164 @@
+Executed on work laptop (WSL, 2026-11-28). Parent SHA: 285b0dc. Tree: throwaway copy of 285b0dc (the source before step 5) plus the step 5 test files, so every failure here is the missing behaviour. Supersedes the two FormatException failures in step-05-red.txt (a test-helper bug, fixed).
+  Determining projects to restore...
+  Rules -> /tmp/red5/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /tmp/red5/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /tmp/red5/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /tmp/red5/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /tmp/red5/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:01.15]     Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "negative position", stateJson: "{\"position\":{\"x\":-1,\"y\":0},\"movesRemaining\"···) [FAIL]
+[xUnit.net 00:00:01.19]     Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "position outside the board", stateJson: "{\"position\":{\"x\":4,\"y\":0},\"movesRemaining\""···) [FAIL]
+[xUnit.net 00:00:01.21]     Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "more moves than the board allows", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [FAIL]
+[xUnit.net 00:00:01.23]     Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "negative moves", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [FAIL]
+[xUnit.net 00:00:01.26]     Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "negative score", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [FAIL]
+[xUnit.net 00:00:01.32]     Academy.SessionStore.Tests.BoardStorageTests.Old_schema_model_can_read_and_write_new_database [FAIL]
+[xUnit.net 00:00:01.37]     Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "position outside the board", stateJson: "{\"position\":{\"x\":4,\"y\":0},\"movesRemaining\""···) [FAIL]
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "negative position", stateJson: "{\"position\":{\"x\":-1,\"y\":0},\"movesRemaining\"···) [949 ms]
+  Error Message:
+   negative position
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 181
+   at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 182
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "position outside the board", stateJson: "{\"position\":{\"x\":4,\"y\":0},\"movesRemaining\""···) [33 ms]
+  Error Message:
+   position outside the board
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 181
+   at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 182
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "more moves than the board allows", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [20 ms]
+  Error Message:
+   more moves than the board allows
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 181
+   at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 182
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "negative moves", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [27 ms]
+  Error Message:
+   negative moves
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 181
+   at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 182
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "negative score", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [20 ms]
+  Error Message:
+   negative score
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 181
+   at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 182
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Old_schema_model_can_read_and_write_new_database [63 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Old_schema_model_can_read_and_write_new_database() in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 131
+   at Academy.SessionStore.Tests.BoardStorageTests.Old_schema_model_can_read_and_write_new_database() in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 133
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "position outside the board", stateJson: "{\"position\":{\"x\":4,\"y\":0},\"movesRemaining\""···) [46 ms]
+  Error Message:
+   position outside the board
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 202
+   at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 203
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:01.39]     Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "negative moves", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [FAIL]
+[xUnit.net 00:00:01.42]     Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "more moves than the board allows", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [FAIL]
+[xUnit.net 00:00:01.45]     Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "negative position", stateJson: "{\"position\":{\"x\":-1,\"y\":0},\"movesRemaining\"···) [FAIL]
+[xUnit.net 00:00:01.47]     Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "negative score", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [FAIL]
+[xUnit.net 00:00:01.50]     Academy.SessionStore.Tests.BoardStorageTests.New_session_stores_its_board_and_returns_it_after_a_restart [FAIL]
+[xUnit.net 00:00:01.53]     Academy.SessionStore.Tests.BoardStorageTests.Row_from_supplied_schema_loads_as_reference [FAIL]
+[xUnit.net 00:00:01.56]     Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_board_whose_id_differs_from_the_boardId_is_400_and_stores_nothing [FAIL]
+[xUnit.net 00:00:01.56]     Academy.SessionStore.Tests.BoardStorageTests.Stored_seed_is_never_returned [FAIL]
+[xUnit.net 00:00:01.59]     Academy.SessionStore.Tests.BoardStorageTests.Create_without_a_board_is_400_and_stores_nothing [FAIL]
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "negative moves", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [23 ms]
+  Error Message:
+   negative moves
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 202
+   at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 203
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "more moves than the board allows", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [32 ms]
+  Error Message:
+   more moves than the board allows
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 202
+   at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 203
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "negative position", stateJson: "{\"position\":{\"x\":-1,\"y\":0},\"movesRemaining\"···) [23 ms]
+  Error Message:
+   negative position
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 202
+   at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 203
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "negative score", stateJson: "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\""···) [21 ms]
+  Error Message:
+   negative score
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 202
+   at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 203
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.New_session_stores_its_board_and_returns_it_after_a_restart [30 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.New_session_stores_its_board_and_returns_it_after_a_restart() in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 105
+   at Academy.SessionStore.Tests.BoardStorageTests.New_session_stores_its_board_and_returns_it_after_a_restart() in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 105
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Row_from_supplied_schema_loads_as_reference [27 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Row_from_supplied_schema_loads_as_reference() in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 85
+   at Academy.SessionStore.Tests.BoardStorageTests.Row_from_supplied_schema_loads_as_reference() in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 86
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_board_whose_id_differs_from_the_boardId_is_400_and_stores_nothing [24 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: BadRequest
+Actual:   Created
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_board_whose_id_differs_from_the_boardId_is_400_and_stores_nothing() in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 234
+   at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_board_whose_id_differs_from_the_boardId_is_400_and_stores_nothing() in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 235
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Stored_seed_is_never_returned [9 ms]
+  Error Message:
+   Microsoft.Data.Sqlite.SqliteException : SQLite Error 1: 'table Sessions has no column named BoardJson'.
+  Stack Trace:
+     at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteCommand.PrepareAndEnumerateStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteCommand.GetStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteNonQuery()
+   at System.Data.Common.DbCommand.ExecuteNonQueryAsync(CancellationToken cancellationToken)
+--- End of stack trace from previous location ---
+   at Academy.SessionStore.Tests.BoardStorageTests.RunSqlAsync(StoreHost host, String sql) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 68
+   at Academy.SessionStore.Tests.BoardStorageTests.RunSqlAsync(StoreHost host, String sql) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 68
+   at Academy.SessionStore.Tests.BoardStorageTests.RunSqlAsync(StoreHost host, String sql) in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 68
+   at Academy.SessionStore.Tests.BoardStorageTests.Stored_seed_is_never_returned() in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 156
+   at Academy.SessionStore.Tests.BoardStorageTests.Stored_seed_is_never_returned() in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 166
+--- End of stack trace from previous location ---
+  Failed Academy.SessionStore.Tests.BoardStorageTests.Create_without_a_board_is_400_and_stores_nothing [22 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: BadRequest
+Actual:   Created
+  Stack Trace:
+     at Academy.SessionStore.Tests.BoardStorageTests.Create_without_a_board_is_400_and_stores_nothing() in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 218
+   at Academy.SessionStore.Tests.BoardStorageTests.Create_without_a_board_is_400_and_stores_nothing() in /tmp/red5/tests/SessionStore.Tests/BoardStorageTests.cs:line 219
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:    16, Passed:     3, Skipped:     0, Total:    19, Duration: 1 s - SessionStore.Tests.dll (net10.0)
+exit=1
