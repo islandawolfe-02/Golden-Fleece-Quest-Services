@@ -48,12 +48,21 @@ public static class BoardChecks
         return true;
     }
 
-    /// <summary>True when the position is present, on the grid and not on a wall, the moves left are 0 to InitialMoves and the score is not negative.</summary>
+    /// <summary>True when the position and collected list are present, the collected ids are treasures of the board, the position is on the grid and not on a wall, the moves left are 0 to InitialMoves and the score is not negative.</summary>
     public static bool StateFitsBoard(Board board, GameState state)
     {
-        if (state.Position is null)
+        if (state.Position is null || state.Collected is null)
         {
             return false;
+        }
+
+        // A collected id must name a treasure of this board, so a state cannot claim a treasure that does not exist.
+        foreach (var collectedId in state.Collected)
+        {
+            if (!BoardHasTreasure(board, collectedId))
+            {
+                return false;
+            }
         }
 
         var onGrid = state.Position.X >= 0 && state.Position.X < board.Width
@@ -61,5 +70,18 @@ public static class BoardChecks
         var movesInRange = state.MovesRemaining >= 0 && state.MovesRemaining <= board.InitialMoves;
         var onWall = board.Walls.Contains(state.Position);
         return onGrid && !onWall && movesInRange && state.Score >= 0;
+    }
+
+    private static bool BoardHasTreasure(Board board, string treasureId)
+    {
+        foreach (var treasure in board.Treasures)
+        {
+            if (treasure.Id == treasureId)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

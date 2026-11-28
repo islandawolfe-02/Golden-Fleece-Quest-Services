@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 using Academy.Api;
+using Academy.Rules;
 using Academy.Shared;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
@@ -296,5 +297,34 @@ public class SessionStoreReviewFixTests
         // Assert
         Assert.Equal(HttpStatusCode.OK, saved.StatusCode);
         Assert.True(JsonNode.DeepEquals(JsonNode.Parse(movedStateJson), stored["state"]));
+    }
+
+    private static GameState StateWith(IReadOnlyList<string>? collected)
+    {
+        return new GameState(new Position(0, 0), 6, 0, collected!, "playing");
+    }
+
+    [Fact]
+    public void A_state_with_no_collected_list_does_not_fit_the_board()
+    {
+        var board = JsonSerializer.Deserialize<Board>(TestBoards.referenceJson, JsonOptions.Web)!;
+
+        Assert.False(BoardChecks.StateFitsBoard(board, StateWith(null)));
+    }
+
+    [Fact]
+    public void A_state_that_collected_an_id_that_is_not_a_treasure_on_the_board_does_not_fit()
+    {
+        var board = JsonSerializer.Deserialize<Board>(TestBoards.referenceJson, JsonOptions.Web)!;
+
+        Assert.False(BoardChecks.StateFitsBoard(board, StateWith(["t9"])));
+    }
+
+    [Fact]
+    public void A_state_that_collected_a_treasure_on_the_board_fits()
+    {
+        var board = JsonSerializer.Deserialize<Board>(TestBoards.referenceJson, JsonOptions.Web)!;
+
+        Assert.True(BoardChecks.StateFitsBoard(board, StateWith(["t1"])));
     }
 }
