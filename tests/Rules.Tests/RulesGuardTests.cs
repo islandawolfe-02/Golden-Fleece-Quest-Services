@@ -32,7 +32,7 @@ public class RulesGuardTests
     // list, so comment-looking text inside a literal is kept: a verbatim string, a regular string, a char.
     private const string verbatimStringPattern = @"@""(?:""""|[^""])*""";
     private const string stringPattern = @"""(?:\\.|[^""\\])*""";
-    private const string charPattern = @"'(?:\\.|[^'\\])+'";
+    private const string charPattern = @"'(?:\\.|[^'\\\r\n])'";
     private const string lineCommentPattern = @"//.*";
     private const string blockCommentPattern = @"/\*[\s\S]*?\*/";
     private const string lineCommentStart = "//";
@@ -72,14 +72,42 @@ public class RulesGuardTests
         // Arrange
         var folder = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
         var subfolder = Path.Combine(folder, nestedFolderName);
-        Directory.CreateDirectory(subfolder);
-        File.WriteAllText(Path.Combine(subfolder, badFileName), "class Bad { object x = new Random(); }");
-        File.WriteAllText(Path.Combine(folder, fineFileName), "// Random is only a word here\nclass Fine { /* DateTime */ }");
 
         // Act
         List<string> problems;
         try
         {
+            Directory.CreateDirectory(subfolder);
+            File.WriteAllText(Path.Combine(subfolder, badFileName), "class Bad { object x = new Random(); }");
+            File.WriteAllText(Path.Combine(folder, fineFileName), "// Random is only a word here\nclass Fine { /* DateTime */ }");
+            problems = FindForbiddenWords(folder);
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
+
+        // Assert
+        Assert.Equal(new[] { badFileName + " contains Random" }, problems);
+    }
+
+    // Each sample is code that must still be flagged: text that looks like a comment or a literal must not hide it.
+    [Theory]
+    [InlineData("// legacy /* todo\nvar r = new Random();\n/* end */")]
+    [InlineData("var u = \"/*\";\nvar r = new Random();\n/* end */")]
+    [InlineData("var u = \"http://x\"; var r = new Random();")]
+    [InlineData("var u = @\"a//b\"; var r = new Random();")]
+    public void Guard_finds_code_that_comment_like_text_could_hide(string code)
+    {
+        // Arrange
+        var folder = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+
+        // Act
+        List<string> problems;
+        try
+        {
+            Directory.CreateDirectory(folder);
+            File.WriteAllText(Path.Combine(folder, badFileName), code);
             problems = FindForbiddenWords(folder);
         }
         finally
@@ -92,17 +120,17 @@ public class RulesGuardTests
     }
 
     [Fact]
-    public void Guard_finds_code_after_a_line_comment_that_contains_a_block_opener()
+    public void Guard_ignores_a_comment_after_a_stray_apostrophe_on_an_earlier_line()
     {
-        // Arrange (the "/*" inside the line comment must not hide the real code below it)
+        // Arrange (a char literal must not run across lines and swallow the comment below the apostrophe)
         var folder = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
-        Directory.CreateDirectory(folder);
-        File.WriteAllText(Path.Combine(folder, badFileName), "// legacy /* todo\nvar r = new Random();\n/* end */");
 
         // Act
         List<string> problems;
         try
         {
+            Directory.CreateDirectory(folder);
+            File.WriteAllText(Path.Combine(folder, fineFileName), "#region it's here\n// Random is only a word\n#endregion 'x'");
             problems = FindForbiddenWords(folder);
         }
         finally
@@ -111,30 +139,7 @@ public class RulesGuardTests
         }
 
         // Assert
-        Assert.Equal(new[] { badFileName + " contains Random" }, problems);
-    }
-
-    [Fact]
-    public void Guard_finds_code_after_a_string_literal_that_looks_like_a_comment_opener()
-    {
-        // Arrange (the "/*" is text inside a string, so it must not start a comment that hides the code below)
-        var folder = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
-        Directory.CreateDirectory(folder);
-        File.WriteAllText(Path.Combine(folder, badFileName), "var u = \"/*\";\nvar r = new Random();\n/* end */");
-
-        // Act
-        List<string> problems;
-        try
-        {
-            problems = FindForbiddenWords(folder);
-        }
-        finally
-        {
-            Directory.Delete(folder, true);
-        }
-
-        // Assert
-        Assert.Equal(new[] { badFileName + " contains Random" }, problems);
+        Assert.Empty(problems);
     }
 
     // Lists "<file> contains <word>" for every forbidden whole word in the code of every .cs file
