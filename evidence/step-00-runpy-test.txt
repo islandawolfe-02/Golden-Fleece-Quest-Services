@@ -1,0 +1,39 @@
+package prints:
+source: /tmp/tmp.P4R6ZnEsCl/src
+build: dotnet build /tmp/w5b-3eiv16bm/src/Academy.slnx -c Release (log: /tmp/tmp.P4R6ZnEsCl/ws/build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: /tmp/tmp.P4R6ZnEsCl/ws/data/game.db
+hint server: simulated model mode 'success' on port 59915
+api: http://127.0.0.1:44825 (database /tmp/tmp.P4R6ZnEsCl/ws/data/game.db)
+tests: dotnet Tests/bin/Release/net10.0/Tests.dll
+Testing http://127.0.0.1:44825
+  ok   create returns 201
+  ok   created state equals F01
+  ok   legal East returns 200
+  ok   East moves to x=1
+  ok   East leaves five moves
+  ok   GET /api/sessions/93da445eff4349da8273fdc681968329 returns 200
+  ok   subsequent GET equals the confirmed envelope
+  ok   South into the wall returns 409
+  ok   South into the wall: code ILLEGAL_ACTION
+  ok   South into the wall: non-empty requestId
+  ok   GET /api/sessions/93da445eff4349da8273fdc681968329 returns 200
+  ok   GET after the wall equals the confirmed envelope
+  ok   malformed JSON returns 400
+  ok   malformed JSON: code INVALID_REQUEST
+  ok   malformed JSON: non-empty requestId
+  ok   GET /api/sessions/93da445eff4349da8273fdc681968329 returns 200
+  ok   GET after malformed JSON equals the confirmed envelope
+  ok   unknown direction 'up' returns 400
+  ok   unknown direction: code INVALID_REQUEST
+  ok   unknown direction: non-empty requestId
+  ok   GET /api/sessions/93da445eff4349da8273fdc681968329 returns 200
+  ok   GET after the unknown direction is unchanged
+  ok   after-write failure returns 500
+  ok   after-write failure: code SAVE_FAILED
+  ok   after-write failure: non-empty requestId
+  ok   GET /api/sessions/93da445eff4349da8273fdc681968329 returns 200
+  ok   GET after SAVE_FAILED keeps every confirmed field
+PASS HTTP integration tests (session 93da445eff4349da8273fdc681968329)
+tests exit 0
+PASS run.py test (workspace /tmp/tmp.P4R6ZnEsCl/ws)
+EXIT=0
