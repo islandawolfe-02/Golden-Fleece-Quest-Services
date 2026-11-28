@@ -12,6 +12,8 @@ public static class SessionRoutes
 {
     // The statuses the rules produce (src/Rules/Rules.cs): playing, won (on the exit with every treasure) and lost
     // (no moves left). Anything else is not a game state.
+    // shortcut: these names are copied from src/Rules/Rules.cs (a supplied, unchanged file); share them when Rules is next changed.
+    // shortcut: no numeric bounds on position, movesRemaining or score yet; they belong with the board in step 5.
     private static readonly string[] knownStatuses = ["playing", "won", "lost"];
 
     public static void Map(WebApplication app)
@@ -46,6 +48,11 @@ public static class SessionRoutes
     /// <summary>GET /internal/sessions/{id}: 200 the stored session or 404 NOT_FOUND.</summary>
     public static async Task<IResult> Get(string id, HttpContext context, SqliteStore store)
     {
+        if (!IsValidId(id))
+        {
+            return BadId(context);
+        }
+
         var session = await store.LoadAsync(id);
         if (session is null)
         {
@@ -58,6 +65,11 @@ public static class SessionRoutes
     /// <summary>POST /internal/sessions/{id}/moves: saves the new state. 200, 400 bad shape, 404 unknown session.</summary>
     public static async Task<IResult> SaveMove(string id, HttpContext context, SqliteStore store, TrainingFailures failures)
     {
+        if (!IsValidId(id))
+        {
+            return BadId(context);
+        }
+
         var request = await ReadBodyAsync<SaveMoveRequest>(context);
         if (request is null || !IsValidState(request.State))
         {
@@ -72,6 +84,11 @@ public static class SessionRoutes
 
         var session = await store.LoadAsync(id);
         return Results.Json(session, JsonOptions.Web);
+    }
+
+    private static IResult BadId(HttpContext context)
+    {
+        return ErrorResponse.Create(context, 400, ErrorCodes.InvalidRequest, "The session id in the path is not valid.");
     }
 
     private static IResult NotFound(HttpContext context)

@@ -14,6 +14,7 @@ var migrate = args.Contains("--migrate");
 var builder = WebApplication.CreateBuilder(args.Where(a => a != "--migrate").ToArray());
 
 // Fail fast: a service with no database path would only fail on its first request. (--migrate reports its own error.)
+// shortcut: this reads configuration before Build(), so a GAME_DB set only by a test host override is not seen here; revisit if a host sets it that way.
 if (!migrate && string.IsNullOrWhiteSpace(builder.Configuration["GAME_DB"]))
 {
     Console.Error.WriteLine("GAME_DB is required: set GAME_DB=<absolute path to the SQLite file>.");
