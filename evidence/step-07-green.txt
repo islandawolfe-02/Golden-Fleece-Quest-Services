@@ -1,0 +1,36 @@
+parent SHA bd354e9; step 7 GREEN; executed on work laptop (WSL, 2026-11-29)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
+  GameApi -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.18]   Discovering: GameApi.Tests
+[xUnit.net 00:00:00.31]   Discovered:  GameApi.Tests
+[xUnit.net 00:00:00.34]   Starting:    GameApi.Tests
+  Passed Academy.Api.Tests.FallbackBoardLoaderTests.Fallback_file_passes_the_same_validator [221 ms]
+  Passed Academy.Api.Tests.FallbackBoardLoaderTests.Invalid_fallback_file_stops_startup_with_INVALID_FILE(content: "{\"id\":\"random-7x7\"}") [5 ms]
+  Passed Academy.Api.Tests.FallbackBoardLoaderTests.Invalid_fallback_file_stops_startup_with_INVALID_FILE(content: "{}") [1 ms]
+  Passed Academy.Api.Tests.FallbackBoardLoaderTests.Invalid_fallback_file_stops_startup_with_INVALID_FILE(content: "{\"id\":\"x\",\"name\":\"x\",\"width\":7,\"height\"···) [1 ms]
+  Passed Academy.Api.Tests.FallbackBoardLoaderTests.Invalid_fallback_file_stops_startup_with_INVALID_FILE(content: "this is not json") [1 ms]
+  Passed Academy.Api.Tests.FallbackBoardLoaderTests.Missing_fallback_file_stops_startup_with_UNAVAILABLE_FILE [< 1 ms]
+  Passed Academy.Api.Tests.BoardGeneratorTests.Property_every_board_for_1000_seeds_is_winnable_inside_the_budget [793 ms]
+  Passed Academy.Api.Tests.BoardGeneratorTests.Sealed_random_source_uses_the_fallback_and_logs_a_warning_with_the_seed [4 ms]
+  Passed Academy.Api.Tests.BoardGeneratorTests.Generated_board_has_three_treasures_ten_walls_no_overlap_and_nothing_on_start_or_exit [< 1 ms]
+[xUnit.net 00:00:01.19]   Finished:    GameApi.Tests
+  Passed Academy.Api.Tests.BoardGeneratorTests.Same_seed_gives_the_same_board [< 1 ms]
+  Passed Academy.Api.Tests.BoardGeneratorTests.Twenty_different_seeds_give_more_than_one_layout [1 ms]
+
+Test Run Successful.
+Total tests: 11
+     Passed: 11
+ Total time: 1.8680 Seconds
+exit 0

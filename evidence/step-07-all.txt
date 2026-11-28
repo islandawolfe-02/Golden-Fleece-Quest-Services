@@ -1,0 +1,39 @@
+parent SHA bd354e9; step 7 run-tests.sh all; executed on work laptop (WSL, 2026-11-29)
+ok   probe NullableProbe: build failed with CS8600, as required
+ok   probe BraceProbe: build failed with IDE0011, as required
+ok   probe NamingProbe: build failed with IDE1006, as required
+    0 Warning(s)
+Passed!  - Failed:     0, Passed:    50, Skipped:     0, Total:    50, Duration: 461 ms - Rules.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 239 ms - Boards.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    41, Skipped:     0, Total:    41, Duration: 6 s - GameApi.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    80, Skipped:     0, Total:    80, Duration: 14 s - SessionStore.Tests.dll (net10.0)
+    0 Warning(s)
+  ok   create returns 201
+  ok   created state equals F01
+  ok   legal East returns 200
+  ok   East moves to x=1
+  ok   East leaves five moves
+  ok   GET /api/sessions/3738d96f98384a6391643026c670103e returns 200
+  ok   subsequent GET equals the confirmed envelope
+  ok   South into the wall returns 409
+  ok   South into the wall: code ILLEGAL_ACTION
+  ok   South into the wall: non-empty requestId
+  ok   GET /api/sessions/3738d96f98384a6391643026c670103e returns 200
+  ok   GET after the wall equals the confirmed envelope
+  ok   malformed JSON returns 400
+  ok   malformed JSON: code INVALID_REQUEST
+  ok   malformed JSON: non-empty requestId
+  ok   GET /api/sessions/3738d96f98384a6391643026c670103e returns 200
+  ok   GET after malformed JSON equals the confirmed envelope
+  ok   unknown direction 'up' returns 400
+  ok   unknown direction: code INVALID_REQUEST
+  ok   unknown direction: non-empty requestId
+  ok   GET /api/sessions/3738d96f98384a6391643026c670103e returns 200
+  ok   GET after the unknown direction is unchanged
+  ok   after-write failure returns 500
+  ok   after-write failure: code SAVE_FAILED
+  ok   after-write failure: non-empty requestId
+  ok   GET /api/sessions/3738d96f98384a6391643026c670103e returns 200
+  ok   GET after SAVE_FAILED keeps every confirmed field
+PASS HTTP integration tests (session 3738d96f98384a6391643026c670103e)
+exit 0
