@@ -1,0 +1,21 @@
+source SHA before: b2873497147ac0e6bed92cd20bd7b85eeae969cc (executed on work laptop (WSL, 2026-11-28))
+== git ls-files -s scripts/
+100644 4be045054a7fc387d5a7e969cd293b8f2dd7c4d3 0	scripts/run-local.sh
+100644 995886b39bce8d28a5f63af41830f83e68e3069b 0	scripts/run-tests.sh
+== CI=true probes
+ok   probe NullableProbe: build failed with CS8600, as required
+ok   probe BraceProbe: build failed with IDE0011, as required
+exit=0
+== guard RED: scan limited to the top folder, as before (executed on work laptop (WSL, 2026-11-28))
+  Failed Academy.Rules.Tests.RulesGuardTests.Guard_scans_subfolders_and_ignores_comments [18 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: string[]     ["Bad.cs contains Random"]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Rules.Tests.RulesGuardTests.Guard_scans_subfolders_and_ignores_comments() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/RulesGuardTests.cs:line 71
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:     1, Passed:    16, Skipped:     0, Total:    17, Duration: 123 ms - Rules.Tests.dll (net10.0)

@@ -33,6 +33,6 @@ case "${1:-all}" in
     run_probes || exit 1
     dotnet build GoldenFleece.slnx || exit 1
     dotnet test tests/Rules.Tests/Rules.Tests.csproj || exit 1
-    "$(dirname "$0")/run-local.sh" ;;
+    bash "$(dirname "$0")/run-local.sh" ;;
   *) echo "usage: run-tests.sh [probes|all]"; exit 2 ;;
 esac
