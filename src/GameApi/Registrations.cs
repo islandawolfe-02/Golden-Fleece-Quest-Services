@@ -1,5 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-
 namespace Academy.Api;
 
 /// <summary>
@@ -8,39 +6,34 @@ namespace Academy.Api;
 /// </summary>
 public static class Registrations
 {
-    public static IServiceCollection AddGameServices(this IServiceCollection services, IConfiguration config)
+    // The most time one call to the session-store may take. A one-row SQLite read or write takes milliseconds, so
+    // two seconds only ends a hung call. Step 11 replaces this with separate read and write limits.
+    private const int storeCallTimeoutSeconds = 2;
+
+    public static IServiceCollection AddGameServices(this IServiceCollection services)
     {
         // Supplied plumbing: one request gate (serialises this single training host's requests)
         // and the TRAINING_FAILURES switch.
         services.AddSingleton<RequestGate>();
-        services.AddSingleton(new TrainingFailures(config["TRAINING_FAILURES"] == "1"));
+        // >>> P5 owned: O5, read when first needed, so the final configuration (including test overrides) is used
+        services.AddSingleton(provider =>
+        {
+            var config = provider.GetRequiredService<IConfiguration>();
+            return new TrainingFailures(config["TRAINING_FAILURES"] == "1");
+        });
+        // <<< P5 owned
 
         services.AddSingleton<IGameRules, GameRules>();
-        services.AddSingleton<MemoryStore>();
-        services.AddSingleton<ISessionStore>(sp => sp.GetRequiredService<MemoryStore>());
 
-        // Supplied configuration branch: STORE replaces the interface registration, never a route
-        // or rule. The last ISessionStore registration wins.
-        var store = (config["STORE"] ?? "memory").ToLowerInvariant();
-        switch (store)
+        // >>> P5 owned: O5, the supplied STORE switch (memory, traced, sqlite) is replaced by the one real store:
+        // the session-store service, reached over HTTP at SESSION_STORE_URL.
+        services.AddHttpClient<ISessionStore, HttpSessionStoreClient>((provider, client) =>
         {
-            case "memory":
-                break;
-            case "traced":
-                services.AddSingleton<ISessionStore>(sp => new TracedMemoryStore(
-                    sp.GetRequiredService<MemoryStore>(),
-                    sp.GetRequiredService<ILogger<TracedMemoryStore>>()));
-                break;
-            case "sqlite":
-                var path = Path.GetFullPath(config["GAME_DB"] ?? "game.db");
-                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-                // GameDb and SqliteStore are scoped: one per request.
-                services.AddDbContext<GameDb>(options => options.UseSqlite($"Data Source={path}"));
-                services.AddScoped<ISessionStore, SqliteStore>();
-                break;
-            default:
-                throw new InvalidOperationException($"Unknown STORE '{store}'. Use memory, traced or sqlite.");
-        }
+            var config = provider.GetRequiredService<IConfiguration>();
+            client.BaseAddress = SessionStoreSettings.ReadUrl(config);
+            client.Timeout = TimeSpan.FromSeconds(storeCallTimeoutSeconds);
+        });
+        // <<< P5 owned
 
         return services;
     }

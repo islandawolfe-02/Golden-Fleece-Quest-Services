@@ -5,8 +5,6 @@ using Academy.Shared;
 //   GAME_DB=/data/game.db   TRAINING_FAILURES=1   RELEASE_LABEL=...   LAB_ENV=...
 //   dotnet SessionStore.dll --migrate     explicit migration, then exit (the container init step)
 
-const string defaultReleaseLabel = "unknown";
-
 // Same exit code as `--migrate` without GAME_DB: the configuration is missing.
 const int missingDatabaseExitCode = 2;
 
@@ -38,9 +36,7 @@ if (migrate)
 }
 
 var environment = app.Configuration["LAB_ENV"] ?? "local";
-// An empty or blank value (a Kubernetes value of "") means "no label", so it also gets the default.
-var configuredLabel = app.Configuration["RELEASE_LABEL"];
-var release = string.IsNullOrWhiteSpace(configuredLabel) ? defaultReleaseLabel : configuredLabel;
+var release = ReleaseLabel.FromSetting(app.Configuration["RELEASE_LABEL"]);
 app.UseLabHeaders(release, environment);
 app.UseErrorMapping();
 

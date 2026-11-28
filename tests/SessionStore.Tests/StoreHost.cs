@@ -40,7 +40,13 @@ internal sealed class StoreHost : IAsyncDisposable
         return host;
     }
 
-    private static StoreHost StartWithSetting(string? trainingFailuresSetting)
+    /// <summary>Starts a host with RELEASE_LABEL set to the given text (the response header reports it).</summary>
+    internal static StoreHost StartWithReleaseLabel(string releaseLabel)
+    {
+        return StartWithSetting("0", releaseLabel);
+    }
+
+    private static StoreHost StartWithSetting(string? trainingFailuresSetting, string? releaseLabelSetting = null)
     {
         var folder = Path.Combine(Path.GetTempPath(), "gfq-store-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
@@ -49,6 +55,7 @@ internal sealed class StoreHost : IAsyncDisposable
         {
             builder.UseSetting("GAME_DB", databasePath);
             builder.UseSetting("TRAINING_FAILURES", trainingFailuresSetting);
+            builder.UseSetting("RELEASE_LABEL", releaseLabelSetting);
         });
         return new StoreHost(folder, factory, databasePath);
     }

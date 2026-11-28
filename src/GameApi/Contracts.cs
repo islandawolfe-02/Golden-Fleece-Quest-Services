@@ -14,9 +14,6 @@ public sealed record Session(string SessionId, string BoardId, GameState State)
     public string Id => SessionId;
 }
 
-/// <summary>Error body: { "code", "message", "requestId" }. Never contains a stack trace.</summary>
-public sealed record ErrorBody(string Code, string Message, string RequestId);
-
 /// <summary>The one board this release supports (same values as fixtures/board-reference.json).</summary>
 public static class ReferenceBoard
 {
@@ -61,15 +58,19 @@ public sealed class GameRules : IGameRules
     }
 }
 
+// >>> P5 owned: O5, the storage contract now has a separate create, and every call carries the request id
+// (the session-store adopts it as its own request id, so one request can be followed through both services).
+// ErrorBody and SaveFailure moved to src/Shared.
 /// <summary>Storage contract. Routes depend on this interface, never on a concrete store.</summary>
 public interface ISessionStore
 {
-    Task<Session?> LoadAsync(string id);
-    Task SaveAsync(Session session, bool failAfterWrite = false);
-}
+    /// <summary>The stored session, or null when the id is unknown.</summary>
+    Task<Session?> LoadAsync(string id, string requestId);
 
-/// <summary>A controlled storage failure; the error middleware maps it to 500 SAVE_FAILED.</summary>
-public sealed class SaveFailure(string message) : Exception(message)
-{
-    public SaveFailure() : this("Training failure injected after the write and before commit.") { }
+    /// <summary>Stores a new session.</summary>
+    Task CreateAsync(Session session, string requestId);
+
+    /// <summary>Stores the new state of an existing session after an accepted move.</summary>
+    Task SaveAsync(Session session, string requestId, bool failAfterWrite = false);
 }
+// <<< P5 owned
