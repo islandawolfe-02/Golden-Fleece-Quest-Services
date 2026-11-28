@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Run the tests. "probes" proves the style gate: each probe project MUST fail to build, and for the
+# expected reason (a restore error or a typo must not count as a pass). With no argument: probes,
+# then the solution build and every test project.
+set -u
+cd "$(dirname "$0")/.."
+
+# check_probe <folder> <diagnostic code that must appear in the build output>
+check_probe() {
+  local folder="$1" code="$2" output
+  if output=$(dotnet build "tests/Probes/$folder" 2>&1); then
+    echo "FAIL probe $folder: it built, so the style gate is not active"
+    return 1
+  fi
+  if ! grep -q "$code" <<<"$output"; then
+    echo "FAIL probe $folder: it failed, but not with $code"
+    echo "$output" | tail -n 15
+    return 1
+  fi
+  echo "ok   probe $folder: build failed with $code, as required"
+}
+
+run_probes() {
+  local failed=0
+  check_probe NullableProbe CS8600 || failed=1
+  check_probe BraceProbe IDE0011 || failed=1
+  return $failed
+}
+
+case "${1:-all}" in
+  probes) run_probes ;;
+  all)
+    run_probes || exit 1
+    dotnet build GoldenFleece.slnx || exit 1
+    dotnet test tests/Rules.Tests/Rules.Tests.csproj || exit 1
+    "$(dirname "$0")/run-local.sh" ;;
+  *) echo "usage: run-tests.sh [probes|all]"; exit 2 ;;
+esac

@@ -1,5 +1,5 @@
 # Supplied container recipe for the Week 5 API. release.py pipeline publishes the API first
-# (dotnet publish Api/Api.csproj -c Release -o publish) and builds this file with the publish
+# (dotnet publish src/GameApi/GameApi.csproj -c Release -o publish) and builds this file with the publish
 # output as context, adding a unique tag and the OCI revision label for the source commit.
 FROM mcr.microsoft.com/dotnet/aspnet:10.0.2
 WORKDIR /app
@@ -13,4 +13,4 @@ EXPOSE 8080
 USER root
 RUN mkdir -p /data && chown $APP_UID:$APP_UID /data
 USER $APP_UID
-ENTRYPOINT ["dotnet", "Api.dll"]
+ENTRYPOINT ["dotnet", "GameApi.dll"]

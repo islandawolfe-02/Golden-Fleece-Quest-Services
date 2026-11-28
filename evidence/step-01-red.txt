@@ -1,0 +1,7 @@
+Source commit before the change: 30c202a80088f654fe14d8a5805f88c2c42ab87d
+Step 1 RED. Executed on work laptop (WSL, 2026-11-28). Command: bash scripts/run-tests.sh probes
+Pre-change state: restructured layout, probes and guard tests added, NO Directory.Build.props / .editorconfig yet.
+
+FAIL probe NullableProbe: it built, so the style gate is not active
+FAIL probe BraceProbe: it built, so the style gate is not active
+exit=1

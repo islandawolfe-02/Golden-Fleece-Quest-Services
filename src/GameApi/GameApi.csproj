@@ -7,9 +7,9 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- SQLite via Entity Framework Core. Versions are pinned so every learner restores the same packages. -->
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.12" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
     <!-- Action spans: OpenTelemetry SDK with a small JSON exporter to the local collector bridge. -->
-    <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.19.0" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Rules\Rules.csproj" />

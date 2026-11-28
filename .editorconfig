@@ -1,0 +1,55 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+# Braces on every if/for/while: build error IDE0011 (checklist item 2).
+csharp_prefer_braces = true:error
+dotnet_diagnostic.IDE0011.severity = error
+
+# Naming rules (IDE1006) as build errors (checklist item 19).
+dotnet_diagnostic.IDE1006.severity = error
+dotnet_naming_symbols.interface_symbols.applicable_kinds = interface
+dotnet_naming_style.interface_style.required_prefix = I
+dotnet_naming_style.interface_style.capitalization = pascal_case
+dotnet_naming_rule.interfaces_start_with_i.symbols = interface_symbols
+dotnet_naming_rule.interfaces_start_with_i.style = interface_style
+dotnet_naming_rule.interfaces_start_with_i.severity = error
+
+dotnet_naming_symbols.type_and_member_symbols.applicable_kinds = class, struct, enum, property, method, event
+dotnet_naming_style.pascal_style.capitalization = pascal_case
+dotnet_naming_rule.types_and_members_are_pascal.symbols = type_and_member_symbols
+dotnet_naming_rule.types_and_members_are_pascal.style = pascal_style
+dotnet_naming_rule.types_and_members_are_pascal.severity = error
+
+dotnet_naming_symbols.private_field_symbols.applicable_kinds = field
+dotnet_naming_symbols.private_field_symbols.applicable_accessibilities = private
+dotnet_naming_symbols.private_field_symbols.required_modifiers =
+dotnet_naming_style.camel_style.capitalization = camel_case
+dotnet_naming_rule.private_fields_are_camel.symbols = private_field_symbols
+dotnet_naming_rule.private_fields_are_camel.style = camel_style
+dotnet_naming_rule.private_fields_are_camel.severity = error
+
+[*.{json,yml,yaml,csproj,props,slnx,md}]
+indent_style = space
+indent_size = 2
+
+# Supplied files, copied unchanged (R5): exempt from the style rules, by path. Remove a file from
+# this list when a later step rewrites it into new, compliant code.
+[src/Rules/**.cs]
+dotnet_diagnostic.IDE0011.severity = none
+dotnet_diagnostic.IDE1006.severity = none
+[src/GameApi/{Telemetry,MemoryStore,Plumbing,Program,Routes,SqliteStore}.cs]
+dotnet_diagnostic.IDE0011.severity = none
+dotnet_diagnostic.IDE1006.severity = none
+[**/Migrations/**.cs]
+dotnet_diagnostic.IDE0011.severity = none
+dotnet_diagnostic.IDE1006.severity = none
+[tests/{HttpRunner/FixtureSupport,HttpRunner/Program,Rules.Tests/FixtureParityTests}.cs]
+dotnet_diagnostic.IDE0011.severity = none
+dotnet_diagnostic.IDE1006.severity = none
