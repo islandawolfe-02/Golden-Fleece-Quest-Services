@@ -1,0 +1,119 @@
+# executed on work laptop (WSL, 2026-11-28); parent SHA e09b638; RED: new tests only, code unchanged
+# dotnet test tests/Rules.Tests/Rules.Tests.csproj --filter "FullyQualifiedName~ExemptionListTests|FullyQualifiedName~RulesGuardTests"
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.21]     Academy.Rules.Tests.ExemptionListTests.A_generated_section_that_is_not_the_exact_migrations_header_is_rejected(header: "src/GameApi/Migrations/") [FAIL]
+[xUnit.net 00:00:00.21]     Academy.Rules.Tests.RulesGuardTests.Guard_finds_code_after_a_string_literal_that_looks_like_a_comment_opener [FAIL]
+[xUnit.net 00:00:00.21]     Academy.Rules.Tests.ExemptionListTests.A_generated_section_that_is_not_the_exact_migrations_header_is_rejected(header: "src/GameApi/Migrations/../Rules/*.cs") [FAIL]
+[xUnit.net 00:00:00.21]     Academy.Rules.Tests.ExemptionListTests.A_generated_section_that_is_not_the_exact_migrations_header_is_rejected(header: "src/GameApi/Migrations/**/*.cs") [FAIL]
+  Failed Academy.Rules.Tests.ExemptionListTests.A_generated_section_that_is_not_the_exact_migrations_header_is_rejected(header: "src/GameApi/Migrations/") [5 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: string[]     ["src/GameApi/Migrations/"]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Rules.Tests.ExemptionListTests.A_generated_section_that_is_not_the_exact_migrations_header_is_rejected(String header) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 272
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed Academy.Rules.Tests.RulesGuardTests.Guard_finds_code_after_a_string_literal_that_looks_like_a_comment_opener [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: string[]     ["Bad.cs contains Random"]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Rules.Tests.RulesGuardTests.Guard_finds_code_after_a_string_literal_that_looks_like_a_comment_opener() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/RulesGuardTests.cs:line 145
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Academy.Rules.Tests.ExemptionListTests.A_generated_section_that_is_not_the_exact_migrations_header_is_rejected(header: "src/GameApi/Migrations/../Rules/*.cs") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: string[]     ["src/GameApi/Migrations/../Rules/*.cs"]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Rules.Tests.ExemptionListTests.A_generated_section_that_is_not_the_exact_migrations_header_is_rejected(String header) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 272
+   at InvokeStub_ExemptionListTests.A_generated_section_that_is_not_the_exact_migrations_header_is_rejected(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Academy.Rules.Tests.ExemptionListTests.A_generated_section_that_is_not_the_exact_migrations_header_is_rejected(header: "src/GameApi/Migrations/**/*.cs") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: string[]     ["src/GameApi/Migrations/**/*.cs"]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Rules.Tests.ExemptionListTests.A_generated_section_that_is_not_the_exact_migrations_header_is_rejected(String header) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 272
+   at InvokeStub_ExemptionListTests.A_generated_section_that_is_not_the_exact_migrations_header_is_rejected(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.25]     Academy.Rules.Tests.ExemptionListTests.A_generated_section_that_is_not_the_exact_migrations_header_is_rejected(header: "src/GameApi/Migrations/*.designer.cs") [FAIL]
+[xUnit.net 00:00:00.25]     Academy.Rules.Tests.ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(line: "csharp_prefer_braces = false:suggestion") [FAIL]
+[xUnit.net 00:00:00.25]     Academy.Rules.Tests.ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(line: "dotnet_analyzer_diagnostic.severity = none") [FAIL]
+[xUnit.net 00:00:00.28]     Academy.Rules.Tests.ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(line: "csharp_prefer_braces = false") [FAIL]
+  Failed Academy.Rules.Tests.ExemptionListTests.A_generated_section_that_is_not_the_exact_migrations_header_is_rejected(header: "src/GameApi/Migrations/*.designer.cs") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: string[]     ["src/GameApi/Migrations/*.designer.cs"]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Rules.Tests.ExemptionListTests.A_generated_section_that_is_not_the_exact_migrations_header_is_rejected(String header) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 272
+   at InvokeStub_ExemptionListTests.A_generated_section_that_is_not_the_exact_migrations_header_is_rejected(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Academy.Rules.Tests.ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(line: "csharp_prefer_braces = false:suggestion") [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at Academy.Rules.Tests.ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(String line) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 290
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed Academy.Rules.Tests.ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(line: "dotnet_analyzer_diagnostic.severity = none") [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at Academy.Rules.Tests.ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(String line) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 290
+   at InvokeStub_ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.28]     Academy.Rules.Tests.ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(line: "dotnet_analyzer_diagnostic.category-Style.severity"···) [FAIL]
+  Failed Academy.Rules.Tests.ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(line: "csharp_prefer_braces = false") [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at Academy.Rules.Tests.ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(String line) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 290
+   at InvokeStub_ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.28]     Academy.Rules.Tests.ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(line: "dotnet_analyzer_diagnostic.severity = silent") [FAIL]
+  Failed Academy.Rules.Tests.ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(line: "dotnet_analyzer_diagnostic.category-Style.severity"···) [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at Academy.Rules.Tests.ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(String line) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 290
+   at InvokeStub_ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Academy.Rules.Tests.ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(line: "dotnet_analyzer_diagnostic.severity = silent") [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at Academy.Rules.Tests.ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(String line) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 290
+   at InvokeStub_ExemptionListTests.Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+
+Failed!  - Failed:    10, Passed:    16, Skipped:     0, Total:    26, Duration: 179 ms - Rules.Tests.dll (net10.0)
+exit=1

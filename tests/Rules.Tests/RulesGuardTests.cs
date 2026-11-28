@@ -13,7 +13,6 @@ public class RulesGuardTests
         { "Random", "DateTime", "File", "HttpClient", "Console" };
 
     // Names of the files and folders the guards look at.
-    private const string solutionFileName = "GoldenFleece.slnx";
     private const string sourceFolderName = "src";
     private const string rulesFolderName = "Rules";
     private const string rulesProjectFileName = "Rules.csproj";
@@ -29,28 +28,21 @@ public class RulesGuardTests
     private const string badFileName = "Bad.cs";
     private const string fineFileName = "Fine.cs";
 
-    // Comment shapes removed before scanning (see RemoveComments).
+    // Shapes the comment remover looks at (see RemoveComments). The literal patterns come first in the
+    // list, so comment-looking text inside a literal is kept: a verbatim string, a regular string, a char.
+    private const string verbatimStringPattern = @"@""(?:""""|[^""])*""";
+    private const string stringPattern = @"""(?:\\.|[^""\\])*""";
+    private const string charPattern = @"'(?:\\.|[^'\\])+'";
     private const string lineCommentPattern = @"//.*";
     private const string blockCommentPattern = @"/\*[\s\S]*?\*/";
-
-    // Walks up from the test output folder until it finds the solution file.
-    internal static string FindRepositoryRoot()
-    {
-        var folder = new DirectoryInfo(AppContext.BaseDirectory);
-        while (folder != null && !File.Exists(Path.Combine(folder.FullName, solutionFileName)))
-        {
-            folder = folder.Parent;
-        }
-
-        Assert.NotNull(folder);
-        return folder.FullName;
-    }
+    private const string lineCommentStart = "//";
+    private const string blockCommentStart = "/*";
 
     [Fact]
     public void Rules_project_has_no_references()
     {
         // Arrange
-        var projectFile = Path.Combine(FindRepositoryRoot(), sourceFolderName, rulesFolderName, rulesProjectFileName);
+        var projectFile = Path.Combine(TestPaths.FindRepositoryRoot(), sourceFolderName, rulesFolderName, rulesProjectFileName);
 
         // Act
         var text = File.ReadAllText(projectFile);
@@ -65,7 +57,7 @@ public class RulesGuardTests
     public void Rules_source_uses_no_clock_randomness_or_io()
     {
         // Arrange
-        var rulesFolder = Path.Combine(FindRepositoryRoot(), sourceFolderName, rulesFolderName);
+        var rulesFolder = Path.Combine(TestPaths.FindRepositoryRoot(), sourceFolderName, rulesFolderName);
 
         // Act
         var problems = FindForbiddenWords(rulesFolder);
@@ -122,9 +114,31 @@ public class RulesGuardTests
         Assert.Equal(new[] { badFileName + " contains Random" }, problems);
     }
 
+    [Fact]
+    public void Guard_finds_code_after_a_string_literal_that_looks_like_a_comment_opener()
+    {
+        // Arrange (the "/*" is text inside a string, so it must not start a comment that hides the code below)
+        var folder = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        Directory.CreateDirectory(folder);
+        File.WriteAllText(Path.Combine(folder, badFileName), "var u = \"/*\";\nvar r = new Random();\n/* end */");
+
+        // Act
+        List<string> problems;
+        try
+        {
+            problems = FindForbiddenWords(folder);
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
+
+        // Assert
+        Assert.Equal(new[] { badFileName + " contains Random" }, problems);
+    }
+
     // Lists "<file> contains <word>" for every forbidden whole word in the code of every .cs file
     // under the folder, subfolders included. Comments are removed first.
-    // shortcut: a "//" inside a string literal is treated as a comment; fine for the rules code, which has none.
     private static List<string> FindForbiddenWords(string folder)
     {
         var problems = new List<string>();
@@ -145,9 +159,20 @@ public class RulesGuardTests
 
     // Removes block and line comments in ONE left-to-right pass, so words inside comments are not counted.
     // One pass is required: removing block comments first would let a "/*" inside a line comment start a
-    // block that swallows real code up to the next "*/".
+    // block that swallows real code up to the next "*/". String and char literals are matched in the same
+    // pass and kept, so a "/*" or "//" inside a string cannot start a comment either.
+    // shortcut: raw string literals (three quotes) and quotes inside interpolation braces are not understood;
+    // the rules code has neither, so upgrade the scanner if it ever does.
     private static string RemoveComments(string code)
     {
-        return Regex.Replace(code, lineCommentPattern + "|" + blockCommentPattern, "");
+        var pattern = string.Join("|", verbatimStringPattern, stringPattern, charPattern, lineCommentPattern, blockCommentPattern);
+        return Regex.Replace(code, pattern, KeepLiteralsDropComments);
+    }
+
+    // A match that starts like a comment is dropped; a literal match is kept as it is.
+    private static string KeepLiteralsDropComments(Match match)
+    {
+        var isComment = match.Value.StartsWith(lineCommentStart) || match.Value.StartsWith(blockCommentStart);
+        return isComment ? "" : match.Value;
     }
 }

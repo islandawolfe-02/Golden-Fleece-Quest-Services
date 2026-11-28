@@ -4,7 +4,7 @@ namespace Academy.Rules.Tests;
 
 /// <summary>
 /// Guards the style-gate exemption list in .editorconfig: every exempted file is named, every name exists,
-/// and wildcards are allowed only for generated migrations.
+/// and a wildcard is allowed only in the one generated-migrations header.
 /// </summary>
 public class ExemptionListTests
 {
@@ -25,26 +25,60 @@ public class ExemptionListTests
     // A section with this setting holds generated code, which the IDE analyzers skip.
     private const string generatedCodeSetting = "generated_code=true";
 
-    // The only folder where a wildcard is allowed: EF Core generates every new migration there.
-    private const string migrationsFolder = "src/GameApi/Migrations/";
+    // The only header where a wildcard is allowed: EF Core generates every new migration there. It is
+    // compared exactly, so ".." and "**" variants are rejected.
+    private const string generatedMigrationsHeader = "src/GameApi/Migrations/*.cs";
+
+    // Other ways to switch the style rules off (compared after Normalise).
+    private const string bracesSettingPrefix = "csharp_prefer_braces=";
+    private const string bracesOffValue = "false";
+    private const string analyzerPrefix = "dotnet_analyzer_diagnostic";
+    private const string analyzerSeverityMarker = ".severity=";
+    private static readonly string[] weakSeverities = { "none", "silent", "suggestion" };
 
     // One [section] of .editorconfig, with what the test needs to know about it.
     private class EditorConfigSection
     {
-        public string Header = "";
-        public bool IsExemption;
-        public bool IsGenerated;
+        public string Header { get; set; } = "";
+        public bool IsExemption { get; set; }
+        public bool IsGenerated { get; set; }
     }
 
     // Removes all whitespace and lowers the case, so "IDE1006.Severity = None" and "ide1006.severity=none" match.
     private static string Normalise(string line)
     {
-        return string.Concat(line.Where(character => !char.IsWhiteSpace(character))).ToLowerInvariant();
+        var kept = new System.Text.StringBuilder();
+        foreach (var character in line)
+        {
+            if (!char.IsWhiteSpace(character))
+            {
+                kept.Append(character);
+            }
+        }
+
+        return kept.ToString().ToLowerInvariant();
     }
 
-    // True when the line sets the braces or naming rule to anything other than error.
+    // True when the line switches the braces or naming rule off: either rule set to anything other than
+    // error, the braces setting set to false, or the analyzer severity set to none, silent or suggestion.
     private static bool IsExemptionLine(string normalisedLine)
     {
+        if (normalisedLine.StartsWith(bracesSettingPrefix)
+            && normalisedLine.Substring(bracesSettingPrefix.Length).StartsWith(bracesOffValue))
+        {
+            return true;
+        }
+
+        var markerAt = normalisedLine.IndexOf(analyzerSeverityMarker);
+        if (normalisedLine.StartsWith(analyzerPrefix) && markerAt >= 0)
+        {
+            var severity = normalisedLine.Substring(markerAt + analyzerSeverityMarker.Length);
+            if (Array.IndexOf(weakSeverities, severity) >= 0)
+            {
+                return true;
+            }
+        }
+
         foreach (var ruleId in exemptedRuleIds)
         {
             var prefix = diagnosticPrefix + ruleId + severitySuffix;
@@ -92,11 +126,11 @@ public class ExemptionListTests
 
     private static List<EditorConfigSection> ReadRealSections()
     {
-        return ReadSections(File.ReadAllLines(Path.Combine(RulesGuardTests.FindRepositoryRoot(), editorConfigFileName)));
+        return ReadSections(File.ReadAllLines(Path.Combine(TestPaths.FindRepositoryRoot(), editorConfigFileName)));
     }
 
     // Lists the headers that break the wildcard rule: a wildcard that is not a generated section, or a
-    // generated section outside the Migrations folder.
+    // generated section whose header is not exactly the Migrations header.
     private static List<string> FindBadSections(List<EditorConfigSection> sections)
     {
         var bad = new List<string>();
@@ -112,7 +146,7 @@ public class ExemptionListTests
             {
                 bad.Add(section.Header);
             }
-            else if (section.IsGenerated && !section.Header.StartsWith(migrationsFolder))
+            else if (section.IsGenerated && section.Header != generatedMigrationsHeader)
             {
                 bad.Add(section.Header);
             }
@@ -153,10 +187,10 @@ public class ExemptionListTests
     public void Exemption_list_has_at_least_one_entry()
     {
         // Arrange and Act
-        var exemptions = ReadRealSections().Where(section => section.IsExemption).ToList();
+        var sections = ReadRealSections();
 
         // Assert (a parser that finds nothing would make the other tests pass for the wrong reason)
-        Assert.NotEmpty(exemptions);
+        Assert.Contains(sections, section => section.IsExemption);
     }
 
     [Fact]
@@ -176,13 +210,13 @@ public class ExemptionListTests
     public void Every_exempted_file_exists()
     {
         // Arrange
-        var root = RulesGuardTests.FindRepositoryRoot();
+        var root = TestPaths.FindRepositoryRoot();
         var missing = new List<string>();
 
         // Act
         foreach (var section in ReadRealSections())
         {
-            if (!section.IsExemption || section.Header.Contains(wildcard))
+            if (!section.IsExemption || section.IsGenerated)
             {
                 continue;
             }
@@ -253,6 +287,54 @@ public class ExemptionListTests
 
         // Assert
         Assert.Equal(new[] { "src/Rules/*.cs" }, bad);
+    }
+
+    [Theory]
+    [InlineData("src/GameApi/Migrations/**/*.cs")]
+    [InlineData("src/GameApi/Migrations/../Rules/*.cs")]
+    [InlineData("src/GameApi/Migrations/*.designer.cs")]
+    [InlineData("src/GameApi/Migrations/")]
+    public void A_generated_section_that_is_not_the_exact_migrations_header_is_rejected(string header)
+    {
+        // Arrange
+        var lines = new[] { "[" + header + "]", "generated_code = true" };
+
+        // Act
+        var bad = FindBadSections(ReadSections(lines));
+
+        // Assert
+        Assert.Equal(new[] { header }, bad);
+    }
+
+    [Theory]
+    [InlineData("csharp_prefer_braces = false")]
+    [InlineData("csharp_prefer_braces = false:suggestion")]
+    [InlineData("dotnet_analyzer_diagnostic.severity = none")]
+    [InlineData("dotnet_analyzer_diagnostic.category-Style.severity = suggestion")]
+    [InlineData("dotnet_analyzer_diagnostic.severity = silent")]
+    public void Switching_off_the_braces_setting_or_all_analyzers_makes_a_section_an_exemption(string line)
+    {
+        // Arrange
+        var lines = new[] { "[src/A.cs]", line };
+
+        // Act
+        var sections = ReadSections(lines);
+
+        // Assert
+        Assert.True(sections[0].IsExemption);
+    }
+
+    [Fact]
+    public void Keeping_the_braces_setting_on_does_not_make_a_section_an_exemption()
+    {
+        // Arrange
+        var lines = new[] { "[*.cs]", "csharp_prefer_braces = true:error", "dotnet_analyzer_diagnostic.severity = warning" };
+
+        // Act
+        var sections = ReadSections(lines);
+
+        // Assert
+        Assert.False(sections[0].IsExemption);
     }
 
     [Fact]

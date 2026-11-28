@@ -1,0 +1,5 @@
+# executed on work laptop (WSL, 2026-11-28); parent SHA e09b638
+# CI=true bash scripts/run-tests.sh probes
+ok   probe NullableProbe: build failed with CS8600, as required
+ok   probe BraceProbe: build failed with IDE0011, as required
+exit=0
