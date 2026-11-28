@@ -1,6 +1,7 @@
 using Academy.Api;
 using Academy.Rules;
 using Academy.Shared;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
 namespace Academy.SessionStore;
@@ -13,6 +14,12 @@ namespace Academy.SessionStore;
 /// </summary>
 public sealed class SqliteStore(GameDb db)
 {
+    // SQLite result codes (sqlite.org/rescode.html): 19 is SQLITE_CONSTRAINT; its extended codes 1555 and 2067 are
+    // a primary-key violation and a unique violation. Only these mean "that id already exists".
+    private const int sqliteConstraintCode = 19;
+    private const int sqlitePrimaryKeyCode = 1555;
+    private const int sqliteUniqueCode = 2067;
+
     /// <summary>Returns the stored session, or null when the id is unknown.</summary>
     public async Task<StoredSession?> LoadAsync(string id)
     {
@@ -41,10 +48,11 @@ public sealed class SqliteStore(GameDb db)
         {
             await db.SaveChangesAsync();
         }
-        catch (DbUpdateException)
+        catch (DbUpdateException error) when (IsDuplicateKey(error))
         {
             // Another request inserted this id between the check above and this write (the primary key refused it).
             // The caller reports 409. The transaction is rolled back when it is disposed.
+            // Any other write failure (disk full, readonly, locked) is not caught: it becomes a 500.
             return false;
         }
 
@@ -68,6 +76,19 @@ public sealed class SqliteStore(GameDb db)
         ThrowIfRequested(failAfterWrite);
         await transaction.CommitAsync();
         return true;
+    }
+
+    // True only when SQLite refused the row because the primary key (or a unique index) already has it.
+    private static bool IsDuplicateKey(DbUpdateException error)
+    {
+        if (error.InnerException is not SqliteException sqliteError)
+        {
+            return false;
+        }
+
+        return sqliteError.SqliteErrorCode == sqliteConstraintCode
+            && (sqliteError.SqliteExtendedErrorCode == sqlitePrimaryKeyCode
+                || sqliteError.SqliteExtendedErrorCode == sqliteUniqueCode);
     }
 
     // Supplied teaching failure: SQL has written the candidate row, but nothing is committed yet.

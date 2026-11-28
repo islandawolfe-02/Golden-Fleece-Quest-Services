@@ -10,7 +10,8 @@ public static partial class LabHeaders
     private const int generatedIdLength = 12;
 
     // Letters, digits, dot, underscore and dash, at most 64: a client value outside this is never trusted or logged.
-    [GeneratedRegex("^[A-Za-z0-9._-]{1,64}$")]
+    // The end anchor is \z, not $: in .NET, $ also matches before a final newline, so "abc\n" would pass.
+    [GeneratedRegex("^[A-Za-z0-9._-]{1,64}\\z")]
     private static partial Regex SafeId();
 
     /// <summary>True when the value is 1 to 64 letters, digits, dots, underscores or dashes (also used for session and board ids).</summary>

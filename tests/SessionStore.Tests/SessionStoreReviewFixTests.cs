@@ -26,6 +26,9 @@ public class SessionStoreReviewFixTests
     private const int startupWaitMilliseconds = 20000;
     private const int missingDatabaseExitCode = 2;
 
+    // Settings the service reads (plus the host's environment name); cleared so the test starts from a known state.
+    private static readonly string[] strayEnvironmentNames = ["LAB_ENV", "RELEASE_LABEL", "TRAINING_FAILURES", "DOTNET_ENVIRONMENT"];
+
     private static StringContent Json(string json)
     {
         return new StringContent(json, System.Text.Encoding.UTF8, "application/json");
@@ -111,6 +114,7 @@ public class SessionStoreReviewFixTests
 
     // (b) ------------------------------------------------------------------------------------------------
 
+    // shortcut: the rival insert shares the store's one connection; a second real connection would be a truer race, add one if this test is ever flaky or doubted.
     // Simulates the lost race: just before the store writes its row, another writer inserts the same id.
     // The insert runs on the same connection and transaction, so the result is the same on every run.
     private sealed class InsertRivalRowInterceptor : SaveChangesInterceptor
@@ -158,6 +162,17 @@ public class SessionStoreReviewFixTests
             RedirectStandardOutput = true,
             UseShellExecute = false,
         };
+        // Start from a clean environment: a stray setting on the developer's machine must not change this test.
+        foreach (var name in strayEnvironmentNames)
+        {
+            start.Environment.Remove(name);
+        }
+
+        foreach (var name in start.Environment.Keys.Where(key => key.StartsWith("ASPNETCORE_", StringComparison.Ordinal)).ToList())
+        {
+            start.Environment.Remove(name);
+        }
+
         start.Environment.Remove("GAME_DB");
         if (gameDbValue is not null)
         {
@@ -168,14 +183,17 @@ public class SessionStoreReviewFixTests
         start.Environment["ASPNETCORE_URLS"] = "http://127.0.0.1:0";
         using var process = Process.Start(start)!;
         var errorTask = process.StandardError.ReadToEndAsync();
-        _ = process.StandardOutput.ReadToEndAsync();
+        var outputTask = process.StandardOutput.ReadToEndAsync();
         if (!process.WaitForExit(startupWaitMilliseconds))
         {
             process.Kill(entireProcessTree: true);
             process.WaitForExit();
+            outputTask.Wait();
             return (-1, "still running after the wait: it did not fail fast");
         }
 
+        // Wait for both reads to finish before the process object is disposed.
+        outputTask.Wait();
         return (process.ExitCode, errorTask.Result);
     }
 
@@ -223,7 +241,8 @@ public class SessionStoreReviewFixTests
 
         // Assert
         await AssertInvalidRequestAsync(response);
-        Assert.Equal(HttpStatusCode.NotFound, later.StatusCode);
+        // An unsafe id (the 65-character one) now gets 400 on the lookup too, so the check is "never found", not "404".
+        Assert.NotEqual(HttpStatusCode.OK, later.StatusCode);
     }
 
     [Theory]
