@@ -24,6 +24,7 @@ run_probes() {
   local failed=0
   check_probe NullableProbe CS8600 || failed=1
   check_probe BraceProbe IDE0011 || failed=1
+  check_probe NamingProbe IDE1006 || failed=1
   return $failed
 }
 

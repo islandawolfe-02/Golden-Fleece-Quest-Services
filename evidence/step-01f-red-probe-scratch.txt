@@ -1,0 +1,5 @@
+# step 1f RED: scratch copy (NOT the committed file) with every IDE1006 and dotnet_naming line removed from .editorconfig; probes wired. executed on work laptop (WSL, 2026-11-28). parent SHA 4c8aab2.
+ok   probe NullableProbe: build failed with CS8600, as required
+ok   probe BraceProbe: build failed with IDE0011, as required
+FAIL probe NamingProbe: it built, so the style gate is not active
+exit=1

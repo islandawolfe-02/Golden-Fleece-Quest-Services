@@ -51,6 +51,19 @@ public class ExemptionListTests
         "insert_final_newline=true",
     };
 
+    // The lines in [*.cs] that switch the gate ON. The allowlist only stops extra lines, so each of these must also be PRESENT.
+    private static readonly string[] enforcingPairs =
+    {
+        "csharp_prefer_braces=true:error",
+        "dotnet_diagnostic.ide0011.severity=error",
+        "dotnet_diagnostic.ide1006.severity=error",
+        "dotnet_naming_rule.interfaces_start_with_i.severity=error",
+        "dotnet_naming_rule.types_and_members_are_pascal.severity=error",
+        "dotnet_naming_rule.private_fields_are_camel.severity=error",
+    };
+
+    private const string csharpHeader = "*.cs";
+
     private static readonly string[] nonCSharpPairs = { "indent_style=space", "indent_size=2" };
 
     // The global C# rules: these are the checks themselves, so each pair is written out in full.
@@ -101,6 +114,8 @@ public class ExemptionListTests
     }
 
     // Drops a trailing comment, so "severity = none # why" is read as "severity = none".
+    // shortcut: this treats # and ; as a comment anywhere in a line and lower-cases every value; Roslyn only treats a
+    // line that STARTS with # or ; as a comment and keeps case-sensitive values (such as the I prefix). Upgrade if a rule needs one.
     private static string RemoveComment(string line)
     {
         var commentAt = line.IndexOfAny(commentStarts);
@@ -157,6 +172,36 @@ public class ExemptionListTests
         return problems;
     }
 
+    // Lists every enforcing pair that is missing from the [*.cs] section. An empty list means the gate is fully on.
+    private static List<string> FindMissingEnforcingPairs(string[] lines)
+    {
+        var found = new List<string>();
+        var header = preambleHeader;
+        foreach (var line in lines)
+        {
+            var text = RemoveComment(line).Trim();
+            if (text.StartsWith(sectionStart) && text.EndsWith(sectionEnd))
+            {
+                header = text.Substring(1, text.Length - 2);
+            }
+            else if (header == csharpHeader)
+            {
+                found.Add(NormalisePair(text));
+            }
+        }
+
+        var missing = new List<string>();
+        foreach (var pair in enforcingPairs)
+        {
+            if (!found.Contains(pair))
+            {
+                missing.Add(pair);
+            }
+        }
+
+        return missing;
+    }
+
     // Turns "folder/{A,B}.cs" into "folder/A.cs" and "folder/B.cs". A header without braces is one path.
     // More than one {...} group is not supported, so it fails clearly instead of expanding wrongly.
     private static List<string> ExpandBraces(string header)
@@ -198,6 +243,70 @@ public class ExemptionListTests
         Assert.Empty(problems);
     }
 
+    [Fact]
+    public void The_real_editorconfig_has_every_enforcing_line()
+    {
+        // Arrange
+        var lines = File.ReadAllLines(Path.Combine(TestPaths.FindRepositoryRoot(), editorConfigFileName));
+
+        // Act
+        var missing = FindMissingEnforcingPairs(lines);
+
+        // Assert
+        Assert.Empty(missing);
+    }
+
+    [Theory]
+    [InlineData("csharp_prefer_braces=true:error")]
+    [InlineData("dotnet_diagnostic.ide0011.severity=error")]
+    [InlineData("dotnet_diagnostic.ide1006.severity=error")]
+    [InlineData("dotnet_naming_rule.interfaces_start_with_i.severity=error")]
+    [InlineData("dotnet_naming_rule.types_and_members_are_pascal.severity=error")]
+    [InlineData("dotnet_naming_rule.private_fields_are_camel.severity=error")]
+    public void A_cs_section_missing_an_enforcing_line_is_reported(string removed)
+    {
+        // Arrange
+        var lines = new List<string> { sectionStart + csharpHeader + sectionEnd };
+        foreach (var pair in csharpPairs)
+        {
+            if (pair != removed)
+            {
+                lines.Add(pair);
+            }
+        }
+
+        // Act
+        var missing = FindMissingEnforcingPairs(lines.ToArray());
+
+        // Assert
+        Assert.Equal(new[] { removed }, missing);
+    }
+
+    [Fact]
+    public void An_enforcing_line_under_another_header_does_not_count()
+    {
+        // Arrange: the braces rule sits in an exemption section, not in [*.cs].
+        const string braces = "csharp_prefer_braces=true:error";
+        var lines = new List<string> { sectionStart + csharpHeader + sectionEnd };
+        foreach (var pair in csharpPairs)
+        {
+            if (pair != braces)
+            {
+                lines.Add(pair);
+            }
+        }
+
+        lines.Add("[src/Rules/{Models,Rules}.cs]");
+        lines.Add(braces);
+
+        // Act
+        var missing = FindMissingEnforcingPairs(lines.ToArray());
+
+        // Assert
+        Assert.Equal(new[] { braces }, missing);
+    }
+
+    // shortcut: this checks the exemptionHeaders array above, not the headers read from the file (a header in the file but missing here fails the allowlist test; the reverse is not checked); upgrade if they drift.
     [Fact]
     public void Every_exempted_file_exists()
     {

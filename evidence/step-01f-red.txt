@@ -1,0 +1,41 @@
+# step 1f RED: dotnet test tests/Rules.Tests/Rules.Tests.csproj --filter "FullyQualifiedName~ExemptionListTests" (stub FindMissingEnforcingPairs returns nothing). executed on work laptop (WSL, 2026-11-28). parent SHA 4c8aab2.
+Expected: string[]     ["dotnet_naming_rule.types_and_members_are_pascal.se"···]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Rules.Tests.ExemptionListTests.A_cs_section_missing_an_enforcing_line_is_reported(String removed) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 256
+   at InvokeStub_ExemptionListTests.A_cs_section_missing_an_enforcing_line_is_reported(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Academy.Rules.Tests.ExemptionListTests.A_cs_section_missing_an_enforcing_line_is_reported(removed: "dotnet_diagnostic.ide0011.severity=error") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: string[]     ["dotnet_diagnostic.ide0011.severity=error"]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Rules.Tests.ExemptionListTests.A_cs_section_missing_an_enforcing_line_is_reported(String removed) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 256
+   at InvokeStub_ExemptionListTests.A_cs_section_missing_an_enforcing_line_is_reported(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Academy.Rules.Tests.ExemptionListTests.A_cs_section_missing_an_enforcing_line_is_reported(removed: "csharp_prefer_braces=true:error") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: string[]     ["csharp_prefer_braces=true:error"]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Rules.Tests.ExemptionListTests.A_cs_section_missing_an_enforcing_line_is_reported(String removed) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 256
+   at InvokeStub_ExemptionListTests.A_cs_section_missing_an_enforcing_line_is_reported(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.33]     Academy.Rules.Tests.ExemptionListTests.An_enforcing_line_under_another_header_does_not_count [FAIL]
+  Failed Academy.Rules.Tests.ExemptionListTests.An_enforcing_line_under_another_header_does_not_count [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: string[]     ["csharp_prefer_braces=true:error"]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Rules.Tests.ExemptionListTests.An_enforcing_line_under_another_header_does_not_count() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 280
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:     7, Passed:    19, Skipped:     0, Total:    26, Duration: 64 ms - Rules.Tests.dll (net10.0)
+exit=1

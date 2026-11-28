@@ -168,6 +168,7 @@ public class RulesGuardTests
     // pass and kept, so a "/*" or "//" inside a string cannot start a comment either.
     // shortcut: raw string literals (three quotes) and quotes inside interpolation braces are not understood;
     // the rules code has neither, so upgrade the scanner if it ever does.
+    // shortcut: a multi-character char escape such as the unicode form is not matched as a char either; upgrade with the line above.
     private static string RemoveComments(string code)
     {
         var pattern = string.Join("|", verbatimStringPattern, stringPattern, charPattern, lineCommentPattern, blockCommentPattern);
