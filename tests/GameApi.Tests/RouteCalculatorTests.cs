@@ -164,4 +164,40 @@ public class RouteCalculatorTests
         Assert.Equal(new Position(0, 0), BoardConstants.Start);
         Assert.Equal(new Position(6, 6), BoardConstants.Exit);
     }
+
+    [Fact]
+    public void Route_is_null_for_a_start_outside_the_grid_instead_of_throwing()
+    {
+        var board = BoardTestData.Known(0) with { Start = new Position(-1, 0) };
+
+        Assert.Null(RouteCalculator.ShortestRoute(board));
+    }
+
+    [Fact]
+    public void Route_is_null_for_an_exit_outside_the_grid_instead_of_throwing()
+    {
+        var board = BoardTestData.Known(0) with { Exit = new Position(4, 2) };
+
+        Assert.Null(RouteCalculator.ShortestRoute(board));
+    }
+
+    [Fact]
+    public void Route_is_null_for_a_treasure_outside_the_grid_instead_of_throwing()
+    {
+        var board = BoardTestData.Known(0) with { Treasures = [new Treasure("t1", 3, 0, 10), new Treasure("t2", 0, 3, 10)] };
+
+        Assert.Null(RouteCalculator.ShortestRoute(board));
+    }
+
+    [Fact]
+    public void Route_and_budget_are_null_for_more_treasures_than_the_orders_table_supports()
+    {
+        var board = BoardTestData.Known(0) with
+        {
+            Treasures = [new Treasure("t1", 3, 0, 10), new Treasure("t2", 0, 2, 10), new Treasure("t3", 2, 0, 10), new Treasure("t4", 2, 2, 10)],
+        };
+
+        Assert.Null(RouteCalculator.ShortestRoute(board));
+        Assert.Null(RouteCalculator.MoveBudget(board));
+    }
 }

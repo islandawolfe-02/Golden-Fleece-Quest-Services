@@ -4,8 +4,8 @@ namespace Academy.Api.Boards;
 
 /// <summary>
 /// The shortest way to collect every treasure and then reach the exit, and the move budget built from it.
-/// Pure: no I/O, clock or randomness. Precondition: the start, treasures and exit are inside the grid
-/// (BoardValidator checks that first); more treasures than TreasureOrders.MaxSupportedCount is an error.
+/// Pure: no I/O, clock or randomness. A cell outside the grid, or more treasures than
+/// TreasureOrders.MaxSupportedCount, gives null (no route), the same as an unreachable cell.
 /// </summary>
 public static class RouteCalculator
 {
@@ -15,6 +15,12 @@ public static class RouteCalculator
     /// </summary>
     public static int? ShortestRoute(Board board)
     {
+        // A caller other than the validator (the board generator) gets null, not an exception, for a board that cannot be searched.
+        if (!CanBeSearched(board))
+        {
+            return null;
+        }
+
         var grid = new BoardGrid(board);
         var fromStart = grid.DistancesFrom(board.Start);
 
@@ -48,6 +54,31 @@ public static class RouteCalculator
         }
 
         return route.Value + BoardConstants.ExtraMovesAllowed;
+    }
+
+    // True when the start, the exit and every treasure are inside the grid and the orders table covers the treasure count.
+    private static bool CanBeSearched(Board board)
+    {
+        if (board.Treasures.Count > TreasureOrders.MaxSupportedCount)
+        {
+            return false;
+        }
+
+        var grid = new BoardGrid(board);
+        if (!grid.IsInside(board.Start) || !grid.IsInside(board.Exit))
+        {
+            return false;
+        }
+
+        foreach (var treasure in board.Treasures)
+        {
+            if (!grid.IsInside(new Position(treasure.X, treasure.Y)))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     // The length of one order: start to the first treasure, each treasure to the next, the last one to the exit.

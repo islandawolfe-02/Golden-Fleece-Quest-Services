@@ -1,0 +1,54 @@
+Parent SHA: e128994 (main). Executed on work laptop (WSL, 2026-11-29). GREEN: same two commands as step-06a-red.txt after the fixes.
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:03.22]     Academy.Api.Tests.StoreUnavailableTests.Timeout_says_the_result_is_unknown_because_the_store_may_have_committed [FAIL]
+  Failed Academy.Api.Tests.StoreUnavailableTests.Timeout_says_the_result_is_unknown_because_the_store_may_have_committed [2 s]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+                             ↓ (pos 18)
+Expected: "The session store did not answer in time;"···
+Actual:   "The session store is not available right "···
+                             ↑ (pos 18)
+  Stack Trace:
+     at Academy.Api.Tests.StoreUnavailableTests.Timeout_says_the_result_is_unknown_because_the_store_may_have_committed() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 177
+   at Academy.Api.Tests.StoreUnavailableTests.Timeout_says_the_result_is_unknown_because_the_store_may_have_committed() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 177
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:11.08]     Academy.Api.Tests.StoreUnavailableTests.Connection_reset_after_the_request_was_sent_says_the_result_is_unknown [FAIL]
+  Failed Academy.Api.Tests.StoreUnavailableTests.Connection_reset_after_the_request_was_sent_says_the_result_is_unknown [488 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+                             ↓ (pos 18)
+Expected: "The session store did not answer in time;"···
+Actual:   "The session store is not available right "···
+                             ↑ (pos 18)
+  Stack Trace:
+     at Academy.Api.Tests.StoreUnavailableTests.Connection_reset_after_the_request_was_sent_says_the_result_is_unknown() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 194
+   at Academy.Api.Tests.StoreUnavailableTests.Connection_reset_after_the_request_was_sent_says_the_result_is_unknown() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 194
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     2, Passed:    80, Skipped:     0, Total:    82, Duration: 12 s - GameApi.Tests.dll (net10.0)
+exit GameApi: 1
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    75, Skipped:     0, Total:    75, Duration: 15 s - SessionStore.Tests.dll (net10.0)
+exit SessionStore: 0

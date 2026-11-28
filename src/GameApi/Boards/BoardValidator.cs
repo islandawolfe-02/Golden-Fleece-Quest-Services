@@ -13,6 +13,14 @@ namespace Academy.Api.Boards;
 public static class BoardValidator
 {
     public const string SizeNotPositive = "SIZE_NOT_POSITIVE";
+    public const string SizeTooLarge = "SIZE_TOO_LARGE";
+    public const string StartIsExit = "START_IS_EXIT";
+    public const string TreasureOnStart = "TREASURE_ON_START";
+    public const string TreasureOnExit = "TREASURE_ON_EXIT";
+    public const string DuplicateTreasure = "DUPLICATE_TREASURE";
+    public const string DuplicateWall = "DUPLICATE_WALL";
+    public const string TreasureValueNotPositive = "TREASURE_VALUE_NOT_POSITIVE";
+    public const string InitialMovesNotPositive = "INITIAL_MOVES_NOT_POSITIVE";
     public const string StartOutsideGrid = "START_OUTSIDE_GRID";
     public const string StartOnWall = "START_ON_WALL";
     public const string ExitOutsideGrid = "EXIT_OUTSIDE_GRID";
@@ -25,6 +33,9 @@ public static class BoardValidator
     public const string ExitUnreachable = "EXIT_UNREACHABLE";
     public const string BudgetBelowShortestRoute = "BUDGET_BELOW_SHORTEST_ROUTE";
 
+    // No side may be longer than the generated board (7); a bigger size would only make the search tables huge.
+    private const int maximumBoardSide = BoardConstants.BoardSize;
+
     /// <summary>The broken rules, in the order checked. An empty list means the board is valid.</summary>
     public static IReadOnlyList<string> Check(Board board)
     {
@@ -33,6 +44,12 @@ public static class BoardValidator
         if (board.Width <= 0 || board.Height <= 0)
         {
             problems.Add(SizeNotPositive);
+            return problems;
+        }
+
+        if (board.Width > maximumBoardSide || board.Height > maximumBoardSide)
+        {
+            problems.Add(SizeTooLarge);
             return problems;
         }
 
@@ -63,6 +80,8 @@ public static class BoardValidator
             AddPlacementProblem(grid, new Position(treasure.X, treasure.Y), TreasureOutsideGrid, TreasureOnWall, problems);
         }
 
+        AddOverlapProblems(board, problems);
+
         if (board.Walls.Count > BoardConstants.WallCount)
         {
             problems.Add(TooManyWalls);
@@ -71,6 +90,50 @@ public static class BoardValidator
         if (board.Treasures.Count > TreasureOrders.MaxSupportedCount)
         {
             problems.Add(TooManyTreasures);
+        }
+
+        if (board.InitialMoves <= 0)
+        {
+            problems.Add(InitialMovesNotPositive);
+        }
+    }
+
+    // ADR 0008: nothing overlaps and nothing sits on the start or the exit. Cells are compared by value (Position is a record).
+    private static void AddOverlapProblems(Board board, List<string> problems)
+    {
+        if (board.Start == board.Exit)
+        {
+            problems.Add(StartIsExit);
+        }
+
+        var treasureCells = new HashSet<Position>();
+        foreach (var treasure in board.Treasures)
+        {
+            var cell = new Position(treasure.X, treasure.Y);
+            if (cell == board.Start)
+            {
+                problems.Add(TreasureOnStart);
+            }
+
+            if (cell == board.Exit)
+            {
+                problems.Add(TreasureOnExit);
+            }
+
+            if (!treasureCells.Add(cell))
+            {
+                problems.Add(DuplicateTreasure);
+            }
+
+            if (treasure.Value <= 0)
+            {
+                problems.Add(TreasureValueNotPositive);
+            }
+        }
+
+        if (new HashSet<Position>(board.Walls).Count != board.Walls.Count)
+        {
+            problems.Add(DuplicateWall);
         }
     }
 

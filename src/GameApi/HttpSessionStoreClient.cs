@@ -68,8 +68,8 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
         await ThrowIfFailedAsync(response);
     }
 
-    // The one place that sends to the store. A refused connection or the HttpClient's own 2 s timeout becomes a
-    // StoreUnavailableFailure (503 STORE_UNAVAILABLE). Step 11 adds retry and a circuit breaker around this call
+    // The one place that sends to the store. A failed or slow call becomes a StoreUnavailableFailure (503 STORE_UNAVAILABLE); for a write the result is
+    // "unknown" unless the connection itself failed. Step 11 adds retry and a circuit breaker around this call
     // without changing that contract.
     private async Task<HttpResponseMessage> SendToStoreAsync(HttpRequestMessage request)
     {
@@ -79,14 +79,28 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
         }
         catch (HttpRequestException ex)
         {
-            throw new StoreUnavailableFailure($"The session-store could not be reached: {ex.Message}");
+            throw new StoreUnavailableFailure($"The session-store could not be reached: {ex.Message}", resultUnknown: IsWrite(request) && !FailedBeforeSending(ex));
         }
         // HttpClient reports its own timeout as a TaskCanceledException wrapping a TimeoutException; any other
         // cancellation (the caller going away) is not an outage and is left alone.
         catch (TaskCanceledException ex) when (ex.InnerException is TimeoutException)
         {
-            throw new StoreUnavailableFailure("The session-store did not answer in time.", resultUnknown: true);
+            throw new StoreUnavailableFailure("The session-store did not answer in time.", resultUnknown: IsWrite(request));
         }
+    }
+
+    // A read cannot change anything, so only a write can leave an unknown result.
+    private static bool IsWrite(HttpRequestMessage request)
+    {
+        return request.Method != HttpMethod.Get;
+    }
+
+    // Only a failure to connect (or to find the host) proves the request never reached the store. Any other failure,
+    // for example a connection reset while the answer was awaited, may come after the store committed the write.
+    private static bool FailedBeforeSending(HttpRequestException ex)
+    {
+        return ex.HttpRequestError == HttpRequestError.ConnectionError
+            || ex.HttpRequestError == HttpRequestError.NameResolutionError;
     }
 
     private static HttpRequestMessage BuildRequest(HttpMethod method, string path, string requestId)

@@ -1,0 +1,245 @@
+Parent SHA: e128994 (main). Executed on work laptop (WSL, 2026-11-29). RED: tests for step 6a before the fixes (rule-code constants declared only).
+  Determining projects to restore...
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 340 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 315 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 404 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/SessionStore.csproj (in 435 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 424 ms).
+  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  GameApi.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.31]     Academy.Api.Tests.RouteCalculatorTests.Route_and_budget_are_null_for_more_treasures_than_the_orders_table_supports [FAIL]
+[xUnit.net 00:00:00.31]     Academy.Api.Tests.BoardValidatorTests.Validator_rejects_start_and_exit_in_the_same_cell [FAIL]
+  Failed Academy.Api.Tests.RouteCalculatorTests.Route_and_budget_are_null_for_more_treasures_than_the_orders_table_supports [< 1 ms]
+  Error Message:
+   System.ArgumentOutOfRangeException : The orders table covers 0 to 3 treasures. (Parameter 'treasureCount')
+Actual value was 4.
+  Stack Trace:
+     at Academy.Api.Boards.TreasureOrders.For(Int32 treasureCount) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/Boards/TreasureOrders.cs:line 25
+   at Academy.Api.Boards.RouteCalculator.ShortestRoute(Board board) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/Boards/RouteCalculator.cs:line 29
+   at Academy.Api.Tests.RouteCalculatorTests.Route_and_budget_are_null_for_more_treasures_than_the_orders_table_supports() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/RouteCalculatorTests.cs:line 200
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Academy.Api.Tests.BoardValidatorTests.Validator_rejects_start_and_exit_in_the_same_cell [37 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: <generated>  ["START_IS_EXIT"]
+Actual:   List<string> ["BUDGET_BELOW_SHORTEST_ROUTE"]
+                        ↑ (pos 0)
+  Stack Trace:
+     at Academy.Api.Tests.BoardValidatorTests.AssertOnlyProblem(String expectedProblem, Board board) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 18
+   at Academy.Api.Tests.BoardValidatorTests.Validator_rejects_start_and_exit_in_the_same_cell() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 149
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.32]     Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_budget_that_is_not_positive(initialMoves: 0) [FAIL]
+[xUnit.net 00:00:00.32]     Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_budget_that_is_not_positive(initialMoves: -1) [FAIL]
+[xUnit.net 00:00:00.32]     Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_treasure_on_the_exit [FAIL]
+[xUnit.net 00:00:00.32]     Academy.Api.Tests.BoardValidatorTests.Validator_rejects_the_same_wall_listed_twice [FAIL]
+[xUnit.net 00:00:00.32]     Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_treasure_worth_nothing_or_less(value: -10) [FAIL]
+  Failed Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_budget_that_is_not_positive(initialMoves: 0) [1 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: <generated>  ["INITIAL_MOVES_NOT_POSITIVE"]
+Actual:   List<string> ["BUDGET_BELOW_SHORTEST_ROUTE"]
+                        ↑ (pos 0)
+  Stack Trace:
+     at Academy.Api.Tests.BoardValidatorTests.AssertOnlyProblem(String expectedProblem, Board board) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 18
+   at Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_budget_that_is_not_positive(Int32 initialMoves) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 219
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_budget_that_is_not_positive(initialMoves: -1) [1 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: <generated>  ["INITIAL_MOVES_NOT_POSITIVE"]
+Actual:   List<string> ["BUDGET_BELOW_SHORTEST_ROUTE"]
+                        ↑ (pos 0)
+  Stack Trace:
+     at Academy.Api.Tests.BoardValidatorTests.AssertOnlyProblem(String expectedProblem, Board board) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 18
+   at Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_budget_that_is_not_positive(Int32 initialMoves) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 219
+   at InvokeStub_BoardValidatorTests.Validator_rejects_a_budget_that_is_not_positive(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_treasure_on_the_exit [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: <generated>  ["TREASURE_ON_EXIT"]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Api.Tests.BoardValidatorTests.AssertOnlyProblem(String expectedProblem, Board board) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 18
+   at Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_treasure_on_the_exit() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 165
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Academy.Api.Tests.BoardValidatorTests.Validator_rejects_the_same_wall_listed_twice [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: <generated>  ["DUPLICATE_WALL"]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Api.Tests.BoardValidatorTests.AssertOnlyProblem(String expectedProblem, Board board) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 18
+   at Academy.Api.Tests.BoardValidatorTests.Validator_rejects_the_same_wall_listed_twice() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 182
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_treasure_worth_nothing_or_less(value: -10) [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: <generated>  ["TREASURE_VALUE_NOT_POSITIVE"]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Api.Tests.BoardValidatorTests.AssertOnlyProblem(String expectedProblem, Board board) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 18
+   at Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_treasure_worth_nothing_or_less(Int32 value) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 211
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.32]     Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_treasure_worth_nothing_or_less(value: 0) [FAIL]
+[xUnit.net 00:00:00.32]     Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_treasure_on_the_start [FAIL]
+  Failed Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_treasure_worth_nothing_or_less(value: 0) [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: <generated>  ["TREASURE_VALUE_NOT_POSITIVE"]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Api.Tests.BoardValidatorTests.AssertOnlyProblem(String expectedProblem, Board board) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 18
+   at Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_treasure_worth_nothing_or_less(Int32 value) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 211
+   at InvokeStub_BoardValidatorTests.Validator_rejects_a_treasure_worth_nothing_or_less(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_treasure_on_the_start [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: <generated>  ["TREASURE_ON_START"]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Api.Tests.BoardValidatorTests.AssertOnlyProblem(String expectedProblem, Board board) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 18
+   at Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_treasure_on_the_start() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 157
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.32]     Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_grid_larger_than_the_board_size(width: 8, height: 3) [FAIL]
+  Failed Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_grid_larger_than_the_board_size(width: 8, height: 3) [4 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: <generated>  ["SIZE_TOO_LARGE"]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Api.Tests.BoardValidatorTests.AssertOnlyProblem(String expectedProblem, Board board) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 18
+   at Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_grid_larger_than_the_board_size(Int32 width, Int32 height) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 192
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.32]     Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_grid_larger_than_the_board_size(width: 4, height: 8) [FAIL]
+[xUnit.net 00:00:00.32]     Academy.Api.Tests.RouteCalculatorTests.Route_is_null_for_a_treasure_outside_the_grid_instead_of_throwing [FAIL]
+[xUnit.net 00:00:00.32]     Academy.Api.Tests.BoardValidatorTests.Validator_rejects_two_treasures_in_one_cell [FAIL]
+[xUnit.net 00:00:00.32]     Academy.Api.Tests.RouteCalculatorTests.Route_is_null_for_an_exit_outside_the_grid_instead_of_throwing [FAIL]
+  Failed Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_grid_larger_than_the_board_size(width: 4, height: 8) [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: <generated>  ["SIZE_TOO_LARGE"]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Api.Tests.BoardValidatorTests.AssertOnlyProblem(String expectedProblem, Board board) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 18
+   at Academy.Api.Tests.BoardValidatorTests.Validator_rejects_a_grid_larger_than_the_board_size(Int32 width, Int32 height) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 192
+   at InvokeStub_BoardValidatorTests.Validator_rejects_a_grid_larger_than_the_board_size(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Academy.Api.Tests.RouteCalculatorTests.Route_is_null_for_a_treasure_outside_the_grid_instead_of_throwing [< 1 ms]
+  Error Message:
+   System.IndexOutOfRangeException : Index was outside the bounds of the array.
+  Stack Trace:
+     at Academy.Api.Boards.RouteCalculator.RouteLength(Board board, IReadOnlyList`1 order, Nullable`1[,] fromStart, List`1 fromTreasure) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/Boards/RouteCalculator.cs:line 63
+   at Academy.Api.Boards.RouteCalculator.ShortestRoute(Board board) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/Boards/RouteCalculator.cs:line 31
+   at Academy.Api.Tests.RouteCalculatorTests.Route_is_null_for_a_treasure_outside_the_grid_instead_of_throwing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/RouteCalculatorTests.cs:line 189
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Academy.Api.Tests.BoardValidatorTests.Validator_rejects_two_treasures_in_one_cell [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                        ↓ (pos 0)
+Expected: <generated>  ["DUPLICATE_TREASURE"]
+Actual:   List<string> []
+  Stack Trace:
+     at Academy.Api.Tests.BoardValidatorTests.AssertOnlyProblem(String expectedProblem, Board board) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 18
+   at Academy.Api.Tests.BoardValidatorTests.Validator_rejects_two_treasures_in_one_cell() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs:line 173
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Academy.Api.Tests.RouteCalculatorTests.Route_is_null_for_an_exit_outside_the_grid_instead_of_throwing [< 1 ms]
+  Error Message:
+   System.IndexOutOfRangeException : Index was outside the bounds of the array.
+  Stack Trace:
+     at Academy.Api.Boards.RouteCalculator.RouteLength(Board board, IReadOnlyList`1 order, Nullable`1[,] fromStart, List`1 fromTreasure) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/Boards/RouteCalculator.cs:line 73
+   at Academy.Api.Boards.RouteCalculator.ShortestRoute(Board board) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/Boards/RouteCalculator.cs:line 31
+   at Academy.Api.Tests.RouteCalculatorTests.Route_is_null_for_an_exit_outside_the_grid_instead_of_throwing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/RouteCalculatorTests.cs:line 181
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:03.29]     Academy.Api.Tests.StoreUnavailableTests.A_read_that_times_out_or_is_reset_still_says_nothing_was_changed(timeout: True) [FAIL]
+  Failed Academy.Api.Tests.StoreUnavailableTests.A_read_that_times_out_or_is_reset_still_says_nothing_was_changed(timeout: True) [996 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+                             ↓ (pos 18)
+Expected: "The session store is not available right "···
+Actual:   "The session store did not answer in time;"···
+                             ↑ (pos 18)
+  Stack Trace:
+     at Academy.Api.Tests.StoreUnavailableTests.A_read_that_times_out_or_is_reset_still_says_nothing_was_changed(Boolean timeout) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 213
+   at Academy.Api.Tests.StoreUnavailableTests.A_read_that_times_out_or_is_reset_still_says_nothing_was_changed(Boolean timeout) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 213
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:07.01]     Academy.Api.Tests.StoreUnavailableTests.Connection_reset_after_the_request_was_sent_says_the_result_is_unknown [FAIL]
+  Failed Academy.Api.Tests.StoreUnavailableTests.Connection_reset_after_the_request_was_sent_says_the_result_is_unknown [847 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+                             ↓ (pos 18)
+Expected: "The session store did not answer in time;"···
+Actual:   "The session store is not available right "···
+                             ↑ (pos 18)
+  Stack Trace:
+     at Academy.Api.Tests.StoreUnavailableTests.Connection_reset_after_the_request_was_sent_says_the_result_is_unknown() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 194
+   at Academy.Api.Tests.StoreUnavailableTests.Connection_reset_after_the_request_was_sent_says_the_result_is_unknown() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 194
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:    16, Passed:    66, Skipped:     0, Total:    82, Duration: 8 s - GameApi.Tests.dll (net10.0)
+exit GameApi: 1
+  Determining projects to restore...
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 294 ms).
+  3 of 4 projects are up-to-date for restore.
+  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:04.89]     Academy.SessionStore.Tests.SessionStoreReviewFixTests.A_state_that_collected_an_id_that_is_not_a_treasure_on_the_board_does_not_fit [FAIL]
+  Failed Academy.SessionStore.Tests.SessionStoreReviewFixTests.A_state_that_collected_an_id_that_is_not_a_treasure_on_the_board_does_not_fit [< 1 ms]
+  Error Message:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Stack Trace:
+     at Academy.SessionStore.Tests.SessionStoreReviewFixTests.A_state_that_collected_an_id_that_is_not_a_treasure_on_the_board_does_not_fit() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 320
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:08.77]     Academy.SessionStore.Tests.SessionStoreReviewFixTests.A_state_with_no_collected_list_does_not_fit_the_board [FAIL]
+  Failed Academy.SessionStore.Tests.SessionStoreReviewFixTests.A_state_with_no_collected_list_does_not_fit_the_board [< 1 ms]
+  Error Message:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Stack Trace:
+     at Academy.SessionStore.Tests.SessionStoreReviewFixTests.A_state_with_no_collected_list_does_not_fit_the_board() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 312
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:     2, Passed:    73, Skipped:     0, Total:    75, Duration: 12 s - SessionStore.Tests.dll (net10.0)
+exit SessionStore: 1

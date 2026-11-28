@@ -71,7 +71,13 @@ public class StoreUnavailableTests
 
     private static Exception ConnectionRefused()
     {
-        return new HttpRequestException("Connection refused");
+        return new HttpRequestException(HttpRequestError.ConnectionError, "Connection refused");
+    }
+
+    // The connection broke after the request was sent; the store may or may not have written the move.
+    private static Exception ConnectionResetAfterSend()
+    {
+        return new HttpRequestException(HttpRequestError.ResponseEnded, "The connection was reset.");
     }
 
     // HttpClient reports its own timeout as a TaskCanceledException that wraps a TimeoutException.
@@ -160,6 +166,7 @@ public class StoreUnavailableTests
         await using var host = await SplitHost.StartAsync();
         var id = await CreateSessionAsync(host);
         host.Recorder.FailWith = StoreTimeout();
+        host.Recorder.FailOnlyWrites = true;
 
         // Act
         using var response = await MoveEastAsync(host, id, "req-6-timeout");
@@ -169,6 +176,43 @@ public class StoreUnavailableTests
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
         Assert.Equal("STORE_UNAVAILABLE", body["code"]!.GetValue<string>());
         Assert.Equal("The session store did not answer in time; the result is unknown. Reload the session before trying again.", body["message"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public async Task Connection_reset_after_the_request_was_sent_says_the_result_is_unknown()
+    {
+        // Arrange
+        await using var host = await SplitHost.StartAsync();
+        var id = await CreateSessionAsync(host);
+        host.Recorder.FailWith = ConnectionResetAfterSend();
+        host.Recorder.FailOnlyWrites = true;
+
+        // Act
+        using var response = await MoveEastAsync(host, id, "req-6a-reset");
+        var body = await ReadJsonAsync(response);
+
+        // Assert
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        Assert.Equal("The session store did not answer in time; the result is unknown. Reload the session before trying again.", body["message"]!.GetValue<string>());
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task A_read_that_times_out_or_is_reset_still_says_nothing_was_changed(bool timeout)
+    {
+        // Arrange: a GET cannot change anything, so the result is never "unknown".
+        await using var host = await SplitHost.StartAsync();
+        var id = await CreateSessionAsync(host);
+        host.Recorder.FailWith = timeout ? StoreTimeout() : ConnectionResetAfterSend();
+
+        // Act
+        using var response = await host.Game.GetAsync($"{sessionsUrl}/{id}");
+        var body = await ReadJsonAsync(response);
+
+        // Assert
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        Assert.Equal("The session store is not available right now; nothing was changed. Try again shortly.", body["message"]!.GetValue<string>());
     }
 
     [Fact]

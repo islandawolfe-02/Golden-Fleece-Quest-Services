@@ -140,4 +140,82 @@ public class BoardValidatorTests
 
         AssertOnlyProblem(BoardValidator.SizeNotPositive, board);
     }
+
+    [Fact]
+    public void Validator_rejects_start_and_exit_in_the_same_cell()
+    {
+        var board = BoardTestData.Known(11) with { Exit = new Position(0, 0) };
+
+        AssertOnlyProblem(BoardValidator.StartIsExit, board);
+    }
+
+    [Fact]
+    public void Validator_rejects_a_treasure_on_the_start()
+    {
+        var board = BoardTestData.Known(11) with { Treasures = [new Treasure("t1", 0, 0, 10), new Treasure("t2", 0, 2, 10)] };
+
+        AssertOnlyProblem(BoardValidator.TreasureOnStart, board);
+    }
+
+    [Fact]
+    public void Validator_rejects_a_treasure_on_the_exit()
+    {
+        var board = BoardTestData.Known(11) with { Treasures = [new Treasure("t1", 3, 0, 10), new Treasure("t2", 3, 2, 10)] };
+
+        AssertOnlyProblem(BoardValidator.TreasureOnExit, board);
+    }
+
+    [Fact]
+    public void Validator_rejects_two_treasures_in_one_cell()
+    {
+        var board = BoardTestData.Known(11) with { Treasures = [new Treasure("t1", 3, 0, 10), new Treasure("t2", 3, 0, 10)] };
+
+        AssertOnlyProblem(BoardValidator.DuplicateTreasure, board);
+    }
+
+    [Fact]
+    public void Validator_rejects_the_same_wall_listed_twice()
+    {
+        var known = BoardTestData.Known(11);
+        var board = known with { Walls = [.. known.Walls, new Position(0, 1)] };
+
+        AssertOnlyProblem(BoardValidator.DuplicateWall, board);
+    }
+
+    [Theory]
+    [InlineData(8, 3)]
+    [InlineData(4, 8)]
+    public void Validator_rejects_a_grid_larger_than_the_board_size(int width, int height)
+    {
+        var board = BoardTestData.Known(11) with { Width = width, Height = height };
+
+        AssertOnlyProblem(BoardValidator.SizeTooLarge, board);
+    }
+
+    [Fact]
+    public void Validator_accepts_a_grid_exactly_as_large_as_the_board_size()
+    {
+        // 7 by 7 with no walls and no treasures: the exit (6,6) is 12 moves from the start.
+        var board = new Board("full-size", "Full size", 7, 7, new Position(0, 0), [], [], new Position(6, 6), 12);
+
+        Assert.Empty(BoardValidator.Check(board));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-10)]
+    public void Validator_rejects_a_treasure_worth_nothing_or_less(int value)
+    {
+        var board = BoardTestData.Known(11) with { Treasures = [new Treasure("t1", 3, 0, value), new Treasure("t2", 0, 2, 10)] };
+
+        AssertOnlyProblem(BoardValidator.TreasureValueNotPositive, board);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void Validator_rejects_a_budget_that_is_not_positive(int initialMoves)
+    {
+        AssertOnlyProblem(BoardValidator.InitialMovesNotPositive, BoardTestData.Known(initialMoves));
+    }
 }
