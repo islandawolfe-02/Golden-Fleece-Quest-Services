@@ -1,0 +1,33 @@
+source SHA (parent commit): 9707140495a122c22a3e9fecb092b043e07fece0 (executed on work laptop (WSL, 2026-11-28))
+evidence rule: the tested tree = the commit that adds this file. EXCEPTION for this RED file: it was run on the parent commit plus only the new test file ExemptionListTests.cs (and the internal helper change), before the fix; the commit that adds this file also contains the fix.
+== dotnet test tests/Rules.Tests/Rules.Tests.csproj --filter FullyQualifiedName~ExemptionListTests|FullyQualifiedName~RulesGuardTests
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.18]     Academy.Rules.Tests.ExemptionListTests.Exemption_list_names_files_and_uses_no_wildcards [FAIL]
+[xUnit.net 00:00:00.19]     Academy.Rules.Tests.ExemptionListTests.Every_exempted_file_exists [FAIL]
+  Failed Academy.Rules.Tests.ExemptionListTests.Exemption_list_names_files_and_uses_no_wildcards [7 ms]
+  Error Message:
+   Assert.Empty() Failure: Collection was not empty
+Collection: ["src/Rules/**.cs", "**/Migrations/**.cs"]
+  Stack Trace:
+     at Academy.Rules.Tests.ExemptionListTests.Exemption_list_names_files_and_uses_no_wildcards() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 74
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Academy.Rules.Tests.ExemptionListTests.Every_exempted_file_exists [10 ms]
+  Error Message:
+   Assert.Empty() Failure: Collection was not empty
+Collection: ["src/Rules/**.cs", "**/Migrations/**.cs"]
+  Stack Trace:
+     at Academy.Rules.Tests.ExemptionListTests.Every_exempted_file_exists() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 97
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:     2, Passed:     4, Skipped:     0, Total:     6, Duration: 94 ms - Rules.Tests.dll (net10.0)
+exit=1

@@ -1,0 +1,11 @@
+source SHA (parent commit): 9707140495a122c22a3e9fecb092b043e07fece0 (executed on work laptop (WSL, 2026-11-28))
+evidence rule: the tested tree = the commit that adds this file.
+== projects in GoldenFleece.slnx
+Project(s)
+----------
+src/GameApi/GameApi.csproj
+src/Rules/Rules.csproj
+tests/HttpRunner/HttpRunner.csproj
+tests/Rules.Tests/Rules.Tests.csproj
+== probe projects listed in the solution (count, must be 0)
+0

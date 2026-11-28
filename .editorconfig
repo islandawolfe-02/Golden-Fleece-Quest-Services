@@ -39,17 +39,22 @@ dotnet_naming_rule.private_fields_are_camel.severity = error
 indent_style = space
 indent_size = 2
 
-# Supplied files, copied unchanged (R5): exempt from the style rules, by path. Remove a file from
-# this list when a later step rewrites it into new, compliant code.
-[src/Rules/**.cs]
+# Supplied files, copied unchanged (R5): exempt from the braces and naming rules, by exact path, so the
+# build never depends on a supplied file happening to comply. No wildcards: a test (ExemptionListTests)
+# fails on a wildcard or on a path that does not exist. Remove a file from this list when a later step
+# rewrites it into new, compliant code.
+[src/Rules/{Models,Rules}.cs]
 dotnet_diagnostic.IDE0011.severity = none
 dotnet_diagnostic.IDE1006.severity = none
-[src/GameApi/{Telemetry,MemoryStore,Plumbing,Program,Routes,SqliteStore}.cs]
+[src/GameApi/{Contracts,GameDb,HintClient,MemoryStore,Plumbing,Program,Registrations,Routes,SqliteStore,Telemetry,TracedMemoryStore}.cs]
 dotnet_diagnostic.IDE0011.severity = none
 dotnet_diagnostic.IDE1006.severity = none
-[**/Migrations/**.cs]
+[src/GameApi/Migrations/{20261010222958_InitialSessions,20261010222958_InitialSessions.Designer,GameDbModelSnapshot}.cs]
 dotnet_diagnostic.IDE0011.severity = none
 dotnet_diagnostic.IDE1006.severity = none
-[tests/{HttpRunner/FixtureSupport,HttpRunner/Program,Rules.Tests/FixtureParityTests}.cs]
+[tests/HttpRunner/{FixtureSupport,Program}.cs]
+dotnet_diagnostic.IDE0011.severity = none
+dotnet_diagnostic.IDE1006.severity = none
+[tests/Rules.Tests/FixtureParityTests.cs]
 dotnet_diagnostic.IDE0011.severity = none
 dotnet_diagnostic.IDE1006.severity = none
