@@ -1,7 +1,10 @@
 <Solution>
   <Project Path="src/GameApi/GameApi.csproj" />
   <Project Path="src/Rules/Rules.csproj" />
+  <Project Path="src/SessionStore/SessionStore.csproj" />
+  <Project Path="src/Shared/Shared.csproj" />
   <Project Path="tests/GameApi.Tests/GameApi.Tests.csproj" />
   <Project Path="tests/HttpRunner/HttpRunner.csproj" />
   <Project Path="tests/Rules.Tests/Rules.Tests.csproj" />
+  <Project Path="tests/SessionStore.Tests/SessionStore.Tests.csproj" />
 </Solution>

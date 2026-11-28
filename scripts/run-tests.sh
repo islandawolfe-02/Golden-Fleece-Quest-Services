@@ -35,6 +35,7 @@ case "${1:-all}" in
     dotnet build GoldenFleece.slnx || exit 1
     dotnet test tests/Rules.Tests/Rules.Tests.csproj || exit 1
     dotnet test tests/GameApi.Tests/GameApi.Tests.csproj || exit 1
+    dotnet test tests/SessionStore.Tests/SessionStore.Tests.csproj || exit 1
     bash "$(dirname "$0")/run-local.sh" ;;
   *) echo "usage: run-tests.sh [probes|all]"; exit 2 ;;
 esac

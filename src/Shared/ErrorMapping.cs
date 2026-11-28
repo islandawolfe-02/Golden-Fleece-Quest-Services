@@ -1,0 +1,40 @@
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+
+namespace Academy.Shared;
+
+/// <summary>Turns exceptions into the one error body (moved from the supplied Plumbing.cs).</summary>
+public static class ErrorMapping
+{
+    private const string saveFailedMessage = "The session could not be saved; confirmed state is unchanged.";
+    private const string unexpectedMessage = "Unexpected server error.";
+
+    /// <summary>Maps a controlled save failure to 500 SAVE_FAILED and anything else to 500 INTERNAL_ERROR (no stack trace in the body).</summary>
+    public static IApplicationBuilder UseErrorMapping(this IApplicationBuilder app)
+    {
+        return app.Use(async (context, next) =>
+        {
+            try
+            {
+                await next(context);
+            }
+            catch (SaveFailure failure) when (!context.Response.HasStarted)
+            {
+                var log = context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("Academy.Shared.Errors");
+                log.LogWarning("Save failed for {RequestId}: {Reason}", context.TraceIdentifier, failure.Message);
+                context.Response.Clear();
+                await ErrorResponse.Create(context, 500, ErrorCodes.SaveFailed, saveFailedMessage).ExecuteAsync(context);
+            }
+            // The one allowed catch of Exception (plan R10): the last line of defence, logged and answered safely.
+            catch (Exception ex) when (!context.Response.HasStarted)
+            {
+                var log = context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("Academy.Shared.Errors");
+                log.LogError(ex, "Unhandled error for {RequestId}", context.TraceIdentifier);
+                context.Response.Clear();
+                await ErrorResponse.Create(context, 500, ErrorCodes.InternalError, unexpectedMessage).ExecuteAsync(context);
+            }
+        });
+    }
+}
