@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Academy.Boards;
 using Academy.Rules;
 using Academy.Shared;
 
@@ -36,6 +37,14 @@ public static class SessionRoutes
             || !BoardChecks.StateFitsBoard(request.Board, request.State))
         {
             return ErrorResponse.Create(context, 400, ErrorCodes.InvalidRequest, "Expected { sessionId, boardId, state, board, failAfterWrite } with a state that fits the board.");
+        }
+
+        // Defence in depth (step 6b): the store does not trust its caller, so an unwinnable or overlapping board is
+        // refused here too. The validator needs the well-formed board checked above.
+        var boardProblems = BoardValidator.Check(request.Board);
+        if (boardProblems.Count > 0)
+        {
+            return ErrorResponse.Create(context, 400, ErrorCodes.InvalidRequest, "The board breaks the board rules: " + string.Join(", ", boardProblems) + ".");
         }
 
         var session = new StoredSession(request.SessionId, request.BoardId, request.State, request.Board);
