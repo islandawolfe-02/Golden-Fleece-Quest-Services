@@ -26,7 +26,7 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
         }
 
         using var request = BuildRequest(HttpMethod.Get, $"{sessionsPath}/{id}", requestId);
-        using var response = await http.SendAsync(request);
+        using var response = await SendToStoreAsync(request);
         if (response.StatusCode == HttpStatusCode.NotFound)
         {
             return null;
@@ -54,7 +54,7 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
         var body = new CreateSessionRequest(session.SessionId, session.BoardId, session.State, session.Board, FailAfterWrite: false);
         using var request = BuildRequest(HttpMethod.Post, sessionsPath, requestId);
         request.Content = JsonContent.Create(body, options: JsonOptions.Web);
-        using var response = await http.SendAsync(request);
+        using var response = await SendToStoreAsync(request);
         await ThrowIfFailedAsync(response);
     }
 
@@ -64,8 +64,29 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
         var body = new SaveMoveRequest(session.State, failAfterWrite);
         using var request = BuildRequest(HttpMethod.Post, $"{sessionsPath}/{session.SessionId}/moves", requestId);
         request.Content = JsonContent.Create(body, options: JsonOptions.Web);
-        using var response = await http.SendAsync(request);
+        using var response = await SendToStoreAsync(request);
         await ThrowIfFailedAsync(response);
+    }
+
+    // The one place that sends to the store. A refused connection or the HttpClient's own 2 s timeout becomes a
+    // StoreUnavailableFailure (503 STORE_UNAVAILABLE). Step 11 adds retry and a circuit breaker around this call
+    // without changing that contract.
+    private async Task<HttpResponseMessage> SendToStoreAsync(HttpRequestMessage request)
+    {
+        try
+        {
+            return await http.SendAsync(request);
+        }
+        catch (HttpRequestException ex)
+        {
+            throw new StoreUnavailableFailure($"The session-store could not be reached: {ex.Message}");
+        }
+        // HttpClient reports its own timeout as a TaskCanceledException wrapping a TimeoutException; any other
+        // cancellation (the caller going away) is not an outage and is left alone.
+        catch (TaskCanceledException ex) when (ex.InnerException is TimeoutException)
+        {
+            throw new StoreUnavailableFailure("The session-store did not answer in time.");
+        }
     }
 
     private static HttpRequestMessage BuildRequest(HttpMethod method, string path, string requestId)
@@ -77,8 +98,7 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
 
     // A 2xx is success. A 404 is a session that is gone (game-api's own 404 NOT_FOUND). The store's SAVE_FAILED
     // becomes the SaveFailure the error middleware already maps to 500 SAVE_FAILED; anything else is a defect or an
-    // outage and ends as 500 INTERNAL_ERROR.
-    // shortcut: an unreachable or slow store is also 500 INTERNAL_ERROR for now; step 11 turns it into 503 STORE_UNAVAILABLE.
+    // defect and ends as 500 INTERNAL_ERROR. An unreachable or slow store never gets here (see SendToStoreAsync).
     private static async Task ThrowIfFailedAsync(HttpResponseMessage response)
     {
         if (response.IsSuccessStatusCode)

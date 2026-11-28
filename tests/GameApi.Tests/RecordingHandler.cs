@@ -12,8 +12,16 @@ internal sealed class RecordingHandler(HttpMessageHandler inner) : DelegatingHan
 
     internal IReadOnlyList<StoreCall> Calls => calls;
 
+    /// <summary>When set, every call throws this instead of reaching the store (a store that is down or too slow).</summary>
+    internal Exception? FailWith { get; set; }
+
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
+        if (FailWith is not null)
+        {
+            throw FailWith;
+        }
+
         string? requestId = null;
         if (request.Headers.TryGetValues(requestIdHeader, out var values))
         {

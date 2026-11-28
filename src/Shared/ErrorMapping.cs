@@ -9,10 +9,11 @@ namespace Academy.Shared;
 public static class ErrorMapping
 {
     private const string saveFailedMessage = "The session could not be saved; confirmed state is unchanged.";
+    private const string storeUnavailableMessage = "The session store is not available right now; nothing was changed. Try again shortly.";
     private const string notFoundMessage = "Session not found";
     private const string unexpectedMessage = "Unexpected server error.";
 
-    /// <summary>Maps a controlled save failure to 500 SAVE_FAILED, a missing session to 404 NOT_FOUND and anything else to 500 INTERNAL_ERROR (no stack trace in the body).</summary>
+    /// <summary>Maps a controlled save failure to 500 SAVE_FAILED, a missing session to 404 NOT_FOUND, an unreachable or slow session-store to 503 STORE_UNAVAILABLE and anything else to 500 INTERNAL_ERROR (no stack trace in the body).</summary>
     public static IApplicationBuilder UseErrorMapping(this IApplicationBuilder app)
     {
         return app.Use(async (context, next) =>
@@ -27,6 +28,13 @@ public static class ErrorMapping
                 log.LogWarning("Save failed for {RequestId}: {Reason}", context.TraceIdentifier, failure.Message);
                 context.Response.Clear();
                 await ErrorResponse.Create(context, 500, ErrorCodes.SaveFailed, saveFailedMessage).ExecuteAsync(context);
+            }
+            catch (StoreUnavailableFailure failure) when (!context.Response.HasStarted)
+            {
+                var log = context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("Academy.Shared.Errors");
+                log.LogWarning("Session-store unavailable for {RequestId}: {Reason}", context.TraceIdentifier, failure.Message);
+                context.Response.Clear();
+                await ErrorResponse.Create(context, 503, ErrorCodes.StoreUnavailable, storeUnavailableMessage).ExecuteAsync(context);
             }
             catch (NotFoundFailure) when (!context.Response.HasStarted)
             {
