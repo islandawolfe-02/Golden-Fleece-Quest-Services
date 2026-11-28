@@ -1,6 +1,6 @@
 using Academy.Rules;
 
-namespace Academy.Api.Boards;
+namespace Academy.Boards;
 
 /// <summary>The fixed numbers of the 7 by 7 random board (ADR 0008 and 0010). The same for every new or reset session.</summary>
 public static class BoardConstants

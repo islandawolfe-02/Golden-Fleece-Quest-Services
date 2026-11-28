@@ -16,6 +16,8 @@ public class RulesGuardTests
     private const string sourceFolderName = "src";
     private const string rulesFolderName = "Rules";
     private const string rulesProjectFileName = "Rules.csproj";
+    private const string boardsFolderName = "Boards";
+    private const string boardsProjectFileName = "Boards.csproj";
     private const string csharpFilePattern = "*.cs";
 
     // Project-file entries that would give the rules a dependency.
@@ -64,6 +66,35 @@ public class RulesGuardTests
 
         // Assert
         Assert.Empty(problems);
+    }
+
+    [Fact]
+    public void Boards_source_uses_no_clock_randomness_or_io()
+    {
+        // Arrange
+        var boardsFolder = Path.Combine(TestPaths.FindRepositoryRoot(), sourceFolderName, boardsFolderName);
+
+        // Act
+        var problems = FindForbiddenWords(boardsFolder);
+
+        // Assert
+        Assert.Empty(problems);
+    }
+
+    [Fact]
+    public void Boards_project_references_only_rules_and_no_packages()
+    {
+        // Arrange
+        var projectFile = Path.Combine(TestPaths.FindRepositoryRoot(), sourceFolderName, boardsFolderName, boardsProjectFileName);
+
+        // Act
+        var text = File.ReadAllText(projectFile);
+
+        // Assert
+        Assert.DoesNotContain(packageReferenceText, text);
+        Assert.DoesNotContain(frameworkReferenceText, text);
+        Assert.Equal(1, text.Split(projectReferenceText).Length - 1);
+        Assert.Contains("Rules.csproj", text);
     }
 
     [Fact]

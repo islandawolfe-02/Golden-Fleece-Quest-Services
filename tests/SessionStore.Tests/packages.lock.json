@@ -499,12 +499,19 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
+      "boards": {
+        "type": "Project",
+        "dependencies": {
+          "Rules": "[1.0.0, )"
+        }
+      },
       "rules": {
         "type": "Project"
       },
       "sessionstore": {
         "type": "Project",
         "dependencies": {
+          "Boards": "[1.0.0, )",
           "Microsoft.EntityFrameworkCore.Sqlite": "[10.0.12, )",
           "Shared": "[1.0.0, )"
         }

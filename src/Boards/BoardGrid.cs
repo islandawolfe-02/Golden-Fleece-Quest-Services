@@ -1,6 +1,6 @@
 using Academy.Rules;
 
-namespace Academy.Api.Boards;
+namespace Academy.Boards;
 
 /// <summary>
 /// The walls of a board as a grid you can ask questions of: is a cell inside, is it a wall, how far is every cell

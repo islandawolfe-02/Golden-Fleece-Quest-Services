@@ -250,6 +250,12 @@
           "System.Composition.Runtime": "9.0.0"
         }
       },
+      "boards": {
+        "type": "Project",
+        "dependencies": {
+          "Rules": "[1.0.0, )"
+        }
+      },
       "rules": {
         "type": "Project"
       },

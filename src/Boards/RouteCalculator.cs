@@ -1,6 +1,6 @@
 using Academy.Rules;
 
-namespace Academy.Api.Boards;
+namespace Academy.Boards;
 
 /// <summary>
 /// The shortest way to collect every treasure and then reach the exit, and the move budget built from it.

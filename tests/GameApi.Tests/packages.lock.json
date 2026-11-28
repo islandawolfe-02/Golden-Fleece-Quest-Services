@@ -524,10 +524,16 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
+      "boards": {
+        "type": "Project",
+        "dependencies": {
+          "Rules": "[1.0.0, )"
+        }
+      },
       "gameapi": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.EntityFrameworkCore.Sqlite": "[10.0.12, )",
+          "Boards": "[1.0.0, )",
           "OpenTelemetry.Extensions.Hosting": "[1.19.0, )",
           "Rules": "[1.0.0, )",
           "Shared": "[1.0.0, )"
@@ -539,6 +545,7 @@
       "sessionstore": {
         "type": "Project",
         "dependencies": {
+          "Boards": "[1.0.0, )",
           "Microsoft.EntityFrameworkCore.Sqlite": "[10.0.12, )",
           "Shared": "[1.0.0, )"
         }

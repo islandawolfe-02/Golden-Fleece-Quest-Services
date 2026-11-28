@@ -1,9 +1,9 @@
-using Academy.Api.Boards;
+using Academy.Boards;
 using Academy.Rules;
 using Academy.Shared;
 using Xunit;
 
-namespace Academy.Api.Tests;
+namespace Academy.Boards.Tests;
 
 /// <summary>
 /// Step 6 (ADR 0008): one failing fixture per board rule. Each rejected board breaks exactly one rule, so the answer

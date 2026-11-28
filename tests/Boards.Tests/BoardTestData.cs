@@ -1,6 +1,6 @@
 using Academy.Rules;
 
-namespace Academy.Api.Tests;
+namespace Academy.Boards.Tests;
 
 /// <summary>
 /// Boards written by hand for the board tests. Every expected number in the tests is worked out on paper from these
