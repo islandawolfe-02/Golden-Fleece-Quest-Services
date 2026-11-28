@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pure board code shared by game-api and session-store: grid, validator, shortest route. No I/O, clock,
+       randomness or packages; it may reference only Rules, for the Board and Position types. -->
+  <PropertyGroup>
+    <RootNamespace>Academy.Boards</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Rules\Rules.csproj" />
+  </ItemGroup>
+</Project>

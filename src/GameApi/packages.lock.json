@@ -32,6 +32,12 @@
           "OpenTelemetry.Api": "1.19.0"
         }
       },
+      "boards": {
+        "type": "Project",
+        "dependencies": {
+          "Rules": "[1.0.0, )"
+        }
+      },
       "rules": {
         "type": "Project"
       },

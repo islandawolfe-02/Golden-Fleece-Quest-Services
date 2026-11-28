@@ -1,9 +1,9 @@
-using Academy.Api.Boards;
+using Academy.Boards;
 using Academy.Rules;
 using Academy.Shared;
 using Xunit;
 
-namespace Academy.Api.Tests;
+namespace Academy.Boards.Tests;
 
 /// <summary>Step 6: walking distances (BFS), the shortest route through every treasure and the exit, and the budget.</summary>
 public class RouteCalculatorTests

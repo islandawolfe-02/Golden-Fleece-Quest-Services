@@ -1,6 +1,6 @@
 using Academy.Rules;
 
-namespace Academy.Api.Boards;
+namespace Academy.Boards;
 
 /// <summary>
 /// Checks a board against the rules of ADR 0008 and says which rules it breaks. Pure: no I/O, clock or randomness,

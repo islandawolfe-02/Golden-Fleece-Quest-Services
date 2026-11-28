@@ -1,4 +1,4 @@
-namespace Academy.Api.Boards;
+namespace Academy.Boards;
 
 /// <summary>
 /// Every order in which the treasures can be collected, as one table, so the route search can try them all.
