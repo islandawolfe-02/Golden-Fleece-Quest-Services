@@ -85,7 +85,7 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
         // cancellation (the caller going away) is not an outage and is left alone.
         catch (TaskCanceledException ex) when (ex.InnerException is TimeoutException)
         {
-            throw new StoreUnavailableFailure("The session-store did not answer in time.");
+            throw new StoreUnavailableFailure("The session-store did not answer in time.", resultUnknown: true);
         }
     }
 

@@ -137,6 +137,41 @@ public class StoreUnavailableTests
     }
 
     [Fact]
+    public async Task Refused_connection_says_nothing_was_changed()
+    {
+        // Arrange: the request never reached the store, so "nothing was changed" is certain.
+        await using var host = await SplitHost.StartAsync();
+        var id = await CreateSessionAsync(host);
+        host.Recorder.FailWith = ConnectionRefused();
+
+        // Act
+        using var response = await MoveEastAsync(host, id, "req-6-refused");
+        var body = await ReadJsonAsync(response);
+
+        // Assert
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        Assert.Equal("The session store is not available right now; nothing was changed. Try again shortly.", body["message"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public async Task Timeout_says_the_result_is_unknown_because_the_store_may_have_committed()
+    {
+        // Arrange: a slow answer means the store may already have written the move.
+        await using var host = await SplitHost.StartAsync();
+        var id = await CreateSessionAsync(host);
+        host.Recorder.FailWith = StoreTimeout();
+
+        // Act
+        using var response = await MoveEastAsync(host, id, "req-6-timeout");
+        var body = await ReadJsonAsync(response);
+
+        // Assert
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        Assert.Equal("STORE_UNAVAILABLE", body["code"]!.GetValue<string>());
+        Assert.Equal("The session store did not answer in time; the result is unknown. Reload the session before trying again.", body["message"]!.GetValue<string>());
+    }
+
+    [Fact]
     public async Task Store_down_on_a_move_leaves_the_stored_state_unchanged()
     {
         // Arrange: one accepted move, then the store goes down for the next one.

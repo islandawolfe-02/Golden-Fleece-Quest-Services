@@ -9,7 +9,10 @@ namespace Academy.Shared;
 public static class ErrorMapping
 {
     private const string saveFailedMessage = "The session could not be saved; confirmed state is unchanged.";
-    private const string storeUnavailableMessage = "The session store is not available right now; nothing was changed. Try again shortly.";
+    private const string storeRefusedMessage = "The session store is not available right now; nothing was changed. Try again shortly.";
+    // After a timeout the store may have committed the write, so the caller is told to reload, not that nothing changed.
+    // ADR-0007 idempotency keys (steps 9 and 10) make a retry safe.
+    private const string storeTimeoutMessage = "The session store did not answer in time; the result is unknown. Reload the session before trying again.";
     private const string notFoundMessage = "Session not found";
     private const string unexpectedMessage = "Unexpected server error.";
 
@@ -34,7 +37,8 @@ public static class ErrorMapping
                 var log = context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("Academy.Shared.Errors");
                 log.LogWarning("Session-store unavailable for {RequestId}: {Reason}", context.TraceIdentifier, failure.Message);
                 context.Response.Clear();
-                await ErrorResponse.Create(context, 503, ErrorCodes.StoreUnavailable, storeUnavailableMessage).ExecuteAsync(context);
+                var message = failure.ResultUnknown ? storeTimeoutMessage : storeRefusedMessage;
+                await ErrorResponse.Create(context, 503, ErrorCodes.StoreUnavailable, message).ExecuteAsync(context);
             }
             catch (NotFoundFailure) when (!context.Response.HasStarted)
             {

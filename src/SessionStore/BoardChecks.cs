@@ -47,12 +47,18 @@ public static class BoardChecks
         return true;
     }
 
-    /// <summary>True when the position is on the grid, the moves left are 0 to InitialMoves and the score is not negative.</summary>
+    /// <summary>True when the position is present, on the grid and not on a wall, the moves left are 0 to InitialMoves and the score is not negative.</summary>
     public static bool StateFitsBoard(Board board, GameState state)
     {
+        if (state.Position is null)
+        {
+            return false;
+        }
+
         var onGrid = state.Position.X >= 0 && state.Position.X < board.Width
             && state.Position.Y >= 0 && state.Position.Y < board.Height;
         var movesInRange = state.MovesRemaining >= 0 && state.MovesRemaining <= board.InitialMoves;
-        return onGrid && movesInRange && state.Score >= 0;
+        var onWall = board.Walls.Contains(state.Position);
+        return onGrid && !onWall && movesInRange && state.Score >= 0;
     }
 }
