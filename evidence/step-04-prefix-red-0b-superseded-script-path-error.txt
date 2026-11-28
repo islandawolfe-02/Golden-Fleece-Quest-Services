@@ -1,0 +1,2 @@
+Executed on work laptop (WSL, 2026-11-28). Parent SHA: 86f67c6d6774cc96a81001100c1d775a13bb58ab (main, step 3b merged). RED for pre-fix 4 (trim a padded RELEASE_LABEL).
+bash: C:/Program Files/Git/mnt/c/Users/2173lq/AppData/Local/Temp/w.sh: No such file or directory

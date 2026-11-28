@@ -529,11 +529,18 @@
         "dependencies": {
           "Microsoft.EntityFrameworkCore.Sqlite": "[10.0.12, )",
           "OpenTelemetry.Extensions.Hosting": "[1.19.0, )",
-          "Rules": "[1.0.0, )"
+          "Rules": "[1.0.0, )",
+          "Shared": "[1.0.0, )"
         }
       },
       "rules": {
         "type": "Project"
+      },
+      "shared": {
+        "type": "Project",
+        "dependencies": {
+          "Rules": "[1.0.0, )"
+        }
       },
       "Microsoft.EntityFrameworkCore.Sqlite": {
         "type": "CentralTransitive",

@@ -5,11 +5,6 @@ using Academy.Api;
 //   STORE=sqlite GAME_DB=/data/game.db   TRAINING_FAILURES=1   HINT_URL=...   COLLECTOR_URL=...
 //   dotnet Api.dll --migrate     explicit migration, then exit (the container init step)
 
-// >>> P5 owned: O3, the release label comes from RELEASE_LABEL instead of a constant in the code
-// The image reports the label it was started with. Default "unknown": a build with no label must not claim "known-good".
-const string DefaultReleaseLabel = "unknown";
-// <<< P5 owned
-
 var migrate = args.Contains("--migrate");
 var builder = WebApplication.CreateBuilder(args.Where(a => a != "--migrate").ToArray());
 
@@ -29,10 +24,10 @@ var app = builder.Build();
 if (migrate) return await Plumbing.MigrateAsync(app);
 
 var environment = app.Configuration["LAB_ENV"] ?? "local";
-// >>> P5 owned: O3, read the label once for the header and the start-up log line
-// An empty or blank value (Kubernetes `value: ""`) means "no label", so it also gets the default.
-var configuredLabel = app.Configuration["RELEASE_LABEL"];
-var release = string.IsNullOrWhiteSpace(configuredLabel) ? DefaultReleaseLabel : configuredLabel;
+// >>> P5 owned: O3, the release label comes from RELEASE_LABEL instead of a constant in the code
+// The image reports the label it was started with. The shared helper trims it and defaults to "unknown",
+// the same way in every service. (Fully named here only until Plumbing.cs is deleted in the same step: both define UseLabHeaders.)
+var release = Academy.Shared.ReleaseLabel.FromSetting(app.Configuration["RELEASE_LABEL"]);
 // <<< P5 owned
 app.UseLabHeaders(release, environment);
 

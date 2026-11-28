@@ -19,3 +19,9 @@ The build itself checks the code style, so a rule cannot be forgotten in a revie
 | Generated migrations | `.editorconfig` marks `src/GameApi/Migrations/*.cs` as `generated_code = true`, so the braces and naming analyzers skip it. `ExemptionListTests` allows that one header and only the key `generated_code = true` in it | EF Core writes every new migration; it cannot be hand-edited to comply, and a hand edit would be lost on the next generation. Everything else stays checked. |
 
 The game rules stay pure: `src/Rules` has no clock, randomness or I/O (the rule in the "No clock" row above), so every rule can be tested with plain values.
+
+## Settings (environment variables)
+
+| Name | Service | Meaning | Default |
+|---|---|---|---|
+| `RELEASE_LABEL` | `game-api`, `session-store` | The release the image reports in the `X-Lab-Release` response header and in the start-up log line. Leading and trailing spaces are removed. | `unknown`. An empty or blank value also gives `unknown` (Kubernetes writes `value: ""` for an unset label), so a build with no label never claims to be a known-good release. |

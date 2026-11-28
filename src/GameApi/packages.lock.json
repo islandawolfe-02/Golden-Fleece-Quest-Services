@@ -124,6 +124,12 @@
       },
       "rules": {
         "type": "Project"
+      },
+      "shared": {
+        "type": "Project",
+        "dependencies": {
+          "Rules": "[1.0.0, )"
+        }
       }
     }
   }

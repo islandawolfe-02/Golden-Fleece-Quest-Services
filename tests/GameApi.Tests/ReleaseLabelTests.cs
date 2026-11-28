@@ -47,4 +47,13 @@ public class ReleaseLabelTests
 
         Assert.Equal("unknown", header);
     }
+
+    // A padded value (a stray space in a manifest) must not reach the header as "  v2  ".
+    [Fact]
+    public async Task Release_label_with_padding_is_trimmed()
+    {
+        var header = await ReadReleaseHeaderAsync("  v2  ");
+
+        Assert.Equal("v2", header);
+    }
 }
