@@ -58,3 +58,9 @@ dotnet_diagnostic.IDE1006.severity = none
 [tests/Rules.Tests/FixtureParityTests.cs]
 dotnet_diagnostic.IDE0011.severity = none
 dotnet_diagnostic.IDE1006.severity = none
+
+# Generated code: every new EF Core migration is written by the tool, so it cannot be hand-fixed. Marking
+# the Migrations folder as generated_code makes the IDE analyzers (braces, naming) skip it. This is the
+# ONLY wildcard allowed (ExemptionListTests); the supplied files above stay named one by one.
+[src/GameApi/Migrations/*.cs]
+generated_code = true

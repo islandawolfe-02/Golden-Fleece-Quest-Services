@@ -1,0 +1,4 @@
+source SHA (parent commit): 61c7f69; tested tree = the commit that adds this file (executed on work laptop (WSL, 2026-11-28))
+== CI=true bash scripts/run-tests.sh probes (exit 0)
+ok   probe NullableProbe: build failed with CS8600, as required
+ok   probe BraceProbe: build failed with IDE0011, as required

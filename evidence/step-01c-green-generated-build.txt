@@ -1,0 +1,13 @@
+source SHA (parent commit): 61c7f69 (executed on work laptop (WSL, 2026-11-28))
+evidence rule: the tested tree = the commit that adds this file. EXCEPTION: the throwaway file src/GameApi/Migrations/Zz_GeneratedProbe.cs (brace-less if, lower-case names) was added for this run only and removed afterwards; it is not in any commit.
+== GREEN: same command, with [src/GameApi/Migrations/*.cs] generated_code = true (exit 0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  GameApi -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.05

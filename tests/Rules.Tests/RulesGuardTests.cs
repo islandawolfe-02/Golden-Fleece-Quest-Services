@@ -99,6 +99,29 @@ public class RulesGuardTests
         Assert.Equal(new[] { badFileName + " contains Random" }, problems);
     }
 
+    [Fact]
+    public void Guard_finds_code_after_a_line_comment_that_contains_a_block_opener()
+    {
+        // Arrange (the "/*" inside the line comment must not hide the real code below it)
+        var folder = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        Directory.CreateDirectory(folder);
+        File.WriteAllText(Path.Combine(folder, badFileName), "// legacy /* todo\nvar r = new Random();\n/* end */");
+
+        // Act
+        List<string> problems;
+        try
+        {
+            problems = FindForbiddenWords(folder);
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
+
+        // Assert
+        Assert.Equal(new[] { badFileName + " contains Random" }, problems);
+    }
+
     // Lists "<file> contains <word>" for every forbidden whole word in the code of every .cs file
     // under the folder, subfolders included. Comments are removed first.
     // shortcut: a "//" inside a string literal is treated as a comment; fine for the rules code, which has none.
@@ -120,10 +143,11 @@ public class RulesGuardTests
         return problems;
     }
 
-    // Removes block comments, then line comments, so words inside comments are not counted.
+    // Removes block and line comments in ONE left-to-right pass, so words inside comments are not counted.
+    // One pass is required: removing block comments first would let a "/*" inside a line comment start a
+    // block that swallows real code up to the next "*/".
     private static string RemoveComments(string code)
     {
-        var withoutBlockComments = Regex.Replace(code, blockCommentPattern, "");
-        return Regex.Replace(withoutBlockComments, lineCommentPattern, "");
+        return Regex.Replace(code, lineCommentPattern + "|" + blockCommentPattern, "");
     }
 }
