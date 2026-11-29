@@ -114,6 +114,18 @@ public class IdempotencyRulesTests
         Assert.False(IdempotencyRules.IsValidRecord(Record(body: body)));
     }
 
+    [Theory]
+    [InlineData("123")]
+    [InlineData("\"text\"")]
+    [InlineData("[1,2]")]
+    [InlineData("null")]
+    [InlineData("true")]
+    public void Record_whose_body_is_json_but_not_an_object_is_not_valid(string body)
+    {
+        // A stored answer is a session envelope, which is always a JSON object; a number, text, list, null or boolean is not one.
+        Assert.False(IdempotencyRules.IsValidRecord(Record(body: body)));
+    }
+
     [Fact]
     public void Fingerprint_is_the_move_only_so_If_Match_cannot_change_it()
     {

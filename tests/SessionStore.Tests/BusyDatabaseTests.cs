@@ -78,6 +78,29 @@ public class BusyDatabaseTests
         Assert.Equal(HttpStatusCode.PreconditionFailed, stale.StatusCode);
     }
 
+    [Fact]
+    public async Task Create_route_answers_503_STORE_UNAVAILABLE_when_the_database_stays_locked_and_stores_nothing()
+    {
+        // Arrange (step 14a): a rival connection holds the write lock, and a new session is posted.
+        await using var host = await StoreHost.StartMigratedAsync(trainingFailures: false);
+        var createBody = "{\"sessionId\":\"s-busy-create\",\"boardId\":\"reference\",\"state\":" + startStateJson + ",\"board\":" + TestBoards.referenceJson + ",\"failAfterWrite\":false}";
+        await using var rival = new SqliteConnection($"Data Source={host.DatabasePath}");
+        await rival.OpenAsync();
+        await ExecuteAsync(rival, "BEGIN IMMEDIATE");
+
+        // Act: the store waits its lock wait, then answers. Afterwards the lock is released and the session is looked up.
+        using var busy = await host.Client.PostAsync("/internal/sessions", new StringContent(createBody, Encoding.UTF8, "application/json"));
+        var busyJson = await busy.Content.ReadFromJsonAsync<JsonNode>();
+        await ExecuteAsync(rival, "ROLLBACK");
+        using var lookup = await host.Client.GetAsync("/internal/sessions/s-busy-create");
+
+        // Assert: a busy answer that says nothing was changed (not a 500), and the session was not stored.
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, busy.StatusCode);
+        Assert.Equal("STORE_UNAVAILABLE", busyJson!["code"]!.GetValue<string>());
+        Assert.Contains("nothing was changed", busyJson["message"]!.GetValue<string>());
+        Assert.Equal(HttpStatusCode.NotFound, lookup.StatusCode);
+    }
+
     private static async Task ExecuteAsync(SqliteConnection connection, string sql)
     {
         await using var command = connection.CreateCommand();
