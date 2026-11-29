@@ -82,7 +82,7 @@ test('model_uses_LISTEN_HOST_when_set', () => {
 });
 
 test('model_refuses_an_invalid_listen_host_in_the_function', () => {
-  for (const bad of ['localhost', 'not-an-ip', '999.1.1.1', '1.2.3', '127.0.0.1:5056', '127.0.0.1; rm -rf', '::1', '*']) {
+  for (const bad of ['localhost', 'not-an-ip', '999.1.1.1', '1.2.3', '127.0.0.1:5056', '127.0.0.1; rm -rf', '::1', '*', '127.0.0.01', '010.0.0.1', '0127.0.0.1', '127.1', '0x7f.0.0.1', '2130706433']) {
     assert.throws(() => readListenHost({ LISTEN_HOST: bad }), /LISTEN_HOST/, `"${bad}" must be refused`);
   }
 });

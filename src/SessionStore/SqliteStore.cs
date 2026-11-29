@@ -1,4 +1,5 @@
 using Academy.Api;
+using Academy.Boards;
 using Academy.Rules;
 using Academy.Shared;
 using Microsoft.Data.Sqlite;
@@ -50,14 +51,35 @@ public sealed class SqliteStore(GameDb db, TimeProvider clock)
         return new StoredIdempotency(row.SessionId, row.BodyHash, row.ResponseStatus, row.ResponseBody, row.ResultVersion);
     }
 
-    /// <summary>Stores a new session. Returns false, and writes nothing, when the id already exists.</summary>
-    public async Task<bool> CreateAsync(StoredSession session, long? seed, bool failAfterWrite)
+    /// <summary>
+    /// Stores a new session. Writes nothing, and says why, when the id already exists or the database write lock cannot be
+    /// had in time (the caller answers 409 or 503).
+    /// </summary>
+    public async Task<CreateOutcome> CreateAsync(StoredSession session, long? seed, bool failAfterWrite)
+    {
+        try
+        {
+            return await CreateInTransactionAsync(session, seed, failAfterWrite);
+        }
+        // Same reasoning as in SaveMoveAsync: the write lock is taken by the first statement, before anything is written.
+        catch (SqliteException error) when (IsBusyOrLocked(error))
+        {
+            return CreateOutcome.Busy;
+        }
+        catch (DbUpdateException error) when (error.InnerException is SqliteException inner && IsBusyOrLocked(inner))
+        {
+            return CreateOutcome.Busy;
+        }
+    }
+
+    private async Task<CreateOutcome> CreateInTransactionAsync(StoredSession session, long? seed, bool failAfterWrite)
     {
         await using var transaction = await db.Database.BeginTransactionAsync();
+        await TakeWriteLockAsync(session.SessionId);
         var exists = await db.Sessions.AnyAsync(s => s.SessionId == session.SessionId);
         if (exists)
         {
-            return false;
+            return CreateOutcome.AlreadyExists;
         }
 
         db.Sessions.Add(SessionMapping.ToRow(session, seed));
@@ -69,13 +91,21 @@ public sealed class SqliteStore(GameDb db, TimeProvider clock)
         {
             // Another request inserted this id between the check above and this write (the primary key refused it).
             // The caller reports 409. The transaction is rolled back when it is disposed.
-            // Any other write failure (disk full, readonly, locked) is not caught: it becomes a 500.
-            return false;
+            // Any other write failure (disk full, readonly) is not caught: it becomes a 500.
+            return CreateOutcome.AlreadyExists;
         }
 
         ThrowIfRequested(failAfterWrite);
         await transaction.CommitAsync();
-        return true;
+        return CreateOutcome.Created;
+    }
+
+    // Takes the database write lock up front. A transaction that first reads and only later writes can be refused the lock
+    // after another request got it (SQLITE_BUSY); a first statement that writes waits for it instead (the lock wait of
+    // StoreTimings). The statement changes nothing: it sets the id to itself.
+    private async Task TakeWriteLockAsync(string id)
+    {
+        await db.Database.ExecuteSqlInterpolatedAsync($"UPDATE Sessions SET SessionId = SessionId WHERE SessionId = {id}");
     }
 
     /// <summary>
@@ -107,10 +137,8 @@ public sealed class SqliteStore(GameDb db, TimeProvider clock)
     {
         await using var transaction = await db.Database.BeginTransactionAsync();
 
-        // Take the database write lock up front. A transaction that first reads and only later writes can be refused
-        // the lock after another request got it (SQLITE_BUSY); a first statement that writes waits for it instead.
-        // The statement changes nothing: it sets the id to itself.
-        await db.Database.ExecuteSqlInterpolatedAsync($"UPDATE Sessions SET SessionId = SessionId WHERE SessionId = {id}");
+        // The write lock is taken first, so a busy database is reported before anything is read or written.
+        await TakeWriteLockAsync(id);
         var row = await db.Sessions.SingleOrDefaultAsync(s => s.SessionId == id);
         if (row is null)
         {

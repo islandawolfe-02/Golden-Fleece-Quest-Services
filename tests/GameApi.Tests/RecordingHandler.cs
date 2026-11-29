@@ -30,11 +30,17 @@ internal sealed class RecordingHandler(HttpMessageHandler inner) : DelegatingHan
     /// <summary>The number of next writes that are answered with the store's own "busy" 503 (the database lock wait ran out, nothing written).</summary>
     internal int WritesToAnswerWithStoreBusy { get; set; }
 
+    /// <summary>The message of that busy answer: the store's real text by default (written out here, not read from the store code), so a test can send another one.</summary>
+    internal string StoreBusyMessage { get; set; } = "The database is busy; nothing was changed. Try again shortly.";
+
     /// <summary>When set, every call is answered with this status and no body instead of reaching the store (for example a 400 or a 500 from the store).</summary>
     internal System.Net.HttpStatusCode? AnswerEveryCallWith { get; set; }
 
     /// <summary>When true, AnswerEveryCallWith applies only to writes (not GET).</summary>
     internal bool AnswerOnlyWrites { get; set; }
+
+    /// <summary>When set, every write (not GET) is answered with what this makes instead of reaching the store (for example the store's own 429 or 413).</summary>
+    internal Func<HttpResponseMessage>? WriteAnswer { get; set; }
 
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
@@ -44,13 +50,20 @@ internal sealed class RecordingHandler(HttpMessageHandler inner) : DelegatingHan
             return new HttpResponseMessage(AnswerEveryCallWith.Value) { RequestMessage = request };
         }
 
+        if (WriteAnswer is not null && request.Method != HttpMethod.Get)
+        {
+            var answer = WriteAnswer();
+            answer.RequestMessage = request;
+            return answer;
+        }
+
         if (WritesToAnswerWithStoreBusy > 0 && request.Method != HttpMethod.Get)
         {
             WritesToAnswerWithStoreBusy--;
             return new HttpResponseMessage(System.Net.HttpStatusCode.ServiceUnavailable)
             {
                 RequestMessage = request,
-                Content = new StringContent("{\"code\":\"STORE_UNAVAILABLE\",\"message\":\"busy\",\"requestId\":\"x\"}", System.Text.Encoding.UTF8, "application/json"),
+                Content = new StringContent("{\"code\":\"STORE_UNAVAILABLE\",\"message\":\"" + StoreBusyMessage + "\",\"requestId\":\"x\"}", System.Text.Encoding.UTF8, "application/json"),
             };
         }
 

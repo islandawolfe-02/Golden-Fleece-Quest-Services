@@ -1,6 +1,5 @@
 using System.Net;
 using System.Net.Http.Json;
-using System.Text.Json;
 using Academy.Shared;
 using Polly.CircuitBreaker;
 using Polly.Timeout;
@@ -160,6 +159,19 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
         return Math.Max(seconds, minimumRetryAfterSeconds);
     }
 
+    // The wait the store asked for in its Retry-After header, rounded up and at least one second (a Retry-After of 0 would mean
+    // "retry now"); one second when the store sent none.
+    private static int RetryAfterSecondsFrom(HttpResponseMessage response)
+    {
+        var asked = response.Headers.RetryAfter?.Delta;
+        if (asked is null)
+        {
+            return minimumRetryAfterSeconds;
+        }
+
+        return Math.Max((int)Math.Ceiling(asked.Value.TotalSeconds), minimumRetryAfterSeconds);
+    }
+
     // A read cannot change anything, so only a write can leave an unknown result.
     private static bool IsWrite(HttpRequestMessage request)
     {
@@ -196,7 +208,20 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
             throw new NotFoundFailure("The session-store does not know this session.");
         }
 
-        var error = await ReadErrorAsync(response);
+        // The store's own limits (step 14a). A 429 is "busy, nothing was changed": the request was refused before it ran, so the
+        // caller waits as long as the store asked. A 413 is a body over the store's limit; it is a clean 413 (the error mapping
+        // answers PAYLOAD_TOO_LARGE), not a 500, and nothing was changed.
+        if (response.StatusCode == HttpStatusCode.TooManyRequests)
+        {
+            throw new StoreUnavailableFailure("The session-store is over its own rate limit (429).", resultUnknown: false, RetryAfterSecondsFrom(response));
+        }
+
+        if (response.StatusCode == HttpStatusCode.RequestEntityTooLarge)
+        {
+            throw new BadHttpRequestException("The session-store refused the request body as too large (413).", StatusCodes.Status413PayloadTooLarge);
+        }
+
+        var error = await StoreErrors.ReadAsync(response);
 
         // 502, 503 and 504 (still there after the reads were tried again) mean the store is down: the same 503 as a refused connection.
         if (StoreResilience.IsUnavailableStatus(response.StatusCode))
@@ -204,7 +229,7 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
             // The store's own STORE_UNAVAILABLE answer (its database was busy) says nothing was written. Any other 5xx, for
             // example from a proxy, proves nothing: only a proven read leaves nothing unknown, and a request we cannot see is
             // treated as a write, which is the honest side.
-            var storeSaysNothingChanged = error is not null && error.Code == ErrorCodes.StoreUnavailable;
+            var storeSaysNothingChanged = StoreBusyAnswer.Matches(error);
             var isRead = response.RequestMessage is not null && response.RequestMessage.Method == HttpMethod.Get;
             throw new StoreUnavailableFailure($"The session-store answered {(int)response.StatusCode}.", resultUnknown: !isRead && !storeSaysNothingChanged);
         }
@@ -226,24 +251,6 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
 
         var code = error is null ? "no error body" : error.Code;
         throw new InvalidOperationException($"The session-store answered {(int)response.StatusCode} ({code}).");
-    }
-
-    // The error body is optional: a proxy may answer with an HTML page or an odd character set. Any body that cannot
-    // be read as our JSON error gives null, so the caller still reports the status code.
-    private static async Task<ErrorBody?> ReadErrorAsync(HttpResponseMessage response)
-    {
-        try
-        {
-            return await response.Content.ReadFromJsonAsync<ErrorBody>(JsonOptions.Web);
-        }
-        catch (JsonException)
-        {
-            return null;
-        }
-        catch (NotSupportedException)
-        {
-            return null;
-        }
     }
 }
 // <<< P5 owned

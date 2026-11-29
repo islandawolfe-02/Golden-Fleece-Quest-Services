@@ -32,11 +32,11 @@ public static class Telemetry
             });
     }
 
-    /// <summary>True for POST /api/sessions/{id}/actions.</summary>
+    // >>> P5 owned: step 14a, the move is the endpoint that routing matched (it carries the ActionEndpointMarker), so /Actions and /actions/ count too
+    /// <summary>True for POST /api/sessions/{id}/actions, however the path is written (case, trailing slash).</summary>
     public static bool IsAction(HttpContext context) =>
-        HttpMethods.IsPost(context.Request.Method)
-        && context.Request.Path.StartsWithSegments("/api/sessions")
-        && context.Request.Path.Value!.EndsWith("/actions", StringComparison.Ordinal);
+        context.GetEndpoint()?.Metadata.GetMetadata<ActionEndpointMarker>() is not null;
+    // <<< P5 owned
 }
 
 /// <summary>Posts one bounded JSON record per span: tags only, never bodies or database content.</summary>

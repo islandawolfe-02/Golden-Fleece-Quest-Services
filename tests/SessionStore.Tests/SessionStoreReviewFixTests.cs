@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 using Academy.Api;
+using Academy.Boards;
 using Academy.Rules;
 using Academy.Shared;
 using Microsoft.EntityFrameworkCore;
@@ -147,7 +148,7 @@ public class SessionStoreReviewFixTests
         using var later = await host.Client.GetAsync($"{sessionsUrl}/{sessionId}");
 
         // Assert
-        Assert.False(created);
+        Assert.Equal(CreateOutcome.AlreadyExists, created);
         // The simulated rival shares the store's transaction, so it is rolled back too: nothing is left behind.
         Assert.Equal(HttpStatusCode.NotFound, later.StatusCode);
     }

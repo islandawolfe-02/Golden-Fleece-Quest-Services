@@ -1,12 +1,12 @@
 using Academy.Rules;
 
-namespace Academy.SessionStore;
+namespace Academy.Boards;
 
 /// <summary>
-/// Shape checks on a board and on a state, made where the data enters the store (JSON reading does not enforce
+/// Shape checks on a board and on a state, made where the data enters a service (the session-store and the hint service; JSON reading does not enforce
 /// non-null fields). Pure: no I/O.
 /// The shape and the numeric bounds are checked here; whether the walls, treasures and exit make a winnable board is
-/// the BoardValidator's job (src/Boards), which the create route runs after these checks. The score is only checked
+/// the BoardValidator's job, which the create route runs after these checks. The score is only checked
 /// to be at least 0.
 /// </summary>
 public static class BoardChecks
@@ -48,6 +48,12 @@ public static class BoardChecks
         return true;
     }
 
+    /// <summary>True when the cell is inside the board's width and height (a wall or an occupied cell is not looked at).</summary>
+    public static bool IsOnGrid(Board board, Position cell)
+    {
+        return cell.X >= 0 && cell.X < board.Width && cell.Y >= 0 && cell.Y < board.Height;
+    }
+
     /// <summary>True when the position and collected list are present, the collected ids are treasures of the board, the position is on the grid and not on a wall, the moves left are 0 to InitialMoves and the score is not negative.</summary>
     public static bool StateFitsBoard(Board board, GameState state)
     {
@@ -65,8 +71,7 @@ public static class BoardChecks
             }
         }
 
-        var onGrid = state.Position.X >= 0 && state.Position.X < board.Width
-            && state.Position.Y >= 0 && state.Position.Y < board.Height;
+        var onGrid = IsOnGrid(board, state.Position);
         var movesInRange = state.MovesRemaining >= 0 && state.MovesRemaining <= board.InitialMoves;
         var onWall = board.Walls.Contains(state.Position);
         return onGrid && !onWall && movesInRange && state.Score >= 0;

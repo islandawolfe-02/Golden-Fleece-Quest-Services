@@ -25,7 +25,7 @@ public static class SessionRoutes
         app.MapGet("/internal/idempotency/{key}", GetKey);
     }
 
-    /// <summary>POST /internal/sessions: 201 + Location + the stored session, 400 bad shape, 409 id exists.</summary>
+    /// <summary>POST /internal/sessions: 201 + Location + the stored session, 400 bad shape, 409 id exists, 503 database busy (nothing was changed).</summary>
     public static async Task<IResult> Create(HttpContext context, SqliteStore store, TrainingFailures failures)
     {
         var request = await ReadBodyAsync<CreateSessionRequest>(context);
@@ -50,7 +50,12 @@ public static class SessionRoutes
 
         var session = new StoredSession(request.SessionId, request.BoardId, request.State, request.Board);
         var created = await store.CreateAsync(session, request.Seed, request.FailAfterWrite && failures.Enabled);
-        if (!created)
+        if (created == CreateOutcome.Busy)
+        {
+            return ErrorResponse.Create(context, 503, ErrorCodes.StoreUnavailable, StoreBusyAnswer.Message);
+        }
+
+        if (created == CreateOutcome.AlreadyExists)
         {
             return ErrorResponse.Create(context, 409, ErrorCodes.SessionExists, "A session with this id already exists.");
         }
@@ -101,7 +106,7 @@ public static class SessionRoutes
             case SaveMoveOutcome.StaleVersion:
                 return ErrorResponse.Create(context, 412, ErrorCodes.StaleVersion, "The stored version is not the expected version; nothing was changed.");
             case SaveMoveOutcome.Busy:
-                return ErrorResponse.Create(context, 503, ErrorCodes.StoreUnavailable, "The database is busy; nothing was changed. Try again shortly.");
+                return ErrorResponse.Create(context, 503, ErrorCodes.StoreUnavailable, StoreBusyAnswer.Message);
             case SaveMoveOutcome.KeyReused:
                 return ErrorResponse.Create(context, 422, ErrorCodes.IdempotencyKeyReused, "The key was already used for a different request or session; nothing was changed.");
             case SaveMoveOutcome.Replayed:

@@ -49,7 +49,7 @@ class ReadListenHostTests(unittest.TestCase):
         self.assertEqual(collector.read_listen_host({"LISTEN_HOST": " 10.1.2.3 "}), "10.1.2.3")
 
     def test_collector_refuses_an_invalid_listen_host_in_the_function(self):
-        for bad in ["localhost", "not-an-ip", "999.1.1.1", "1.2.3", "127.0.0.1:4319", "127.0.0.1; rm -rf", "::1", "*"]:
+        for bad in ["localhost", "not-an-ip", "999.1.1.1", "1.2.3", "127.0.0.1:4319", "127.0.0.1; rm -rf", "::1", "*", "127.0.0.01", "010.0.0.1", "0127.0.0.1", "127.1", "0x7f.0.0.1", "2130706433"]:
             with self.subTest(value=bad):
                 with self.assertRaises(ValueError) as caught:
                     collector.read_listen_host({"LISTEN_HOST": bad})

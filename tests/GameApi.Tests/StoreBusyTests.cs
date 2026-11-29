@@ -9,7 +9,7 @@ namespace Academy.Api.Tests;
 /// <summary>
 /// Step 13a (the parent's step-10 review): the store's database lock wait must end BEFORE game-api gives up on a write,
 /// so "result unknown" cannot happen because of a lock. A busy database answers 503 STORE_UNAVAILABLE with "nothing was
-/// changed" (a real version mismatch stays 412), and the circuit breaker counts that 503 as an outage.
+/// changed" (a real version mismatch stays 412), and (step 14a) the circuit breaker does not count that busy 503 as an outage.
 /// </summary>
 public class StoreBusyTests
 {
@@ -68,22 +68,45 @@ public class StoreBusyTests
     }
 
     [Fact]
-    public async Task Store_busy_answers_open_the_circuit_breaker_like_any_other_outage()
+    public async Task Store_busy_answers_do_not_open_the_circuit_breaker()
     {
-        // Arrange: the breaker opens on one failure in three calls here (see lowFailureRatio).
+        // Arrange (step 14a): the breaker would open on one failure in three calls here (see lowFailureRatio). The store's
+        // own "busy" answer is not an outage: the store is up and says nothing was changed, so the next move must still reach it.
         var settings = StoreResilienceSettings.Default with { ReadRetryBaseDelay = TimeSpan.Zero, BreakerFailureRatio = lowFailureRatio };
         await using var host = await SplitHost.StartAsync(resilience: settings, clock: new ManualClock());
         var id = await CreateSessionAsync(host, ReferenceBoardId);
         host.Recorder.WritesToAnswerWithStoreBusy = 1;
 
-        // Act: the first move gets the busy answer; the second never reaches the store.
-        using var busy = await MoveEastAsync(host, id, "req-13a-first");
+        // Act: the first move gets the busy answer; the second is sent right after it.
+        using var busy = await MoveEastAsync(host, id, "req-14a-first");
         var attemptsBefore = host.Recorder.Attempts;
-        using var failFast = await MoveEastAsync(host, id, "req-13a-second");
+        using var second = await MoveEastAsync(host, id, "req-14a-second");
 
-        // Assert: the busy answer says nothing was changed; the open breaker answers with Retry-After and no store call.
+        // Assert: the busy answer says nothing was changed; the second move reached the store and was accepted, with no Retry-After.
         Assert.Equal(HttpStatusCode.ServiceUnavailable, busy.StatusCode);
         Assert.Equal(nothingChangedMessage, (await ReadJsonAsync(busy))["message"]!.GetValue<string>());
+        Assert.True(host.Recorder.Attempts > attemptsBefore);
+        Assert.Equal(HttpStatusCode.OK, second.StatusCode);
+        Assert.Null(second.Headers.RetryAfter);
+    }
+
+    [Fact]
+    public async Task A_store_503_that_does_not_say_nothing_was_changed_still_opens_the_circuit_breaker()
+    {
+        // Arrange: the same 503 STORE_UNAVAILABLE code, but a message without "nothing was changed" is not the store's busy answer.
+        var settings = StoreResilienceSettings.Default with { ReadRetryBaseDelay = TimeSpan.Zero, BreakerFailureRatio = lowFailureRatio };
+        await using var host = await SplitHost.StartAsync(resilience: settings, clock: new ManualClock());
+        var id = await CreateSessionAsync(host, ReferenceBoardId);
+        host.Recorder.WritesToAnswerWithStoreBusy = 1;
+        host.Recorder.StoreBusyMessage = "The store is shutting down.";
+
+        // Act
+        using var first = await MoveEastAsync(host, id, "req-14a-down-first");
+        var attemptsBefore = host.Recorder.Attempts;
+        using var failFast = await MoveEastAsync(host, id, "req-14a-down-second");
+
+        // Assert: the breaker is open, so the second move never reached the store.
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, first.StatusCode);
         Assert.Equal(HttpStatusCode.ServiceUnavailable, failFast.StatusCode);
         Assert.Equal(attemptsBefore, host.Recorder.Attempts);
         Assert.NotNull(failFast.Headers.RetryAfter);

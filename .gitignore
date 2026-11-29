@@ -5,3 +5,5 @@ obj/
 *.db-wal
 publish/
 node_modules/
+__pycache__/
+*.pyc

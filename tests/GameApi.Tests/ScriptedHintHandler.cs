@@ -7,7 +7,7 @@ namespace Academy.Api.Tests;
 /// A stand-in for the hint service (no socket is opened). Every call gets the same answer: a status and body, or an
 /// exception to throw. It remembers how many calls arrived and what the last one carried.
 /// </summary>
-internal sealed class ScriptedHintHandler(HttpStatusCode status, string body, Exception? error = null, Task? waitFor = null) : HttpMessageHandler
+internal sealed class ScriptedHintHandler(HttpStatusCode status, string body, Exception? error = null, Task? waitFor = null, string contentType = "application/json") : HttpMessageHandler
 {
     private readonly TaskCompletionSource arrived = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
@@ -40,6 +40,6 @@ internal sealed class ScriptedHintHandler(HttpStatusCode status, string body, Ex
             throw error;
         }
 
-        return new HttpResponseMessage(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
+        return new HttpResponseMessage(status) { Content = new StringContent(body, Encoding.UTF8, contentType) };
     }
 }

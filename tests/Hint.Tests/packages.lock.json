@@ -525,9 +525,16 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
+      "boards": {
+        "type": "Project",
+        "dependencies": {
+          "Rules": "[1.0.0, )"
+        }
+      },
       "hint": {
         "type": "Project",
         "dependencies": {
+          "Boards": "[1.0.0, )",
           "Microsoft.Extensions.Http.Resilience": "[10.11.1, )",
           "Rules": "[1.0.0, )",
           "Shared": "[1.0.0, )"
