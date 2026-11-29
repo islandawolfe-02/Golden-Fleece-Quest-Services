@@ -1,4 +1,5 @@
 extern alias store;
+using Academy.Api.Boards;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
@@ -20,20 +21,24 @@ internal sealed class SplitHost : IAsyncDisposable
 
     private readonly string folder;
     private readonly WebApplicationFactory<StoreProgram> storeFactory;
-    private readonly WebApplicationFactory<Program> gameFactory;
+    private readonly ILoggerProvider? extraLogProvider;
+    private readonly ISeedSource? seedSource;
+    private WebApplicationFactory<Program> gameFactory;
 
-    private SplitHost(string folder, WebApplicationFactory<StoreProgram> storeFactory, WebApplicationFactory<Program> gameFactory, RecordingHandler recorder)
+    private SplitHost(string folder, WebApplicationFactory<StoreProgram> storeFactory, RecordingHandler recorder, ILoggerProvider? extraLogProvider, ISeedSource? seedSource)
     {
         this.folder = folder;
         this.storeFactory = storeFactory;
-        this.gameFactory = gameFactory;
+        this.extraLogProvider = extraLogProvider;
+        this.seedSource = seedSource;
         Recorder = recorder;
+        gameFactory = BuildGameFactory();
         Game = gameFactory.CreateClient();
         Store = storeFactory.CreateClient();
     }
 
-    /// <summary>The public side: what the browser would call.</summary>
-    internal HttpClient Game { get; }
+    /// <summary>The public side: what the browser would call. Replaced by <see cref="RestartGameApi"/>.</summary>
+    internal HttpClient Game { get; private set; }
 
     /// <summary>Straight to the session-store, for the independent check of what is stored.</summary>
     internal HttpClient Store { get; }
@@ -41,7 +46,9 @@ internal sealed class SplitHost : IAsyncDisposable
     /// <summary>Every call game-api made to the store.</summary>
     internal RecordingHandler Recorder { get; }
 
-    internal static async Task<SplitHost> StartAsync(ILoggerProvider? extraLogProvider = null)
+    /// <param name="extraLogProvider">Also receives every log line of game-api.</param>
+    /// <param name="seedSource">Chooses the seed of every new random board (a <see cref="FixedSeedSource"/> makes the board known).</param>
+    internal static async Task<SplitHost> StartAsync(ILoggerProvider? extraLogProvider = null, ISeedSource? seedSource = null)
     {
         var folder = Path.Combine(Path.GetTempPath(), "gfq-split-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
@@ -56,21 +63,42 @@ internal sealed class SplitHost : IAsyncDisposable
         Assert.Equal(0, exitCode);
 
         var recorder = new RecordingHandler(storeFactory.Server.CreateHandler());
-        var gameFactory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+        return new SplitHost(folder, storeFactory, recorder, extraLogProvider, seedSource);
+    }
+
+    /// <summary>
+    /// Stops game-api and starts a new one over the same session-store (a restart). Only the store keeps sessions,
+    /// so whatever the new game-api returns was read back from storage.
+    /// </summary>
+    internal void RestartGameApi()
+    {
+        Game.Dispose();
+        gameFactory.Dispose();
+        gameFactory = BuildGameFactory();
+        Game = gameFactory.CreateClient();
+    }
+
+    private WebApplicationFactory<Program> BuildGameFactory()
+    {
+        return new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
             builder.UseSetting("SESSION_STORE_URL", storeAddress);
             builder.UseSetting("TRAINING_FAILURES", "1");
+            builder.UseSetting("FALLBACK_BOARD_FILE", TestFiles.RealFallbackBoardFile());
             builder.ConfigureTestServices(services =>
             {
-                services.AddHttpClient<ISessionStore, HttpSessionStoreClient>().ConfigurePrimaryHttpMessageHandler(() => recorder);
+                services.AddHttpClient<ISessionStore, HttpSessionStoreClient>().ConfigurePrimaryHttpMessageHandler(() => Recorder);
                 if (extraLogProvider is not null)
                 {
                     services.AddLogging(logging => logging.AddProvider(extraLogProvider));
                 }
+
+                if (seedSource is not null)
+                {
+                    services.AddSingleton(seedSource);
+                }
             });
         });
-
-        return new SplitHost(folder, storeFactory, gameFactory, recorder);
     }
 
     public async ValueTask DisposeAsync()
