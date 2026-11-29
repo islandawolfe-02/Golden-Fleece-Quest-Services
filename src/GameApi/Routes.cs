@@ -187,6 +187,8 @@ public static class Routes
             return Error(context, 503, "HINT_UNAVAILABLE", "The hint service is unavailable; game state is unchanged.");
 
         reply["requestId"] = context.TraceIdentifier;
+        // P5 owned: step 16, the number of moves the advice was computed for, so the browser can tell when it is one move behind
+        reply["stateVersion"] = stateVersion;
         return Results.Json(reply);
     }
 

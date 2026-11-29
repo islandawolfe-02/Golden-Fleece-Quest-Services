@@ -1,0 +1,61 @@
+parent SHA: 44c71ac (main after step 15); step 16 RED: Contract and GameApi test projects on a Linux-disk copy; executed on work laptop (WSL, 2026-11-29)
+=== Contract.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.Wei8Ho/src/Boards/Boards.csproj (in 345 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Wei8Ho/src/Shared/Shared.csproj (in 339 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Wei8Ho/src/Rules/Rules.csproj (in 306 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Wei8Ho/src/GameApi/GameApi.csproj (in 1.96 sec).
+  Restored /home/bp-173lq/gfq-linux-copy.Wei8Ho/src/Hint/Hint.csproj (in 1.96 sec).
+  Restored /home/bp-173lq/gfq-linux-copy.Wei8Ho/src/SessionStore/SessionStore.csproj (in 2.13 sec).
+  Restored /home/bp-173lq/gfq-linux-copy.Wei8Ho/tests/Contract.Tests/Contract.Tests.csproj (in 2.15 sec).
+  Rules -> /home/bp-173lq/gfq-linux-copy.Wei8Ho/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.Wei8Ho/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.Wei8Ho/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.Wei8Ho/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  Hint -> /home/bp-173lq/gfq-linux-copy.Wei8Ho/src/Hint/bin/Debug/net10.0/Hint.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.Wei8Ho/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  Contract.Tests -> /home/bp-173lq/gfq-linux-copy.Wei8Ho/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.Wei8Ho/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.64]     Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(service: "hint") [FAIL]
+[xUnit.net 00:00:00.69]     Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(service: "game-api") [FAIL]
+[xUnit.net 00:00:00.71]     Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(service: "session-store") [FAIL]
+  Failed Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(service: "hint") [302 ms]
+  Error Message:
+   hint: the JSON console does not print scopes, so RequestId and TraceId never reach the log
+  Stack Trace:
+     at Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(String service) in /home/bp-173lq/gfq-linux-copy.Wei8Ho/tests/Contract.Tests/StructuredLogTests.cs:line 32
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(service: "game-api") [47 ms]
+  Error Message:
+   game-api: the JSON console does not print scopes, so RequestId and TraceId never reach the log
+  Stack Trace:
+     at Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(String service) in /home/bp-173lq/gfq-linux-copy.Wei8Ho/tests/Contract.Tests/StructuredLogTests.cs:line 32
+   at InvokeStub_StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(service: "session-store") [23 ms]
+  Error Message:
+   session-store: the JSON console does not print scopes, so RequestId and TraceId never reach the log
+  Stack Trace:
+     at Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(String service) in /home/bp-173lq/gfq-linux-copy.Wei8Ho/tests/Contract.Tests/StructuredLogTests.cs:line 32
+   at InvokeStub_StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+
+Failed!  - Failed:     3, Passed:    13, Skipped:     0, Total:    16, Duration: 1 s - Contract.Tests.dll (net10.0)
+EXIT(Contract)=1
+=== GameApi.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.Wei8Ho/tests/GameApi.Tests/GameApi.Tests.csproj (in 559 ms).
+  5 of 6 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.Wei8Ho/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.Wei8Ho/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.Wei8Ho/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.Wei8Ho/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.Wei8Ho/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+/home/bp-173lq/gfq-linux-copy.Wei8Ho/tests/GameApi.Tests/LoopbackStub.cs(16,22): error CS0246: The type or namespace name 'WebApplication' could not be found (are you missing a using directive or an assembly reference?) [/home/bp-173lq/gfq-linux-copy.Wei8Ho/tests/GameApi.Tests/GameApi.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Wei8Ho/tests/GameApi.Tests/LoopbackStub.cs(21,26): error CS0246: The type or namespace name 'WebApplication' could not be found (are you missing a using directive or an assembly reference?) [/home/bp-173lq/gfq-linux-copy.Wei8Ho/tests/GameApi.Tests/GameApi.Tests.csproj]
+EXIT(GameApi)=1

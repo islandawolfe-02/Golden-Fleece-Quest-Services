@@ -1,6 +1,8 @@
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace Academy.Shared;
 
@@ -8,6 +10,10 @@ namespace Academy.Shared;
 public static partial class LabHeaders
 {
     private const int generatedIdLength = 12;
+
+    // The category of the logger that opens the scope, and the name the JSON console prints for the id.
+    private const string requestScopeCategory = "Academy.Shared.RequestScope";
+    private const string requestIdScopeName = "RequestId";
 
     // Letters, digits, dot, underscore and dash, at most 64: a client value outside this is never trusted or logged.
     // The end anchor is \z, not $: in .NET, $ also matches before a final newline, so "abc\n" would pass.
@@ -22,10 +28,13 @@ public static partial class LabHeaders
 
     /// <summary>
     /// Correlation: reuse a safe incoming X-Request-Id or generate one, store it in
-    /// HttpContext.TraceIdentifier and echo it with the public lab headers.
+    /// HttpContext.TraceIdentifier and echo it with the public lab headers. Also opens a log scope with that id around the
+    /// rest of the request, so every log line written while the request runs carries it (the web server's own RequestId in its
+    /// scope is a different, generated number; this one is the id the client and the other services see).
     /// </summary>
     public static IApplicationBuilder UseLabHeaders(this IApplicationBuilder app, string release, string environment)
     {
+        var scopeLogger = app.ApplicationServices.GetRequiredService<ILoggerFactory>().CreateLogger(requestScopeCategory);
         return app.Use(async (context, next) =>
         {
             var incoming = context.Request.Headers["X-Request-Id"].ToString();
@@ -45,7 +54,10 @@ public static partial class LabHeaders
                 context.Response.Headers["X-Lab-Environment"] = environment;
                 return Task.CompletedTask;
             });
-            await next(context);
+            using (scopeLogger.BeginScope(new Dictionary<string, object> { [requestIdScopeName] = context.TraceIdentifier }))
+            {
+                await next(context);
+            }
         });
     }
 }

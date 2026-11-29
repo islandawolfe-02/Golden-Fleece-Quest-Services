@@ -1,0 +1,58 @@
+parent SHA: 44c71ac; step 16 GREEN, second run (the first, step-16-GREEN.txt, had 2 failures in my tests: the public hint key list needed stateVersion, and the collector test must pick its own span by request id because the span source is shared by every host in the process); GameApi only, Linux-disk copy; executed on work laptop (WSL, 2026-11-29)
+=== GameApi.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.JJAkys/src/Rules/Rules.csproj (in 221 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.JJAkys/src/Boards/Boards.csproj (in 256 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.JJAkys/src/Shared/Shared.csproj (in 259 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.JJAkys/src/GameApi/GameApi.csproj (in 578 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.JJAkys/src/SessionStore/SessionStore.csproj (in 721 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.JJAkys/tests/GameApi.Tests/GameApi.Tests.csproj (in 744 ms).
+  Rules -> /home/bp-173lq/gfq-linux-copy.JJAkys/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.JJAkys/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.JJAkys/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.JJAkys/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.JJAkys/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.JJAkys/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.JJAkys/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   151, Skipped:     0, Total:   151, Duration: 7 s - GameApi.Tests.dll (net10.0)
+EXIT(GameApi)=0
+=== SessionStore.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.JJAkys/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 524 ms).
+  4 of 5 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.JJAkys/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.JJAkys/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.JJAkys/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.JJAkys/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.JJAkys/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.JJAkys/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   138, Skipped:     0, Total:   138, Duration: 7 s - SessionStore.Tests.dll (net10.0)
+EXIT(SessionStore)=0
+=== Hint.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.JJAkys/src/Hint/Hint.csproj (in 438 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.JJAkys/tests/Hint.Tests/Hint.Tests.csproj (in 443 ms).
+  3 of 5 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.JJAkys/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.JJAkys/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.JJAkys/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/bp-173lq/gfq-linux-copy.JJAkys/src/Hint/bin/Debug/net10.0/Hint.dll
+  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.JJAkys/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.JJAkys/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    83, Skipped:     0, Total:    83, Duration: 1 s - Hint.Tests.dll (net10.0)
+EXIT(Hint)=0

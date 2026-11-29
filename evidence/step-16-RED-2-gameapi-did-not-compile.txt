@@ -1,0 +1,60 @@
+parent SHA: 44c71ac (main after step 15); step 16 RED: Contract and GameApi test projects on a Linux-disk copy (first attempt did not compile: evidence/step-16-RED-1-gameapi-did-not-compile.txt); executed on work laptop (WSL, 2026-11-29)
+=== Contract.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.epHXgp/src/Rules/Rules.csproj (in 215 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.epHXgp/src/Shared/Shared.csproj (in 228 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.epHXgp/src/Boards/Boards.csproj (in 229 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.epHXgp/src/GameApi/GameApi.csproj (in 517 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.epHXgp/src/Hint/Hint.csproj (in 520 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.epHXgp/src/SessionStore/SessionStore.csproj (in 695 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.epHXgp/tests/Contract.Tests/Contract.Tests.csproj (in 698 ms).
+  Rules -> /home/bp-173lq/gfq-linux-copy.epHXgp/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.epHXgp/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.epHXgp/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/bp-173lq/gfq-linux-copy.epHXgp/src/Hint/bin/Debug/net10.0/Hint.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.epHXgp/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.epHXgp/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  Contract.Tests -> /home/bp-173lq/gfq-linux-copy.epHXgp/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.epHXgp/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.79]     Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(service: "hint") [FAIL]
+[xUnit.net 00:00:00.85]     Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(service: "game-api") [FAIL]
+[xUnit.net 00:00:00.88]     Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(service: "session-store") [FAIL]
+  Failed Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(service: "hint") [419 ms]
+  Error Message:
+   hint: the JSON console does not print scopes, so RequestId and TraceId never reach the log
+  Stack Trace:
+     at Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(String service) in /home/bp-173lq/gfq-linux-copy.epHXgp/tests/Contract.Tests/StructuredLogTests.cs:line 32
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(service: "game-api") [59 ms]
+  Error Message:
+   game-api: the JSON console does not print scopes, so RequestId and TraceId never reach the log
+  Stack Trace:
+     at Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(String service) in /home/bp-173lq/gfq-linux-copy.epHXgp/tests/Contract.Tests/StructuredLogTests.cs:line 32
+   at InvokeStub_StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(service: "session-store") [25 ms]
+  Error Message:
+   session-store: the JSON console does not print scopes, so RequestId and TraceId never reach the log
+  Stack Trace:
+     at Academy.Contract.Tests.StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(String service) in /home/bp-173lq/gfq-linux-copy.epHXgp/tests/Contract.Tests/StructuredLogTests.cs:line 32
+   at InvokeStub_StructuredLogTests.Json_console_of_every_service_prints_the_log_scopes(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+
+Failed!  - Failed:     3, Passed:    13, Skipped:     0, Total:    16, Duration: 1 s - Contract.Tests.dll (net10.0)
+EXIT(Contract)=1
+=== GameApi.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.epHXgp/tests/GameApi.Tests/GameApi.Tests.csproj (in 553 ms).
+  5 of 6 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.epHXgp/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.epHXgp/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.epHXgp/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.epHXgp/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.epHXgp/src/GameApi/bin/Debug/net10.0/GameApi.dll
+/home/bp-173lq/gfq-linux-copy.epHXgp/tests/GameApi.Tests/SplitHost.cs(88,25): error CS1061: 'IWebHostBuilder' does not contain a definition for 'ConfigureLogging' and no accessible extension method 'ConfigureLogging' accepting a first argument of type 'IWebHostBuilder' could be found (are you missing a using directive or an assembly reference?) [/home/bp-173lq/gfq-linux-copy.epHXgp/tests/GameApi.Tests/GameApi.Tests.csproj]
+EXIT(GameApi)=1
