@@ -1,4 +1,4 @@
-# Supplied hint-server image (simulated model only; no keys). Built by the facilitator for the
+# Supplied hint-server image, now the model/ folder (simulated model only; no keys). Built by the facilitator for the
 # classroom deployment; the local reconcile in release.py builds it on demand.
 FROM docker.io/library/node:22.23.2-alpine
 WORKDIR /hint

@@ -42,7 +42,7 @@ GAME_DB="$DB_FILE" dotnet src/SessionStore/bin/Release/net10.0/SessionStore.dll 
 
 GAME_DB="$DB_FILE" TRAINING_FAILURES=1 LAB_ENV=local \
   dotnet src/SessionStore/bin/Release/net10.0/SessionStore.dll --urls "http://127.0.0.1:$STORE_PORT" >"$WORK/store.log" 2>&1 &
-HINT_PORT=$MODEL_PORT HINT_MODE=success node hint-server/server.mjs >"$WORK/model.log" 2>&1 &
+HINT_PORT=$MODEL_PORT HINT_MODE=success node model/server.mjs >"$WORK/model.log" 2>&1 &
 MODEL_URL="http://127.0.0.1:$MODEL_PORT" LAB_ENV=local \
   dotnet src/Hint/bin/Release/net10.0/Hint.dll --urls "http://127.0.0.1:$HINT_PORT" >"$WORK/hint.log" 2>&1 &
 SESSION_STORE_URL="http://127.0.0.1:$STORE_PORT" HINT_URL="http://127.0.0.1:$HINT_PORT" TRAINING_FAILURES=1 LAB_ENV=local \
