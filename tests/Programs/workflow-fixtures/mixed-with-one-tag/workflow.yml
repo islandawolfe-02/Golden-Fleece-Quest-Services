@@ -1,0 +1,12 @@
+name: fixture
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  one:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1 # version in a comment
+      - uses: ./.github/actions/local-one
+      - run: echo "uses: not an action line"
+      - uses: actions/setup-dotnet@v4

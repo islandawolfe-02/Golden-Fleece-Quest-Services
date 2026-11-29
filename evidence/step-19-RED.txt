@@ -1,0 +1,27 @@
+parent SHA: e8f6f37 (main); executed on work laptop (WSL, 2026-11-29); node --test tests/Programs/ci-checks.test.mjs (no check script and no workflow exists yet)
+not ok 1 - an_action_pinned_to_a_40_character_sha_or_a_local_path_passes
+not ok 2 - an_action_pinned_by_tag_pinned_fails
+not ok 3 - an_action_pinned_by_branch_pinned_fails
+not ok 4 - an_action_pinned_by_short_sha_fails
+not ok 5 - a_placeholder_pin_is_pending_not_passing
+not ok 6 - one_tag_among_good_pins_still_fails
+not ok 7 - a_missing_workflow_file_fails_it_is_never_skipped
+not ok 8 - the_real_workflows_break_no_pin_rule
+not ok 9 - a_scan_with_no_vulnerable_packages_passes
+not ok 10 - a_scan_with_a_high_row_fails
+not ok 11 - a_scan_with_a_critical_row_fails
+not ok 12 - a_scan_with_a_transitive_high_row_fails
+not ok 13 - a_moderate_only_scan_passes_with_a_warning
+not ok 14 - a_scan_that_could_not_reach_the_sources_is_pending_never_passed
+not ok 15 - clean_commit_messages_pass
+not ok 16 - a_commit_with_a_coauthor_trailer_fails
+not ok 17 - a_commit_with_a_lowercase_coauthor_trailer_fails
+not ok 18 - a_commit_with_a_generated_line_fails
+not ok 19 - every_workflow_starts_with_read_only_permissions_and_never_deploys
+not ok 20 - the_three_workflows_exist_and_publish_only_after_the_gate
+not ok 21 - dependabot_covers_nuget_actions_and_docker_and_has_no_npm
+not ok 22 - the_pull_request_template_asks_for_the_evidence
+# tests 22
+# pass 0
+# fail 22
+EXIT=1
