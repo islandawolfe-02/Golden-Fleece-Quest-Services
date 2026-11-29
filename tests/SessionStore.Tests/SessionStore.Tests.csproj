@@ -11,5 +11,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\SessionStore\SessionStore.csproj" />
+    <!-- Direct, so Stryker.NET (step 20) can find the Shared project it mutates: it looks only at the test project's own references. -->
+    <ProjectReference Include="..\..\src\Shared\Shared.csproj" />
   </ItemGroup>
 </Project>

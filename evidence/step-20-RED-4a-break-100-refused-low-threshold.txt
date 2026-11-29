@@ -1,0 +1,31 @@
+parent SHA: f02beac plus the step-20 working tree; executed on work laptop (WSL, 2026-11-29); gate-can-fail proof: boards (score 98.02) with --break-at 100 MUST exit non-zero
+tested commit: f02beac (the working tree is copied, uncommitted changes included)
+Tool 'dotnet-ef' (version '10.0.12') was restored. Available commands: dotnet-ef
+Tool 'dotnet-stryker' (version '5.1.0') was restored. Available commands: dotnet-stryker
+
+Restore was successful.
+=== mutation target: boards (10:49:00)
+
+   _____ _              _               _   _ ______ _______  
+  / ____| |            | |             | \ | |  ____|__   __| 
+ | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |    
+  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |    
+  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |    
+ |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|    
+                   __/ |                                      
+                  |___/                                       
+
+
+Version: 5.1.0
+
+Stryker.NET failed to mutate your project. For more information see the logs 
+below:
+
+
+Threshold low must be more than or equal to threshold break. Current low: 80, 
+break: 100.
+
+
+=== boards finished with exit code 1 after 0 min 1 s
+reports kept in: evidence/mutation/break100-20261129T104834Z
+EXIT=1

@@ -1,0 +1,30 @@
+parent SHA: f02beac (main); executed on work laptop (WSL, 2026-11-29), Linux-disk copy; Stryker 5.1.0 (version from nuget.org metadata via dotnet tool search, 2026-11-29); target rules; FIRST RUN = RED baseline
+tested commit: f02beac (the working tree is copied, uncommitted changes included)
+Tool 'dotnet-ef' (version '10.0.12') was restored. Available commands: dotnet-ef
+Tool 'dotnet-stryker' (version '5.1.0') was restored. Available commands: dotnet-stryker
+
+Restore was successful.
+=== mutation target: rules (10:18:07)
+
+   _____ _              _               _   _ ______ _______  
+  / ____| |            | |             | \ | |  ____|__   __| 
+ | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |    
+  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |    
+  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |    
+ |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|    
+                   __/ |                                      
+                  |___/                                       
+
+
+Version: 5.1.0
+
+Stryker.NET failed to mutate your project. For more information see the logs 
+below:
+
+
+Test projects cannot be specified when running Stryker in solution context.
+
+
+=== rules finished with exit code 1 after 0 min 1 s
+reports kept in: evidence/mutation/run-20261129T101804Z
+EXIT=1

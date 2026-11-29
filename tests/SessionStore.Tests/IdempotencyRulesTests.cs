@@ -126,6 +126,19 @@ public class IdempotencyRulesTests
         Assert.False(IdempotencyRules.IsValidRecord(Record(body: body)));
     }
 
+    [Theory]
+    [InlineData(16384, true)]
+    [InlineData(16385, false)]
+    public void A_stored_answer_may_be_16_KiB_and_no_more(int totalLength, bool expected)
+    {
+        // Arrange (step 20, a boundary the first tests missed): a JSON object padded with spaces to exactly this many characters.
+        var padding = new string(' ', totalLength - "{}".Length);
+        var body = "{}" + padding;
+
+        // Act and Assert
+        Assert.Equal(expected, IdempotencyRules.IsValidRecord(Record(body: body)));
+    }
+
     [Fact]
     public void Fingerprint_is_the_move_only_so_If_Match_cannot_change_it()
     {

@@ -1,0 +1,375 @@
+parent SHA: f02beac (main); executed on work laptop (WSL, 2026-11-29), Linux-disk copy; Stryker 5.1.0; targets boards gameapi-boards move-safety-shared move-safety-api hint; FIRST RUN of each = RED baseline
+tested commit: f02beac (the working tree is copied, uncommitted changes included)
+Tool 'dotnet-ef' (version '10.0.12') was restored. Available commands: dotnet-ef
+Tool 'dotnet-stryker' (version '5.1.0') was restored. Available commands: dotnet-stryker
+
+Restore was successful.
+=== mutation target: boards (10:20:53)
+
+   _____ _              _               _   _ ______ _______  
+  / ____| |            | |             | \ | |  ____|__   __| 
+ | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |    
+  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |    
+  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |    
+ |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|    
+                   __/ |                                      
+                  |___/                                       
+
+
+Version: 5.1.0
+
+[10:20:54 INF] Analysis starting.
+[10:20:54 INF] Analyzing 1 test project(s).
+[10:20:56 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.nppEn9/tests/Boards.Tests/Boards.Tests.csproj. Using analysis results: net10.0
+[10:20:56 WRN] Project Boards.Tests.csproj simulated build failed. Trying again with a nuget restore.
+[10:20:59 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.nppEn9/tests/Boards.Tests/Boards.Tests.csproj. Using analysis results: net10.0
+[10:20:59 WRN] Analysis of project Boards.Tests.csproj succeeded.
+[10:21:00 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.nppEn9/src/Shared/Shared.csproj. Using analysis results: net10.0
+[10:21:00 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.nppEn9/src/Boards/Boards.csproj. Using analysis results: net10.0
+[10:21:00 INF] Picking net10.0 for project /home/bp-173lq/gfq-mutation.nppEn9/src/Boards/Boards.csproj. 
+[10:21:01 INF] Found project /home/bp-173lq/gfq-mutation.nppEn9/src/Boards/Boards.csproj to mutate.
+[10:21:01 INF] Analysis complete.
+[10:21:01 INF] Building test project /home/bp-173lq/gfq-mutation.nppEn9/tests/Boards.Tests/Boards.Tests.csproj (1/1)
+[10:21:01 INF] Building project Boards.Tests.csproj using dotnet build Boards.Tests.csproj -c Debug --property:Platform=AnyCPU (directory /home/bp-173lq/gfq-mutation.nppEn9/tests/Boards.Tests.)
+[10:21:11 INF] Number of tests found: 52 for project /home/bp-173lq/gfq-mutation.nppEn9/src/Boards/Boards.csproj. Initial test run started.
+[10:21:17 INF] 277 mutants created
+[10:21:17 INF] Capture mutant coverage using 'CoverageBasedTest' mode.
+Hint: by passing "--open-report or -o" the report will open automatically and 
+update the report in real-time.
+[10:21:18 INF] 16    mutants got status CompileError. Reason: Mutant caused compile errors
+[10:21:18 INF] 67    mutants got status NoCoverage.   Reason: Not covered by any test.
+[10:21:18 INF] 59    mutants got status Ignored.      Reason: Removed by block already covered filter
+[10:21:18 INF] 142   total mutants are skipped for the above mentioned reasons
+[10:21:18 INF] 135   total mutants will be tested
+
+
+All mutants have been tested, and your mutation score has been calculated
+╭────────────────────────────────────┬─────┬──────┬───────┬────────┬──────┬────╮
+│ File                               │  %  │   #  │    #  │     #  │ # no │ #  │
+│                                    │ sc… │ kil… │ time… │ survi… │  cov │ e… │
+├────────────────────────────────────┼─────┼──────┼───────┼────────┼──────┼────┤
+│ /home/bp-173lq/gfq-mutation.nppEn9 │ 62. │  126 │     0 │    151 │   67 │ 16 │
+│ /src                               │  38 │      │       │        │      │    │
+│ BoardChecks.cs                     │ 0.0 │    0 │     0 │     82 │   66 │  0 │
+│                                    │   0 │      │       │        │      │    │
+│ BoardConstants.cs                  │ 100 │    2 │     0 │      0 │    0 │  0 │
+│                                    │ .00 │      │       │        │      │    │
+│ BoardGrid.cs                       │ 83. │   26 │     0 │     12 │    1 │  2 │
+│                                    │  87 │      │       │        │      │    │
+│ BoardValidator.cs                  │ 96. │   62 │     0 │     38 │    0 │ 11 │
+│                                    │  88 │      │       │        │      │    │
+│ RouteCalculator.cs                 │ 93. │   29 │     0 │     16 │    0 │  3 │
+│                                    │  55 │      │       │        │      │    │
+│ TreasureOrders.cs                  │ 87. │    7 │     0 │      3 │    0 │  0 │
+│                                    │  50 │      │       │        │      │    │
+╰────────────────────────────────────┴─────┴──────┴───────┴────────┴──────┴────╯
+
+Your json report has been generated at:
+file:///home/bp-173lq/gfq-mutation.nppEn9/mutation-output/boards/reports/mutatio
+n-report.json
+
+Your html report has been generated at:
+file:///home/bp-173lq/gfq-mutation.nppEn9/mutation-output/boards/reports/mutatio
+n-report.html
+You can open it in your browser of choice.
+[10:22:13 INF] Time Elapsed 00:01:18.5599817
+[10:22:13 INF] The final mutation score is 62.38 %
+[10:22:13 WRN] Final mutation score is below threshold break. Crashing...
+
+The mutation score is lower than the configured break threshold of 70 %.
+ Looks like you've got some work to do 😇
+=== boards finished with exit code 2 after 1 min 20 s
+=== mutation target: gameapi-boards (10:22:13)
+
+   _____ _              _               _   _ ______ _______  
+  / ____| |            | |             | \ | |  ____|__   __| 
+ | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |    
+  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |    
+  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |    
+ |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|    
+                   __/ |                                      
+                  |___/                                       
+
+
+Version: 5.1.0
+
+[10:22:14 INF] Analysis starting.
+[10:22:14 INF] Analyzing 1 test project(s).
+[10:22:15 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.nppEn9/tests/GameApi.Tests/GameApi.Tests.csproj. Using analysis results: net10.0
+[10:22:15 WRN] Project GameApi.Tests.csproj simulated build failed. Trying again with a nuget restore.
+[10:22:19 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.nppEn9/tests/GameApi.Tests/GameApi.Tests.csproj. Using analysis results: net10.0
+[10:22:19 WRN] Analysis of project GameApi.Tests.csproj succeeded.
+[10:22:21 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.nppEn9/src/SessionStore/SessionStore.csproj. Using analysis results: net10.0
+[10:22:21 INF] Picking net10.0 for project /home/bp-173lq/gfq-mutation.nppEn9/src/GameApi/GameApi.csproj. 
+[10:22:21 INF] Found project /home/bp-173lq/gfq-mutation.nppEn9/src/GameApi/GameApi.csproj to mutate.
+[10:22:21 INF] Analysis complete.
+[10:22:21 INF] Building test project /home/bp-173lq/gfq-mutation.nppEn9/tests/GameApi.Tests/GameApi.Tests.csproj (1/1)
+[10:22:21 INF] Building project GameApi.Tests.csproj using dotnet build GameApi.Tests.csproj -c Debug --property:Platform=AnyCPU (directory /home/bp-173lq/gfq-mutation.nppEn9/tests/GameApi.Tests.)
+[10:22:35 INF] Number of tests found: 157 for project /home/bp-173lq/gfq-mutation.nppEn9/src/GameApi/GameApi.csproj. Initial test run started.
+[10:23:05 INF] 673 mutants created
+[10:23:05 INF] Capture mutant coverage using 'CoverageBasedTest' mode.
+Hint: by passing "--open-report or -o" the report will open automatically and 
+update the report in real-time.
+[10:23:28 INF] 35    mutants got status CompileError. Reason: Mutant caused compile errors
+[10:23:28 INF] 1     mutants got status NoCoverage.   Reason: Not covered by any test.
+[10:23:28 INF] 15    mutants got status Ignored.      Reason: Removed by block already covered filter
+[10:23:28 INF] 555   mutants got status Ignored.      Reason: Removed by mutate filter
+[10:23:28 INF] 606   total mutants are skipped for the above mentioned reasons
+[10:23:28 INF] 67    total mutants will be tested
+
+
+All mutants have been tested, and your mutation score has been calculated
+╭────────────────────────────────────┬─────┬──────┬───────┬────────┬──────┬────╮
+│ File                               │  %  │   #  │    #  │     #  │ # no │ #  │
+│                                    │ sc… │ kil… │ time… │ survi… │  cov │ e… │
+├────────────────────────────────────┼─────┼──────┼───────┼────────┼──────┼────┤
+│ /home/bp-173lq/gfq-mutation.nppEn9 │ 80. │   52 │     3 │    618 │    1 │ 35 │
+│ /src                               │  88 │      │       │        │      │    │
+│ ActionEndpointMarker.cs            │ N/A │    0 │     0 │      0 │    0 │  0 │
+│ Boards/BoardFileException.cs       │ 100 │    1 │     0 │      0 │    0 │  0 │
+│                                    │ .00 │      │       │        │      │    │
+│ Boards/BoardGenerator.cs           │ 96. │   28 │     3 │     12 │    0 │  2 │
+│                                    │  88 │      │       │        │      │    │
+│ Boards/FallbackBoardHolder.cs      │ N/A │    0 │     0 │      0 │    0 │  0 │
+│ Boards/FallbackBoardLoader.cs      │ 56. │   14 │     0 │     24 │    0 │  8 │
+│                                    │  00 │      │       │        │      │    │
+│ Boards/FallbackBoardSettings.cs    │ 100 │    7 │     0 │      1 │    0 │  0 │
+│                                    │ .00 │      │       │        │      │    │
+│ Boards/IRandomSource.cs            │ N/A │    0 │     0 │      0 │    0 │  0 │
+│ Boards/ISeedSource.cs              │ N/A │    0 │     0 │      0 │    0 │  0 │
+│ Boards/RandomSeedSource.cs         │ 0.0 │    0 │     0 │      1 │    1 │  0 │
+│                                    │   0 │      │       │        │      │    │
+│ Boards/SeededRandom.cs             │ 100 │    2 │     0 │      0 │    0 │  0 │
+│                                    │ .00 │      │       │        │      │    │
+│ Contracts.cs                       │ N/A │    0 │     0 │      8 │    0 │  1 │
+│ GameRateLimits.cs                  │ N/A │    0 │     0 │      0 │    0 │  0 │
+│ HealthEndpoint.cs                  │ N/A │    0 │     0 │      9 │    0 │  0 │
+│ HintClient.cs                      │ N/A │    0 │     0 │     34 │    0 │  2 │
+│ HintResilience.cs                  │ N/A │    0 │     0 │     16 │    0 │  0 │
+│ HttpSessionStoreClient.cs          │ N/A │    0 │     0 │    159 │    0 │  1 │
+│ OpenApiBodies.cs                   │ N/A │    0 │     0 │      0 │    0 │  0 │
+│ Program.cs                         │ N/A │    0 │     0 │     65 │    0 │  0 │
+│ Registrations.cs                   │ N/A │    0 │     0 │     27 │    0 │  0 │
+│ RequestGate.cs                     │ N/A │    0 │     0 │      6 │    0 │  0 │
+│ RequestGateMiddleware.cs           │ N/A │    0 │     0 │      7 │    0 │  0 │
+│ Routes.cs                          │ N/A │    0 │     0 │    119 │    0 │ 12 │
+│ SessionStoreSettings.cs            │ N/A │    0 │     0 │     17 │    0 │  0 │
+│ StartGameService.cs                │ N/A │    0 │     0 │      9 │    0 │  0 │
+│ StoreErrors.cs                     │ N/A │    0 │     0 │      9 │    0 │  0 │
+│ StoreResilience.cs                 │ N/A │    0 │     0 │     36 │    0 │  0 │
+│ StoreResilienceSettings.cs         │ N/A │    0 │     0 │      5 │    0 │  0 │
+│ Telemetry.cs                       │ N/A │    0 │     0 │     34 │    0 │  0 │
+│ TrainingFailures.cs                │ N/A │    0 │     0 │      2 │    0 │  0 │
+│ VersionTag.cs                      │ N/A │    0 │     0 │     18 │    0 │  9 │
+╰────────────────────────────────────┴─────┴──────┴───────┴────────┴──────┴────╯
+
+Your json report has been generated at:
+file:///home/bp-173lq/gfq-mutation.nppEn9/mutation-output/gameapi-boards/reports
+/mutation-report.json
+
+Your html report has been generated at:
+file:///home/bp-173lq/gfq-mutation.nppEn9/mutation-output/gameapi-boards/reports
+/mutation-report.html
+You can open it in your browser of choice.
+[10:26:27 INF] Time Elapsed 00:04:13.0482668
+[10:26:27 INF] The final mutation score is 80.88 %
+=== gameapi-boards finished with exit code 0 after 4 min 14 s
+=== mutation target: move-safety-shared (10:26:27)
+
+   _____ _              _               _   _ ______ _______  
+  / ____| |            | |             | \ | |  ____|__   __| 
+ | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |    
+  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |    
+  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |    
+ |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|    
+                   __/ |                                      
+                  |___/                                       
+
+
+Version: 5.1.0
+
+[10:26:27 INF] Analysis starting.
+[10:26:27 INF] Analyzing 1 test project(s).
+[10:26:29 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.nppEn9/tests/GameApi.Tests/GameApi.Tests.csproj. Using analysis results: net10.0
+[10:26:33 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.nppEn9/src/SessionStore/SessionStore.csproj. Using analysis results: net10.0
+[10:26:33 INF] Could not find an assembly reference to a mutable assembly for project /home/bp-173lq/gfq-mutation.nppEn9/tests/GameApi.Tests/GameApi.Tests.csproj. Will look into project references.
+[10:26:33 WRN] No project found, check settings and ensure project file is not corrupted.
+Use --diag option to have the simulated build logs.
+[10:26:33 INF] Analysis complete.
+[10:26:33 INF] Time Elapsed 00:00:05.5609735
+Stryker.NET failed to mutate your project. For more information see the logs 
+below:
+
+
+Failed to analyze project builds. Stryker cannot continue.
+
+
+=== move-safety-shared finished with exit code 1 after 0 min 6 s
+=== mutation target: move-safety-api (10:26:33)
+
+   _____ _              _               _   _ ______ _______  
+  / ____| |            | |             | \ | |  ____|__   __| 
+ | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |    
+  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |    
+  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |    
+ |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|    
+                   __/ |                                      
+                  |___/                                       
+
+
+Version: 5.1.0
+
+[10:26:34 INF] Analysis starting.
+[10:26:34 INF] Analyzing 1 test project(s).
+[10:26:36 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.nppEn9/tests/GameApi.Tests/GameApi.Tests.csproj. Using analysis results: net10.0
+[10:26:39 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.nppEn9/src/SessionStore/SessionStore.csproj. Using analysis results: net10.0
+[10:26:39 INF] Picking net10.0 for project /home/bp-173lq/gfq-mutation.nppEn9/src/GameApi/GameApi.csproj. 
+[10:26:39 INF] Found project /home/bp-173lq/gfq-mutation.nppEn9/src/GameApi/GameApi.csproj to mutate.
+[10:26:39 INF] Analysis complete.
+[10:26:39 INF] Building test project /home/bp-173lq/gfq-mutation.nppEn9/tests/GameApi.Tests/GameApi.Tests.csproj (1/1)
+[10:26:39 INF] Building project GameApi.Tests.csproj using dotnet build GameApi.Tests.csproj -c Debug --property:Platform=AnyCPU (directory /home/bp-173lq/gfq-mutation.nppEn9/tests/GameApi.Tests.)
+[10:26:50 INF] Number of tests found: 157 for project /home/bp-173lq/gfq-mutation.nppEn9/src/GameApi/GameApi.csproj. Initial test run started.
+[10:27:21 INF] 673 mutants created
+[10:27:21 INF] Capture mutant coverage using 'CoverageBasedTest' mode.
+Hint: by passing "--open-report or -o" the report will open automatically and 
+update the report in real-time.
+[10:27:44 INF] 35    mutants got status CompileError. Reason: Mutant caused compile errors
+[10:27:44 INF] 629   mutants got status Ignored.      Reason: Removed by mutate filter
+[10:27:44 INF] 664   total mutants are skipped for the above mentioned reasons
+[10:27:44 INF] 9     total mutants will be tested
+
+
+All mutants have been tested, and your mutation score has been calculated
+╭────────────────────────────────────┬──────┬──────┬───────┬────────┬─────┬────╮
+│ File                               │   %  │   #  │    #  │     #  │  #  │ #  │
+│                                    │ sco… │ kil… │ time… │ survi… │ no  │ e… │
+│                                    │      │      │       │        │ cov │    │
+├────────────────────────────────────┼──────┼──────┼───────┼────────┼─────┼────┤
+│ /home/bp-173lq/gfq-mutation.nppEn9 │ 100. │    9 │     0 │    664 │   0 │ 35 │
+│ /src                               │   00 │      │       │        │     │    │
+│ ActionEndpointMarker.cs            │  N/A │    0 │     0 │      0 │   0 │  0 │
+│ Boards/BoardFileException.cs       │ Excl │    0 │     0 │      1 │   0 │  0 │
+│                                    │ uded │      │       │        │     │    │
+│ Boards/BoardGenerator.cs           │ Excl │    0 │     0 │     43 │   0 │  2 │
+│                                    │ uded │      │       │        │     │    │
+│ Boards/FallbackBoardHolder.cs      │ Excl │    0 │     0 │      0 │   0 │  0 │
+│                                    │ uded │      │       │        │     │    │
+│ Boards/FallbackBoardLoader.cs      │ Excl │    0 │     0 │     38 │   0 │  8 │
+│                                    │ uded │      │       │        │     │    │
+│ Boards/FallbackBoardSettings.cs    │ Excl │    0 │     0 │      8 │   0 │  0 │
+│                                    │ uded │      │       │        │     │    │
+│ Boards/IRandomSource.cs            │ Excl │    0 │     0 │      0 │   0 │  0 │
+│                                    │ uded │      │       │        │     │    │
+│ Boards/ISeedSource.cs              │ Excl │    0 │     0 │      0 │   0 │  0 │
+│                                    │ uded │      │       │        │     │    │
+│ Boards/RandomSeedSource.cs         │ Excl │    0 │     0 │      1 │   0 │  0 │
+│                                    │ uded │      │       │        │     │    │
+│ Boards/SeededRandom.cs             │ Excl │    0 │     0 │      2 │   0 │  0 │
+│                                    │ uded │      │       │        │     │    │
+│ Contracts.cs                       │  N/A │    0 │     0 │      8 │   0 │  1 │
+│ GameRateLimits.cs                  │  N/A │    0 │     0 │      0 │   0 │  0 │
+│ HealthEndpoint.cs                  │  N/A │    0 │     0 │      9 │   0 │  0 │
+│ HintClient.cs                      │  N/A │    0 │     0 │     34 │   0 │  2 │
+│ HintResilience.cs                  │  N/A │    0 │     0 │     16 │   0 │  0 │
+│ HttpSessionStoreClient.cs          │  N/A │    0 │     0 │    159 │   0 │  1 │
+│ OpenApiBodies.cs                   │  N/A │    0 │     0 │      0 │   0 │  0 │
+│ Program.cs                         │  N/A │    0 │     0 │     65 │   0 │  0 │
+│ Registrations.cs                   │  N/A │    0 │     0 │     27 │   0 │  0 │
+│ RequestGate.cs                     │  N/A │    0 │     0 │      6 │   0 │  0 │
+│ RequestGateMiddleware.cs           │  N/A │    0 │     0 │      7 │   0 │  0 │
+│ Routes.cs                          │  N/A │    0 │     0 │    119 │   0 │ 12 │
+│ SessionStoreSettings.cs            │  N/A │    0 │     0 │     17 │   0 │  0 │
+│ StartGameService.cs                │  N/A │    0 │     0 │      9 │   0 │  0 │
+│ StoreErrors.cs                     │  N/A │    0 │     0 │      9 │   0 │  0 │
+│ StoreResilience.cs                 │  N/A │    0 │     0 │     36 │   0 │  0 │
+│ StoreResilienceSettings.cs         │  N/A │    0 │     0 │      5 │   0 │  0 │
+│ Telemetry.cs                       │  N/A │    0 │     0 │     34 │   0 │  0 │
+│ TrainingFailures.cs                │  N/A │    0 │     0 │      2 │   0 │  0 │
+│ VersionTag.cs                      │ 100. │    9 │     0 │      9 │   0 │  9 │
+│                                    │   00 │      │       │        │     │    │
+╰────────────────────────────────────┴──────┴──────┴───────┴────────┴─────┴────╯
+
+Your json report has been generated at:
+file:///home/bp-173lq/gfq-mutation.nppEn9/mutation-output/move-safety-api/report
+s/mutation-report.json
+
+Your html report has been generated at:
+file:///home/bp-173lq/gfq-mutation.nppEn9/mutation-output/move-safety-api/report
+s/mutation-report.html
+You can open it in your browser of choice.
+[10:28:06 INF] Time Elapsed 00:01:32.4540627
+[10:28:06 INF] The final mutation score is 100.00 %
+=== move-safety-api finished with exit code 0 after 1 min 33 s
+=== mutation target: hint (10:28:06)
+
+   _____ _              _               _   _ ______ _______  
+  / ____| |            | |             | \ | |  ____|__   __| 
+ | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |    
+  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |    
+  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |    
+ |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|    
+                   __/ |                                      
+                  |___/                                       
+
+
+Version: 5.1.0
+
+[10:28:07 INF] Analysis starting.
+[10:28:07 INF] Analyzing 1 test project(s).
+[10:28:09 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.nppEn9/tests/Hint.Tests/Hint.Tests.csproj. Using analysis results: net10.0
+[10:28:09 WRN] Project Hint.Tests.csproj simulated build failed. Trying again with a nuget restore.
+[10:28:12 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.nppEn9/tests/Hint.Tests/Hint.Tests.csproj. Using analysis results: net10.0
+[10:28:12 WRN] Analysis of project Hint.Tests.csproj succeeded.
+[10:28:14 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.nppEn9/src/Hint/Hint.csproj. Using analysis results: net10.0
+[10:28:14 INF] Picking net10.0 for project /home/bp-173lq/gfq-mutation.nppEn9/src/Hint/Hint.csproj. 
+[10:28:14 INF] Found project /home/bp-173lq/gfq-mutation.nppEn9/src/Hint/Hint.csproj to mutate.
+[10:28:14 INF] Analysis complete.
+[10:28:14 INF] Building test project /home/bp-173lq/gfq-mutation.nppEn9/tests/Hint.Tests/Hint.Tests.csproj (1/1)
+[10:28:15 INF] Building project Hint.Tests.csproj using dotnet build Hint.Tests.csproj -c Debug --property:Platform=AnyCPU (directory /home/bp-173lq/gfq-mutation.nppEn9/tests/Hint.Tests.)
+[10:28:21 INF] Number of tests found: 89 for project /home/bp-173lq/gfq-mutation.nppEn9/src/Hint/Hint.csproj. Initial test run started.
+[10:28:31 INF] 227 mutants created
+[10:28:31 INF] Capture mutant coverage using 'CoverageBasedTest' mode.
+Hint: by passing "--open-report or -o" the report will open automatically and 
+update the report in real-time.
+[10:28:34 INF] 19    mutants got status CompileError. Reason: Mutant caused compile errors
+[10:28:34 INF] 17    mutants got status Ignored.      Reason: Removed by block already covered filter
+[10:28:34 INF] 130   mutants got status Ignored.      Reason: Removed by mutate filter
+[10:28:34 INF] 166   total mutants are skipped for the above mentioned reasons
+[10:28:34 INF] 61    total mutants will be tested
+
+
+All mutants have been tested, and your mutation score has been calculated
+╭────────────────────────────────────┬─────┬──────┬───────┬────────┬──────┬────╮
+│ File                               │  %  │   #  │    #  │     #  │ # no │ #  │
+│                                    │ sc… │ kil… │ time… │ survi… │  cov │ e… │
+├────────────────────────────────────┼─────┼──────┼───────┼────────┼──────┼────┤
+│ /home/bp-173lq/gfq-mutation.nppEn9 │ 93. │   57 │     0 │    170 │    0 │ 19 │
+│ /src                               │  44 │      │       │        │      │    │
+│ HealthEndpoint.cs                  │ N/A │    0 │     0 │      9 │    0 │  0 │
+│ HintAdvisor.cs                     │ 100 │   20 │     0 │      3 │    0 │  0 │
+│                                    │ .00 │      │       │        │      │    │
+│ HintReasons.cs                     │ N/A │    0 │     0 │      0 │    0 │  0 │
+│ HintRequestChecks.cs               │ 90. │   37 │     0 │     30 │    0 │ 12 │
+│                                    │  24 │      │       │        │      │    │
+│ HintRoutes.cs                      │ N/A │    0 │     0 │     16 │    0 │  0 │
+│ HttpHintModelClient.cs             │ N/A │    0 │     0 │     51 │    0 │  7 │
+│ IHintModelClient.cs                │ N/A │    0 │     0 │      0 │    0 │  0 │
+│ ModelResilience.cs                 │ N/A │    0 │     0 │     21 │    0 │  0 │
+│ ModelResilienceSettings.cs         │ N/A │    0 │     0 │      1 │    0 │  0 │
+│ ModelSettings.cs                   │ N/A │    0 │     0 │     17 │    0 │  0 │
+│ Program.cs                         │ N/A │    0 │     0 │     22 │    0 │  0 │
+╰────────────────────────────────────┴─────┴──────┴───────┴────────┴──────┴────╯
+
+Your json report has been generated at:
+file:///home/bp-173lq/gfq-mutation.nppEn9/mutation-output/hint/reports/mutation-
+report.json
+
+Your html report has been generated at:
+file:///home/bp-173lq/gfq-mutation.nppEn9/mutation-output/hint/reports/mutation-
+report.html
+You can open it in your browser of choice.
+[10:29:31 INF] Time Elapsed 00:01:23.5986191
+[10:29:31 INF] The final mutation score is 93.44 %
+=== hint finished with exit code 0 after 1 min 25 s
+reports kept in: evidence/mutation/baseline-20261129T102045Z
+EXIT=1
