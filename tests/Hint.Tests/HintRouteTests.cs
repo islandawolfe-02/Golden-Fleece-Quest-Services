@@ -33,6 +33,8 @@ public class HintRouteTests
     {
         return new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
+            // The service refuses to start without the model address; no call is made to it in these tests.
+            builder.UseSetting("MODEL_URL", "http://model.test");
             if (model is not null)
             {
                 builder.ConfigureTestServices(services => services.AddSingleton<IHintModelClient>(model));
@@ -66,10 +68,11 @@ public class HintRouteTests
     }
 
     [Fact]
-    public async Task Without_a_model_client_the_route_answers_with_the_unavailable_fallback()
+    public async Task Unavailable_model_gives_the_unavailable_fallback_through_the_route()
     {
-        // Arrange: the real registration of step 11, which has no network.
-        await using var factory = FactoryWith(null);
+        // Arrange: the model cannot be reached (step 12 replaced the always-unavailable stand-in, so the outcome is set here).
+        var model = new FixedHintModel(new ModelReply(ModelOutcome.Unavailable));
+        await using var factory = FactoryWith(model);
         using var client = factory.CreateClient();
 
         // Act

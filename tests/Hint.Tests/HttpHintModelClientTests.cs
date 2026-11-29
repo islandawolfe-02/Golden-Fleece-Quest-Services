@@ -235,6 +235,42 @@ public class HttpHintModelClientTests
     }
 
     [Fact]
+    public async Task Model_own_fallback_answer_is_passed_through_as_fallback_with_its_direction_checked()
+    {
+        // Arrange: the simulated model fell back by itself (seen in a local run without the gateway): source "fallback", east is permitted.
+        const string ownFallback = """{"hint":{"action":{"type":"move","direction":"east"},"explanation":"Fallback (simulated model timed out): east is the first permitted direction in N, E, S, W order."},"source":"fallback","requestId":"x"}""";
+        var model = new ScriptedModelHandler().Then(HttpStatusCode.OK, ownFallback);
+        using var provider = Build(model);
+        var advisor = new HintAdvisor(provider.GetRequiredService<IHintModelClient>());
+
+        // Act
+        var reply = await advisor.AdviseAsync(Reference, PlayingAt(0, 0), 0, RequestId);
+
+        // Assert: still labelled fallback (not model), with the model's own explanation; the reason is not guessed.
+        Assert.Equal("fallback", reply.Source);
+        Assert.Null(reply.FallbackReason);
+        Assert.Equal("east", reply.Hint!.Action.Direction);
+        Assert.StartsWith("Fallback (simulated model timed out)", reply.Hint.Explanation);
+    }
+
+    [Fact]
+    public async Task Model_own_fallback_answer_with_an_impossible_direction_gives_fallback_validation()
+    {
+        // Arrange: the model fell back by itself, but its direction is not permitted from here (west leaves the board).
+        const string badFallback = """{"hint":{"action":{"type":"move","direction":"west"},"explanation":"Fallback (x): west."},"source":"fallback","requestId":"x"}""";
+        var model = new ScriptedModelHandler().Then(HttpStatusCode.OK, badFallback);
+        using var provider = Build(model);
+        var advisor = new HintAdvisor(provider.GetRequiredService<IHintModelClient>());
+
+        // Act
+        var reply = await advisor.AdviseAsync(Reference, PlayingAt(0, 0), 0, RequestId);
+
+        // Assert: our own rules re-check it.
+        Assert.Equal("validation", reply.FallbackReason);
+        Assert.Equal("east", reply.Hint!.Action.Direction);
+    }
+
+    [Fact]
     public async Task A_200_that_is_not_json_gives_fallback_validation()
     {
         // Arrange

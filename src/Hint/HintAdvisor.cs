@@ -46,7 +46,9 @@ public sealed class HintAdvisor(IHintModelClient model)
         {
             case ModelOutcome.Answered when IsValid(reply, permitted):
                 var advice = new HintAdvice(new HintAction(moveType, reply.Direction!), reply.Explanation!);
-                return new HintReply(advice, HintReasons.SourceModel, null, requestId);
+                // The reason is not guessed: the model's own explanation already says why it fell back.
+                var source = reply.ModelUsedItsOwnFallback ? HintReasons.SourceFallback : HintReasons.SourceModel;
+                return new HintReply(advice, source, null, requestId);
             case ModelOutcome.Answered:
                 return Fallback(permitted, HintReasons.Validation, failedValidationWhy, requestId);
             case ModelOutcome.TimedOut:
