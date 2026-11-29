@@ -1,0 +1,2 @@
+parent: bd1c1fd; executed on work laptop (WSL, 2026-11-29); command: dotnet test tests/Contract.Tests after copying the refreshed api-endpoints.md into docs/
+Passed!  - Failed:     0, Passed:    16, Skipped:     0, Total:    16, Duration: 9 s - Contract.Tests.dll (net10.0)
