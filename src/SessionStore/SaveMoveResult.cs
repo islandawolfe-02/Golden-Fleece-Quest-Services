@@ -15,6 +15,9 @@ public enum SaveMoveOutcome
 
     /// <summary>The Idempotency-Key is already stored for another request or session: nothing is written.</summary>
     KeyReused,
+
+    /// <summary>The database write lock could not be had in time: nothing was written (the caller answers 503 STORE_UNAVAILABLE).</summary>
+    Busy,
 }
 
 /// <summary>

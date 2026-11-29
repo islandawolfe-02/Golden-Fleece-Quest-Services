@@ -27,9 +27,22 @@ internal sealed class RecordingHandler(HttpMessageHandler inner) : DelegatingHan
     /// <summary>The number of next reads (GET) that are answered with 503 instead of reaching the store (a store that is starting up).</summary>
     internal int ReadsToAnswerWith503 { get; set; }
 
+    /// <summary>The number of next writes that are answered with the store's own "busy" 503 (the database lock wait ran out, nothing written).</summary>
+    internal int WritesToAnswerWithStoreBusy { get; set; }
+
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
         Attempts++;
+        if (WritesToAnswerWithStoreBusy > 0 && request.Method != HttpMethod.Get)
+        {
+            WritesToAnswerWithStoreBusy--;
+            return new HttpResponseMessage(System.Net.HttpStatusCode.ServiceUnavailable)
+            {
+                RequestMessage = request,
+                Content = new StringContent("{\"code\":\"STORE_UNAVAILABLE\",\"message\":\"busy\",\"requestId\":\"x\"}", System.Text.Encoding.UTF8, "application/json"),
+            };
+        }
+
         if (ReadsToAnswerWith503 > 0 && request.Method == HttpMethod.Get)
         {
             ReadsToAnswerWith503--;

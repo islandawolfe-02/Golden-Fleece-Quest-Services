@@ -275,4 +275,47 @@ public class IdempotencyTests
         Assert.False(IsReplay(corrected));
         Assert.Equal("\"1\"", corrected.Headers.ETag?.ToString());
     }
+
+    [Fact]
+    public async Task Two_simultaneous_identical_keyed_moves_apply_once_and_the_other_is_a_replay()
+    {
+        // Arrange: a new reference session, and one move (east) that two requests send at the same moment with one key.
+        await using var host = await SplitHost.StartAsync();
+        var id = await GameCalls.CreateSessionAsync(host, GameCalls.ReferenceBoardId);
+
+        // Act: both are started before either is awaited, so they race for the store's write lock.
+        var firstTask = MoveAsync(host, id, east, key: "click-race", requestId: "req-race-1");
+        var secondTask = MoveAsync(host, id, east, key: "click-race", requestId: "req-race-2");
+        using var first = await firstTask;
+        using var second = await secondTask;
+        var after = await GetAsync(host, id);
+
+        // Assert: both answers are 200, exactly one is a replay, they carry the same text, and an independent GET shows one
+        // move (x=1, 5 moves left, version 1), not two.
+        Assert.Equal(HttpStatusCode.OK, first.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, second.StatusCode);
+        Assert.Equal(1, new[] { IsReplay(first), IsReplay(second) }.Count(isReplay => isReplay));
+        Assert.Equal(await first.Content.ReadAsStringAsync(), await second.Content.ReadAsStringAsync());
+        Assert.Equal(1, after.Body["state"]!["position"]!["x"]!.GetValue<int>());
+        Assert.Equal(5, after.Body["state"]!["movesRemaining"]!.GetValue<int>());
+        Assert.Equal("\"1\"", after.ETag);
+    }
+
+    [Fact]
+    public async Task Same_key_with_a_different_If_Match_is_still_the_same_request_and_replays()
+    {
+        // Arrange: the fingerprint is the move only (type and direction); If-Match is deliberately NOT part of it, because it
+        // says which version the client saw, not what the client asked for (see IdempotencyRules.CanonicalBody).
+        await using var host = await SplitHost.StartAsync();
+        var id = await GameCalls.CreateSessionAsync(host, GameCalls.ReferenceBoardId);
+        using var first = await MoveAsync(host, id, east, key: "click-etag", ifMatch: "\"0\"");
+
+        // Act: the same key and move, with another If-Match.
+        using var second = await MoveAsync(host, id, east, key: "click-etag", ifMatch: "\"9\"");
+
+        // Assert: a replay of the original answer, not 422 and not 412.
+        Assert.Equal(HttpStatusCode.OK, second.StatusCode);
+        Assert.True(IsReplay(second));
+        Assert.Equal(await first.Content.ReadAsStringAsync(), await second.Content.ReadAsStringAsync());
+    }
 }

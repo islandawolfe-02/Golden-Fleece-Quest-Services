@@ -80,4 +80,45 @@ public class IdempotencyRulesTests
     {
         Assert.Equal(createdAt, IdempotencyRules.ExpiryCutoff(createdAt.AddHours(24)));
     }
+
+    // A valid record: the 64-character hash of "move:east" and an accepted-move answer that is JSON.
+    private static IdempotencyRecord Record(int status = 200, string body = """{"sessionId":"s1"}""")
+    {
+        return new IdempotencyRecord("click-1", moveEastHash, status, body);
+    }
+
+    [Fact]
+    public void Record_with_status_200_and_a_json_body_is_valid()
+    {
+        Assert.True(IdempotencyRules.IsValidRecord(Record()));
+    }
+
+    [Theory]
+    [InlineData(100)]
+    [InlineData(201)]
+    [InlineData(409)]
+    [InlineData(412)]
+    [InlineData(500)]
+    public void Record_with_any_status_but_200_is_not_valid(int status)
+    {
+        // Only an accepted move is ever stored (a rejection writes nothing, ADR-0007).
+        Assert.False(IdempotencyRules.IsValidRecord(Record(status)));
+    }
+
+    [Theory]
+    [InlineData("not json")]
+    [InlineData("{\"half\":")]
+    [InlineData("{} trailing")]
+    public void Record_whose_body_is_not_json_is_not_valid(string body)
+    {
+        Assert.False(IdempotencyRules.IsValidRecord(Record(body: body)));
+    }
+
+    [Fact]
+    public void Fingerprint_is_the_move_only_so_If_Match_cannot_change_it()
+    {
+        // The canonical text has the type and the direction and nothing else; the same move always has the same hash.
+        Assert.Equal("move:east", IdempotencyRules.CanonicalBody("move", "east"));
+        Assert.Equal(moveEastHash, IdempotencyRules.HashBody(IdempotencyRules.CanonicalBody("move", "east")));
+    }
 }
