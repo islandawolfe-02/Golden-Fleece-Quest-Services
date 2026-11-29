@@ -19,14 +19,21 @@ internal sealed class SplitHost : IAsyncDisposable
     // Any absolute address works: the handler below answers every request, so nothing is ever sent to the network.
     private const string storeAddress = "http://session-store.test";
 
+    // The production numbers, except that a retry waits no time at all, so no test sleeps.
+    private static readonly StoreResilienceSettings noDelaySettings = StoreResilienceSettings.Default with { ReadRetryBaseDelay = TimeSpan.Zero };
+
     private readonly string folder;
     private readonly WebApplicationFactory<StoreProgram> storeFactory;
     private readonly ILoggerProvider? extraLogProvider;
     private readonly ISeedSource? seedSource;
+    private readonly StoreResilienceSettings resilience;
+    private readonly TimeProvider? clock;
     private WebApplicationFactory<Program> gameFactory;
 
-    private SplitHost(string folder, WebApplicationFactory<StoreProgram> storeFactory, RecordingHandler recorder, ILoggerProvider? extraLogProvider, ISeedSource? seedSource)
+    private SplitHost(string folder, WebApplicationFactory<StoreProgram> storeFactory, RecordingHandler recorder, ILoggerProvider? extraLogProvider, ISeedSource? seedSource, StoreResilienceSettings resilience, TimeProvider? clock)
     {
+        this.resilience = resilience;
+        this.clock = clock;
         this.folder = folder;
         this.storeFactory = storeFactory;
         this.extraLogProvider = extraLogProvider;
@@ -51,7 +58,9 @@ internal sealed class SplitHost : IAsyncDisposable
 
     /// <param name="extraLogProvider">Also receives every log line of game-api.</param>
     /// <param name="seedSource">Chooses the seed of every new random board (a <see cref="FixedSeedSource"/> makes the board known).</param>
-    internal static async Task<SplitHost> StartAsync(ILoggerProvider? extraLogProvider = null, ISeedSource? seedSource = null)
+    /// <param name="resilience">The store-call timeout, retry and breaker numbers; the default has no retry delay, so no test waits.</param>
+    /// <param name="clock">The clock of the circuit breaker; a <see cref="ManualClock"/> lets a test move time without sleeping.</param>
+    internal static async Task<SplitHost> StartAsync(ILoggerProvider? extraLogProvider = null, ISeedSource? seedSource = null, StoreResilienceSettings? resilience = null, TimeProvider? clock = null)
     {
         var folder = Path.Combine(Path.GetTempPath(), "gfq-split-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
@@ -66,7 +75,7 @@ internal sealed class SplitHost : IAsyncDisposable
         Assert.Equal(0, exitCode);
 
         var recorder = new RecordingHandler(storeFactory.Server.CreateHandler());
-        return new SplitHost(folder, storeFactory, recorder, extraLogProvider, seedSource);
+        return new SplitHost(folder, storeFactory, recorder, extraLogProvider, seedSource, resilience ?? noDelaySettings, clock);
     }
 
     /// <summary>
@@ -101,6 +110,12 @@ internal sealed class SplitHost : IAsyncDisposable
                 if (seedSource is not null)
                 {
                     services.AddSingleton(seedSource);
+                }
+
+                services.AddSingleton(resilience);
+                if (clock is not null)
+                {
+                    services.AddSingleton(clock);
                 }
             });
         });
