@@ -1,0 +1,64 @@
+parent SHA: f02beac (main); executed on work laptop (WSL, 2026-11-29), Linux-disk copy; Stryker 5.1.0 (version from nuget.org metadata via dotnet tool search, 2026-11-29); target rules; FIRST RUN = RED baseline (run from the test project folder)
+tested commit: f02beac (the working tree is copied, uncommitted changes included)
+Tool 'dotnet-ef' (version '10.0.12') was restored. Available commands: dotnet-ef
+Tool 'dotnet-stryker' (version '5.1.0') was restored. Available commands: dotnet-stryker
+
+Restore was successful.
+=== mutation target: rules (10:19:23)
+
+   _____ _              _               _   _ ______ _______  
+  / ____| |            | |             | \ | |  ____|__   __| 
+ | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |    
+  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |    
+  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |    
+ |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|    
+                   __/ |                                      
+                  |___/                                       
+
+
+Version: 5.1.0
+
+[10:19:23 INF] Analysis starting.
+[10:19:23 INF] Analyzing 1 test project(s).
+[10:19:25 WRN] Project Rules.Tests.csproj simulated build failed. Trying again with a nuget restore.
+[10:19:29 WRN] Analysis of project Rules.Tests.csproj succeeded.
+[10:19:30 INF] Picking net10.0 for project /home/bp-173lq/gfq-mutation.Mg9vtU/src/Rules/Rules.csproj. 
+[10:19:30 INF] Found project /home/bp-173lq/gfq-mutation.Mg9vtU/src/Rules/Rules.csproj to mutate.
+[10:19:30 INF] Analysis complete.
+[10:19:30 INF] Building test project /home/bp-173lq/gfq-mutation.Mg9vtU/tests/Rules.Tests/Rules.Tests.csproj (1/1)
+[10:19:30 INF] Building project Rules.Tests.csproj using dotnet build Rules.Tests.csproj -c Debug --property:Platform=AnyCPU (directory /home/bp-173lq/gfq-mutation.Mg9vtU/tests/Rules.Tests.)
+[10:19:40 INF] Number of tests found: 52 for project /home/bp-173lq/gfq-mutation.Mg9vtU/src/Rules/Rules.csproj. Initial test run started.
+[10:19:46 INF] 70 mutants created
+[10:19:46 INF] Capture mutant coverage using 'CoverageBasedTest' mode.
+Hint: by passing "--open-report or -o" the report will open automatically and 
+update the report in real-time.
+[10:19:47 INF] 9     mutants got status CompileError. Reason: Mutant caused compile errors
+[10:19:47 INF] 9     total mutants are skipped for the above mentioned reasons
+[10:19:47 INF] 61    total mutants will be tested
+
+
+All mutants have been tested, and your mutation score has been calculated
+╭────────────────────────────────────┬─────┬──────┬───────┬────────┬──────┬────╮
+│ File                               │  %  │   #  │    #  │     #  │ # no │ #  │
+│                                    │ sc… │ kil… │ time… │ survi… │  cov │ e… │
+├────────────────────────────────────┼─────┼──────┼───────┼────────┼──────┼────┤
+│ /home/bp-173lq/gfq-mutation.Mg9vtU │ 86. │   53 │     0 │     17 │    0 │  9 │
+│ /src                               │  89 │      │       │        │      │    │
+│ Models.cs                          │ N/A │    0 │     0 │      0 │    0 │  0 │
+│ Rules.cs                           │ 86. │   53 │     0 │     17 │    0 │  9 │
+│                                    │  89 │      │       │        │      │    │
+╰────────────────────────────────────┴─────┴──────┴───────┴────────┴──────┴────╯
+
+Your json report has been generated at:
+file:///home/bp-173lq/gfq-mutation.Mg9vtU/mutation-output/rules/reports/mutation
+-report.json
+
+Your html report has been generated at:
+file:///home/bp-173lq/gfq-mutation.Mg9vtU/mutation-output/rules/reports/mutation
+-report.html
+You can open it in your browser of choice.
+[10:20:18 INF] Time Elapsed 00:00:55.1517185
+[10:20:18 INF] The final mutation score is 86.89 %
+=== rules finished with exit code 0 after 0 min 55 s
+reports kept in: evidence/mutation/baseline-20261129T101921Z
+EXIT=0
