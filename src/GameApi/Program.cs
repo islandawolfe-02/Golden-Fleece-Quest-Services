@@ -56,6 +56,16 @@ app.Use(async (context, next) =>
     {
         await next(context);
     }
+    catch
+    {
+        // Nothing below answered (the error mapping did not catch it), so the server will send a 500: the line and the span say so.
+        if (!context.Response.HasStarted)
+        {
+            context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+        }
+
+        throw;
+    }
     finally
     {
         // Also when something below threw: the line and the tags still say what was answered (or 500 if nothing was).

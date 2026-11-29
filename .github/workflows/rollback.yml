@@ -17,6 +17,11 @@ permissions:
 jobs:
   rollback:
     runs-on: ubuntu-latest
+    # Waits for the owner to approve in GitHub (the owner creates the `release` environment with himself as required reviewer, README "Release approval").
+    environment: release
+    concurrency:
+      group: release-tag # shared with the release-tag move in publish.yml
+      cancel-in-progress: false
     permissions:
       contents: read
       packages: write

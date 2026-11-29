@@ -17,6 +17,8 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
     private const string sessionsPath = "/internal/sessions";
     private const string idempotencyPath = "/internal/idempotency";
     private const string badResponsePrefix = "Bad store response:";
+    // Part of the message .NET gives when a body that was already read is read again (the breaker read it once, capped).
+    private const string streamAlreadyConsumedText = "already consumed";
     private const int minimumRetryAfterSeconds = 1;
     // Why: a store or a proxy that asks for minutes (or a day) must not make a player wait that long; after this the player may try again anyway.
     private const int maximumRetryAfterSeconds = 60;
@@ -140,9 +142,11 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
         {
             throw new StoreUnavailableFailure("The session-store did not answer in time.", resultUnknown: IsWrite(request));
         }
-        // An answer body over the size limit was started and given up (by the breaker's reader or the client's own buffer), so
-        // the stream cannot be read again: the answer is lost, and for a write nobody knows what the store did.
-        catch (InvalidOperationException ex)
+        // An answer body that was already read once (by the breaker's capped reader) cannot be read again: the answer is lost, and for
+        // a write nobody knows what the store did. Only this case is an outage; any other InvalidOperationException is a bug in our
+        // own code and surfaces as a 500 (step 20a).
+        // shortcut: the case is told apart by the .NET message text "already consumed"; upgrade path: a typed exception from the breaker's reader.
+        catch (InvalidOperationException ex) when (ex.Message.Contains(streamAlreadyConsumedText, StringComparison.Ordinal))
         {
             log.LogWarning("Session-store answer could not be read for {RequestId}: {ExceptionType}: {Reason}", requestId, ex.GetType().Name, ex.Message);
             throw new StoreUnavailableFailure("The session-store answer could not be read.", resultUnknown: IsWrite(request));

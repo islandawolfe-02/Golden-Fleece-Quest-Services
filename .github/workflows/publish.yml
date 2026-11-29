@@ -11,6 +11,12 @@ on:
 permissions:
   contents: read
 
+# Runs of this workflow queue one after the other (never two at once, and a started run is never cancelled).
+# A published release gets its own queue, so a push to main cannot replace a waiting release run.
+concurrency:
+  group: publish-${{ github.event_name }}
+  cancel-in-progress: false
+
 jobs:
   ci:
     uses: ./.github/workflows/ci.yml
@@ -63,6 +69,17 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Refuse to repoint a version tag that already exists
+        if: github.event_name == 'release'
+        env:
+          IMAGE: ${{ steps.names.outputs.image }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          # A known-good version must never be repointed: the rollback and the history rely on it. A new release gets a new number.
+          if docker buildx imagetools inspect "${IMAGE}:${RELEASE_TAG}" >/dev/null 2>&1; then
+            echo "refusing: ${IMAGE}:${RELEASE_TAG} already exists; publish a new version instead"
+            exit 1
+          fi
       - name: Build and push both platforms
         id: build
         uses: docker/build-push-action@TBD-blocked-network # version TBD (blocked: network)
@@ -81,11 +98,39 @@ jobs:
           IMAGE: ${{ steps.names.outputs.image }}
         run: echo "${IMAGE}@${DIGEST}" >> "$GITHUB_STEP_SUMMARY"
 
+  check-platforms:
+    # The platform check of scripts/smoke-containers.sh needs pushed images, so it runs here, after the push, and not in the ci workflow.
+    needs: [push-images]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+      - uses: docker/setup-buildx-action@TBD-blocked-network # version TBD (blocked: network)
+      - uses: docker/login-action@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Every pushed image lists linux/amd64 and linux/arm64
+        env:
+          GFQ_SMOKE_ALLOWED: "yes" # CI only, never the work laptop
+          GFQ_PLATFORM_CHECK_ONLY: "yes"
+          GFQ_IMAGE_PREFIX: ghcr.io/${{ github.repository_owner }}/golden-fleece-quest-services
+        run: |
+          GFQ_IMAGE_TAG="sha-${GITHUB_SHA:0:12}" GFQ_IMAGE_PREFIX="${GFQ_IMAGE_PREFIX,,}" bash scripts/smoke-containers.sh
+
   move-release-tag:
     # Only a published GitHub release moves the `release` tag that Argo CD Image Updater follows (ADR 0001 addendum M1).
     if: github.event_name == 'release'
     needs: [push-images]
     runs-on: ubuntu-latest
+    # Waits for the owner to approve in GitHub (the owner creates the `release` environment with himself as required reviewer, README "Release approval").
+    environment: release
+    concurrency:
+      group: release-tag # shared with rollback.yml, so two moves of the release tag never run together
+      cancel-in-progress: false
     permissions:
       contents: read
       packages: write
@@ -104,10 +149,15 @@ jobs:
           # The --format value of imagetools inspect is TBD (verify on the first online run).
           echo "| image | old digest | new digest |" >> "$GITHUB_STEP_SUMMARY"
           echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
-          for component in game-api session-store hint model collector; do
+          components="game-api session-store hint model collector"
+          # First check all five images for both platforms, so a failure never leaves them on mixed releases.
+          for component in $components; do
             image="ghcr.io/${OWNER,,}/golden-fleece-quest-services/${component}"
-            listing="$(docker buildx imagetools inspect "${image}:${RELEASE_TAG}")"
+            listing="$(docker buildx imagetools inspect "${image}:${RELEASE_TAG}")" || { echo "refusing: ${component}:${RELEASE_TAG} does not exist"; exit 1; }
             grep -q "linux/amd64" <<<"$listing" && grep -q "linux/arm64" <<<"$listing" || { echo "refusing: ${component}:${RELEASE_TAG} is missing a platform"; exit 1; }
+          done
+          for component in $components; do
+            image="ghcr.io/${OWNER,,}/golden-fleece-quest-services/${component}"
             old="$(docker buildx imagetools inspect "${image}:release" --format '{{.Manifest.Digest}}' 2>/dev/null || echo none)"
             docker buildx imagetools create -t "${image}:release" "${image}:${RELEASE_TAG}"
             new="$(docker buildx imagetools inspect "${image}:release" --format '{{.Manifest.Digest}}')"

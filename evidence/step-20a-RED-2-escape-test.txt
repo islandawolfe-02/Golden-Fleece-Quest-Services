@@ -1,0 +1,4 @@
+parent: cc08cb4c4089a9fc83d36bd1dd9cf000e1f00dd7 (main tip cc08cb4; RED commit eab2ca3); executed on work laptop (WSL, 2026-11-29)
+RED-2: the escape test corrected (the test host answers 500, it does not throw), Program.cs WITHOUT the fix
+  Failed Academy.Api.Tests.ActionTelemetryTests.An_exception_that_escapes_the_pipeline_is_logged_and_traced_as_500_rejected [9 s]
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 9 s - GameApi.Tests.dll (net10.0)
