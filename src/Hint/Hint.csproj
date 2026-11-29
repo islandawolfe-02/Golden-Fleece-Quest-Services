@@ -4,6 +4,10 @@
     <RootNamespace>Academy.Hint</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <!-- ADR 0006: timeout, retry and circuit breaker around the call to the model. Pinned in Directory.Packages.props. -->
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\Rules\Rules.csproj" />
     <ProjectReference Include="..\Shared\Shared.csproj" />
   </ItemGroup>
