@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Academy.Rules;
 using Academy.Shared;
 
@@ -16,11 +17,17 @@ public static class Routes
     public static void Map(WebApplication app)
     {
         // P5 owned: O8, each route asks for its rate limit policy; step 14a, the move endpoint also carries the ActionEndpointMarker
-        app.MapGet("/api/boards/{id}", GetBoard).RequireRateLimiting(RatePolicies.Reads);
-        app.MapPost("/api/sessions", Create).RequireRateLimiting(RatePolicies.Starts);
-        app.MapGet("/api/sessions/{id}", Get).RequireRateLimiting(RatePolicies.Reads);
-        app.MapPost("/api/sessions/{id}/actions", Act).RequireRateLimiting(RatePolicies.Moves).WithMetadata(ActionEndpointMarker.Instance);
-        app.MapPost("/api/sessions/{id}/hint", Hint).RequireRateLimiting(RatePolicies.Hints);
+        // P5 owned: step 15, each route also describes itself to the OpenAPI document (name, bodies, answers); behaviour is unchanged
+        app.MapGet("/api/boards/{id}", GetBoard).RequireRateLimiting(RatePolicies.Reads)
+            .WithName("GetBoard").Produces<Board>(200).ProducesErrors(404, 429);
+        app.MapPost("/api/sessions", Create).RequireRateLimiting(RatePolicies.Starts)
+            .WithName("StartGame").AcceptsBody<StartGameBody>().Produces<Session>(201).ProducesErrors(400, 404, 413, 429, 500, 503);
+        app.MapGet("/api/sessions/{id}", Get).RequireRateLimiting(RatePolicies.Reads)
+            .WithName("GetSession").Produces<Session>(200).ProducesErrors(404, 429, 500, 503);
+        app.MapPost("/api/sessions/{id}/actions", Act).RequireRateLimiting(RatePolicies.Moves).WithMetadata(ActionEndpointMarker.Instance)
+            .WithName("MakeMove").AcceptsBody<MoveBody>().Produces<Session>(200).ProducesErrors(400, 404, 409, 412, 413, 422, 429, 500, 503);
+        app.MapPost("/api/sessions/{id}/hint", Hint).RequireRateLimiting(RatePolicies.Hints)
+            .WithName("GetHint").Produces<JsonObject>(200).ProducesErrors(404, 413, 429, 500, 503);
     }
 
     public static IResult GetBoard(string id, HttpContext context) =>

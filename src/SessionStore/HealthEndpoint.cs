@@ -15,8 +15,8 @@ public static class HealthEndpoint
 
     public static void MapHealth(this WebApplication app)
     {
-        app.MapGet("/health", CheckAsync);
-        app.MapGet("/healthz", CheckAsync);
+        app.MapGet("/health", CheckAsync).WithName("Health").Produces<string>(200, "text/plain").Produces<string>(503, "text/plain");
+        app.MapGet("/healthz", CheckAsync).WithName("Healthz").Produces<string>(200, "text/plain").Produces<string>(503, "text/plain");
     }
 
     private static async Task<IResult> CheckAsync(GameDb db)

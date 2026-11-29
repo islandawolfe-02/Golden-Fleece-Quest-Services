@@ -19,10 +19,15 @@ public static class SessionRoutes
 
     public static void Map(WebApplication app)
     {
-        app.MapPost("/internal/sessions", Create);
-        app.MapGet("/internal/sessions/{id}", Get);
-        app.MapPost("/internal/sessions/{id}/moves", SaveMove);
-        app.MapGet("/internal/idempotency/{key}", GetKey);
+        // Step 15: each route also describes itself to the OpenAPI document (name, body, answers); behaviour is unchanged.
+        app.MapPost("/internal/sessions", Create)
+            .WithName("CreateSession").AcceptsBody<CreateSessionRequest>().Produces<StoredSession>(201).ProducesErrors(400, 409, 413, 429, 500, 503);
+        app.MapGet("/internal/sessions/{id}", Get)
+            .WithName("GetSession").Produces<StoredSession>(200).ProducesErrors(400, 404, 429, 500);
+        app.MapPost("/internal/sessions/{id}/moves", SaveMove)
+            .WithName("SaveMove").AcceptsBody<SaveMoveRequest>().Produces<StoredSession>(200).ProducesErrors(400, 404, 412, 413, 422, 429, 500, 503);
+        app.MapGet("/internal/idempotency/{key}", GetKey)
+            .WithName("GetIdempotencyKey").Produces<StoredIdempotency>(200).ProducesErrors(400, 404, 429);
     }
 
     /// <summary>POST /internal/sessions: 201 + Location + the stored session, 400 bad shape, 409 id exists, 503 database busy (nothing was changed).</summary>

@@ -7,7 +7,7 @@ public static class HealthEndpoint
 
     public static void MapHealth(this WebApplication app)
     {
-        app.MapGet("/health", () => Results.Text(healthyText));
-        app.MapGet("/healthz", () => Results.Text(healthyText));
+        app.MapGet("/health", () => Results.Text(healthyText)).WithName("Health").Produces<string>(200, "text/plain");
+        app.MapGet("/healthz", () => Results.Text(healthyText)).WithName("Healthz").Produces<string>(200, "text/plain");
     }
 }

@@ -28,6 +28,7 @@ builder.Logging.AddJsonConsole(options =>
 });
 
 builder.Services.AddSessionStore(builder.Configuration);
+builder.Services.AddOpenApi(); // step 15: the OpenAPI document of this service (ADR 0006)
 
 var app = builder.Build();
 if (migrate)
@@ -44,6 +45,7 @@ app.UseErrorMapping();
 
 app.MapHealth();
 SessionRoutes.Map(app);
+app.MapOpenApi(); // step 15: GET /openapi/v1.json
 
 app.Logger.LogInformation("Release {Release}; training failures {Failures}", release,
     app.Configuration["TRAINING_FAILURES"] == "1" ? "on" : "off");

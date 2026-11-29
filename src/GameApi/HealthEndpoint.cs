@@ -10,8 +10,8 @@ public static class HealthEndpoint
     /// <summary>/health and /healthz: 200 "Healthy" while the process runs.</summary>
     public static void MapHealth(this WebApplication app)
     {
-        app.MapGet("/health", () => Results.Text(healthyText));
-        app.MapGet("/healthz", () => Results.Text(healthyText));
+        app.MapGet("/health", () => Results.Text(healthyText)).WithName("Health").Produces<string>(200, "text/plain");
+        app.MapGet("/healthz", () => Results.Text(healthyText)).WithName("Healthz").Produces<string>(200, "text/plain");
     }
 }
 // <<< P5 owned
