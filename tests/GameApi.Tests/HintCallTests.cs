@@ -177,4 +177,22 @@ public class HintCallTests
         Assert.Equal("req-14a-odd", body["requestId"]!.GetValue<string>());
         Assert.Equal(before, (await GetSessionAsync(host, id)).ToJsonString());
     }
+
+    [Fact]
+    public async Task Public_hint_answer_carries_the_state_version_it_was_computed_for()
+    {
+        // Arrange (step 16): two accepted moves, so the stored state is at version 2 (the moves made so far).
+        var hintService = new ScriptedHintHandler(HttpStatusCode.OK, southAnswer);
+        await using var host = await SplitHost.StartAsync(hintHandler: hintService);
+        var id = await CreateSessionAsync(host, ReferenceBoardId);
+        await PlayAcceptedMovesAsync(host, id, ["east", "east"]);
+
+        // Act
+        using var response = await HintAsync(host, id, "req-16-hint-version");
+        var body = await ReadJsonAsync(response);
+
+        // Assert: the browser can compare this number with the version of the state it shows, and see the advice may be one move behind.
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(2, body["stateVersion"]!.GetValue<int>());
+    }
 }

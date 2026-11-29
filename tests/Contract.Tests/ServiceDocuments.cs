@@ -22,7 +22,7 @@ internal static class ServiceDocuments
     /// <summary>The endpoints (method, path, status codes) the service's OpenAPI document lists. Fails the test when it serves no document.</summary>
     internal static async Task<IReadOnlyList<Endpoint>> ReadAsync(string service)
     {
-        using var client = StartClient(service, out var disposeFactory);
+        using var client = StartClient(service, out var disposeFactory, out _);
         try
         {
             using var response = await client.GetAsync(documentPath);
@@ -36,7 +36,21 @@ internal static class ServiceDocuments
         }
     }
 
-    private static HttpClient StartClient(string service, out Action disposeFactory)
+    /// <summary>Starts the service in memory, lets the function read something from its services, and stops it.</summary>
+    internal static T ReadFromServices<T>(string service, Func<IServiceProvider, T> read)
+    {
+        using var client = StartClient(service, out var disposeFactory, out var services);
+        try
+        {
+            return read(services);
+        }
+        finally
+        {
+            disposeFactory();
+        }
+    }
+
+    private static HttpClient StartClient(string service, out Action disposeFactory, out IServiceProvider services)
     {
         var databaseFile = Path.Combine(Path.GetTempPath(), "gfq-contract-" + Guid.NewGuid().ToString("N") + ".db");
         switch (service)
@@ -48,16 +62,19 @@ internal static class ServiceDocuments
                     builder.UseSetting("FALLBACK_BOARD_FILE", RepositoryFiles.FallbackBoardFile());
                 });
                 disposeFactory = gameFactory.Dispose;
+                services = gameFactory.Services;
                 return gameFactory.CreateClient();
             case DocumentedEndpoints.SessionStore:
                 var storeFactory = new WebApplicationFactory<store::Program>().WithWebHostBuilder(builder =>
                     builder.UseSetting("GAME_DB", databaseFile));
                 disposeFactory = storeFactory.Dispose;
+                services = storeFactory.Services;
                 return storeFactory.CreateClient();
             case DocumentedEndpoints.Hint:
                 var hintFactory = new WebApplicationFactory<hint::Program>().WithWebHostBuilder(builder =>
                     builder.UseSetting("MODEL_URL", anyServiceAddress));
                 disposeFactory = hintFactory.Dispose;
+                services = hintFactory.Services;
                 return hintFactory.CreateClient();
             default:
                 throw new ArgumentException($"Unknown service '{service}'.", nameof(service));
