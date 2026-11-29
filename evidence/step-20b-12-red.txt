@@ -1,0 +1,6 @@
+240e5afc991c4ea4dfd9c7d3996462d853e84c40
+executed on work laptop (WSL, 2026-11-29): item 12 hygiene RED
+  Failed Academy.Rules.Tests.RepositoryHygieneTests.No_tracked_text_file_holds_a_local_user_path [8 s]
+   local user paths in: evidence/step-04-prefix-red-0-superseded-script-path-error.txt (C:/Users/2), evidence/step-04-prefix-red-0b-superseded-script-path-error.txt (/mnt/c/Users/2), evidence/step-09-GREEN-attempt1-all.txt (/home/<wsl-user>/), evidence/step-09-GREEN-attempt2-all.txt (/home/<wsl-user>/), evidence/step-09-GREEN-attempt3-all.txt (/home/<wsl-user>/), evidence/step-09-GREEN-attempt4-all.txt 
+Failed!  - Failed:     1, Passed:     7, Skipped:     0, Total:     8, Duration: 11 s - Rules.Tests.dll (net10.0)
+exit 1
