@@ -1,0 +1,15 @@
+# collector image: the supplied collector bridge (Python standard library only). The supplied package has no recipe for it.
+# Build context is the repo root:  docker buildx build --platform linux/amd64,linux/arm64 -f collector/Containerfile .
+# The tag and the digest are TBD (blocked: network): a pinned slim Python image is chosen when online. Never guess one.
+FROM docker.io/library/python:TBD-blocked-network@sha256:TBD-blocked-network
+WORKDIR /collector
+COPY collector/collector.py ./
+# 0.0.0.0 is allowed here (inside the container's own network), and only here: on the work laptop nothing binds it.
+ENV LISTEN_HOST=0.0.0.0
+EXPOSE 4319
+# A numeric non-root id that no package owns: the collector only writes to /tmp, which every user may write.
+USER 10001
+# Docker only (Kubernetes uses its own probes): the slim image has no curl, so Python asks.
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4319/healthz', timeout=2)"]
+# --loki is added by the pod's arguments in the deploy repo; without it the collector runs in its local mock mode.
+CMD ["python", "collector.py", "--port", "4319", "--out", "/tmp/action-spans.jsonl"]

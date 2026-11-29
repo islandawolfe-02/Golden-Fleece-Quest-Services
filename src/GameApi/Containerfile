@@ -1,16 +1,20 @@
-# Supplied container recipe for the Week 5 API. release.py pipeline publishes the API first
-# (dotnet publish src/GameApi/GameApi.csproj -c Release -o publish) and builds this file with the publish
-# output as context, adding a unique tag and the OCI revision label for the source commit.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.2
+# GameApi image (plan section 7). Build context is the repo root:
+#   docker buildx build --platform linux/amd64,linux/arm64 -f src/GameApi/Containerfile .
+# Both base images are TBD (blocked: network): the real tag and the manifest-list digest (one pin covers both platforms) are
+# chosen when the network is available, and scripts/check-containerfiles.sh reports them as PENDING until then. Never guess one.
+# The build stage runs on the build machine's own architecture and publishes framework-dependent IL, so the whole SDK never
+# runs under emulation; only the small run stage differs per platform.
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:TBD-blocked-network@sha256:TBD-blocked-network AS build
+COPY . /src
+RUN dotnet publish /src/src/GameApi/GameApi.csproj -c Release -o /out -p:UseAppHost=false
+
+FROM mcr.microsoft.com/dotnet/aspnet:TBD-blocked-network@sha256:TBD-blocked-network
 WORKDIR /app
-COPY publish/ ./
-ENV ASPNETCORE_URLS=http://0.0.0.0:8080 \
-    STORE=sqlite \
-    GAME_DB=/data/game.db
+COPY --from=build /out/ ./
+# 0.0.0.0 is allowed here (inside the container's own network), and only here: on the work laptop nothing binds it.
+ENV ASPNETCORE_URLS=http://0.0.0.0:8080
 EXPOSE 8080
-# /data is the mounted, retained volume (game.db plus -wal/-shm sidecars). Create it owned by the
-# non-root user supplied by the .NET image, then drop to that user.
-USER root
-RUN mkdir -p /data && chown $APP_UID:$APP_UID /data
 USER $APP_UID
+# Docker only (Kubernetes uses its own probes): the runtime image has no curl, so bash opens the connection itself.
+HEALTHCHECK --interval=10s --timeout=3s --start-period=15s --retries=3 CMD ["bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /health HTTP/1.0\r\n\r\n' >&3 && head -n 1 <&3 | grep -q ' 200 '"]
 ENTRYPOINT ["dotnet", "GameApi.dll"]

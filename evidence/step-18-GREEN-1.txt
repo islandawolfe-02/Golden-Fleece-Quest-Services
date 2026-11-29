@@ -1,0 +1,8 @@
+parent SHA: 159d0ea (RED commit on this branch; main db39a6a); executed on work laptop (WSL, 2026-11-29); node --test tests/Programs/*.test.mjs; bash scripts/check-containerfiles.sh. NO image was built, run or pulled; scripts/smoke-containers.sh was NOT run (its status is PENDING: CI or the Mac).
+# tests 22
+# pass 22
+# fail 0
+NODE_EXIT=0
+PENDING collector/Containerfile: rule=base-placeholder: docker.io/library/python:TBD-blocked-network@sha256:TBD-blocked-network has a placeholder; the real tag and digest need the network
+PENDING: no rule is broken, 8 placeholder(s) wait for the network (exit 3 is not a pass)
+CHECK_EXIT=3
