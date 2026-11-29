@@ -2,9 +2,9 @@
 # cmd: dotnet test tests/Rules.Tests/Rules.Tests.csproj --filter "FullyQualifiedName~ExemptionListTests|FullyQualifiedName~RulesGuardTests"
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/RulesGuardTests.cs(133,67): error CS1010: Newline in constant [/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/Rules.Tests.csproj]
-/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/RulesGuardTests.cs(133,85): error CS1003: Syntax error, ',' expected [/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/Rules.Tests.csproj]
-/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/RulesGuardTests.cs(135,1): error CS1028: Unexpected preprocessor directive [/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/Rules.Tests.csproj]
-/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/RulesGuardTests.cs(136,50): error CS1026: ) expected [/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/Rules.Tests.csproj]
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+<base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/RulesGuardTests.cs(133,67): error CS1010: Newline in constant [<base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/Rules.Tests.csproj]
+<base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/RulesGuardTests.cs(133,85): error CS1003: Syntax error, ',' expected [<base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/Rules.Tests.csproj]
+<base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/RulesGuardTests.cs(135,1): error CS1028: Unexpected preprocessor directive [<base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/Rules.Tests.csproj]
+<base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/RulesGuardTests.cs(136,50): error CS1026: ) expected [<base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/Rules.Tests.csproj]
 exit=1

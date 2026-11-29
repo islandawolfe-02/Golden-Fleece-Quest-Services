@@ -14,7 +14,7 @@ exit=0
 Expected: string[]     ["Bad.cs contains Random"]
 Actual:   List<string> []
   Stack Trace:
-     at Academy.Rules.Tests.RulesGuardTests.Guard_scans_subfolders_and_ignores_comments() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/RulesGuardTests.cs:line 71
+     at Academy.Rules.Tests.RulesGuardTests.Guard_scans_subfolders_and_ignores_comments() in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/RulesGuardTests.cs:line 71
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
 

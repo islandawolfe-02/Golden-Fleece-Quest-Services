@@ -1,12 +1,12 @@
 Parent SHA 07b137e (refactor commit a6272a1). Step 6b RED. Executed on work laptop (WSL, 2026-11-29).
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
-  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> <base>/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> <base>/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> <base>/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -18,8 +18,8 @@ A total of 1 test files matched the specified pattern.
 Expected: BadRequest
 Actual:   Created
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreBoardRuleTests.Store_create_rejects_an_unwinnable_or_overlapping_board_with_400_INVALID_REQUEST_and_stores_nothing(String boardJson, String problemCode) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreBoardRuleTests.cs:line 56
-   at Academy.SessionStore.Tests.StoreBoardRuleTests.Store_create_rejects_an_unwinnable_or_overlapping_board_with_400_INVALID_REQUEST_and_stores_nothing(String boardJson, String problemCode) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreBoardRuleTests.cs:line 59
+     at Academy.SessionStore.Tests.StoreBoardRuleTests.Store_create_rejects_an_unwinnable_or_overlapping_board_with_400_INVALID_REQUEST_and_stores_nothing(String boardJson, String problemCode) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreBoardRuleTests.cs:line 56
+   at Academy.SessionStore.Tests.StoreBoardRuleTests.Store_create_rejects_an_unwinnable_or_overlapping_board_with_400_INVALID_REQUEST_and_stores_nothing(String boardJson, String problemCode) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreBoardRuleTests.cs:line 59
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:04.48]     Academy.SessionStore.Tests.StoreBoardRuleTests.Store_create_rejects_an_unwinnable_or_overlapping_board_with_400_INVALID_REQUEST_and_stores_nothing(boardJson: "{\"id\":\"b6\",\"name\":\"Doubled\",\"width\":3,\""···, problemCode: "DUPLICATE_TREASURE") [FAIL]
 [xUnit.net 00:00:05.30]     Academy.SessionStore.Tests.StoreBoardRuleTests.Store_create_rejects_an_unwinnable_or_overlapping_board_with_400_INVALID_REQUEST_and_stores_nothing(boardJson: "{\"id\":\"b6\",\"name\":\"On exit\",\"width\":3,\""···, problemCode: "TREASURE_ON_EXIT") [FAIL]
@@ -29,8 +29,8 @@ Actual:   Created
 Expected: BadRequest
 Actual:   Created
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreBoardRuleTests.Store_create_rejects_an_unwinnable_or_overlapping_board_with_400_INVALID_REQUEST_and_stores_nothing(String boardJson, String problemCode) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreBoardRuleTests.cs:line 56
-   at Academy.SessionStore.Tests.StoreBoardRuleTests.Store_create_rejects_an_unwinnable_or_overlapping_board_with_400_INVALID_REQUEST_and_stores_nothing(String boardJson, String problemCode) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreBoardRuleTests.cs:line 59
+     at Academy.SessionStore.Tests.StoreBoardRuleTests.Store_create_rejects_an_unwinnable_or_overlapping_board_with_400_INVALID_REQUEST_and_stores_nothing(String boardJson, String problemCode) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreBoardRuleTests.cs:line 56
+   at Academy.SessionStore.Tests.StoreBoardRuleTests.Store_create_rejects_an_unwinnable_or_overlapping_board_with_400_INVALID_REQUEST_and_stores_nothing(String boardJson, String problemCode) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreBoardRuleTests.cs:line 59
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.StoreBoardRuleTests.Store_create_rejects_an_unwinnable_or_overlapping_board_with_400_INVALID_REQUEST_and_stores_nothing(boardJson: "{\"id\":\"b6\",\"name\":\"On exit\",\"width\":3,\""···, problemCode: "TREASURE_ON_EXIT") [823 ms]
   Error Message:
@@ -38,17 +38,17 @@ Actual:   Created
 Expected: BadRequest
 Actual:   Created
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreBoardRuleTests.Store_create_rejects_an_unwinnable_or_overlapping_board_with_400_INVALID_REQUEST_and_stores_nothing(String boardJson, String problemCode) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreBoardRuleTests.cs:line 56
-   at Academy.SessionStore.Tests.StoreBoardRuleTests.Store_create_rejects_an_unwinnable_or_overlapping_board_with_400_INVALID_REQUEST_and_stores_nothing(String boardJson, String problemCode) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreBoardRuleTests.cs:line 59
+     at Academy.SessionStore.Tests.StoreBoardRuleTests.Store_create_rejects_an_unwinnable_or_overlapping_board_with_400_INVALID_REQUEST_and_stores_nothing(String boardJson, String problemCode) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreBoardRuleTests.cs:line 56
+   at Academy.SessionStore.Tests.StoreBoardRuleTests.Store_create_rejects_an_unwinnable_or_overlapping_board_with_400_INVALID_REQUEST_and_stores_nothing(String boardJson, String problemCode) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreBoardRuleTests.cs:line 59
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     3, Passed:     2, Skipped:     0, Total:     5, Duration: 4 s - SessionStore.Tests.dll (net10.0)
 EXIT_STORE=1
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Rules.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...

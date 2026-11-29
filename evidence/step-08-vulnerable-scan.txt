@@ -1,16 +1,16 @@
 Step 8 part 2, NuGet scan. Executed on work laptop (WSL, 2026-11-29). Parent SHA d92060a.
 Command: dotnet list GoldenFleece.slnx package --vulnerable --include-transitive
   Determining projects to restore...
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/HttpRunner/HttpRunner.csproj (in 337 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 341 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/Boards.csproj (in 341 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 331 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 477 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Boards.Tests/Boards.Tests.csproj (in 505 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/Rules.Tests.csproj (in 492 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 523 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 164 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/SessionStore.csproj (in 202 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/HttpRunner/HttpRunner.csproj (in 337 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 341 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/Boards/Boards.csproj (in 341 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 331 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 477 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/Boards.Tests/Boards.Tests.csproj (in 505 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/Rules.Tests.csproj (in 492 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 523 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 164 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/SessionStore/SessionStore.csproj (in 202 ms).
 
 The following sources were used:
    https://api.nuget.org/v3/index.json

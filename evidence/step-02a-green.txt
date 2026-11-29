@@ -2,10 +2,10 @@ parent SHA: fc0415d (tested tree = the commit that adds this file). Executed on 
 $ RELEASE_LABEL=v1 dotnet test tests/GameApi.Tests/GameApi.Tests.csproj  (label exported on purpose)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  GameApi -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  GameApi.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  GameApi -> <base>/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  GameApi.Tests -> <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...

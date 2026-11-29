@@ -43,7 +43,7 @@ executed on work laptop (WSL, 2026-11-29): node --test, items 1,4,5,6 RED
     
   operator: 'doesNotMatch'
   stack: |-
-    TestContext.<anonymous> (file:///mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone%20Project/Golden-Fleece-Quest-Services/tests/Programs/ci-checks.test.mjs:292:10)
+    TestContext.<anonymous> (file://<base>/Golden-Fleece-Quest-Services/tests/Programs/ci-checks.test.mjs:292:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)

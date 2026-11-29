@@ -4,7 +4,7 @@ TAP version 13
 # node:internal/modules/esm/resolve:275
 #     throw new ERR_MODULE_NOT_FOUND(
 #           ^
-# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/hint-server/listen-host.mjs' imported from /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/listen-host.test.mjs
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<base>/Golden-Fleece-Quest-Services/hint-server/listen-host.mjs' imported from <base>/Golden-Fleece-Quest-Services/tests/Programs/listen-host.test.mjs
 #     at finalizeResolution (node:internal/modules/esm/resolve:275:11)
 #     at moduleResolve (node:internal/modules/esm/resolve:861:10)
 #     at defaultResolve (node:internal/modules/esm/resolve:985:11)
@@ -13,7 +13,7 @@ TAP version 13
 #     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:310:38)
 #     at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
 #   code: 'ERR_MODULE_NOT_FOUND',
-#   url: 'file:///mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone%20Project/Golden-Fleece-Quest-Services/hint-server/listen-host.mjs'
+#   url: 'file://<base>/Golden-Fleece-Quest-Services/hint-server/listen-host.mjs'
 # }
 # Node.js v22.22.1
 # Subtest: tests/Programs/listen-host.test.mjs
@@ -21,7 +21,7 @@ not ok 1 - tests/Programs/listen-host.test.mjs
   ---
   duration_ms: 354.337878
   type: 'test'
-  location: '/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/listen-host.test.mjs:1:1'
+  location: '<base>/Golden-Fleece-Quest-Services/tests/Programs/listen-host.test.mjs:1:1'
   failureType: 'testCodeFailure'
   exitCode: 1
   signal: ~
@@ -46,7 +46,7 @@ AttributeError: module 'collector' has no attribute 'read_listen_host'
 ERROR: test_collector_refuses_an_invalid_listen_host_in_the_function (test_listen_host.ReadListenHostTests.test_collector_refuses_an_invalid_listen_host_in_the_function) (value='::1')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/test_listen_host.py", line 55, in test_collector_refuses_an_invalid_listen_host_in_the_function
+  File "<base>/Golden-Fleece-Quest-Services/tests/Programs/test_listen_host.py", line 55, in test_collector_refuses_an_invalid_listen_host_in_the_function
     collector.read_listen_host({"LISTEN_HOST": bad})
     ^^^^^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: module 'collector' has no attribute 'read_listen_host'
@@ -55,7 +55,7 @@ AttributeError: module 'collector' has no attribute 'read_listen_host'
 ERROR: test_collector_refuses_an_invalid_listen_host_in_the_function (test_listen_host.ReadListenHostTests.test_collector_refuses_an_invalid_listen_host_in_the_function) (value='*')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/test_listen_host.py", line 55, in test_collector_refuses_an_invalid_listen_host_in_the_function
+  File "<base>/Golden-Fleece-Quest-Services/tests/Programs/test_listen_host.py", line 55, in test_collector_refuses_an_invalid_listen_host_in_the_function
     collector.read_listen_host({"LISTEN_HOST": bad})
     ^^^^^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: module 'collector' has no attribute 'read_listen_host'
@@ -64,7 +64,7 @@ AttributeError: module 'collector' has no attribute 'read_listen_host'
 ERROR: test_collector_uses_LISTEN_HOST_when_set (test_listen_host.ReadListenHostTests.test_collector_uses_LISTEN_HOST_when_set)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/test_listen_host.py", line 46, in test_collector_uses_LISTEN_HOST_when_set
+  File "<base>/Golden-Fleece-Quest-Services/tests/Programs/test_listen_host.py", line 46, in test_collector_uses_LISTEN_HOST_when_set
     self.assertEqual(collector.read_listen_host({"LISTEN_HOST": "127.0.0.1"}), "127.0.0.1")
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: module 'collector' has no attribute 'read_listen_host'
@@ -73,19 +73,19 @@ AttributeError: module 'collector' has no attribute 'read_listen_host'
 FAIL: test_collector_refuses_an_invalid_listen_host_at_startup (test_listen_host.StartupTests.test_collector_refuses_an_invalid_listen_host_at_startup)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/test_listen_host.py", line 69, in test_collector_refuses_an_invalid_listen_host_at_startup
+  File "<base>/Golden-Fleece-Quest-Services/tests/Programs/test_listen_host.py", line 69, in test_collector_refuses_an_invalid_listen_host_at_startup
     code = process.wait(timeout=WAIT_SECONDS)
   File "/usr/lib/python3.14/subprocess.py", line 1279, in wait
     return self._wait(timeout=timeout)
            ~~~~~~~~~~^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/subprocess.py", line 2076, in _wait
     raise TimeoutExpired(self.args, timeout)
-subprocess.TimeoutExpired: Command '['/usr/bin/python3', '/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/../../collector/collector.py', '--port', '46511', '--out', '/tmp/tmp1gdwu_li/spans.jsonl']' timed out after 10 seconds
+subprocess.TimeoutExpired: Command '['/usr/bin/python3', '<base>/Golden-Fleece-Quest-Services/tests/Programs/../../collector/collector.py', '--port', '46511', '--out', '/tmp/tmp1gdwu_li/spans.jsonl']' timed out after 10 seconds
 
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/test_listen_host.py", line 71, in test_collector_refuses_an_invalid_listen_host_at_startup
+  File "<base>/Golden-Fleece-Quest-Services/tests/Programs/test_listen_host.py", line 71, in test_collector_refuses_an_invalid_listen_host_at_startup
     self.fail("the collector was still running; it should have refused to start")
     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: the collector was still running; it should have refused to start

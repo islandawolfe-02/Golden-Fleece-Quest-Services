@@ -12,11 +12,11 @@ Step 3a RED 2 for test (b) only: the first RED run failed on a test bug (braces 
    at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
    at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
    at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
-   at Academy.SessionStore.SqliteStore.CreateAsync(StoredSession session, Boolean failAfterWrite) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/SqliteStore.cs:line 40
-   at Academy.SessionStore.SqliteStore.CreateAsync(StoredSession session, Boolean failAfterWrite) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/SqliteStore.cs:line 43
-   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.Create_that_loses_the_race_for_an_existing_id_returns_false_and_keeps_the_rival_row() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 141
-   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.Create_that_loses_the_race_for_an_existing_id_returns_false_and_keeps_the_rival_row() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 146
-   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.Create_that_loses_the_race_for_an_existing_id_returns_false_and_keeps_the_rival_row() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 146
+   at Academy.SessionStore.SqliteStore.CreateAsync(StoredSession session, Boolean failAfterWrite) in <base>/Golden-Fleece-Quest-Services/src/SessionStore/SqliteStore.cs:line 40
+   at Academy.SessionStore.SqliteStore.CreateAsync(StoredSession session, Boolean failAfterWrite) in <base>/Golden-Fleece-Quest-Services/src/SessionStore/SqliteStore.cs:line 43
+   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.Create_that_loses_the_race_for_an_existing_id_returns_false_and_keeps_the_rival_row() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 141
+   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.Create_that_loses_the_race_for_an_existing_id_returns_false_and_keeps_the_rival_row() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 146
+   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.Create_that_loses_the_race_for_an_existing_id_returns_false_and_keeps_the_rival_row() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 146
 --- End of stack trace from previous location ---
 ----- Inner Stack Trace -----
    at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)

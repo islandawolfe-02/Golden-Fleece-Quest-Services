@@ -2,11 +2,11 @@ Executed on work laptop (WSL, 2026-11-28). Parent SHA: 285b0dc. Tree: step 5, Se
 Purpose: shows Model_matches_snapshot catches a model change that has no migration. (In evidence/step-05-red.txt it passed, because the model was still the supplied one: a guard.)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
-  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> <base>/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> <base>/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -20,9 +20,9 @@ A total of 1 test files matched the specified pattern.
    at Microsoft.EntityFrameworkCore.Diagnostics.RelationalLoggerExtensions.PendingModelChangesWarning(IDiagnosticsLogger`1 diagnostics, Type contextType)
    at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.ValidateMigrations(Boolean useTransaction, String targetMigration)
    at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
-   at Academy.SessionStore.MigrateCommand.RunAsync(IServiceProvider services, TextWriter output, TextWriter error) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/MigrateCommand.cs:line 25
-   at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 76
-   at Academy.SessionStore.Tests.BoardStorageTests.Model_matches_snapshot() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 136
+   at Academy.SessionStore.MigrateCommand.RunAsync(IServiceProvider services, TextWriter output, TextWriter error) in <base>/Golden-Fleece-Quest-Services/src/SessionStore/MigrateCommand.cs:line 25
+   at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 76
+   at Academy.SessionStore.Tests.BoardStorageTests.Model_matches_snapshot() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 136
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 1 s - SessionStore.Tests.dll (net10.0)

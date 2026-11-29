@@ -1,17 +1,17 @@
 parent SHA: 2db9069 (main); the Hint.Tests project alone, because run-tests.sh stops at the first failing project (GameApi.Tests); executed on work laptop (WSL Linux-disk copy, 2026-11-29)
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.uMHRyq/src/Rules/Rules.csproj (in 152 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.uMHRyq/src/Shared/Shared.csproj (in 161 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.uMHRyq/src/Hint/Hint.csproj (in 349 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/Hint.Tests.csproj (in 551 ms).
-  Rules -> /home/bp-173lq/gfq-linux-copy.uMHRyq/src/Rules/bin/Debug/net10.0/Rules.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.uMHRyq/src/Shared/bin/Debug/net10.0/Shared.dll
-/home/bp-173lq/gfq-linux-copy.uMHRyq/src/Hint/HttpHintModelClient.cs(6,52): warning CS9113: Parameter 'http' is unread. [/home/bp-173lq/gfq-linux-copy.uMHRyq/src/Hint/Hint.csproj]
-/home/bp-173lq/gfq-linux-copy.uMHRyq/src/Hint/HttpHintModelClient.cs(6,82): warning CS9113: Parameter 'settings' is unread. [/home/bp-173lq/gfq-linux-copy.uMHRyq/src/Hint/Hint.csproj]
-/home/bp-173lq/gfq-linux-copy.uMHRyq/src/Hint/HttpHintModelClient.cs(6,121): warning CS9113: Parameter 'log' is unread. [/home/bp-173lq/gfq-linux-copy.uMHRyq/src/Hint/Hint.csproj]
-  Hint -> /home/bp-173lq/gfq-linux-copy.uMHRyq/src/Hint/bin/Debug/net10.0/Hint.dll
-  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
+  Restored /home/<wsl-user>/gfq-linux-copy.uMHRyq/src/Rules/Rules.csproj (in 152 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.uMHRyq/src/Shared/Shared.csproj (in 161 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.uMHRyq/src/Hint/Hint.csproj (in 349 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/Hint.Tests.csproj (in 551 ms).
+  Rules -> /home/<wsl-user>/gfq-linux-copy.uMHRyq/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.uMHRyq/src/Shared/bin/Debug/net10.0/Shared.dll
+/home/<wsl-user>/gfq-linux-copy.uMHRyq/src/Hint/HttpHintModelClient.cs(6,52): warning CS9113: Parameter 'http' is unread. [/home/<wsl-user>/gfq-linux-copy.uMHRyq/src/Hint/Hint.csproj]
+/home/<wsl-user>/gfq-linux-copy.uMHRyq/src/Hint/HttpHintModelClient.cs(6,82): warning CS9113: Parameter 'settings' is unread. [/home/<wsl-user>/gfq-linux-copy.uMHRyq/src/Hint/Hint.csproj]
+/home/<wsl-user>/gfq-linux-copy.uMHRyq/src/Hint/HttpHintModelClient.cs(6,121): warning CS9113: Parameter 'log' is unread. [/home/<wsl-user>/gfq-linux-copy.uMHRyq/src/Hint/Hint.csproj]
+  Hint -> /home/<wsl-user>/gfq-linux-copy.uMHRyq/src/Hint/bin/Debug/net10.0/Hint.dll
+  Hint.Tests -> /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -29,7 +29,7 @@ Expected: "timeout"
 Actual:   "unavailable"
            ↑ (pos 0)
   Stack Trace:
-     at Academy.Hint.Tests.HttpHintModelClientTests.Gateway_504_gives_fallback_timeout() in /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 67
+     at Academy.Hint.Tests.HttpHintModelClientTests.Gateway_504_gives_fallback_timeout() in /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 67
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HttpHintModelClientTests.Our_attempt_timeout_gives_fallback_timeout [13 ms]
   Error Message:
@@ -37,7 +37,7 @@ Actual:   "unavailable"
 Expected: TimedOut
 Actual:   Unavailable
   Stack Trace:
-     at Academy.Hint.Tests.HttpHintModelClientTests.Our_attempt_timeout_gives_fallback_timeout() in /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 83
+     at Academy.Hint.Tests.HttpHintModelClientTests.Our_attempt_timeout_gives_fallback_timeout() in /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 83
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HttpHintModelClientTests.Breaker_half_opens_after_the_break_duration_and_closes_on_a_good_probe [2 ms]
   Error Message:
@@ -45,7 +45,7 @@ Actual:   Unavailable
 Expected: Answered
 Actual:   Unavailable
   Stack Trace:
-     at Academy.Hint.Tests.HttpHintModelClientTests.Breaker_half_opens_after_the_break_duration_and_closes_on_a_good_probe() in /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 174
+     at Academy.Hint.Tests.HttpHintModelClientTests.Breaker_half_opens_after_the_break_duration_and_closes_on_a_good_probe() in /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 174
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HttpHintModelClientTests.Retries_stop_at_the_limit(answer: BadGateway) [2 ms]
   Error Message:
@@ -53,7 +53,7 @@ Actual:   Unavailable
 Expected: 2
 Actual:   0
   Stack Trace:
-     at Academy.Hint.Tests.HttpHintModelClientTests.Retries_stop_at_the_limit(HttpStatusCode answer) in /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 118
+     at Academy.Hint.Tests.HttpHintModelClientTests.Retries_stop_at_the_limit(HttpStatusCode answer) in /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 118
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:00.44]     Academy.Hint.Tests.HttpHintModelClientTests.Transient_502_is_retried_once_then_succeeds [FAIL]
   Failed Academy.Hint.Tests.HttpHintModelClientTests.Retries_stop_at_the_limit(answer: ServiceUnavailable) [< 1 ms]
@@ -62,7 +62,7 @@ Actual:   0
 Expected: 2
 Actual:   0
   Stack Trace:
-     at Academy.Hint.Tests.HttpHintModelClientTests.Retries_stop_at_the_limit(HttpStatusCode answer) in /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 118
+     at Academy.Hint.Tests.HttpHintModelClientTests.Retries_stop_at_the_limit(HttpStatusCode answer) in /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 118
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:00.44]     Academy.Hint.Tests.HttpHintModelClientTests.Answers_other_than_504_and_timeouts_never_open_the_breaker(answer: TooManyRequests) [FAIL]
 [xUnit.net 00:00:00.44]     Academy.Hint.Tests.HttpHintModelClientTests.Answers_other_than_504_and_timeouts_never_open_the_breaker(answer: BadGateway) [FAIL]
@@ -79,7 +79,7 @@ Expected: "model"
 Actual:   "fallback"
            ↑ (pos 0)
   Stack Trace:
-     at Academy.Hint.Tests.HttpHintModelClientTests.Transient_502_is_retried_once_then_succeeds() in /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 99
+     at Academy.Hint.Tests.HttpHintModelClientTests.Transient_502_is_retried_once_then_succeeds() in /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 99
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HttpHintModelClientTests.Answers_other_than_504_and_timeouts_never_open_the_breaker(answer: TooManyRequests) [10 ms]
   Error Message:
@@ -87,7 +87,7 @@ Actual:   "fallback"
 Expected: True
 Actual:   False
   Stack Trace:
-     at Academy.Hint.Tests.HttpHintModelClientTests.Answers_other_than_504_and_timeouts_never_open_the_breaker(HttpStatusCode answer) in /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 216
+     at Academy.Hint.Tests.HttpHintModelClientTests.Answers_other_than_504_and_timeouts_never_open_the_breaker(HttpStatusCode answer) in /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 216
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HttpHintModelClientTests.Answers_other_than_504_and_timeouts_never_open_the_breaker(answer: BadGateway) [1 ms]
   Error Message:
@@ -95,7 +95,7 @@ Actual:   False
 Expected: True
 Actual:   False
   Stack Trace:
-     at Academy.Hint.Tests.HttpHintModelClientTests.Answers_other_than_504_and_timeouts_never_open_the_breaker(HttpStatusCode answer) in /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 216
+     at Academy.Hint.Tests.HttpHintModelClientTests.Answers_other_than_504_and_timeouts_never_open_the_breaker(HttpStatusCode answer) in /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 216
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HttpHintModelClientTests.Answers_other_than_504_and_timeouts_never_open_the_breaker(answer: Forbidden) [< 1 ms]
   Error Message:
@@ -103,7 +103,7 @@ Actual:   False
 Expected: True
 Actual:   False
   Stack Trace:
-     at Academy.Hint.Tests.HttpHintModelClientTests.Answers_other_than_504_and_timeouts_never_open_the_breaker(HttpStatusCode answer) in /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 216
+     at Academy.Hint.Tests.HttpHintModelClientTests.Answers_other_than_504_and_timeouts_never_open_the_breaker(HttpStatusCode answer) in /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 216
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HttpHintModelClientTests.Forbidden_403_is_not_retried_and_is_logged_at_error [2 ms]
   Error Message:
@@ -111,7 +111,7 @@ Actual:   False
 Expected: 1
 Actual:   0
   Stack Trace:
-     at Academy.Hint.Tests.HttpHintModelClientTests.Forbidden_403_is_not_retried_and_is_logged_at_error() in /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 192
+     at Academy.Hint.Tests.HttpHintModelClientTests.Forbidden_403_is_not_retried_and_is_logged_at_error() in /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 192
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HttpHintModelClientTests.Breaker_opens_after_repeated_504s_and_the_model_is_not_called [3 ms]
   Error Message:
@@ -119,7 +119,7 @@ Actual:   0
 Expected: 3
 Actual:   0
   Stack Trace:
-     at Academy.Hint.Tests.HttpHintModelClientTests.Breaker_opens_after_repeated_504s_and_the_model_is_not_called() in /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 152
+     at Academy.Hint.Tests.HttpHintModelClientTests.Breaker_opens_after_repeated_504s_and_the_model_is_not_called() in /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 152
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HttpHintModelClientTests.Request_goes_to_the_model_path_with_the_board_state_version_and_request_id [3 ms]
   Error Message:
@@ -128,7 +128,7 @@ Actual:   0
      at System.ArgumentNullException.Throw(String paramName)
    at System.ArgumentNullException.ThrowIfNull(Object argument, String paramName)
    at System.Text.Json.Nodes.JsonNode.Parse(String json, Nullable`1 nodeOptions, JsonDocumentOptions documentOptions)
-   at Academy.Hint.Tests.HttpHintModelClientTests.Request_goes_to_the_model_path_with_the_board_state_version_and_request_id() in /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 278
+   at Academy.Hint.Tests.HttpHintModelClientTests.Request_goes_to_the_model_path_with_the_board_state_version_and_request_id() in /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 278
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HttpHintModelClientTests.A_200_that_is_not_json_gives_fallback_validation [1 ms]
   Error Message:
@@ -136,7 +136,7 @@ Actual:   0
 Expected: Answered
 Actual:   Unavailable
   Stack Trace:
-     at Academy.Hint.Tests.HttpHintModelClientTests.A_200_that_is_not_json_gives_fallback_validation() in /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 248
+     at Academy.Hint.Tests.HttpHintModelClientTests.A_200_that_is_not_json_gives_fallback_validation() in /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 248
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:00.45]     Academy.Hint.Tests.HttpHintModelClientTests.Refused_connection_is_retried_once_then_unavailable [FAIL]
 [xUnit.net 00:00:00.45]     Academy.Hint.Tests.HttpHintModelClientTests.Validation_mode_model_answer_up_gives_fallback_validation [FAIL]
@@ -146,7 +146,7 @@ Actual:   Unavailable
 Expected: 2
 Actual:   0
   Stack Trace:
-     at Academy.Hint.Tests.HttpHintModelClientTests.Refused_connection_is_retried_once_then_unavailable() in /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 133
+     at Academy.Hint.Tests.HttpHintModelClientTests.Refused_connection_is_retried_once_then_unavailable() in /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 133
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HttpHintModelClientTests.Validation_mode_model_answer_up_gives_fallback_validation [3 ms]
   Error Message:
@@ -156,7 +156,7 @@ Expected: "validation"
 Actual:   "unavailable"
            ↑ (pos 0)
   Stack Trace:
-     at Academy.Hint.Tests.HttpHintModelClientTests.Validation_mode_model_answer_up_gives_fallback_validation() in /home/bp-173lq/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 232
+     at Academy.Hint.Tests.HttpHintModelClientTests.Validation_mode_model_answer_up_gives_fallback_validation() in /home/<wsl-user>/gfq-linux-copy.uMHRyq/tests/Hint.Tests/HttpHintModelClientTests.cs:line 232
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:    15, Passed:    37, Skipped:     0, Total:    52, Duration: 559 ms - Hint.Tests.dll (net10.0)

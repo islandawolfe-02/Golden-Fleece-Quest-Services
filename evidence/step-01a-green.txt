@@ -60,5 +60,5 @@ PASS HTTP integration tests (session 7ff28d7047844bbf9f3dd0b515ebaeba)
 exit=0
 0
 total 8
--rwxrwxrwx 1 bp-173lq bp-173lq 1574 Nov 28 15:44 run-local.sh
--rwxrwxrwx 1 bp-173lq bp-173lq 1238 Nov 28 15:44 run-tests.sh
+-rwxrwxrwx 1 <wsl-user> <wsl-user> 1574 Nov 28 15:44 run-local.sh
+-rwxrwxrwx 1 <wsl-user> <wsl-user> 1238 Nov 28 15:44 run-tests.sh

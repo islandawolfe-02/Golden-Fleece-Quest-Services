@@ -1,29 +1,29 @@
 parent SHA: eb648d9 (main eb648d9 after step 12); the three affected test projects run one by one on a Linux-disk copy; executed on work laptop (WSL, 2026-11-29)
 === GameApi.Tests
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.nb2QuW/src/Shared/Shared.csproj (in 178 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.nb2QuW/src/Boards/Boards.csproj (in 182 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.nb2QuW/src/Rules/Rules.csproj (in 180 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.nb2QuW/src/GameApi/GameApi.csproj (in 365 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.nb2QuW/tests/GameApi.Tests/GameApi.Tests.csproj (in 414 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.nb2QuW/src/SessionStore/SessionStore.csproj (in 432 ms).
-  Rules -> /home/bp-173lq/gfq-linux-copy.nb2QuW/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.nb2QuW/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.nb2QuW/src/Shared/bin/Debug/net10.0/Shared.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.nb2QuW/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.nb2QuW/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-/home/bp-173lq/gfq-linux-copy.nb2QuW/tests/GameApi.Tests/SplitHost.cs(26,29): error CS0246: The type or namespace name 'RateLimitRule' could not be found (are you missing a using directive or an assembly reference?) [/home/bp-173lq/gfq-linux-copy.nb2QuW/tests/GameApi.Tests/GameApi.Tests.csproj]
+  Restored /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/Shared/Shared.csproj (in 178 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/Boards/Boards.csproj (in 182 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/Rules/Rules.csproj (in 180 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/GameApi/GameApi.csproj (in 365 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.nb2QuW/tests/GameApi.Tests/GameApi.Tests.csproj (in 414 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/SessionStore/SessionStore.csproj (in 432 ms).
+  Rules -> /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+/home/<wsl-user>/gfq-linux-copy.nb2QuW/tests/GameApi.Tests/SplitHost.cs(26,29): error CS0246: The type or namespace name 'RateLimitRule' could not be found (are you missing a using directive or an assembly reference?) [/home/<wsl-user>/gfq-linux-copy.nb2QuW/tests/GameApi.Tests/GameApi.Tests.csproj]
 EXIT(GameApi)=1
 === SessionStore.Tests
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.nb2QuW/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 616 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.nb2QuW/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 616 ms).
   4 of 5 projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.nb2QuW/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.nb2QuW/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.nb2QuW/src/Shared/bin/Debug/net10.0/Shared.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.nb2QuW/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.nb2QuW/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.nb2QuW/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/<wsl-user>/gfq-linux-copy.nb2QuW/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.nb2QuW/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -35,22 +35,22 @@ A total of 1 test files matched the specified pattern.
 Expected: TooManyRequests
 Actual:   NotFound
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreBackstopLimitTests.Requests_over_the_backstop_get_429_with_Retry_After_and_request_id_and_health_is_not_counted() in /home/bp-173lq/gfq-linux-copy.nb2QuW/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 35
-   at Academy.SessionStore.Tests.StoreBackstopLimitTests.Requests_over_the_backstop_get_429_with_Retry_After_and_request_id_and_health_is_not_counted() in /home/bp-173lq/gfq-linux-copy.nb2QuW/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 44
+     at Academy.SessionStore.Tests.StoreBackstopLimitTests.Requests_over_the_backstop_get_429_with_Retry_After_and_request_id_and_health_is_not_counted() in /home/<wsl-user>/gfq-linux-copy.nb2QuW/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 35
+   at Academy.SessionStore.Tests.StoreBackstopLimitTests.Requests_over_the_backstop_get_429_with_Retry_After_and_request_id_and_health_is_not_counted() in /home/<wsl-user>/gfq-linux-copy.nb2QuW/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 44
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     1, Passed:   128, Skipped:     0, Total:   129, Duration: 5 s - SessionStore.Tests.dll (net10.0)
 EXIT(SessionStore)=1
 === Hint.Tests
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.nb2QuW/tests/Hint.Tests/Hint.Tests.csproj (in 542 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.nb2QuW/src/Hint/Hint.csproj (in 528 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.nb2QuW/tests/Hint.Tests/Hint.Tests.csproj (in 542 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/Hint/Hint.csproj (in 528 ms).
   2 of 4 projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.nb2QuW/src/Rules/bin/Debug/net10.0/Rules.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.nb2QuW/src/Shared/bin/Debug/net10.0/Shared.dll
-  Hint -> /home/bp-173lq/gfq-linux-copy.nb2QuW/src/Hint/bin/Debug/net10.0/Hint.dll
-  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.nb2QuW/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.nb2QuW/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/<wsl-user>/gfq-linux-copy.nb2QuW/src/Hint/bin/Debug/net10.0/Hint.dll
+  Hint.Tests -> /home/<wsl-user>/gfq-linux-copy.nb2QuW/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.nb2QuW/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -63,8 +63,8 @@ A total of 1 test files matched the specified pattern.
 Expected: TooManyRequests
 Actual:   BadRequest
   Stack Trace:
-     at Academy.Hint.Tests.HintLimitsTests.Requests_over_the_backstop_get_429_with_Retry_After_and_request_id_and_health_is_not_counted() in /home/bp-173lq/gfq-linux-copy.nb2QuW/tests/Hint.Tests/HintLimitsTests.cs:line 83
-   at Academy.Hint.Tests.HintLimitsTests.Requests_over_the_backstop_get_429_with_Retry_After_and_request_id_and_health_is_not_counted() in /home/bp-173lq/gfq-linux-copy.nb2QuW/tests/Hint.Tests/HintLimitsTests.cs:line 90
+     at Academy.Hint.Tests.HintLimitsTests.Requests_over_the_backstop_get_429_with_Retry_After_and_request_id_and_health_is_not_counted() in /home/<wsl-user>/gfq-linux-copy.nb2QuW/tests/Hint.Tests/HintLimitsTests.cs:line 83
+   at Academy.Hint.Tests.HintLimitsTests.Requests_over_the_backstop_get_429_with_Retry_After_and_request_id_and_health_is_not_counted() in /home/<wsl-user>/gfq-linux-copy.nb2QuW/tests/Hint.Tests/HintLimitsTests.cs:line 90
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintLimitsTests.Oversized_body_returns_413_PAYLOAD_TOO_LARGE_with_the_request_id [79 ms]
   Error Message:
@@ -72,8 +72,8 @@ Actual:   BadRequest
 Expected: RequestEntityTooLarge
 Actual:   BadRequest
   Stack Trace:
-     at Academy.Hint.Tests.HintLimitsTests.Oversized_body_returns_413_PAYLOAD_TOO_LARGE_with_the_request_id() in /home/bp-173lq/gfq-linux-copy.nb2QuW/tests/Hint.Tests/HintLimitsTests.cs:line 59
-   at Academy.Hint.Tests.HintLimitsTests.Oversized_body_returns_413_PAYLOAD_TOO_LARGE_with_the_request_id() in /home/bp-173lq/gfq-linux-copy.nb2QuW/tests/Hint.Tests/HintLimitsTests.cs:line 61
+     at Academy.Hint.Tests.HintLimitsTests.Oversized_body_returns_413_PAYLOAD_TOO_LARGE_with_the_request_id() in /home/<wsl-user>/gfq-linux-copy.nb2QuW/tests/Hint.Tests/HintLimitsTests.cs:line 59
+   at Academy.Hint.Tests.HintLimitsTests.Oversized_body_returns_413_PAYLOAD_TOO_LARGE_with_the_request_id() in /home/<wsl-user>/gfq-linux-copy.nb2QuW/tests/Hint.Tests/HintLimitsTests.cs:line 61
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     2, Passed:    61, Skipped:     0, Total:    63, Duration: 1 s - Hint.Tests.dll (net10.0)

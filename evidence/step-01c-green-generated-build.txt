@@ -3,8 +3,8 @@ evidence rule: the tested tree = the commit that adds this file. EXCEPTION: the 
 == GREEN: same command, with [src/GameApi/Migrations/*.cs] generated_code = true (exit 0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  GameApi -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  GameApi -> <base>/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
 
 Build succeeded.
     0 Warning(s)

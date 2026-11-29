@@ -20,18 +20,18 @@ Version: 5.1.0
 
 [10:57:41 INF] Analysis starting.
 [10:57:41 INF] Analyzing 1 test project(s).
-[10:57:44 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.WxkmwJ/tests/Boards.Tests/Boards.Tests.csproj. Using analysis results: net10.0
+[10:57:44 WRN] Failed to identify target frameworks for project /home/<wsl-user>/gfq-mutation.WxkmwJ/tests/Boards.Tests/Boards.Tests.csproj. Using analysis results: net10.0
 [10:57:44 WRN] Project Boards.Tests.csproj simulated build failed. Trying again with a nuget restore.
-[10:57:48 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.WxkmwJ/tests/Boards.Tests/Boards.Tests.csproj. Using analysis results: net10.0
+[10:57:48 WRN] Failed to identify target frameworks for project /home/<wsl-user>/gfq-mutation.WxkmwJ/tests/Boards.Tests/Boards.Tests.csproj. Using analysis results: net10.0
 [10:57:48 WRN] Analysis of project Boards.Tests.csproj succeeded.
-[10:57:50 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.WxkmwJ/src/Shared/Shared.csproj. Using analysis results: net10.0
-[10:57:50 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.WxkmwJ/src/Boards/Boards.csproj. Using analysis results: net10.0
-[10:57:50 INF] Picking net10.0 for project /home/bp-173lq/gfq-mutation.WxkmwJ/src/Boards/Boards.csproj. 
-[10:57:51 INF] Found project /home/bp-173lq/gfq-mutation.WxkmwJ/src/Boards/Boards.csproj to mutate.
+[10:57:50 WRN] Failed to identify target frameworks for project /home/<wsl-user>/gfq-mutation.WxkmwJ/src/Shared/Shared.csproj. Using analysis results: net10.0
+[10:57:50 WRN] Failed to identify target frameworks for project /home/<wsl-user>/gfq-mutation.WxkmwJ/src/Boards/Boards.csproj. Using analysis results: net10.0
+[10:57:50 INF] Picking net10.0 for project /home/<wsl-user>/gfq-mutation.WxkmwJ/src/Boards/Boards.csproj. 
+[10:57:51 INF] Found project /home/<wsl-user>/gfq-mutation.WxkmwJ/src/Boards/Boards.csproj to mutate.
 [10:57:51 INF] Analysis complete.
-[10:57:51 INF] Building test project /home/bp-173lq/gfq-mutation.WxkmwJ/tests/Boards.Tests/Boards.Tests.csproj (1/1)
-[10:57:51 INF] Building project Boards.Tests.csproj using dotnet build Boards.Tests.csproj -c Debug --property:Platform=AnyCPU (directory /home/bp-173lq/gfq-mutation.WxkmwJ/tests/Boards.Tests.)
-[10:58:03 INF] Number of tests found: 106 for project /home/bp-173lq/gfq-mutation.WxkmwJ/src/Boards/Boards.csproj. Initial test run started.
+[10:57:51 INF] Building test project /home/<wsl-user>/gfq-mutation.WxkmwJ/tests/Boards.Tests/Boards.Tests.csproj (1/1)
+[10:57:51 INF] Building project Boards.Tests.csproj using dotnet build Boards.Tests.csproj -c Debug --property:Platform=AnyCPU (directory /home/<wsl-user>/gfq-mutation.WxkmwJ/tests/Boards.Tests.)
+[10:58:03 INF] Number of tests found: 106 for project /home/<wsl-user>/gfq-mutation.WxkmwJ/src/Boards/Boards.csproj. Initial test run started.
 [10:58:11 INF] 277 mutants created
 [10:58:11 INF] Capture mutant coverage using 'CoverageBasedTest' mode.
 Hint: by passing "--open-report or -o" the report will open automatically and 
@@ -47,7 +47,7 @@ All mutants have been tested, and your mutation score has been calculated
 │ File                               │  %  │   #  │    #  │     #  │ # no │ #  │
 │                                    │ sc… │ kil… │ time… │ survi… │  cov │ e… │
 ├────────────────────────────────────┼─────┼──────┼───────┼────────┼──────┼────┤
-│ /home/bp-173lq/gfq-mutation.WxkmwJ │ 98. │  198 │     0 │     79 │    0 │ 16 │
+│ /home/<wsl-user>/gfq-mutation.WxkmwJ │ 98. │  198 │     0 │     79 │    0 │ 16 │
 │ /src                               │  02 │      │       │        │      │    │
 │ BoardChecks.cs                     │ 100 │   66 │     0 │     16 │    0 │  0 │
 │                                    │ .00 │      │       │        │      │    │
@@ -64,11 +64,11 @@ All mutants have been tested, and your mutation score has been calculated
 ╰────────────────────────────────────┴─────┴──────┴───────┴────────┴──────┴────╯
 
 Your json report has been generated at:
-file:///home/bp-173lq/gfq-mutation.WxkmwJ/mutation-output/boards/reports/mutatio
+file:///home/<wsl-user>/gfq-mutation.WxkmwJ/mutation-output/boards/reports/mutatio
 n-report.json
 
 Your html report has been generated at:
-file:///home/bp-173lq/gfq-mutation.WxkmwJ/mutation-output/boards/reports/mutatio
+file:///home/<wsl-user>/gfq-mutation.WxkmwJ/mutation-output/boards/reports/mutatio
 n-report.html
 You can open it in your browser of choice.
 [10:59:32 INF] Time Elapsed 00:01:51.3398504

@@ -1,6 +1,6 @@
 parent SHA: db39a6a (main); executed on work laptop (WSL, 2026-11-29); node --test tests/Programs/check-containerfiles.test.mjs (the script does not exist yet; nothing built, no container tool used)
   stack: |-
-    TestContext.<anonymous> (file:///mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone%20Project/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:53:12)
+    TestContext.<anonymous> (file://<base>/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:53:12)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -13,10 +13,10 @@ not ok 8 - no_healthcheck_fails_with_rule_healthcheck_missing
   ---
   duration_ms: 6.278622
   type: 'test'
-  location: '/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:51:3'
+  location: '<base>/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:51:3'
   failureType: 'testCodeFailure'
   error: |-
-    bash: /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/scripts/check-containerfiles.sh: No such file or directory
+    bash: <base>/Golden-Fleece-Quest-Services/scripts/check-containerfiles.sh: No such file or directory
     
     
     127 !== 1
@@ -27,7 +27,7 @@ not ok 8 - no_healthcheck_fails_with_rule_healthcheck_missing
   actual: 127
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone%20Project/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:53:12)
+    TestContext.<anonymous> (file://<base>/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:53:12)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -40,10 +40,10 @@ not ok 9 - wrong_health_path_fails_with_rule_healthcheck_path
   ---
   duration_ms: 7.087154
   type: 'test'
-  location: '/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:51:3'
+  location: '<base>/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:51:3'
   failureType: 'testCodeFailure'
   error: |-
-    bash: /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/scripts/check-containerfiles.sh: No such file or directory
+    bash: <base>/Golden-Fleece-Quest-Services/scripts/check-containerfiles.sh: No such file or directory
     
     
     127 !== 1
@@ -54,7 +54,7 @@ not ok 9 - wrong_health_path_fails_with_rule_healthcheck_path
   actual: 127
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone%20Project/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:53:12)
+    TestContext.<anonymous> (file://<base>/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:53:12)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -67,10 +67,10 @@ not ok 10 - game_api_keeps_store_fails_with_rule_game_api_has_supplied_store_set
   ---
   duration_ms: 9.205417
   type: 'test'
-  location: '/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:51:3'
+  location: '<base>/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:51:3'
   failureType: 'testCodeFailure'
   error: |-
-    bash: /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/scripts/check-containerfiles.sh: No such file or directory
+    bash: <base>/Golden-Fleece-Quest-Services/scripts/check-containerfiles.sh: No such file or directory
     
     
     127 !== 1
@@ -81,7 +81,7 @@ not ok 10 - game_api_keeps_store_fails_with_rule_game_api_has_supplied_store_set
   actual: 127
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone%20Project/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:53:12)
+    TestContext.<anonymous> (file://<base>/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:53:12)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -94,10 +94,10 @@ not ok 11 - a_missing_file_fails_it_is_never_skipped
   ---
   duration_ms: 7.461124
   type: 'test'
-  location: '/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:58:1'
+  location: '<base>/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:58:1'
   failureType: 'testCodeFailure'
   error: |-
-    bash: /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/scripts/check-containerfiles.sh: No such file or directory
+    bash: <base>/Golden-Fleece-Quest-Services/scripts/check-containerfiles.sh: No such file or directory
     
     
     127 !== 1
@@ -108,7 +108,7 @@ not ok 11 - a_missing_file_fails_it_is_never_skipped
   actual: 127
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone%20Project/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:60:10)
+    TestContext.<anonymous> (file://<base>/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:60:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -121,10 +121,10 @@ not ok 12 - the_five_real_containerfiles_break_no_rule
   ---
   duration_ms: 6.914554
   type: 'test'
-  location: '/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:64:1'
+  location: '<base>/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:64:1'
   failureType: 'testCodeFailure'
   error: |-
-    bash: /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/scripts/check-containerfiles.sh: No such file or directory
+    bash: <base>/Golden-Fleece-Quest-Services/scripts/check-containerfiles.sh: No such file or directory
     
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
@@ -132,7 +132,7 @@ not ok 12 - the_five_real_containerfiles_break_no_rule
   actual: false
   operator: '=='
   stack: |-
-    TestContext.<anonymous> (file:///mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone%20Project/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:68:10)
+    TestContext.<anonymous> (file://<base>/Golden-Fleece-Quest-Services/tests/Programs/check-containerfiles.test.mjs:68:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)

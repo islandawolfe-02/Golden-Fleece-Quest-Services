@@ -1,19 +1,19 @@
 parent SHA: 8941ef7 (main after step 14); group 2 of step 14a (the parent's second review: action path variants, hint reply size cap, store 429 and 413, non-JSON hint answer, health probe case); GameApi, SessionStore, Hint run one by one on a Linux-disk copy; executed on work laptop (WSL, 2026-11-29)
 === GameApi.Tests
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.qyNiW2/src/Boards/Boards.csproj (in 254 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.qyNiW2/src/Rules/Rules.csproj (in 241 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.qyNiW2/src/Shared/Shared.csproj (in 261 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.qyNiW2/src/GameApi/GameApi.csproj (in 455 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/GameApi.Tests.csproj (in 495 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.qyNiW2/src/SessionStore/SessionStore.csproj (in 505 ms).
-  Rules -> /home/bp-173lq/gfq-linux-copy.qyNiW2/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.qyNiW2/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.qyNiW2/src/Shared/bin/Debug/net10.0/Shared.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.qyNiW2/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.qyNiW2/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+  Restored /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/Boards/Boards.csproj (in 254 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/Rules/Rules.csproj (in 241 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/Shared/Shared.csproj (in 261 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/GameApi/GameApi.csproj (in 455 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/GameApi.Tests.csproj (in 495 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/SessionStore/SessionStore.csproj (in 505 ms).
+  Rules -> /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -25,8 +25,8 @@ A total of 1 test files matched the specified pattern.
 Expected: ServiceUnavailable
 Actual:   InternalServerError
   Stack Trace:
-     at Academy.Api.Tests.StoreRefusalTests.Store_429_gives_503_STORE_UNAVAILABLE_nothing_changed_with_the_stores_Retry_After() in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/StoreRefusalTests.cs:line 53
-   at Academy.Api.Tests.StoreRefusalTests.Store_429_gives_503_STORE_UNAVAILABLE_nothing_changed_with_the_stores_Retry_After() in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/StoreRefusalTests.cs:line 58
+     at Academy.Api.Tests.StoreRefusalTests.Store_429_gives_503_STORE_UNAVAILABLE_nothing_changed_with_the_stores_Retry_After() in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/StoreRefusalTests.cs:line 53
+   at Academy.Api.Tests.StoreRefusalTests.Store_429_gives_503_STORE_UNAVAILABLE_nothing_changed_with_the_stores_Retry_After() in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/StoreRefusalTests.cs:line 58
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:03.33]     Academy.Api.Tests.StoreRefusalTests.Store_429_without_Retry_After_still_names_a_wait_of_at_least_one_second [FAIL]
   Failed Academy.Api.Tests.StoreRefusalTests.Store_429_without_Retry_After_still_names_a_wait_of_at_least_one_second [382 ms]
@@ -35,8 +35,8 @@ Actual:   InternalServerError
 Expected: ServiceUnavailable
 Actual:   InternalServerError
   Stack Trace:
-     at Academy.Api.Tests.StoreRefusalTests.Store_429_without_Retry_After_still_names_a_wait_of_at_least_one_second() in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/StoreRefusalTests.cs:line 73
-   at Academy.Api.Tests.StoreRefusalTests.Store_429_without_Retry_After_still_names_a_wait_of_at_least_one_second() in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/StoreRefusalTests.cs:line 74
+     at Academy.Api.Tests.StoreRefusalTests.Store_429_without_Retry_After_still_names_a_wait_of_at_least_one_second() in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/StoreRefusalTests.cs:line 73
+   at Academy.Api.Tests.StoreRefusalTests.Store_429_without_Retry_After_still_names_a_wait_of_at_least_one_second() in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/StoreRefusalTests.cs:line 74
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:03.44]     Academy.Api.Tests.HintCallTests.Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(contentType: "application/json", text: "<html>oops</html>") [FAIL]
 [xUnit.net 00:00:03.46]     Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(lastSegment: "actions/") [FAIL]
@@ -47,8 +47,8 @@ Actual:   InternalServerError
 Expected: ServiceUnavailable
 Actual:   InternalServerError
   Stack Trace:
-     at Academy.Api.Tests.HintCallTests.Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(String contentType, String text) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/HintCallTests.cs:line 175
-   at Academy.Api.Tests.HintCallTests.Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(String contentType, String text) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/HintCallTests.cs:line 178
+     at Academy.Api.Tests.HintCallTests.Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(String contentType, String text) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/HintCallTests.cs:line 175
+   at Academy.Api.Tests.HintCallTests.Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(String contentType, String text) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/HintCallTests.cs:line 178
 --- End of stack trace from previous location ---
   Failed Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(lastSegment: "actions/") [407 ms]
   Error Message:
@@ -56,8 +56,8 @@ Actual:   InternalServerError
 Collection: ["req-wall-move", "req-idem", "req-idem", "req-bad-if-match", "req-14a-429-bare"]
 Not found:  "req-14a-span-actions"
   Stack Trace:
-     at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(String lastSegment) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 65
-   at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(String lastSegment) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 71
+     at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(String lastSegment) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 65
+   at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(String lastSegment) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 71
 --- End of stack trace from previous location ---
   Failed Academy.Api.Tests.StoreRefusalTests.Store_413_gives_a_clean_413_PAYLOAD_TOO_LARGE_and_the_stored_state_is_unchanged [314 ms]
   Error Message:
@@ -65,8 +65,8 @@ Not found:  "req-14a-span-actions"
 Expected: RequestEntityTooLarge
 Actual:   InternalServerError
   Stack Trace:
-     at Academy.Api.Tests.StoreRefusalTests.Store_413_gives_a_clean_413_PAYLOAD_TOO_LARGE_and_the_stored_state_is_unchanged() in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/StoreRefusalTests.cs:line 92
-   at Academy.Api.Tests.StoreRefusalTests.Store_413_gives_a_clean_413_PAYLOAD_TOO_LARGE_and_the_stored_state_is_unchanged() in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/StoreRefusalTests.cs:line 95
+     at Academy.Api.Tests.StoreRefusalTests.Store_413_gives_a_clean_413_PAYLOAD_TOO_LARGE_and_the_stored_state_is_unchanged() in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/StoreRefusalTests.cs:line 92
+   at Academy.Api.Tests.StoreRefusalTests.Store_413_gives_a_clean_413_PAYLOAD_TOO_LARGE_and_the_stored_state_is_unchanged() in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/StoreRefusalTests.cs:line 95
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:03.72]     Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(lastSegment: "Actions") [FAIL]
   Failed Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(lastSegment: "Actions") [239 ms]
@@ -75,8 +75,8 @@ Actual:   InternalServerError
 Collection: ["req-8b0bf8c9b351", "req-bad-if-match", "req-82275e7222c4", "req-a14c182c8a70", "req-14a-413", ···]
 Not found:  "req-14a-span-Actions"
   Stack Trace:
-     at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(String lastSegment) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 65
-   at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(String lastSegment) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 71
+     at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(String lastSegment) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 65
+   at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(String lastSegment) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 71
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:03.81]     Academy.Api.Tests.HintCallTests.Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(contentType: "text/plain", text: "") [FAIL]
   Failed Academy.Api.Tests.HintCallTests.Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(contentType: "text/plain", text: "") [304 ms]
@@ -85,8 +85,8 @@ Not found:  "req-14a-span-Actions"
 Expected: ServiceUnavailable
 Actual:   InternalServerError
   Stack Trace:
-     at Academy.Api.Tests.HintCallTests.Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(String contentType, String text) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/HintCallTests.cs:line 175
-   at Academy.Api.Tests.HintCallTests.Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(String contentType, String text) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/HintCallTests.cs:line 178
+     at Academy.Api.Tests.HintCallTests.Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(String contentType, String text) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/HintCallTests.cs:line 175
+   at Academy.Api.Tests.HintCallTests.Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(String contentType, String text) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/HintCallTests.cs:line 178
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:04.05]     Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(lastSegment: "ACTIONS") [FAIL]
 [xUnit.net 00:00:04.17]     Academy.Api.Tests.HintCallTests.Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(contentType: "text/html", text: "<html>oops</html>") [FAIL]
@@ -96,8 +96,8 @@ Actual:   InternalServerError
 Collection: ["req-bad-if-match"]
 Not found:  "req-14a-span-ACTIONS"
   Stack Trace:
-     at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(String lastSegment) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 65
-   at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(String lastSegment) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 71
+     at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(String lastSegment) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 65
+   at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(String lastSegment) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 71
 --- End of stack trace from previous location ---
   Failed Academy.Api.Tests.HintCallTests.Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(contentType: "text/html", text: "<html>oops</html>") [366 ms]
   Error Message:
@@ -105,46 +105,46 @@ Not found:  "req-14a-span-ACTIONS"
 Expected: ServiceUnavailable
 Actual:   InternalServerError
   Stack Trace:
-     at Academy.Api.Tests.HintCallTests.Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(String contentType, String text) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/HintCallTests.cs:line 175
-   at Academy.Api.Tests.HintCallTests.Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(String contentType, String text) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/HintCallTests.cs:line 178
+     at Academy.Api.Tests.HintCallTests.Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(String contentType, String text) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/HintCallTests.cs:line 175
+   at Academy.Api.Tests.HintCallTests.Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(String contentType, String text) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/HintCallTests.cs:line 178
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:34.39]     Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(lastSegment: "ACTIONS") [FAIL]
   Failed Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(lastSegment: "ACTIONS") [30 s]
   Error Message:
    the second move was not held by the request gate
   Stack Trace:
-     at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(String lastSegment) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 96
-   at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(String lastSegment) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 101
+     at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(String lastSegment) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 96
+   at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(String lastSegment) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 101
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:34.51]     Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(lastSegment: "Actions") [FAIL]
   Failed Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(lastSegment: "Actions") [117 ms]
   Error Message:
    the second move was not held by the request gate
   Stack Trace:
-     at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(String lastSegment) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 96
-   at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(String lastSegment) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 101
+     at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(String lastSegment) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 96
+   at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(String lastSegment) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 101
 --- End of stack trace from previous location ---
 [xUnit.net 00:01:04.64]     Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(lastSegment: "actions/") [FAIL]
   Failed Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(lastSegment: "actions/") [30 s]
   Error Message:
    the second move was not held by the request gate
   Stack Trace:
-     at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(String lastSegment) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 96
-   at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(String lastSegment) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 101
+     at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(String lastSegment) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 96
+   at Academy.Api.Tests.ActionPathVariantTests.Move_sent_to_a_path_variant_waits_for_the_request_gate(String lastSegment) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/GameApi.Tests/ActionPathVariantTests.cs:line 101
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:    12, Passed:   130, Skipped:     0, Total:   142, Duration: 1 m 4 s - GameApi.Tests.dll (net10.0)
 EXIT(GameApi)=1
 === SessionStore.Tests
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 581 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 581 ms).
   4 of 5 projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.qyNiW2/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.qyNiW2/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.qyNiW2/src/Shared/bin/Debug/net10.0/Shared.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.qyNiW2/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -162,8 +162,8 @@ A total of 1 test files matched the specified pattern.
             Expected: OK
             Actual:   TooManyRequests
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreBackstopLimitTests.Health_probe_written_in_another_case_or_with_a_trailing_slash_is_not_counted(String probePath) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 65
-   at Academy.SessionStore.Tests.StoreBackstopLimitTests.Health_probe_written_in_another_case_or_with_a_trailing_slash_is_not_counted(String probePath) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 65
+     at Academy.SessionStore.Tests.StoreBackstopLimitTests.Health_probe_written_in_another_case_or_with_a_trailing_slash_is_not_counted(String probePath) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 65
+   at Academy.SessionStore.Tests.StoreBackstopLimitTests.Health_probe_written_in_another_case_or_with_a_trailing_slash_is_not_counted(String probePath) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 65
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:03.89]     Academy.SessionStore.Tests.StoreBackstopLimitTests.Health_probe_written_in_another_case_or_with_a_trailing_slash_is_not_counted(probePath: "/health/") [FAIL]
 [xUnit.net 00:00:04.04]     Academy.SessionStore.Tests.StoreBackstopLimitTests.Health_probe_written_in_another_case_or_with_a_trailing_slash_is_not_counted(probePath: "/Health") [FAIL]
@@ -179,8 +179,8 @@ A total of 1 test files matched the specified pattern.
             Expected: OK
             Actual:   TooManyRequests
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreBackstopLimitTests.Health_probe_written_in_another_case_or_with_a_trailing_slash_is_not_counted(String probePath) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 65
-   at Academy.SessionStore.Tests.StoreBackstopLimitTests.Health_probe_written_in_another_case_or_with_a_trailing_slash_is_not_counted(String probePath) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 65
+     at Academy.SessionStore.Tests.StoreBackstopLimitTests.Health_probe_written_in_another_case_or_with_a_trailing_slash_is_not_counted(String probePath) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 65
+   at Academy.SessionStore.Tests.StoreBackstopLimitTests.Health_probe_written_in_another_case_or_with_a_trailing_slash_is_not_counted(String probePath) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 65
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.StoreBackstopLimitTests.Health_probe_written_in_another_case_or_with_a_trailing_slash_is_not_counted(probePath: "/Health") [147 ms]
   Error Message:
@@ -194,23 +194,23 @@ A total of 1 test files matched the specified pattern.
             Expected: OK
             Actual:   TooManyRequests
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreBackstopLimitTests.Health_probe_written_in_another_case_or_with_a_trailing_slash_is_not_counted(String probePath) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 65
-   at Academy.SessionStore.Tests.StoreBackstopLimitTests.Health_probe_written_in_another_case_or_with_a_trailing_slash_is_not_counted(String probePath) in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 65
+     at Academy.SessionStore.Tests.StoreBackstopLimitTests.Health_probe_written_in_another_case_or_with_a_trailing_slash_is_not_counted(String probePath) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 65
+   at Academy.SessionStore.Tests.StoreBackstopLimitTests.Health_probe_written_in_another_case_or_with_a_trailing_slash_is_not_counted(String probePath) in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 65
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     3, Passed:   135, Skipped:     0, Total:   138, Duration: 6 s - SessionStore.Tests.dll (net10.0)
 EXIT(SessionStore)=1
 === Hint.Tests
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.qyNiW2/src/Hint/Hint.csproj (in 495 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/Hint.Tests/Hint.Tests.csproj (in 499 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/Hint/Hint.csproj (in 495 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/Hint.Tests/Hint.Tests.csproj (in 499 ms).
   3 of 5 projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.qyNiW2/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.qyNiW2/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.qyNiW2/src/Shared/bin/Debug/net10.0/Shared.dll
-  Hint -> /home/bp-173lq/gfq-linux-copy.qyNiW2/src/Hint/bin/Debug/net10.0/Hint.dll
-  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/<wsl-user>/gfq-linux-copy.qyNiW2/src/Hint/bin/Debug/net10.0/Hint.dll
+  Hint.Tests -> /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -220,7 +220,7 @@ A total of 1 test files matched the specified pattern.
   Error Message:
    20971520 bytes were read; the cap is 16384
   Stack Trace:
-     at Academy.Hint.Tests.HttpHintModelClientTests.Reply_that_never_ends_is_stopped_at_the_size_cap_and_is_unavailable() in /home/bp-173lq/gfq-linux-copy.qyNiW2/tests/Hint.Tests/HttpHintModelClientTests.cs:line 317
+     at Academy.Hint.Tests.HttpHintModelClientTests.Reply_that_never_ends_is_stopped_at_the_size_cap_and_is_unavailable() in /home/<wsl-user>/gfq-linux-copy.qyNiW2/tests/Hint.Tests/HttpHintModelClientTests.cs:line 317
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     1, Passed:    82, Skipped:     0, Total:    83, Duration: 1 s - Hint.Tests.dll (net10.0)

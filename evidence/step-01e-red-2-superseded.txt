@@ -2,9 +2,9 @@
 # cmd: dotnet test tests/Rules.Tests/Rules.Tests.csproj --filter "FullyQualifiedName~ExemptionListTests|FullyQualifiedName~RulesGuardTests"
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Rules.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -21,56 +21,56 @@ A total of 1 test files matched the specified pattern.
   Error Message:
    Assert.NotEmpty() Failure: Collection was empty
   Stack Trace:
-     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
+     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
   Failed Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(header: "[src/Rules/{Models,Rules}.cs]", line: "dotnet_diagnostic.IDE1006.severity = default") [< 1 ms]
   Error Message:
    Assert.NotEmpty() Failure: Collection was empty
   Stack Trace:
-     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
+     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
    at InvokeStub_ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
   Failed Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(header: "[src/GameApi/Migrations/*.cs]", line: "dotnet_diagnostic.IDE0011.severity = none") [< 1 ms]
   Error Message:
    Assert.NotEmpty() Failure: Collection was empty
   Stack Trace:
-     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
+     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
    at InvokeStub_ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
   Failed Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(header: "[src/GameApi/Migrations/*.cs]", line: "csharp_prefer_braces = false") [< 1 ms]
   Error Message:
    Assert.NotEmpty() Failure: Collection was empty
   Stack Trace:
-     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
+     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
    at InvokeStub_ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
   Failed Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(header: "[*.cs]", line: "dotnet_diagnostic.IDE0011.severity = none # temp") [< 1 ms]
   Error Message:
    Assert.NotEmpty() Failure: Collection was empty
   Stack Trace:
-     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
+     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
    at InvokeStub_ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
   Failed Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(header: "[src/Rules/{Models,Rules}.cs]", line: "dotnet_analyzer_diagnostic.severity = none") [< 1 ms]
   Error Message:
    Assert.NotEmpty() Failure: Collection was empty
   Stack Trace:
-     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
+     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
    at InvokeStub_ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
   Failed Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(header: "[*.cs]", line: "dotnet_analyzer_diagnostic.category-Style.severity"···) [< 1 ms]
   Error Message:
    Assert.NotEmpty() Failure: Collection was empty
   Stack Trace:
-     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
+     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
    at InvokeStub_ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
   Failed Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(header: "[*.cs]", line: "csharp_prefer_braces = when_multiline") [< 1 ms]
   Error Message:
    Assert.NotEmpty() Failure: Collection was empty
   Stack Trace:
-     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
+     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
    at InvokeStub_ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
 [xUnit.net 00:00:00.23]     Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(header: "[src/Rules/{Models,Rules}.cs]", line: "csharp_prefer_braces = false") [FAIL]
@@ -78,7 +78,7 @@ A total of 1 test files matched the specified pattern.
   Error Message:
    Assert.NotEmpty() Failure: Collection was empty
   Stack Trace:
-     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
+     at Academy.Rules.Tests.ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(String header, String line) in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 244
    at InvokeStub_ExemptionListTests.A_line_that_is_not_on_the_allowlist_is_rejected(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
 [xUnit.net 00:00:00.23]     Academy.Rules.Tests.ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(header: "src/**/*.cs") [FAIL]
@@ -90,35 +90,35 @@ A total of 1 test files matched the specified pattern.
   Error Message:
    Assert.NotEmpty() Failure: Collection was empty
   Stack Trace:
-     at Academy.Rules.Tests.ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(String header) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 262
+     at Academy.Rules.Tests.ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(String header) in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 262
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
   Failed Academy.Rules.Tests.ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(header: "src/Models/Extra.cs") [< 1 ms]
   Error Message:
    Assert.NotEmpty() Failure: Collection was empty
   Stack Trace:
-     at Academy.Rules.Tests.ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(String header) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 262
+     at Academy.Rules.Tests.ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(String header) in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 262
    at InvokeStub_ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
   Failed Academy.Rules.Tests.ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(header: "src/Rules/*.cs") [< 1 ms]
   Error Message:
    Assert.NotEmpty() Failure: Collection was empty
   Stack Trace:
-     at Academy.Rules.Tests.ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(String header) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 262
+     at Academy.Rules.Tests.ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(String header) in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 262
    at InvokeStub_ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
   Failed Academy.Rules.Tests.ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(header: "src/GameApi/Migrations/../Rules/*.cs") [< 1 ms]
   Error Message:
    Assert.NotEmpty() Failure: Collection was empty
   Stack Trace:
-     at Academy.Rules.Tests.ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(String header) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 262
+     at Academy.Rules.Tests.ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(String header) in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 262
    at InvokeStub_ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
   Failed Academy.Rules.Tests.ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(header: "src/GameApi/Migrations/**/*.cs") [< 1 ms]
   Error Message:
    Assert.NotEmpty() Failure: Collection was empty
   Stack Trace:
-     at Academy.Rules.Tests.ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(String header) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 262
+     at Academy.Rules.Tests.ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(String header) in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 262
    at InvokeStub_ExemptionListTests.A_header_that_is_not_on_the_allowlist_is_rejected(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
 

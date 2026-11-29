@@ -20,18 +20,18 @@ Version: 5.1.0
 
 [10:49:13 INF] Analysis starting.
 [10:49:13 INF] Analyzing 1 test project(s).
-[10:49:15 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.RUgY8K/tests/SessionStore.Tests/SessionStore.Tests.csproj. Using analysis results: net10.0
+[10:49:15 WRN] Failed to identify target frameworks for project /home/<wsl-user>/gfq-mutation.RUgY8K/tests/SessionStore.Tests/SessionStore.Tests.csproj. Using analysis results: net10.0
 [10:49:15 WRN] Project SessionStore.Tests.csproj simulated build failed. Trying again with a nuget restore.
-[10:49:18 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.RUgY8K/tests/SessionStore.Tests/SessionStore.Tests.csproj. Using analysis results: net10.0
+[10:49:18 WRN] Failed to identify target frameworks for project /home/<wsl-user>/gfq-mutation.RUgY8K/tests/SessionStore.Tests/SessionStore.Tests.csproj. Using analysis results: net10.0
 [10:49:18 WRN] Analysis of project SessionStore.Tests.csproj succeeded.
-[10:49:20 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.RUgY8K/src/Shared/Shared.csproj. Using analysis results: net10.0
-[10:49:21 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.RUgY8K/src/SessionStore/SessionStore.csproj. Using analysis results: net10.0
-[10:49:21 INF] Picking net10.0 for project /home/bp-173lq/gfq-mutation.RUgY8K/src/Shared/Shared.csproj. 
-[10:49:21 INF] Found project /home/bp-173lq/gfq-mutation.RUgY8K/src/Shared/Shared.csproj to mutate.
+[10:49:20 WRN] Failed to identify target frameworks for project /home/<wsl-user>/gfq-mutation.RUgY8K/src/Shared/Shared.csproj. Using analysis results: net10.0
+[10:49:21 WRN] Failed to identify target frameworks for project /home/<wsl-user>/gfq-mutation.RUgY8K/src/SessionStore/SessionStore.csproj. Using analysis results: net10.0
+[10:49:21 INF] Picking net10.0 for project /home/<wsl-user>/gfq-mutation.RUgY8K/src/Shared/Shared.csproj. 
+[10:49:21 INF] Found project /home/<wsl-user>/gfq-mutation.RUgY8K/src/Shared/Shared.csproj to mutate.
 [10:49:21 INF] Analysis complete.
-[10:49:21 INF] Building test project /home/bp-173lq/gfq-mutation.RUgY8K/tests/SessionStore.Tests/SessionStore.Tests.csproj (1/1)
-[10:49:21 INF] Building project SessionStore.Tests.csproj using dotnet build SessionStore.Tests.csproj -c Debug --property:Platform=AnyCPU (directory /home/bp-173lq/gfq-mutation.RUgY8K/tests/SessionStore.Tests.)
-[10:49:35 INF] Number of tests found: 139 for project /home/bp-173lq/gfq-mutation.RUgY8K/src/Shared/Shared.csproj. Initial test run started.
+[10:49:21 INF] Building test project /home/<wsl-user>/gfq-mutation.RUgY8K/tests/SessionStore.Tests/SessionStore.Tests.csproj (1/1)
+[10:49:21 INF] Building project SessionStore.Tests.csproj using dotnet build SessionStore.Tests.csproj -c Debug --property:Platform=AnyCPU (directory /home/<wsl-user>/gfq-mutation.RUgY8K/tests/SessionStore.Tests.)
+[10:49:35 INF] Number of tests found: 139 for project /home/<wsl-user>/gfq-mutation.RUgY8K/src/Shared/Shared.csproj. Initial test run started.
 [10:49:51 WRN] 1 tests are failing. Stryker will continue but outcome will be impacted.
 [10:49:56 INF] 197 mutants created
 [10:49:56 INF] Capture mutant coverage using 'CoverageBasedTest' mode.
@@ -49,7 +49,7 @@ All mutants have been tested, and your mutation score has been calculated
 │ File                               │  %  │   #  │    #  │     #  │ # no │ #  │
 │                                    │ sc… │ kil… │ time… │ survi… │  cov │ e… │
 ├────────────────────────────────────┼─────┼──────┼───────┼────────┼──────┼────┤
-│ /home/bp-173lq/gfq-mutation.RUgY8K │ 100 │   43 │     0 │    154 │    0 │  1 │
+│ /home/<wsl-user>/gfq-mutation.RUgY8K │ 100 │   43 │     0 │    154 │    0 │  1 │
 │ /src                               │ .00 │      │       │        │      │    │
 │ CreateSessionRequest.cs            │ N/A │    0 │     0 │      0 │    0 │  0 │
 │ ErrorBody.cs                       │ N/A │    0 │     0 │      0 │    0 │  0 │
@@ -85,11 +85,11 @@ All mutants have been tested, and your mutation score has been calculated
 ╰────────────────────────────────────┴─────┴──────┴───────┴────────┴──────┴────╯
 
 Your json report has been generated at:
-file:///home/bp-173lq/gfq-mutation.RUgY8K/mutation-output/move-safety-shared/rep
+file:///home/<wsl-user>/gfq-mutation.RUgY8K/mutation-output/move-safety-shared/rep
 orts/mutation-report.json
 
 Your html report has been generated at:
-file:///home/bp-173lq/gfq-mutation.RUgY8K/mutation-output/move-safety-shared/rep
+file:///home/<wsl-user>/gfq-mutation.RUgY8K/mutation-output/move-safety-shared/rep
 orts/mutation-report.html
 You can open it in your browser of choice.
 [10:51:32 INF] Time Elapsed 00:02:19.6043303
@@ -111,17 +111,17 @@ Version: 5.1.0
 
 [10:51:33 INF] Analysis starting.
 [10:51:33 INF] Analyzing 1 test project(s).
-[10:51:36 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.RUgY8K/tests/GameApi.Tests/GameApi.Tests.csproj. Using analysis results: net10.0
+[10:51:36 WRN] Failed to identify target frameworks for project /home/<wsl-user>/gfq-mutation.RUgY8K/tests/GameApi.Tests/GameApi.Tests.csproj. Using analysis results: net10.0
 [10:51:36 WRN] Project GameApi.Tests.csproj simulated build failed. Trying again with a nuget restore.
-[10:51:41 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.RUgY8K/tests/GameApi.Tests/GameApi.Tests.csproj. Using analysis results: net10.0
+[10:51:41 WRN] Failed to identify target frameworks for project /home/<wsl-user>/gfq-mutation.RUgY8K/tests/GameApi.Tests/GameApi.Tests.csproj. Using analysis results: net10.0
 [10:51:41 WRN] Analysis of project GameApi.Tests.csproj succeeded.
-[10:51:44 WRN] Failed to identify target frameworks for project /home/bp-173lq/gfq-mutation.RUgY8K/src/SessionStore/SessionStore.csproj. Using analysis results: net10.0
-[10:51:44 INF] Picking net10.0 for project /home/bp-173lq/gfq-mutation.RUgY8K/src/GameApi/GameApi.csproj. 
-[10:51:45 INF] Found project /home/bp-173lq/gfq-mutation.RUgY8K/src/GameApi/GameApi.csproj to mutate.
+[10:51:44 WRN] Failed to identify target frameworks for project /home/<wsl-user>/gfq-mutation.RUgY8K/src/SessionStore/SessionStore.csproj. Using analysis results: net10.0
+[10:51:44 INF] Picking net10.0 for project /home/<wsl-user>/gfq-mutation.RUgY8K/src/GameApi/GameApi.csproj. 
+[10:51:45 INF] Found project /home/<wsl-user>/gfq-mutation.RUgY8K/src/GameApi/GameApi.csproj to mutate.
 [10:51:45 INF] Analysis complete.
-[10:51:45 INF] Building test project /home/bp-173lq/gfq-mutation.RUgY8K/tests/GameApi.Tests/GameApi.Tests.csproj (1/1)
-[10:51:45 INF] Building project GameApi.Tests.csproj using dotnet build GameApi.Tests.csproj -c Debug --property:Platform=AnyCPU (directory /home/bp-173lq/gfq-mutation.RUgY8K/tests/GameApi.Tests.)
-[10:52:01 INF] Number of tests found: 169 for project /home/bp-173lq/gfq-mutation.RUgY8K/src/GameApi/GameApi.csproj. Initial test run started.
+[10:51:45 INF] Building test project /home/<wsl-user>/gfq-mutation.RUgY8K/tests/GameApi.Tests/GameApi.Tests.csproj (1/1)
+[10:51:45 INF] Building project GameApi.Tests.csproj using dotnet build GameApi.Tests.csproj -c Debug --property:Platform=AnyCPU (directory /home/<wsl-user>/gfq-mutation.RUgY8K/tests/GameApi.Tests.)
+[10:52:01 INF] Number of tests found: 169 for project /home/<wsl-user>/gfq-mutation.RUgY8K/src/GameApi/GameApi.csproj. Initial test run started.
 [10:52:48 INF] 673 mutants created
 [10:52:48 INF] Capture mutant coverage using 'CoverageBasedTest' mode.
 Hint: by passing "--open-report or -o" the report will open automatically and 
@@ -139,7 +139,7 @@ All mutants have been tested, and your mutation score has been calculated
 │ File                               │  %  │   #  │    #  │     #  │ # no │ #  │
 │                                    │ sc… │ kil… │ time… │ survi… │  cov │ e… │
 ├────────────────────────────────────┼─────┼──────┼───────┼────────┼──────┼────┤
-│ /home/bp-173lq/gfq-mutation.RUgY8K │ 98. │   64 │     3 │    606 │    1 │ 35 │
+│ /home/<wsl-user>/gfq-mutation.RUgY8K │ 98. │   64 │     3 │    606 │    1 │ 35 │
 │ /src                               │  53 │      │       │        │      │    │
 │ ActionEndpointMarker.cs            │ N/A │    0 │     0 │      0 │    0 │  0 │
 │ Boards/BoardFileException.cs       │ 100 │    1 │     0 │      0 │    0 │  0 │
@@ -180,11 +180,11 @@ All mutants have been tested, and your mutation score has been calculated
 ╰────────────────────────────────────┴─────┴──────┴───────┴────────┴──────┴────╯
 
 Your json report has been generated at:
-file:///home/bp-173lq/gfq-mutation.RUgY8K/mutation-output/gameapi-boards/reports
+file:///home/<wsl-user>/gfq-mutation.RUgY8K/mutation-output/gameapi-boards/reports
 /mutation-report.json
 
 Your html report has been generated at:
-file:///home/bp-173lq/gfq-mutation.RUgY8K/mutation-output/gameapi-boards/reports
+file:///home/<wsl-user>/gfq-mutation.RUgY8K/mutation-output/gameapi-boards/reports
 /mutation-report.html
 You can open it in your browser of choice.
 [10:57:03 INF] Time Elapsed 00:05:29.1924468

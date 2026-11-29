@@ -4,26 +4,26 @@ ok   probe NullableProbe: build failed with CS8600, as required
 ok   probe BraceProbe: build failed with IDE0011, as required
 ok   probe NamingProbe: build failed with IDE1006, as required
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.6jTGKh/src/Boards/Boards.csproj (in 118 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.6jTGKh/src/Shared/Shared.csproj (in 117 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.6jTGKh/src/Rules/Rules.csproj (in 101 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/HttpRunner/HttpRunner.csproj (in 97 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/Rules.Tests/Rules.Tests.csproj (in 72 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.6jTGKh/src/GameApi/GameApi.csproj (in 211 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/Boards.Tests/Boards.Tests.csproj (in 211 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/GameApi.Tests.csproj (in 80 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 218 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.6jTGKh/src/SessionStore/SessionStore.csproj (in 239 ms).
-  Rules -> /home/bp-173lq/gfq-linux-copy.6jTGKh/src/Rules/bin/Debug/net10.0/Rules.dll
-  HttpRunner -> /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.6jTGKh/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.6jTGKh/src/Shared/bin/Debug/net10.0/Shared.dll
-  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.6jTGKh/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.6jTGKh/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+  Restored /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/Boards/Boards.csproj (in 118 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/Shared/Shared.csproj (in 117 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/Rules/Rules.csproj (in 101 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/HttpRunner/HttpRunner.csproj (in 97 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/Rules.Tests/Rules.Tests.csproj (in 72 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/GameApi/GameApi.csproj (in 211 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/Boards.Tests/Boards.Tests.csproj (in 211 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/GameApi.Tests.csproj (in 80 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 218 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/SessionStore/SessionStore.csproj (in 239 ms).
+  Rules -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/Rules/bin/Debug/net10.0/Rules.dll
+  HttpRunner -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/Shared/bin/Debug/net10.0/Shared.dll
+  Rules.Tests -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+  Boards.Tests -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+  GameApi.Tests -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
 
 Build succeeded.
     0 Warning(s)
@@ -32,9 +32,9 @@ Build succeeded.
 Time Elapsed 00:00:06.80
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.6jTGKh/src/Rules/bin/Debug/net10.0/Rules.dll
-  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -43,11 +43,11 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:    50, Skipped:     0, Total:    50, Duration: 99 ms - Rules.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.6jTGKh/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.6jTGKh/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.6jTGKh/src/Shared/bin/Debug/net10.0/Shared.dll
-  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -56,13 +56,13 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 53 ms - Boards.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.6jTGKh/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.6jTGKh/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.6jTGKh/src/Shared/bin/Debug/net10.0/Shared.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.6jTGKh/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.6jTGKh/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -74,8 +74,8 @@ A total of 1 test files matched the specified pattern.
 Expected: OK
 Actual:   InternalServerError
   Stack Trace:
-     at Academy.Api.Tests.StoreResilienceTests.Read_is_retried_after_a_transient_503_then_succeeds() in /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 79
-   at Academy.Api.Tests.StoreResilienceTests.Read_is_retried_after_a_transient_503_then_succeeds() in /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 80
+     at Academy.Api.Tests.StoreResilienceTests.Read_is_retried_after_a_transient_503_then_succeeds() in /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 79
+   at Academy.Api.Tests.StoreResilienceTests.Read_is_retried_after_a_transient_503_then_succeeds() in /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 80
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:01.84]     Academy.Api.Tests.StoreResilienceTests.Open_breaker_fails_fast_without_calling_the_store_and_says_Retry_After [FAIL]
   Failed Academy.Api.Tests.StoreResilienceTests.Open_breaker_fails_fast_without_calling_the_store_and_says_Retry_After [59 ms]
@@ -84,9 +84,9 @@ Actual:   InternalServerError
 Expected: ServiceUnavailable
 Actual:   InternalServerError
   Stack Trace:
-     at Academy.Api.Tests.StoreResilienceTests.OpenTheBreakerAsync(SplitHost host, String id) in /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 46
-   at Academy.Api.Tests.StoreResilienceTests.Open_breaker_fails_fast_without_calling_the_store_and_says_Retry_After() in /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 161
-   at Academy.Api.Tests.StoreResilienceTests.Open_breaker_fails_fast_without_calling_the_store_and_says_Retry_After() in /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 174
+     at Academy.Api.Tests.StoreResilienceTests.OpenTheBreakerAsync(SplitHost host, String id) in /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 46
+   at Academy.Api.Tests.StoreResilienceTests.Open_breaker_fails_fast_without_calling_the_store_and_says_Retry_After() in /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 161
+   at Academy.Api.Tests.StoreResilienceTests.Open_breaker_fails_fast_without_calling_the_store_and_says_Retry_After() in /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 174
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:02.22]     Academy.Api.Tests.StoreResilienceTests.Timeout_from_the_pipeline_gives_503_with_the_result_unknown_for_a_write [FAIL]
   Failed Academy.Api.Tests.StoreResilienceTests.Timeout_from_the_pipeline_gives_503_with_the_result_unknown_for_a_write [213 ms]
@@ -95,8 +95,8 @@ Actual:   InternalServerError
 Expected: ServiceUnavailable
 Actual:   InternalServerError
   Stack Trace:
-     at Academy.Api.Tests.StoreResilienceTests.Timeout_from_the_pipeline_gives_503_with_the_result_unknown_for_a_write() in /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 150
-   at Academy.Api.Tests.StoreResilienceTests.Timeout_from_the_pipeline_gives_503_with_the_result_unknown_for_a_write() in /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 151
+     at Academy.Api.Tests.StoreResilienceTests.Timeout_from_the_pipeline_gives_503_with_the_result_unknown_for_a_write() in /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 150
+   at Academy.Api.Tests.StoreResilienceTests.Timeout_from_the_pipeline_gives_503_with_the_result_unknown_for_a_write() in /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 151
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:02.38]     Academy.Api.Tests.StoreResilienceTests.Open_breaker_stops_a_move_before_anything_is_written [FAIL]
   Failed Academy.Api.Tests.StoreResilienceTests.Open_breaker_stops_a_move_before_anything_is_written [156 ms]
@@ -105,9 +105,9 @@ Actual:   InternalServerError
 Expected: ServiceUnavailable
 Actual:   InternalServerError
   Stack Trace:
-     at Academy.Api.Tests.StoreResilienceTests.OpenTheBreakerAsync(SplitHost host, String id) in /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 46
-   at Academy.Api.Tests.StoreResilienceTests.Open_breaker_stops_a_move_before_anything_is_written() in /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 184
-   at Academy.Api.Tests.StoreResilienceTests.Open_breaker_stops_a_move_before_anything_is_written() in /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 192
+     at Academy.Api.Tests.StoreResilienceTests.OpenTheBreakerAsync(SplitHost host, String id) in /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 46
+   at Academy.Api.Tests.StoreResilienceTests.Open_breaker_stops_a_move_before_anything_is_written() in /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 184
+   at Academy.Api.Tests.StoreResilienceTests.Open_breaker_stops_a_move_before_anything_is_written() in /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 192
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:02.60]     Academy.Api.Tests.StoreResilienceTests.Read_retries_stop_at_the_limit_and_the_answer_is_503_STORE_UNAVAILABLE [FAIL]
   Failed Academy.Api.Tests.StoreResilienceTests.Read_retries_stop_at_the_limit_and_the_answer_is_503_STORE_UNAVAILABLE [107 ms]
@@ -116,8 +116,8 @@ Actual:   InternalServerError
 Expected: 3
 Actual:   1
   Stack Trace:
-     at Academy.Api.Tests.StoreResilienceTests.Read_retries_stop_at_the_limit_and_the_answer_is_503_STORE_UNAVAILABLE() in /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 97
-   at Academy.Api.Tests.StoreResilienceTests.Read_retries_stop_at_the_limit_and_the_answer_is_503_STORE_UNAVAILABLE() in /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 100
+     at Academy.Api.Tests.StoreResilienceTests.Read_retries_stop_at_the_limit_and_the_answer_is_503_STORE_UNAVAILABLE() in /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 97
+   at Academy.Api.Tests.StoreResilienceTests.Read_retries_stop_at_the_limit_and_the_answer_is_503_STORE_UNAVAILABLE() in /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 100
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:02.67]     Academy.Api.Tests.StoreResilienceTests.Breaker_closes_after_a_good_probe_and_GET_returns_the_unchanged_state [FAIL]
   Failed Academy.Api.Tests.StoreResilienceTests.Breaker_closes_after_a_good_probe_and_GET_returns_the_unchanged_state [76 ms]
@@ -126,9 +126,9 @@ Actual:   1
 Expected: ServiceUnavailable
 Actual:   InternalServerError
   Stack Trace:
-     at Academy.Api.Tests.StoreResilienceTests.OpenTheBreakerAsync(SplitHost host, String id) in /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 46
-   at Academy.Api.Tests.StoreResilienceTests.Breaker_closes_after_a_good_probe_and_GET_returns_the_unchanged_state() in /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 204
-   at Academy.Api.Tests.StoreResilienceTests.Breaker_closes_after_a_good_probe_and_GET_returns_the_unchanged_state() in /home/bp-173lq/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 215
+     at Academy.Api.Tests.StoreResilienceTests.OpenTheBreakerAsync(SplitHost host, String id) in /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 46
+   at Academy.Api.Tests.StoreResilienceTests.Breaker_closes_after_a_good_probe_and_GET_returns_the_unchanged_state() in /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 204
+   at Academy.Api.Tests.StoreResilienceTests.Breaker_closes_after_a_good_probe_and_GET_returns_the_unchanged_state() in /home/<wsl-user>/gfq-linux-copy.6jTGKh/tests/GameApi.Tests/StoreResilienceTests.cs:line 215
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     6, Passed:    93, Skipped:     0, Total:    99, Duration: 3 s - GameApi.Tests.dll (net10.0)

@@ -1,19 +1,19 @@
 parent SHA: 8941ef7 (main after step 14); group 1 of step 14a (items a to f); GameApi, SessionStore, Hint run one by one on a Linux-disk copy; Rules.Tests, node and python tests run directly on /mnt/c (the hygiene test needs .git); executed on work laptop (WSL, 2026-11-29)
 === GameApi.Tests
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.hnKU3o/src/Rules/Rules.csproj (in 269 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.hnKU3o/src/Shared/Shared.csproj (in 350 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.hnKU3o/src/Boards/Boards.csproj (in 344 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.hnKU3o/src/GameApi/GameApi.csproj (in 751 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.hnKU3o/src/SessionStore/SessionStore.csproj (in 966 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/GameApi.Tests/GameApi.Tests.csproj (in 1 sec).
-  Rules -> /home/bp-173lq/gfq-linux-copy.hnKU3o/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.hnKU3o/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.hnKU3o/src/Shared/bin/Debug/net10.0/Shared.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.hnKU3o/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.hnKU3o/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+  Restored /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/Rules/Rules.csproj (in 269 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/Shared/Shared.csproj (in 350 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/Boards/Boards.csproj (in 344 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/GameApi/GameApi.csproj (in 751 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/SessionStore/SessionStore.csproj (in 966 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/GameApi.Tests/GameApi.Tests.csproj (in 1 sec).
+  Rules -> /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -25,22 +25,22 @@ A total of 1 test files matched the specified pattern.
 Expected: True
 Actual:   False
   Stack Trace:
-     at Academy.Api.Tests.StoreBusyTests.Store_busy_answers_do_not_open_the_circuit_breaker() in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/GameApi.Tests/StoreBusyTests.cs:line 88
-   at Academy.Api.Tests.StoreBusyTests.Store_busy_answers_do_not_open_the_circuit_breaker() in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/GameApi.Tests/StoreBusyTests.cs:line 90
+     at Academy.Api.Tests.StoreBusyTests.Store_busy_answers_do_not_open_the_circuit_breaker() in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/GameApi.Tests/StoreBusyTests.cs:line 88
+   at Academy.Api.Tests.StoreBusyTests.Store_busy_answers_do_not_open_the_circuit_breaker() in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/GameApi.Tests/StoreBusyTests.cs:line 90
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     1, Passed:   129, Skipped:     0, Total:   130, Duration: 8 s - GameApi.Tests.dll (net10.0)
 EXIT(GameApi)=1
 === SessionStore.Tests
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 615 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 615 ms).
   4 of 5 projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.hnKU3o/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.hnKU3o/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.hnKU3o/src/Shared/bin/Debug/net10.0/Shared.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.hnKU3o/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -56,7 +56,7 @@ A total of 1 test files matched the specified pattern.
 Expected: False
 Actual:   True
   Stack Trace:
-     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 126
+     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 126
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
   Failed Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(body: "\"text\"") [< 1 ms]
@@ -65,7 +65,7 @@ Actual:   True
 Expected: False
 Actual:   True
   Stack Trace:
-     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 126
+     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 126
    at InvokeStub_IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
   Failed Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(body: "[1,2]") [< 1 ms]
@@ -74,7 +74,7 @@ Actual:   True
 Expected: False
 Actual:   True
   Stack Trace:
-     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 126
+     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 126
    at InvokeStub_IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
   Failed Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(body: "null") [< 1 ms]
@@ -83,7 +83,7 @@ Actual:   True
 Expected: False
 Actual:   True
   Stack Trace:
-     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 126
+     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 126
    at InvokeStub_IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
   Failed Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(body: "true") [< 1 ms]
@@ -92,7 +92,7 @@ Actual:   True
 Expected: False
 Actual:   True
   Stack Trace:
-     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 126
+     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 126
    at InvokeStub_IdempotencyRulesTests.Record_whose_body_is_json_but_not_an_object_is_not_valid(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
 [xUnit.net 00:00:08.36]     Academy.SessionStore.Tests.BusyDatabaseTests.Create_route_answers_503_STORE_UNAVAILABLE_when_the_database_stays_locked_and_stores_nothing [FAIL]
@@ -102,23 +102,23 @@ Actual:   True
 Expected: ServiceUnavailable
 Actual:   InternalServerError
   Stack Trace:
-     at Academy.SessionStore.Tests.BusyDatabaseTests.Create_route_answers_503_STORE_UNAVAILABLE_when_the_database_stays_locked_and_stores_nothing() in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 98
-   at Academy.SessionStore.Tests.BusyDatabaseTests.Create_route_answers_503_STORE_UNAVAILABLE_when_the_database_stays_locked_and_stores_nothing() in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 101
-   at Academy.SessionStore.Tests.BusyDatabaseTests.Create_route_answers_503_STORE_UNAVAILABLE_when_the_database_stays_locked_and_stores_nothing() in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 101
+     at Academy.SessionStore.Tests.BusyDatabaseTests.Create_route_answers_503_STORE_UNAVAILABLE_when_the_database_stays_locked_and_stores_nothing() in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 98
+   at Academy.SessionStore.Tests.BusyDatabaseTests.Create_route_answers_503_STORE_UNAVAILABLE_when_the_database_stays_locked_and_stores_nothing() in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 101
+   at Academy.SessionStore.Tests.BusyDatabaseTests.Create_route_answers_503_STORE_UNAVAILABLE_when_the_database_stays_locked_and_stores_nothing() in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 101
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     6, Passed:   129, Skipped:     0, Total:   135, Duration: 8 s - SessionStore.Tests.dll (net10.0)
 EXIT(SessionStore)=1
 === Hint.Tests
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/Hint.Tests.csproj (in 1.46 sec).
-  Restored /home/bp-173lq/gfq-linux-copy.hnKU3o/src/Hint/Hint.csproj (in 1.45 sec).
+  Restored /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/Hint.Tests.csproj (in 1.46 sec).
+  Restored /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/Hint/Hint.csproj (in 1.45 sec).
   2 of 4 projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.hnKU3o/src/Rules/bin/Debug/net10.0/Rules.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.hnKU3o/src/Shared/bin/Debug/net10.0/Shared.dll
-  Hint -> /home/bp-173lq/gfq-linux-copy.hnKU3o/src/Hint/bin/Debug/net10.0/Hint.dll
-  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/<wsl-user>/gfq-linux-copy.hnKU3o/src/Hint/bin/Debug/net10.0/Hint.dll
+  Hint.Tests -> /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -132,7 +132,7 @@ A total of 1 test files matched the specified pattern.
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "position off the grid", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [75 ms]
   Error Message:
@@ -140,7 +140,7 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "board wider than 7", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [25 ms]
   Error Message:
@@ -148,7 +148,7 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:01.55]     Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "a wall off the grid", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [FAIL]
 [xUnit.net 00:00:01.63]     Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "11 walls", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [FAIL]
@@ -159,7 +159,7 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "11 walls", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [81 ms]
   Error Message:
@@ -167,7 +167,7 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "start on a wall", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [25 ms]
   Error Message:
@@ -175,7 +175,7 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:01.70]     Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "board taller than 7", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [FAIL]
 [xUnit.net 00:00:01.75]     Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "4 treasures", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [FAIL]
@@ -187,7 +187,7 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "4 treasures", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [49 ms]
   Error Message:
@@ -195,7 +195,7 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "negative state version", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [23 ms]
   Error Message:
@@ -203,7 +203,7 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "start off the grid", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [59 ms]
   Error Message:
@@ -211,7 +211,7 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:01.86]     Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "more moves left than the board allows", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [FAIL]
 [xUnit.net 00:00:01.90]     Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "position on a wall", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [FAIL]
@@ -226,7 +226,7 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "position on a wall", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [39 ms]
   Error Message:
@@ -234,7 +234,7 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "exit off the grid", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [12 ms]
   Error Message:
@@ -242,7 +242,7 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "position with a negative coordinate", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [56 ms]
   Error Message:
@@ -250,7 +250,7 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "a treasure off the grid", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [17 ms]
   Error Message:
@@ -258,7 +258,7 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "a collected id that is not a treasure", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [15 ms]
   Error Message:
@@ -266,7 +266,7 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "exit on a wall", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [32 ms]
   Error Message:
@@ -274,7 +274,7 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:02.06]     Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "a very long wall list", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [FAIL]
   Failed Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(whatIsWrong: "a very long wall list", body: "{\"board\":{\"id\":\"b\",\"name\":\"n\",\"width\":"···) [20 ms]
@@ -283,18 +283,18 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/bp-173lq/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
+     at Academy.Hint.Tests.HintRequestRuleTests.Request_that_breaks_a_board_rule_is_400_INVALID_REQUEST_and_the_model_is_not_asked(String whatIsWrong, String body) in /home/<wsl-user>/gfq-linux-copy.hnKU3o/tests/Hint.Tests/HintRequestRuleTests.cs:line 96
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:    18, Passed:    64, Skipped:     0, Total:    82, Duration: 1 s - Hint.Tests.dll (net10.0)
 EXIT(Hint)=1
 === Rules.Tests (on /mnt/c)
   Determining projects to restore...
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 209 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/Rules.Tests.csproj (in 462 ms).
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Rules.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+  Restored <base>/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 209 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/Rules.Tests.csproj (in 462 ms).
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -306,7 +306,7 @@ A total of 1 test files matched the specified pattern.
 Collection: ["bin/", "obj/", "*.db", "*.db-shm", "*.db-wal", ···]
 Not found:  "__pycache__/"
   Stack Trace:
-     at Academy.Rules.Tests.RepositoryHygieneTests.Gitignore_lists_python_byte_code() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/RepositoryHygieneTests.cs:line 27
+     at Academy.Rules.Tests.RepositoryHygieneTests.Gitignore_lists_python_byte_code() in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/RepositoryHygieneTests.cs:line 27
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
 [xUnit.net 00:00:00.92]     Academy.Rules.Tests.RepositoryHygieneTests.No_tracked_file_is_python_byte_code [FAIL]
@@ -314,7 +314,7 @@ Not found:  "__pycache__/"
   Error Message:
    tracked byte-code files: collector/__pycache__/collector.cpython-314.pyc, tests/Programs/__pycache__/test_listen_host.cpython-314.pyc
   Stack Trace:
-     at Academy.Rules.Tests.RepositoryHygieneTests.No_tracked_file_is_python_byte_code() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/RepositoryHygieneTests.cs:line 46
+     at Academy.Rules.Tests.RepositoryHygieneTests.No_tracked_file_is_python_byte_code() in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/RepositoryHygieneTests.cs:line 46
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
 

@@ -3,9 +3,9 @@ evidence rule: the tested tree = the commit that adds this file. EXCEPTION for t
 == dotnet test tests/Rules.Tests/Rules.Tests.csproj --filter "FullyQualifiedName~ExemptionListTests|FullyQualifiedName~RulesGuardTests"  (exit 1)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Rules.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -18,7 +18,7 @@ A total of 1 test files matched the specified pattern.
 Expected: string[]     ["Bad.cs contains Random"]
 Actual:   List<string> []
   Stack Trace:
-     at Academy.Rules.Tests.RulesGuardTests.Guard_finds_code_after_a_line_comment_that_contains_a_block_opener() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/RulesGuardTests.cs:line 122
+     at Academy.Rules.Tests.RulesGuardTests.Guard_finds_code_after_a_line_comment_that_contains_a_block_opener() in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/RulesGuardTests.cs:line 122
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
 

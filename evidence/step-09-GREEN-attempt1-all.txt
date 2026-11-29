@@ -4,34 +4,34 @@ ok   probe NullableProbe: build failed with CS8600, as required
 ok   probe BraceProbe: build failed with IDE0011, as required
 ok   probe NamingProbe: build failed with IDE1006, as required
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.vj3Bjb/tests/HttpRunner/HttpRunner.csproj (in 135 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.vj3Bjb/src/Shared/Shared.csproj (in 152 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.vj3Bjb/src/Boards/Boards.csproj (in 150 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.vj3Bjb/src/Rules/Rules.csproj (in 135 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.vj3Bjb/src/GameApi/GameApi.csproj (in 258 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.vj3Bjb/tests/Rules.Tests/Rules.Tests.csproj (in 103 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.vj3Bjb/tests/Boards.Tests/Boards.Tests.csproj (in 287 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.vj3Bjb/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 353 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.vj3Bjb/tests/GameApi.Tests/GameApi.Tests.csproj (in 169 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj (in 375 ms).
-  Rules -> /home/bp-173lq/gfq-linux-copy.vj3Bjb/src/Rules/bin/Debug/net10.0/Rules.dll
-  HttpRunner -> /home/bp-173lq/gfq-linux-copy.vj3Bjb/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.vj3Bjb/src/Boards/bin/Debug/net10.0/Boards.dll
-  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.vj3Bjb/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.vj3Bjb/src/Shared/bin/Debug/net10.0/Shared.dll
-/home/bp-173lq/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionRoutes.cs(18,10): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations [/home/bp-173lq/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj]
-/home/bp-173lq/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionRoutes.cs(19,1): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations [/home/bp-173lq/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj]
-/home/bp-173lq/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionRoutes.cs(20,1): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations [/home/bp-173lq/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj]
-/home/bp-173lq/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionRoutes.cs(21,1): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations [/home/bp-173lq/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj]
-  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.vj3Bjb/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.vj3Bjb/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  Restored /home/<wsl-user>/gfq-linux-copy.vj3Bjb/tests/HttpRunner/HttpRunner.csproj (in 135 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/Shared/Shared.csproj (in 152 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/Boards/Boards.csproj (in 150 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/Rules/Rules.csproj (in 135 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/GameApi/GameApi.csproj (in 258 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.vj3Bjb/tests/Rules.Tests/Rules.Tests.csproj (in 103 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.vj3Bjb/tests/Boards.Tests/Boards.Tests.csproj (in 287 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.vj3Bjb/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 353 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.vj3Bjb/tests/GameApi.Tests/GameApi.Tests.csproj (in 169 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj (in 375 ms).
+  Rules -> /home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/Rules/bin/Debug/net10.0/Rules.dll
+  HttpRunner -> /home/<wsl-user>/gfq-linux-copy.vj3Bjb/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/Boards/bin/Debug/net10.0/Boards.dll
+  Rules.Tests -> /home/<wsl-user>/gfq-linux-copy.vj3Bjb/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/Shared/bin/Debug/net10.0/Shared.dll
+/home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionRoutes.cs(18,10): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations [/home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj]
+/home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionRoutes.cs(19,1): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations [/home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj]
+/home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionRoutes.cs(20,1): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations [/home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj]
+/home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionRoutes.cs(21,1): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations [/home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj]
+  Boards.Tests -> /home/<wsl-user>/gfq-linux-copy.vj3Bjb/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/GameApi/bin/Debug/net10.0/GameApi.dll
 
 Build FAILED.
 
-/home/bp-173lq/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionRoutes.cs(18,10): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations [/home/bp-173lq/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj]
-/home/bp-173lq/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionRoutes.cs(19,1): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations [/home/bp-173lq/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj]
-/home/bp-173lq/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionRoutes.cs(20,1): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations [/home/bp-173lq/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj]
-/home/bp-173lq/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionRoutes.cs(21,1): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations [/home/bp-173lq/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj]
+/home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionRoutes.cs(18,10): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations [/home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj]
+/home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionRoutes.cs(19,1): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations [/home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj]
+/home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionRoutes.cs(20,1): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations [/home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj]
+/home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionRoutes.cs(21,1): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations [/home/<wsl-user>/gfq-linux-copy.vj3Bjb/src/SessionStore/SessionStore.csproj]
     0 Warning(s)
     4 Error(s)
 

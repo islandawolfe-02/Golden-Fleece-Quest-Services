@@ -1,21 +1,21 @@
 parent SHA: c50d94c; step 15 GREEN (tested working tree on top of RED commit b8bfce0): Contract.Tests, then all test projects, Linux-disk copy; executed on work laptop (WSL, 2026-11-29)
 === Contract.Tests
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.ml84Js/src/Rules/Rules.csproj (in 335 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.ml84Js/src/Shared/Shared.csproj (in 413 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.ml84Js/src/Boards/Boards.csproj (in 412 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.ml84Js/src/Hint/Hint.csproj (in 685 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.ml84Js/src/GameApi/GameApi.csproj (in 684 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.ml84Js/src/SessionStore/SessionStore.csproj (in 769 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.ml84Js/tests/Contract.Tests/Contract.Tests.csproj (in 781 ms).
-  Rules -> /home/bp-173lq/gfq-linux-copy.ml84Js/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.ml84Js/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.ml84Js/src/Shared/bin/Debug/net10.0/Shared.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.ml84Js/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  Hint -> /home/bp-173lq/gfq-linux-copy.ml84Js/src/Hint/bin/Debug/net10.0/Hint.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.ml84Js/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  Contract.Tests -> /home/bp-173lq/gfq-linux-copy.ml84Js/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.ml84Js/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll (.NETCoreApp,Version=v10.0)
+  Restored /home/<wsl-user>/gfq-linux-copy.ml84Js/src/Rules/Rules.csproj (in 335 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.ml84Js/src/Shared/Shared.csproj (in 413 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.ml84Js/src/Boards/Boards.csproj (in 412 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.ml84Js/src/Hint/Hint.csproj (in 685 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.ml84Js/src/GameApi/GameApi.csproj (in 684 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.ml84Js/src/SessionStore/SessionStore.csproj (in 769 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.ml84Js/tests/Contract.Tests/Contract.Tests.csproj (in 781 ms).
+  Rules -> /home/<wsl-user>/gfq-linux-copy.ml84Js/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.ml84Js/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.ml84Js/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.ml84Js/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  Hint -> /home/<wsl-user>/gfq-linux-copy.ml84Js/src/Hint/bin/Debug/net10.0/Hint.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.ml84Js/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  Contract.Tests -> /home/<wsl-user>/gfq-linux-copy.ml84Js/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.ml84Js/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...

@@ -1,19 +1,19 @@
 parent SHA 70079e6 (main); step-10 pre-fix RED; executed on work laptop (WSL, 2026-11-29)
 == GameApi.Tests
   Determining projects to restore...
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 168 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 179 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/Boards.csproj (in 180 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 276 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/SessionStore.csproj (in 318 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 297 ms).
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
-  GameApi -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  GameApi.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+  Restored <base>/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 168 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 179 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/Boards/Boards.csproj (in 180 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 276 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/SessionStore/SessionStore.csproj (in 318 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 297 ms).
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> <base>/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> <base>/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> <base>/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> <base>/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -27,7 +27,7 @@ A total of 1 test files matched the specified pattern.
 Expected: Any
 Actual:   Malformed
   Stack Trace:
-     at Academy.Api.Tests.VersionTagTests.Whitespace_around_the_If_Match_value_is_ignored(String header, IfMatchKind kind, Int64 version) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTagTests.cs:line 21
+     at Academy.Api.Tests.VersionTagTests.Whitespace_around_the_If_Match_value_is_ignored(String header, IfMatchKind kind, Int64 version) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTagTests.cs:line 21
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
   Failed Academy.Api.Tests.VersionTagTests.Whitespace_around_the_If_Match_value_is_ignored(header: " \"3\" ", kind: Version, version: 3) [< 1 ms]
@@ -36,7 +36,7 @@ Actual:   Malformed
 Expected: Version
 Actual:   Malformed
   Stack Trace:
-     at Academy.Api.Tests.VersionTagTests.Whitespace_around_the_If_Match_value_is_ignored(String header, IfMatchKind kind, Int64 version) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTagTests.cs:line 21
+     at Academy.Api.Tests.VersionTagTests.Whitespace_around_the_If_Match_value_is_ignored(String header, IfMatchKind kind, Int64 version) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTagTests.cs:line 21
    at InvokeStub_VersionTagTests.Whitespace_around_the_If_Match_value_is_ignored(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
   Failed Academy.Api.Tests.VersionTagTests.Whitespace_around_the_If_Match_value_is_ignored(header: "\t\"0\"", kind: Version, version: 0) [< 1 ms]
@@ -45,7 +45,7 @@ Actual:   Malformed
 Expected: Version
 Actual:   Malformed
   Stack Trace:
-     at Academy.Api.Tests.VersionTagTests.Whitespace_around_the_If_Match_value_is_ignored(String header, IfMatchKind kind, Int64 version) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTagTests.cs:line 21
+     at Academy.Api.Tests.VersionTagTests.Whitespace_around_the_If_Match_value_is_ignored(String header, IfMatchKind kind, Int64 version) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTagTests.cs:line 21
    at InvokeStub_VersionTagTests.Whitespace_around_the_If_Match_value_is_ignored(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
 [xUnit.net 00:00:02.75]     Academy.Api.Tests.LostUpdateTests.Two_moves_without_If_Match_that_loaded_the_same_version_apply_once_and_the_second_gets_412 [FAIL]
@@ -55,22 +55,22 @@ Actual:   Malformed
 Expected: PreconditionFailed
 Actual:   OK
   Stack Trace:
-     at Academy.Api.Tests.LostUpdateTests.Two_moves_without_If_Match_that_loaded_the_same_version_apply_once_and_the_second_gets_412() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/LostUpdateTests.cs:line 38
-   at Academy.Api.Tests.LostUpdateTests.Two_moves_without_If_Match_that_loaded_the_same_version_apply_once_and_the_second_gets_412() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/LostUpdateTests.cs:line 41
+     at Academy.Api.Tests.LostUpdateTests.Two_moves_without_If_Match_that_loaded_the_same_version_apply_once_and_the_second_gets_412() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/LostUpdateTests.cs:line 38
+   at Academy.Api.Tests.LostUpdateTests.Two_moves_without_If_Match_that_loaded_the_same_version_apply_once_and_the_second_gets_412() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/LostUpdateTests.cs:line 41
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     4, Passed:     4, Skipped:     0, Total:     8, Duration: 2 s - GameApi.Tests.dll (net10.0)
 exit 1
 == SessionStore.Tests
   Determining projects to restore...
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 257 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 257 ms).
   4 of 5 projects are up-to-date for restore.
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
-  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> <base>/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> <base>/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> <base>/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -94,11 +94,11 @@ A total of 1 test files matched the specified pattern.
 --- End of stack trace from previous location ---
    at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(IsolationLevel isolationLevel, CancellationToken cancellationToken)
    at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(CancellationToken cancellationToken)
-   at Academy.SessionStore.SqliteStore.SaveMoveAsync(String id, GameState state, Nullable`1 expectedVersion, Boolean failAfterWrite) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/SqliteStore.cs:line 70
-   at Academy.SessionStore.Tests.BusyDatabaseTests.Save_that_finds_the_database_write_locked_returns_StaleVersion_and_writes_nothing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 44
-   at Academy.SessionStore.Tests.BusyDatabaseTests.Save_that_finds_the_database_write_locked_returns_StaleVersion_and_writes_nothing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 51
-   at Academy.SessionStore.Tests.BusyDatabaseTests.Save_that_finds_the_database_write_locked_returns_StaleVersion_and_writes_nothing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 51
-   at Academy.SessionStore.Tests.BusyDatabaseTests.Save_that_finds_the_database_write_locked_returns_StaleVersion_and_writes_nothing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 51
+   at Academy.SessionStore.SqliteStore.SaveMoveAsync(String id, GameState state, Nullable`1 expectedVersion, Boolean failAfterWrite) in <base>/Golden-Fleece-Quest-Services/src/SessionStore/SqliteStore.cs:line 70
+   at Academy.SessionStore.Tests.BusyDatabaseTests.Save_that_finds_the_database_write_locked_returns_StaleVersion_and_writes_nothing() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 44
+   at Academy.SessionStore.Tests.BusyDatabaseTests.Save_that_finds_the_database_write_locked_returns_StaleVersion_and_writes_nothing() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 51
+   at Academy.SessionStore.Tests.BusyDatabaseTests.Save_that_finds_the_database_write_locked_returns_StaleVersion_and_writes_nothing() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 51
+   at Academy.SessionStore.Tests.BusyDatabaseTests.Save_that_finds_the_database_write_locked_returns_StaleVersion_and_writes_nothing() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 51
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 2 s - SessionStore.Tests.dll (net10.0)

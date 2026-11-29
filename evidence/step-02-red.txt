@@ -1,12 +1,12 @@
 # step 2 RED: dotnet test tests/GameApi.Tests/GameApi.Tests.csproj (supplied constant 'known-good', Program not public). executed on work laptop (WSL, 2026-11-28). parent SHA fc878ec. tested tree = the commit that adds this file, minus the Program.cs change (RED is run before it).
   Determining projects to restore...
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 171 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 1.17 sec).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 3.09 sec).
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  GameApi -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  GameApi.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+  Restored <base>/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 171 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 1.17 sec).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 3.09 sec).
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  GameApi -> <base>/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  GameApi.Tests -> <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -21,7 +21,7 @@ Expected: "v9.9.9"
 Actual:   "known-good"
            ↑ (pos 0)
   Stack Trace:
-     at Academy.Api.Tests.ReleaseLabelTests.Release_label_header_comes_from_environment() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/ReleaseLabelTests.cs:line 39
+     at Academy.Api.Tests.ReleaseLabelTests.Release_label_header_comes_from_environment() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/ReleaseLabelTests.cs:line 39
 --- End of stack trace from previous location ---
   Failed Academy.Api.Tests.ReleaseLabelTests.Release_label_defaults_to_unknown_when_not_set [274 ms]
   Error Message:
@@ -31,7 +31,7 @@ Expected: "unknown"
 Actual:   "known-good"
            ↑ (pos 0)
   Stack Trace:
-     at Academy.Api.Tests.ReleaseLabelTests.Release_label_defaults_to_unknown_when_not_set() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/ReleaseLabelTests.cs:line 47
+     at Academy.Api.Tests.ReleaseLabelTests.Release_label_defaults_to_unknown_when_not_set() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/ReleaseLabelTests.cs:line 47
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     2, Passed:     0, Skipped:     0, Total:     2, Duration: 1 s - GameApi.Tests.dll (net10.0)

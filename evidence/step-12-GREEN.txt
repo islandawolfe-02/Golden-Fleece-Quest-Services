@@ -4,30 +4,30 @@ ok   probe NullableProbe: build failed with CS8600, as required
 ok   probe BraceProbe: build failed with IDE0011, as required
 ok   probe NamingProbe: build failed with IDE1006, as required
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.bCobGK/src/Boards/Boards.csproj (in 285 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.bCobGK/src/Rules/Rules.csproj (in 274 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.bCobGK/src/Shared/Shared.csproj (in 288 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.bCobGK/tests/HttpRunner/HttpRunner.csproj (in 2 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.bCobGK/src/GameApi/GameApi.csproj (in 772 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.bCobGK/tests/Rules.Tests/Rules.Tests.csproj (in 407 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.bCobGK/src/Hint/Hint.csproj (in 764 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.bCobGK/tests/Boards.Tests/Boards.Tests.csproj (in 386 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.bCobGK/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 1.02 sec).
-  Restored /home/bp-173lq/gfq-linux-copy.bCobGK/tests/GameApi.Tests/GameApi.Tests.csproj (in 1.02 sec).
-  Restored /home/bp-173lq/gfq-linux-copy.bCobGK/tests/Hint.Tests/Hint.Tests.csproj (in 652 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.bCobGK/src/SessionStore/SessionStore.csproj (in 1.07 sec).
-  Rules -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/Rules/bin/Debug/net10.0/Rules.dll
-  HttpRunner -> /home/bp-173lq/gfq-linux-copy.bCobGK/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/Boards/bin/Debug/net10.0/Boards.dll
-  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.bCobGK/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/Shared/bin/Debug/net10.0/Shared.dll
-  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.bCobGK/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  Hint -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/Hint/bin/Debug/net10.0/Hint.dll
-  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.bCobGK/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.bCobGK/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
-  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.bCobGK/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+  Restored /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Boards/Boards.csproj (in 285 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Rules/Rules.csproj (in 274 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Shared/Shared.csproj (in 288 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/HttpRunner/HttpRunner.csproj (in 2 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.bCobGK/src/GameApi/GameApi.csproj (in 772 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/Rules.Tests/Rules.Tests.csproj (in 407 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Hint/Hint.csproj (in 764 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/Boards.Tests/Boards.Tests.csproj (in 386 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 1.02 sec).
+  Restored /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/GameApi.Tests/GameApi.Tests.csproj (in 1.02 sec).
+  Restored /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/Hint.Tests/Hint.Tests.csproj (in 652 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.bCobGK/src/SessionStore/SessionStore.csproj (in 1.07 sec).
+  Rules -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Rules/bin/Debug/net10.0/Rules.dll
+  HttpRunner -> /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Boards/bin/Debug/net10.0/Boards.dll
+  Rules.Tests -> /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  Hint -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Hint/bin/Debug/net10.0/Hint.dll
+  SessionStore.Tests -> /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+  Hint.Tests -> /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+  GameApi.Tests -> /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
 
 Build succeeded.
     0 Warning(s)
@@ -36,9 +36,9 @@ Build succeeded.
 Time Elapsed 00:00:20.28
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/Rules/bin/Debug/net10.0/Rules.dll
-  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.bCobGK/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.bCobGK/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -47,11 +47,11 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:    50, Skipped:     0, Total:    50, Duration: 141 ms - Rules.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/Shared/bin/Debug/net10.0/Shared.dll
-  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.bCobGK/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.bCobGK/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -60,13 +60,13 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 173 ms - Boards.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/Shared/bin/Debug/net10.0/Shared.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.bCobGK/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.bCobGK/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -75,12 +75,12 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:   122, Skipped:     0, Total:   122, Duration: 6 s - GameApi.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/Shared/bin/Debug/net10.0/Shared.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.bCobGK/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.bCobGK/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -89,11 +89,11 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:   128, Skipped:     0, Total:   128, Duration: 5 s - SessionStore.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/Rules/bin/Debug/net10.0/Rules.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/Shared/bin/Debug/net10.0/Shared.dll
-  Hint -> /home/bp-173lq/gfq-linux-copy.bCobGK/src/Hint/bin/Debug/net10.0/Hint.dll
-  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.bCobGK/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.bCobGK/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/<wsl-user>/gfq-linux-copy.bCobGK/src/Hint/bin/Debug/net10.0/Hint.dll
+  Hint.Tests -> /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -107,8 +107,8 @@ Expected: "unavailable"
 Actual:   "timeout"
            ↑ (pos 0)
   Stack Trace:
-     at Academy.Hint.Tests.HintRouteTests.Without_a_model_client_the_route_answers_with_the_unavailable_fallback() in /home/bp-173lq/gfq-linux-copy.bCobGK/tests/Hint.Tests/HintRouteTests.cs:line 84
-   at Academy.Hint.Tests.HintRouteTests.Without_a_model_client_the_route_answers_with_the_unavailable_fallback() in /home/bp-173lq/gfq-linux-copy.bCobGK/tests/Hint.Tests/HintRouteTests.cs:line 85
+     at Academy.Hint.Tests.HintRouteTests.Without_a_model_client_the_route_answers_with_the_unavailable_fallback() in /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/Hint.Tests/HintRouteTests.cs:line 84
+   at Academy.Hint.Tests.HintRouteTests.Without_a_model_client_the_route_answers_with_the_unavailable_fallback() in /home/<wsl-user>/gfq-linux-copy.bCobGK/tests/Hint.Tests/HintRouteTests.cs:line 85
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     1, Passed:    58, Skipped:     0, Total:    59, Duration: 1 s - Hint.Tests.dll (net10.0)
