@@ -73,5 +73,38 @@ Check((int)noSuchBoard.StatusCode == 404, "unknown board id returns 404");
 CheckError(await ReadJsonAsync(noSuchBoard), "NOT_FOUND", "unknown board id");
 // <<< P5 owned
 
+// >>> P5 owned: O15, a move sent twice with the same Idempotency-Key (a double click) is applied once and answered the same way
+var keyedCreated = await client.PostAsJsonAsync("/api/sessions", new { boardId = "reference" });
+var keyedId = (await ReadJsonAsync(keyedCreated))["sessionId"]!.GetValue<string>();
+const string doubleClickKey = "runner-double-click-1";
+
+var firstKeyed = await SendKeyedEastAsync(client, keyedId, doubleClickKey);
+var firstKeyedText = await firstKeyed.Content.ReadAsStringAsync();
+Check((int)firstKeyed.StatusCode == 200, "keyed East returns 200");
+Check(!firstKeyed.Headers.Contains("Idempotent-Replayed"), "the first keyed answer is not marked as a replay");
+
+var secondKeyed = await SendKeyedEastAsync(client, keyedId, doubleClickKey);
+var secondKeyedText = await secondKeyed.Content.ReadAsStringAsync();
+Check((int)secondKeyed.StatusCode == 200, "the same key again returns 200");
+Check(secondKeyed.Headers.TryGetValues("Idempotent-Replayed", out var replayed) && replayed.Single() == "true", "the second answer carries Idempotent-Replayed: true");
+Check(secondKeyedText == firstKeyedText, "the replay is the original answer, byte for byte");
+
+// Independent read: one East only, so x is 1 and five of six moves remain (a second move would leave four).
+var keyedStored = await GetSessionAsync(client, keyedId);
+Check(keyedStored["state"]!["position"]!["x"]!.GetValue<int>() == 1, "after the double click the position is x=1");
+Check(keyedStored["state"]!["movesRemaining"]!.GetValue<int>() == 5, "after the double click exactly one move is applied");
+Check(JsonNode.DeepEquals(JsonNode.Parse(firstKeyedText), keyedStored), "the replayed answer equals an independent GET");
+
+static Task<HttpResponseMessage> SendKeyedEastAsync(HttpClient httpClient, string sessionId, string key)
+{
+    var request = new HttpRequestMessage(HttpMethod.Post, $"/api/sessions/{sessionId}/actions")
+    {
+        Content = JsonContent.Create(new { type = "move", direction = "east" }),
+    };
+    request.Headers.Add("Idempotency-Key", key);
+    return httpClient.SendAsync(request);
+}
+// <<< P5 owned
+
 Console.WriteLine($"PASS HTTP integration tests (session {id})");
 return 0;
