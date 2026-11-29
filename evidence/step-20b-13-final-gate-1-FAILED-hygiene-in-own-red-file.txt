@@ -1,0 +1,10 @@
+2313d224fc004599a9ab1df6fbb2bc0b8ed438a9
+executed on work laptop (WSL, 2026-11-29): CI=true bash scripts/run-tests.sh all on /mnt/c, on the merge commit above
+ok   probe NullableProbe: build failed with CS8600, as required
+ok   probe BraceProbe: build failed with IDE0011, as required
+ok   probe NamingProbe: build failed with IDE1006, as required
+Failed!  - Failed:     1, Passed:    66, Skipped:     0, Total:    67, Duration: 28 s - Rules.Tests.dll (net10.0)
+run-tests exit 1
+--- NuGet vulnerable scan
+PASS: no High or Critical vulnerable package
+vulnerability scan exit 0
