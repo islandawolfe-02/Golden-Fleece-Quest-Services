@@ -1,8 +1,9 @@
 using Academy.Hint;
 using Academy.Shared;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 // The hint service: validated advice on the next move, with a deterministic fallback. It reads no storage.
-//   RELEASE_LABEL=...   LAB_ENV=...
+//   MODEL_URL=...   RELEASE_LABEL=...   LAB_ENV=...
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,11 +15,18 @@ builder.Logging.AddJsonConsole(options =>
     options.TimestampFormat = "yyyy-MM-ddTHH:mm:ss.fffZ";
 });
 
-// shortcut: step 11 has no network yet, so the model is always "unavailable"; step 12 registers the HTTP client instead.
-builder.Services.AddSingleton<IHintModelClient, UnavailableHintModel>();
+// The model is reached over HTTP (through the egress gateway in the cluster) with a timeout, a retry and a circuit breaker.
+builder.Services.TryAddSingleton(TimeProvider.System);
+builder.Services.TryAddSingleton(ModelResilienceSettings.Default);
+builder.Services.AddHttpClient<IHintModelClient, HttpHintModelClient>((provider, client) =>
+        client.BaseAddress = ModelSettings.ReadUrl(provider.GetRequiredService<IConfiguration>()))
+    .AddModelResilience();
 builder.Services.AddSingleton<HintAdvisor>();
 
 var app = builder.Build();
+
+// Fail fast: without the model address every hint would fall back, so stop at start-up and name the setting.
+ModelSettings.ReadUrl(app.Configuration);
 var environment = app.Configuration["LAB_ENV"] ?? "local";
 var release = ReleaseLabel.FromSetting(app.Configuration["RELEASE_LABEL"]);
 app.UseLabHeaders(release, environment);

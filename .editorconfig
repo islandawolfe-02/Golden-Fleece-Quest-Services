@@ -47,7 +47,7 @@ indent_size = 2
 [src/Rules/{Models,Rules}.cs]
 dotnet_diagnostic.IDE0011.severity = none
 dotnet_diagnostic.IDE1006.severity = none
-[src/GameApi/{Contracts,HintClient,Program,Routes,Telemetry}.cs]
+[src/GameApi/{Contracts,Program,Routes,Telemetry}.cs]
 dotnet_diagnostic.IDE0011.severity = none
 dotnet_diagnostic.IDE1006.severity = none
 [tests/HttpRunner/{FixtureSupport,Program}.cs]

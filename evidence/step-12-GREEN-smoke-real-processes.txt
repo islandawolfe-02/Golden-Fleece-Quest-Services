@@ -1,0 +1,24 @@
+parent SHA: 13085a1 plus the uncommitted GREEN work; real processes, 127.0.0.1 only, a one-off script kept outside the repo; executed on work laptop (WSL, 2026-11-29)
+== mode success, session e97c20a6cc944ee7866f699632700230
+hint:
+{"hint":{"action":{"type":"move","direction":"east"},"explanation":"Simulated model: east moves you closer to the treasure."},"source":"model","requestId":"req-231c2c1e3757"}
+session after hint:
+{"sessionId":"e97c20a6cc944ee7866f699632700230","boardId":"reference","state":{"position":{"x":0,"y":0},"movesRemaining":6,"score":0,"collected":[],"status":"playing"},"board":{"id":"reference","name":"Reference treasure hunt","width":3,"height":3,"start":{"x":0,"y":0},"walls":[{"x":1,"y":1}],"treasures":[{"id":"t1","x":2,"y":0,"value":10}],"exit":{"x":2,"y":2},"initialMoves":6},"id":"e97c20a6cc944ee7866f699632700230"}
+== mode validation, session 35e0b4b57ec84f73bafbfb8511271f77
+hint:
+{"hint":{"action":{"type":"move","direction":"east"},"explanation":"Fallback (simulated model answer failed validation): east is the first permitted direction in N, E, S, W order."},"source":"fallback","requestId":"req-71dc05a57720"}
+session after hint:
+{"sessionId":"35e0b4b57ec84f73bafbfb8511271f77","boardId":"reference","state":{"position":{"x":0,"y":0},"movesRemaining":6,"score":0,"collected":[],"status":"playing"},"board":{"id":"reference","name":"Reference treasure hunt","width":3,"height":3,"start":{"x":0,"y":0},"walls":[{"x":1,"y":1}],"treasures":[{"id":"t1","x":2,"y":0,"value":10}],"exit":{"x":2,"y":2},"initialMoves":6},"id":"35e0b4b57ec84f73bafbfb8511271f77"}
+== mode timeout, session 21f85dc3771d41278c68b280b40a9ca7
+hint:
+{"hint":{"action":{"type":"move","direction":"east"},"explanation":"Fallback (simulated model timed out): east is the first permitted direction in N, E, S, W order."},"source":"fallback","requestId":"req-19503e304f36"}
+session after hint:
+{"sessionId":"21f85dc3771d41278c68b280b40a9ca7","boardId":"reference","state":{"position":{"x":0,"y":0},"movesRemaining":6,"score":0,"collected":[],"status":"playing"},"board":{"id":"reference","name":"Reference treasure hunt","width":3,"height":3,"start":{"x":0,"y":0},"walls":[{"x":1,"y":1}],"treasures":[{"id":"t1","x":2,"y":0,"value":10}],"exit":{"x":2,"y":2},"initialMoves":6},"id":"21f85dc3771d41278c68b280b40a9ca7"}
+== game-api log lines about hints:
+{"Timestamp":"2026-11-29T07:19:51.150Z","EventId":1,"LogLevel":"Information","Category":"Microsoft.AspNetCore.Hosting.Diagnostics","Message":"Request starting HTTP/1.1 POST http://127.0.0.1:5055/api/sessions/21f85dc3771d41278c68b280b40a9ca7/hint - application/json 2","State":{"Protocol":"HTTP/1.1","Method":"POST","ContentType":"application/json","ContentLength":2,"Scheme":"http","Host":"127.0.0.1:5055","PathBase":"","Path":"/api/sessions/21f85dc3771d41278c68b280b40a9ca7/hint","QueryString":"","{OriginalFormat}":"Request starting {Protocol} {Method} {Scheme}://{Host}{PathBase}{Path}{QueryString} - {ContentType} {ContentLength}"}}
+{"Timestamp":"2026-11-29T07:19:51.152Z","EventId":0,"LogLevel":"Information","Category":"Microsoft.AspNetCore.Routing.EndpointMiddleware","Message":"Executing endpoint \u0027HTTP: POST /api/sessions/{id}/hint =\u003E Hint\u0027","State":{"EndpointName":"HTTP: POST /api/sessions/{id}/hint =\u003E Hint","{OriginalFormat}":"Executing endpoint \u0027{EndpointName}\u0027"}}
+{"Timestamp":"2026-11-29T07:19:51.333Z","EventId":100,"LogLevel":"Information","Category":"System.Net.Http.HttpClient.HintClient.LogicalHandler","Message":"Start processing HTTP request POST http://127.0.0.1:5058/internal/hint","State":{"HttpMethod":"POST","Uri":"http://127.0.0.1:5058/internal/hint","{OriginalFormat}":"Start processing HTTP request {HttpMethod} {Uri}"}}
+{"Timestamp":"2026-11-29T07:19:51.333Z","EventId":100,"LogLevel":"Information","Category":"System.Net.Http.HttpClient.HintClient.ClientHandler","Message":"Sending HTTP request POST http://127.0.0.1:5058/internal/hint","State":{"HttpMethod":"POST","Uri":"http://127.0.0.1:5058/internal/hint","{OriginalFormat}":"Sending HTTP request {HttpMethod} {Uri}"}}
+{"Timestamp":"2026-11-29T07:19:52.188Z","EventId":101,"LogLevel":"Information","Category":"System.Net.Http.HttpClient.HintClient.ClientHandler","Message":"Received HTTP response headers after 854.7963ms - 200","State":{"ElapsedMilliseconds":854.7963,"StatusCode":200,"{OriginalFormat}":"Received HTTP response headers after {ElapsedMilliseconds}ms - {StatusCode}"}}
+all four ports closed again
+EXIT=0

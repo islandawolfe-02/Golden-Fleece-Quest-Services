@@ -33,7 +33,7 @@ public class ExemptionListTests
     private static readonly string[] exemptionHeaders =
     {
         "src/Rules/{Models,Rules}.cs",
-        "src/GameApi/{Contracts,HintClient,Program,Routes,Telemetry}.cs",
+        "src/GameApi/{Contracts,Program,Routes,Telemetry}.cs",
         "tests/HttpRunner/{FixtureSupport,Program}.cs",
         "tests/Rules.Tests/FixtureParityTests.cs",
     };

@@ -1,0 +1,29 @@
+parent SHA: 13085a1 plus the uncommitted GREEN work; the pass-through test added after the main GREEN, Hint.Tests only; executed on work laptop (WSL Linux-disk copy, 2026-11-29)
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.P15riQ/src/Rules/Rules.csproj (in 156 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.P15riQ/src/Shared/Shared.csproj (in 160 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.P15riQ/src/Hint/Hint.csproj (in 369 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.P15riQ/tests/Hint.Tests/Hint.Tests.csproj (in 593 ms).
+  Rules -> /home/bp-173lq/gfq-linux-copy.P15riQ/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.P15riQ/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/bp-173lq/gfq-linux-copy.P15riQ/src/Hint/bin/Debug/net10.0/Hint.dll
+  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.P15riQ/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.P15riQ/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.75]     Academy.Hint.Tests.HttpHintModelClientTests.Model_own_fallback_answer_is_passed_through_as_fallback_with_its_direction_checked [FAIL]
+  Failed Academy.Hint.Tests.HttpHintModelClientTests.Model_own_fallback_answer_is_passed_through_as_fallback_with_its_direction_checked [4 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "fallback"
+Actual:   "model"
+           ↑ (pos 0)
+  Stack Trace:
+     at Academy.Hint.Tests.HttpHintModelClientTests.Model_own_fallback_answer_is_passed_through_as_fallback_with_its_direction_checked() in /home/bp-173lq/gfq-linux-copy.P15riQ/tests/Hint.Tests/HttpHintModelClientTests.cs:line 250
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:    60, Skipped:     0, Total:    61, Duration: 724 ms - Hint.Tests.dll (net10.0)
+EXIT=1
