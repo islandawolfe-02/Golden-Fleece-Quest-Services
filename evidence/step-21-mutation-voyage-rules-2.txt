@@ -1,0 +1,15 @@
+a428274d046ad85a3dddb84ebe4a8791839bdb00
+executed on work laptop (WSL, 2026-11-30): Stryker voyage-rules, second run after two boundary cases
+Your json report has been generated at:
+file://<wsl-home>/gfq-mutation.Ez3y7M/mutation-output/voyage-rules/reports/m
+utation-report.json
+
+Your html report has been generated at:
+file://<wsl-home>/gfq-mutation.Ez3y7M/mutation-output/voyage-rules/reports/m
+utation-report.html
+You can open it in your browser of choice.
+[18:41:17 INF] Time Elapsed 00:02:39.3798599
+[18:41:17 INF] The final mutation score is 100.00 %
+=== voyage-rules finished with exit code 0 after 2 min 41 s
+reports kept in: evidence/mutation/run-20261129T183833Z
+exit 0

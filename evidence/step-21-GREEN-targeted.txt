@@ -1,0 +1,12 @@
+a428274d046ad85a3dddb84ebe4a8791839bdb00
+executed on work laptop (WSL, 2026-11-29): GameApi.Tests filter='FullyQualifiedName~VoyageCrashTests|FullyQualifiedName~VoyageRulesTests|FullyQualifiedName~WallMoveRejection'
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> <base>/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> <base>/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> <base>/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+<base>/Golden-Fleece-Quest-Services/src/GameApi/VoyageRules.cs(21,25): error CS0103: The name 'ReferenceBoard' does not exist in the current context [/mnt
+<base>/Golden-Fleece-Quest-Services/src/GameApi/VoyageRules.cs(20,9): error IDE0011: Add braces to 'if' statement. (https://learn.microsoft.com/dotnet/fun
+<base>/Golden-Fleece-Quest-Services/src/GameApi/VoyageRules.cs(21,9): error IDE0011: Add braces to 'if' statement. (https://learn.microsoft.com/dotnet/fun
+exit 1
