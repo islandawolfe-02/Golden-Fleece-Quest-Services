@@ -1,4 +1,5 @@
 using Academy.Api.Boards;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Academy.Api;
 
@@ -8,9 +9,9 @@ namespace Academy.Api;
 /// </summary>
 public static class Registrations
 {
-    // The most time one call to the session-store may take. A one-row SQLite read or write takes milliseconds, so
-    // two seconds only ends a hung call. Step 11 replaces this with separate read and write limits.
-    private const int storeCallTimeoutSeconds = 2;
+    // The HttpClient's own limit is only a last backstop. The pipeline's timeouts (1 s a read try, 3.5 s all read tries,
+    // 2 s a write) fire first; this must stay above the longest of them, or it would cut a retrying read short.
+    private const int storeBackstopTimeoutSeconds = 10;
 
     public static IServiceCollection AddGameServices(this IServiceCollection services)
     {
@@ -41,12 +42,14 @@ public static class Registrations
 
         // >>> P5 owned: O5, the supplied STORE switch (memory, traced, sqlite) is replaced by the one real store:
         // the session-store service, reached over HTTP at SESSION_STORE_URL.
+        services.TryAddSingleton(StoreResilienceSettings.Default);
+        services.TryAddSingleton(TimeProvider.System);
         services.AddHttpClient<ISessionStore, HttpSessionStoreClient>((provider, client) =>
         {
             var config = provider.GetRequiredService<IConfiguration>();
             client.BaseAddress = SessionStoreSettings.ReadUrl(config);
-            client.Timeout = TimeSpan.FromSeconds(storeCallTimeoutSeconds);
-        });
+            client.Timeout = TimeSpan.FromSeconds(storeBackstopTimeoutSeconds);
+        }).AddStoreResilience();
         // <<< P5 owned
 
         return services;

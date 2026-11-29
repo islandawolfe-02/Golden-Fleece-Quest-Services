@@ -1,0 +1,36 @@
+parent SHA 590860e; executed on work laptop (WSL, 2026-11-29); GREEN attempt 1
+tested commit: 590860e (dirty: the working tree has uncommitted changes)
+ok   probe NullableProbe: build failed with CS8600, as required
+ok   probe BraceProbe: build failed with IDE0011, as required
+ok   probe NamingProbe: build failed with IDE1006, as required
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.t1a9on/src/Boards/Boards.csproj (in 117 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.t1a9on/src/Rules/Rules.csproj (in 102 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.t1a9on/tests/HttpRunner/HttpRunner.csproj (in 102 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.t1a9on/src/Shared/Shared.csproj (in 1 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.t1a9on/tests/Rules.Tests/Rules.Tests.csproj (in 120 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.t1a9on/tests/Boards.Tests/Boards.Tests.csproj (in 281 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.t1a9on/src/GameApi/GameApi.csproj (in 282 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.t1a9on/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 352 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.t1a9on/tests/GameApi.Tests/GameApi.Tests.csproj (in 354 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.t1a9on/src/SessionStore/SessionStore.csproj (in 382 ms).
+  Rules -> /home/bp-173lq/gfq-linux-copy.t1a9on/src/Rules/bin/Debug/net10.0/Rules.dll
+  HttpRunner -> /home/bp-173lq/gfq-linux-copy.t1a9on/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.t1a9on/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.t1a9on/src/Shared/bin/Debug/net10.0/Shared.dll
+  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.t1a9on/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.t1a9on/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+/home/bp-173lq/gfq-linux-copy.t1a9on/src/GameApi/HttpSessionStoreClient.cs(155,26): error CS1061: 'BrokenCircuitException' does not contain a definition for 'RetryAfter' and no accessible extension method 'RetryAfter' accepting a first argument of type 'BrokenCircuitException' could be found (are you missing a using directive or an assembly reference?) [/home/bp-173lq/gfq-linux-copy.t1a9on/src/GameApi/GameApi.csproj]
+/home/bp-173lq/gfq-linux-copy.t1a9on/src/GameApi/HttpSessionStoreClient.cs(155,95): error CS1061: 'BrokenCircuitException' does not contain a definition for 'RetryAfter' and no accessible extension method 'RetryAfter' accepting a first argument of type 'BrokenCircuitException' could be found (are you missing a using directive or an assembly reference?) [/home/bp-173lq/gfq-linux-copy.t1a9on/src/GameApi/GameApi.csproj]
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.t1a9on/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.t1a9on/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+
+Build FAILED.
+
+/home/bp-173lq/gfq-linux-copy.t1a9on/src/GameApi/HttpSessionStoreClient.cs(155,26): error CS1061: 'BrokenCircuitException' does not contain a definition for 'RetryAfter' and no accessible extension method 'RetryAfter' accepting a first argument of type 'BrokenCircuitException' could be found (are you missing a using directive or an assembly reference?) [/home/bp-173lq/gfq-linux-copy.t1a9on/src/GameApi/GameApi.csproj]
+/home/bp-173lq/gfq-linux-copy.t1a9on/src/GameApi/HttpSessionStoreClient.cs(155,95): error CS1061: 'BrokenCircuitException' does not contain a definition for 'RetryAfter' and no accessible extension method 'RetryAfter' accepting a first argument of type 'BrokenCircuitException' could be found (are you missing a using directive or an assembly reference?) [/home/bp-173lq/gfq-linux-copy.t1a9on/src/GameApi/GameApi.csproj]
+    0 Warning(s)
+    2 Error(s)
+
+Time Elapsed 00:00:06.85
+exit=1

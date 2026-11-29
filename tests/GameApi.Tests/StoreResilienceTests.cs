@@ -38,7 +38,8 @@ public class StoreResilienceTests
         return await host.Game.SendAsync(request);
     }
 
-    // Three failed tries are three failures in a row: the breaker opens (3 calls, all failed, at the minimum of 3).
+    // The create (a success) and two failed tries are 3 calls, 2 of them failed (over 50 percent), so the breaker opens
+    // during the second retry round: the third try of this read is never sent.
     private static async Task OpenTheBreakerAsync(SplitHost host, string id)
     {
         host.Recorder.ReadsToAnswerWith503 = int.MaxValue;
@@ -83,8 +84,9 @@ public class StoreResilienceTests
     [Fact]
     public async Task Read_retries_stop_at_the_limit_and_the_answer_is_503_STORE_UNAVAILABLE()
     {
-        // Arrange: the store keeps answering 503.
-        await using var host = await SplitHost.StartAsync();
+        // Arrange: the store keeps answering 503. The breaker needs many calls to open here, so only the retry limit is tested.
+        var manyCallsNeeded = StoreResilienceSettings.Default with { ReadRetryBaseDelay = TimeSpan.Zero, BreakerMinimumThroughput = 100 };
+        await using var host = await SplitHost.StartAsync(resilience: manyCallsNeeded);
         var id = await CreateSessionAsync(host, ReferenceBoardId);
         host.Recorder.ReadsToAnswerWith503 = int.MaxValue;
         var attemptsBefore = host.Recorder.Attempts;

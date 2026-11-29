@@ -43,7 +43,7 @@ public class StoreClientErrorTests
     private static HttpSessionStoreClient ClientThatAnswers(HttpResponseMessage answer)
     {
         var http = new HttpClient(new StubHandler(_ => answer)) { BaseAddress = new Uri(storeAddress) };
-        return new HttpSessionStoreClient(http);
+        return new HttpSessionStoreClient(http, StoreResilienceSettings.Default);
     }
 
     private static Session ReferenceSession()
@@ -79,14 +79,27 @@ public class StoreClientErrorTests
         Assert.Equal("NOT_FOUND", error!["code"]!.GetValue<string>());
     }
 
+    [Fact]
+    public async Task Gateway_502_to_a_save_is_an_unavailable_store_with_the_result_unknown()
+    {
+        // Arrange: a proxy answers 502 to a write, so the store may or may not have committed it.
+        var client = ClientThatAnswers(new HttpResponseMessage(HttpStatusCode.BadGateway));
+
+        // Act
+        var failure = await Assert.ThrowsAsync<Academy.Shared.StoreUnavailableFailure>(() => client.SaveAsync(ReferenceSession(), "r1"));
+
+        // Assert
+        Assert.True(failure.ResultUnknown);
+    }
+
     [Theory]
     [InlineData("text/html")]
     [InlineData("text/html; charset=utf-7")]
-    public async Task Html_502_from_the_store_still_names_the_status_in_the_error(string contentType)
+    public async Task Html_500_from_the_store_still_names_the_status_in_the_error(string contentType)
     {
-        // Arrange: a proxy in front of the store answers with an HTML page, not our JSON error body. The second case
+        // Arrange: a proxy in front of the store answers (with 500; a 502, 503 or 504 is now a STORE_UNAVAILABLE, step 11) with an HTML page, not our JSON error body. The second case
         // names a character set .NET cannot read as JSON, which fails differently from a plain parse error.
-        var html = new HttpResponseMessage(HttpStatusCode.BadGateway) { Content = new StringContent("<html>Bad Gateway</html>") };
+        var html = new HttpResponseMessage(HttpStatusCode.InternalServerError) { Content = new StringContent("<html>Internal Server Error</html>") };
         html.Content.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse(contentType);
         var client = ClientThatAnswers(html);
 
@@ -94,7 +107,7 @@ public class StoreClientErrorTests
         var error = await Assert.ThrowsAsync<InvalidOperationException>(() => client.SaveAsync(ReferenceSession(), "r1"));
 
         // Assert
-        Assert.Equal("The session-store answered 502 (no error body).", error.Message);
+        Assert.Equal("The session-store answered 500 (no error body).", error.Message);
     }
 
     [Fact]

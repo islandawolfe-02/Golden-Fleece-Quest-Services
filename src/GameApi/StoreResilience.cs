@@ -1,0 +1,93 @@
+using System.Net;
+using Microsoft.Extensions.Http.Resilience;
+using Polly;
+using Polly.CircuitBreaker;
+using Polly.Retry;
+using Polly.Timeout;
+
+namespace Academy.Api;
+
+// >>> P5 owned: step 11 (ADR 0006), the pipeline around every game-api to session-store call: total timeout, retry (reads only), circuit breaker, attempt timeout
+/// <summary>
+/// Builds the resilience pipeline of the session-store client with visible steps (not a hidden default). The numbers
+/// come from <see cref="StoreResilienceSettings"/>.
+/// Order, outermost first: total timeout, retry, circuit breaker, attempt timeout. The retry sits outside the breaker,
+/// so every try is counted by the breaker, and the breaker sits outside the attempt timeout, so a slow call counts as a failure.
+/// </summary>
+public static class StoreResilience
+{
+    private const string pipelineName = "session-store";
+
+    /// <summary>Adds the pipeline to the store client.</summary>
+    public static IHttpClientBuilder AddStoreResilience(this IHttpClientBuilder client)
+    {
+        client.AddResilienceHandler(pipelineName, (pipeline, context) =>
+        {
+            var settings = context.ServiceProvider.GetRequiredService<StoreResilienceSettings>();
+            // The clock comes from DI, so a test can move time without sleeping.
+            pipeline.TimeProvider = context.ServiceProvider.GetRequiredService<TimeProvider>();
+
+            // Only a read has a total time (all its tries); a write has one try, so its attempt timeout is its total.
+            pipeline.AddTimeout(new TimeoutStrategyOptions
+            {
+                TimeoutGenerator = args => ValueTask.FromResult(IsRead(args.Context) ? settings.ReadTotalTimeout : Timeout.InfiniteTimeSpan),
+            });
+
+            // Only a read may be tried again: a blind second write is the double-move risk (ADR 0006, "retry only where safe").
+            pipeline.AddRetry(new RetryStrategyOptions<HttpResponseMessage>
+            {
+                MaxRetryAttempts = settings.ReadRetryCount,
+                BackoffType = DelayBackoffType.Exponential,
+                Delay = settings.ReadRetryBaseDelay,
+                UseJitter = true,
+                ShouldHandle = args => ValueTask.FromResult(IsRead(args.Context) && IsStoreOutage(args.Outcome)),
+            });
+
+            pipeline.AddCircuitBreaker(new CircuitBreakerStrategyOptions<HttpResponseMessage>
+            {
+                FailureRatio = settings.BreakerFailureRatio,
+                MinimumThroughput = settings.BreakerMinimumThroughput,
+                SamplingDuration = settings.BreakerSamplingDuration,
+                BreakDuration = settings.BreakerBreakDuration,
+                ShouldHandle = args => ValueTask.FromResult(IsStoreOutage(args.Outcome)),
+            });
+
+            pipeline.AddTimeout(new TimeoutStrategyOptions
+            {
+                TimeoutGenerator = args => ValueTask.FromResult(IsRead(args.Context) ? settings.ReadAttemptTimeout : settings.WriteAttemptTimeout),
+            });
+        });
+        return client;
+    }
+
+    /// <summary>
+    /// True when the outcome means "the store is not working right now": a connection failure, a timeout, or a 502, 503 or 504.
+    /// A 4xx is our own bug and a 500 is SAVE_FAILED or a defect: trying again would not help, and they must not open the breaker.
+    /// </summary>
+    internal static bool IsStoreOutage(Outcome<HttpResponseMessage> outcome)
+    {
+        if (outcome.Exception is not null)
+        {
+            return outcome.Exception is HttpRequestException
+                || outcome.Exception is TimeoutRejectedException
+                || outcome.Exception is TaskCanceledException { InnerException: TimeoutException };
+        }
+
+        return IsUnavailableStatus(outcome.Result?.StatusCode);
+    }
+
+    /// <summary>True for 502, 503 and 504, the three answers that mean the store (or the way to it) is down.</summary>
+    internal static bool IsUnavailableStatus(HttpStatusCode? status)
+    {
+        return status == HttpStatusCode.BadGateway
+            || status == HttpStatusCode.ServiceUnavailable
+            || status == HttpStatusCode.GatewayTimeout;
+    }
+
+    private static bool IsRead(ResilienceContext context)
+    {
+        var request = context.GetRequestMessage();
+        return request is not null && request.Method == HttpMethod.Get;
+    }
+}
+// <<< P5 owned
