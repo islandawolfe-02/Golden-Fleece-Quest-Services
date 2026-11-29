@@ -82,16 +82,16 @@ public static class IdempotencyRules
             && record.ResponseStatus == storedAnswerStatus
             && !string.IsNullOrEmpty(record.ResponseBody)
             && record.ResponseBody.Length <= largestStoredAnswerLength
-            && IsJson(record.ResponseBody);
+            && IsJsonObject(record.ResponseBody);
     }
 
-    // A replay sends the stored text back as JSON, so text that is not JSON can never be a stored answer.
-    private static bool IsJson(string text)
+    // A replay sends the stored text back as JSON, and a stored answer is a session envelope, so only a JSON object can be one.
+    private static bool IsJsonObject(string text)
     {
         try
         {
             using var document = JsonDocument.Parse(text);
-            return true;
+            return document.RootElement.ValueKind == JsonValueKind.Object;
         }
         catch (JsonException)
         {

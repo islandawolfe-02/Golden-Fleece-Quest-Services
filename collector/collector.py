@@ -96,18 +96,22 @@ DEFAULT_LISTEN_HOST = "127.0.0.1"
 def read_listen_host(env):
     """The address to listen on: LISTEN_HOST from env, or 127.0.0.1 when it is unset or blank.
 
-    Only an IPv4 address is accepted; anything else raises ValueError naming LISTEN_HOST and the bad value.
+    Only an IPv4 address in its canonical form is accepted; anything else raises ValueError naming LISTEN_HOST and the bad value.
     shortcut: IPv6 addresses are refused; allow them if the cluster is ever IPv6-only.
     """
     raw = env.get("LISTEN_HOST")
     if raw is None or raw.strip() == "":
         return DEFAULT_LISTEN_HOST
     host = raw.strip()
+    # Only the canonical form is accepted: the parsed address must print as the text that was given. Older Python versions
+    # accept a leading zero ("127.0.0.01"), which some systems read as octal, so the same text could mean two addresses.
     try:
-        ipaddress.IPv4Address(host)
+        canonical = str(ipaddress.IPv4Address(host))
     except ValueError:
+        canonical = None
+    if canonical != host:
         raise ValueError(f"Invalid LISTEN_HOST '{raw}'. Use an IPv4 address such as 127.0.0.1 (the default) "
-                         "or 0.0.0.0 (inside a container only).") from None
+                         "or 0.0.0.0 (inside a container only).")
     return host
 # <<< P5 owned
 

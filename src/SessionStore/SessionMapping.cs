@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Academy.Api;
+using Academy.Boards;
 using Academy.Rules;
 using Academy.Shared;
 

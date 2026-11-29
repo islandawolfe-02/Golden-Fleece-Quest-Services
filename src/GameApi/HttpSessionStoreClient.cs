@@ -1,6 +1,5 @@
 using System.Net;
 using System.Net.Http.Json;
-using System.Text.Json;
 using Academy.Shared;
 using Polly.CircuitBreaker;
 using Polly.Timeout;
@@ -196,7 +195,7 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
             throw new NotFoundFailure("The session-store does not know this session.");
         }
 
-        var error = await ReadErrorAsync(response);
+        var error = await StoreErrors.ReadAsync(response);
 
         // 502, 503 and 504 (still there after the reads were tried again) mean the store is down: the same 503 as a refused connection.
         if (StoreResilience.IsUnavailableStatus(response.StatusCode))
@@ -204,7 +203,7 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
             // The store's own STORE_UNAVAILABLE answer (its database was busy) says nothing was written. Any other 5xx, for
             // example from a proxy, proves nothing: only a proven read leaves nothing unknown, and a request we cannot see is
             // treated as a write, which is the honest side.
-            var storeSaysNothingChanged = error is not null && error.Code == ErrorCodes.StoreUnavailable;
+            var storeSaysNothingChanged = StoreBusyAnswer.Matches(error);
             var isRead = response.RequestMessage is not null && response.RequestMessage.Method == HttpMethod.Get;
             throw new StoreUnavailableFailure($"The session-store answered {(int)response.StatusCode}.", resultUnknown: !isRead && !storeSaysNothingChanged);
         }
@@ -226,24 +225,6 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
 
         var code = error is null ? "no error body" : error.Code;
         throw new InvalidOperationException($"The session-store answered {(int)response.StatusCode} ({code}).");
-    }
-
-    // The error body is optional: a proxy may answer with an HTML page or an odd character set. Any body that cannot
-    // be read as our JSON error gives null, so the caller still reports the status code.
-    private static async Task<ErrorBody?> ReadErrorAsync(HttpResponseMessage response)
-    {
-        try
-        {
-            return await response.Content.ReadFromJsonAsync<ErrorBody>(JsonOptions.Web);
-        }
-        catch (JsonException)
-        {
-            return null;
-        }
-        catch (NotSupportedException)
-        {
-            return null;
-        }
     }
 }
 // <<< P5 owned

@@ -90,6 +90,12 @@
           "Polly.Core": "8.4.2"
         }
       },
+      "boards": {
+        "type": "Project",
+        "dependencies": {
+          "Rules": "[1.0.0, )"
+        }
+      },
       "rules": {
         "type": "Project"
       },

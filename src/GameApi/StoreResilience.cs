@@ -1,4 +1,5 @@
 using System.Net;
+using Academy.Shared;
 using Microsoft.Extensions.Http.Resilience;
 using Polly;
 using Polly.CircuitBreaker;
@@ -34,7 +35,7 @@ public static class StoreResilience
                 MinimumThroughput = settings.BreakerMinimumThroughput,
                 SamplingDuration = settings.BreakerSamplingDuration,
                 BreakDuration = settings.BreakerBreakDuration,
-                ShouldHandle = args => ValueTask.FromResult(IsStoreOutage(args.Outcome)),
+                ShouldHandle = async args => await IsStoreOutageAsync(args.Outcome),
             });
 
             // Only a read has a total time (all its tries); a write has one try, so its attempt timeout is its total.
@@ -50,7 +51,7 @@ public static class StoreResilience
                 BackoffType = DelayBackoffType.Exponential,
                 Delay = settings.ReadRetryBaseDelay,
                 UseJitter = true,
-                ShouldHandle = args => ValueTask.FromResult(IsRead(args.Context) && IsStoreOutage(args.Outcome)),
+                ShouldHandle = async args => IsRead(args.Context) && await IsStoreOutageAsync(args.Outcome),
             });
 
             pipeline.AddTimeout(new TimeoutStrategyOptions
@@ -64,8 +65,10 @@ public static class StoreResilience
     /// <summary>
     /// True when the outcome means "the store is not working right now": a connection failure, a timeout, or a 502, 503 or 504.
     /// A 4xx is our own bug and a 500 is SAVE_FAILED or a defect: trying again would not help, and they must not open the breaker.
+    /// One 503 is not an outage either: the store's own "database busy, nothing was changed" answer comes from a store that is
+    /// up and answering, so it must not open the breaker (a busy second is not a dead service).
     /// </summary>
-    internal static bool IsStoreOutage(Outcome<HttpResponseMessage> outcome)
+    internal static async ValueTask<bool> IsStoreOutageAsync(Outcome<HttpResponseMessage> outcome)
     {
         if (outcome.Exception is not null)
         {
@@ -74,7 +77,13 @@ public static class StoreResilience
                 || outcome.Exception is TaskCanceledException { InnerException: TimeoutException };
         }
 
-        return IsUnavailableStatus(outcome.Result?.StatusCode);
+        var response = outcome.Result;
+        if (response is null || !IsUnavailableStatus(response.StatusCode))
+        {
+            return false;
+        }
+
+        return !StoreBusyAnswer.Matches(await StoreErrors.ReadAsync(response));
     }
 
     /// <summary>True for 502, 503 and 504, the three answers that mean the store (or the way to it) is down.</summary>
