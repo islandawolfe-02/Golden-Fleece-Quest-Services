@@ -159,6 +159,19 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
         return Math.Max(seconds, minimumRetryAfterSeconds);
     }
 
+    // The wait the store asked for in its Retry-After header, rounded up and at least one second (a Retry-After of 0 would mean
+    // "retry now"); one second when the store sent none.
+    private static int RetryAfterSecondsFrom(HttpResponseMessage response)
+    {
+        var asked = response.Headers.RetryAfter?.Delta;
+        if (asked is null)
+        {
+            return minimumRetryAfterSeconds;
+        }
+
+        return Math.Max((int)Math.Ceiling(asked.Value.TotalSeconds), minimumRetryAfterSeconds);
+    }
+
     // A read cannot change anything, so only a write can leave an unknown result.
     private static bool IsWrite(HttpRequestMessage request)
     {
@@ -193,6 +206,19 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
         if (response.StatusCode == HttpStatusCode.NotFound)
         {
             throw new NotFoundFailure("The session-store does not know this session.");
+        }
+
+        // The store's own limits (step 14a). A 429 is "busy, nothing was changed": the request was refused before it ran, so the
+        // caller waits as long as the store asked. A 413 is a body over the store's limit; it is a clean 413 (the error mapping
+        // answers PAYLOAD_TOO_LARGE), not a 500, and nothing was changed.
+        if (response.StatusCode == HttpStatusCode.TooManyRequests)
+        {
+            throw new StoreUnavailableFailure("The session-store is over its own rate limit (429).", resultUnknown: false, RetryAfterSecondsFrom(response));
+        }
+
+        if (response.StatusCode == HttpStatusCode.RequestEntityTooLarge)
+        {
+            throw new BadHttpRequestException("The session-store refused the request body as too large (413).", StatusCodes.Status413PayloadTooLarge);
         }
 
         var error = await StoreErrors.ReadAsync(response);

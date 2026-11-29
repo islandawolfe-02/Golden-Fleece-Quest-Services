@@ -1,4 +1,5 @@
 using System.Net.Http.Json;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using Academy.Rules;
 using Academy.Shared;
@@ -37,8 +38,8 @@ public sealed class HintClient(HttpClient http, ILogger<HintClient> log)
             var reply = await response.Content.ReadFromJsonAsync<JsonObject>();
             return KeepPublicFields(reply, requestId);
         }
-        // A stopped, slow or broken-circuit hint service is HINT_UNAVAILABLE. (A slow MODEL is handled inside the hint service, which falls back.)
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or TimeoutRejectedException or BrokenCircuitException)
+        // A stopped, slow or broken-circuit hint service, or one that answers 200 with something that is not JSON, is HINT_UNAVAILABLE. (A slow MODEL is handled inside the hint service, which falls back.)
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or TimeoutRejectedException or BrokenCircuitException or JsonException or NotSupportedException)
         {
             log.LogWarning("Hint service unavailable for {RequestId}: {ExceptionType}: {Reason}", requestId, ex.GetType().Name, ex.Message);
             return null;

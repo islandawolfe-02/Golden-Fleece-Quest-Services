@@ -15,11 +15,11 @@ public static class Routes
 
     public static void Map(WebApplication app)
     {
-        // P5 owned: O8, each route asks for its rate limit policy
+        // P5 owned: O8, each route asks for its rate limit policy; step 14a, the move endpoint also carries the ActionEndpointMarker
         app.MapGet("/api/boards/{id}", GetBoard).RequireRateLimiting(RatePolicies.Reads);
         app.MapPost("/api/sessions", Create).RequireRateLimiting(RatePolicies.Starts);
         app.MapGet("/api/sessions/{id}", Get).RequireRateLimiting(RatePolicies.Reads);
-        app.MapPost("/api/sessions/{id}/actions", Act).RequireRateLimiting(RatePolicies.Moves);
+        app.MapPost("/api/sessions/{id}/actions", Act).RequireRateLimiting(RatePolicies.Moves).WithMetadata(ActionEndpointMarker.Instance);
         app.MapPost("/api/sessions/{id}/hint", Hint).RequireRateLimiting(RatePolicies.Hints);
     }
 

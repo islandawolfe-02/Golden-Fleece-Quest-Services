@@ -5,7 +5,9 @@ namespace Academy.Api;
 // >>> P5 owned: O8 (ADR 0006 limits), the rate limit of each public route policy, in one place
 /// <summary>
 /// The rate limit of each public route policy of game-api (plan 3.8). All traffic arrives from the edge proxy address,
-/// so a limit is per policy, not per client. The numbers are proposals until the load test on the Mac; a test uses the same
+/// so a limit is per policy, not per client: one noisy client can use up the whole policy for everyone. The real per-client
+/// limit is the edge proxy's (harbour), which sees each client address (recorded in the step 14a log). The numbers are
+/// proposals until the load test on the Mac; a test uses the same
 /// record with small values.
 /// </summary>
 public sealed record GameRateLimits

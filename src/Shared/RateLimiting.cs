@@ -18,7 +18,7 @@ public static class RateLimiting
     private const string rejectedMessage = "Too many requests; nothing was changed. Try again shortly.";
     private const int minimumRetryAfterSeconds = 1;
 
-    // The probes of the platform must keep working when a service is busy, so they are never counted.
+    // The probes of the platform must keep working when a service is busy, so they are never counted. Routing ignores the case of a path and a trailing slash, so the match does too.
     private static readonly string[] healthPaths = ["/health", "/healthz"];
 
     /// <summary>
@@ -61,7 +61,7 @@ public static class RateLimiting
 
     private static RateLimitPartition<string> PartitionFor(HttpContext context, RateLimitRule rule)
     {
-        if (healthPaths.Contains(context.Request.Path.Value))
+        if (IsHealthPath(context.Request.Path))
         {
             return RateLimitPartition.GetNoLimiter("health");
         }
@@ -72,6 +72,20 @@ public static class RateLimiting
             Window = rule.Window,
             QueueLimit = 0,
         });
+    }
+
+    private static bool IsHealthPath(PathString path)
+    {
+        var text = path.Value?.TrimEnd('/');
+        foreach (var healthPath in healthPaths)
+        {
+            if (string.Equals(text, healthPath, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // How long the limiter says to wait, rounded up and at least one second (a Retry-After of 0 would mean "retry now").

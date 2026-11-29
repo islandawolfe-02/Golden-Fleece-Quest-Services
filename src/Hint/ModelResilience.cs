@@ -51,6 +51,10 @@ public static class ModelResilience
 
             pipeline.AddTimeout(new TimeoutStrategyOptions { Timeout = settings.AttemptTimeout });
         });
+        // The reply is never read past the size cap: HttpClient stops buffering a body that grows beyond this and throws
+        // HttpRequestException (the caller answers "unavailable"), so a runaway reply cannot fill the pod (step 14a).
+        client.ConfigureHttpClient((provider, http) =>
+            http.MaxResponseContentBufferSize = provider.GetRequiredService<ModelResilienceSettings>().MaximumResponseBytes);
         return client;
     }
 
