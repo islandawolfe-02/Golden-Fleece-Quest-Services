@@ -75,7 +75,7 @@ public static class SessionRoutes
         return Results.Json(session, JsonOptions.Web);
     }
 
-    /// <summary>POST /internal/sessions/{id}/moves: saves the new state. 200, 400 bad shape, 404 unknown session, 412 stale version.</summary>
+    /// <summary>POST /internal/sessions/{id}/moves: saves the new state. 200, 400 bad shape, 404 unknown session, 412 stale version, 503 database busy (nothing was changed).</summary>
     public static async Task<IResult> SaveMove(string id, HttpContext context, SqliteStore store, TrainingFailures failures)
     {
         if (!IsValidId(id))
@@ -100,6 +100,8 @@ public static class SessionRoutes
                 return ErrorResponse.Create(context, 400, ErrorCodes.InvalidRequest, "The state does not fit the board of this session.");
             case SaveMoveOutcome.StaleVersion:
                 return ErrorResponse.Create(context, 412, ErrorCodes.StaleVersion, "The stored version is not the expected version; nothing was changed.");
+            case SaveMoveOutcome.Busy:
+                return ErrorResponse.Create(context, 503, ErrorCodes.StoreUnavailable, "The database is busy; nothing was changed. Try again shortly.");
             case SaveMoveOutcome.KeyReused:
                 return ErrorResponse.Create(context, 422, ErrorCodes.IdempotencyKeyReused, "The key was already used for a different request or session; nothing was changed.");
             case SaveMoveOutcome.Replayed:

@@ -1,0 +1,124 @@
+parent SHA: a2af5eadf2d381c0f8ac443e3c2883725026189f
+executed on work laptop (WSL, 2026-11-29): dotnet test tests/SessionStore.Tests (run-tests.sh stops at the first failing project, so this project is run alone)
+  Determining projects to restore...
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 424 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 411 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/Boards.csproj (in 424 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/SessionStore.csproj (in 728 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 707 ms).
+  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:01.74]     Academy.SessionStore.Tests.IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(status: 412) [FAIL]
+[xUnit.net 00:00:01.75]     Academy.SessionStore.Tests.IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(status: 409) [FAIL]
+  Failed Academy.SessionStore.Tests.IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(status: 412) [1 ms]
+  Error Message:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Stack Trace:
+     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(Int32 status) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 105
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed Academy.SessionStore.Tests.IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(status: 409) [< 1 ms]
+  Error Message:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Stack Trace:
+     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(Int32 status) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 105
+   at InvokeStub_IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:01.75]     Academy.SessionStore.Tests.IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(status: 100) [FAIL]
+[xUnit.net 00:00:01.75]     Academy.SessionStore.Tests.IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(status: 201) [FAIL]
+[xUnit.net 00:00:01.76]     Academy.SessionStore.Tests.IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(status: 500) [FAIL]
+[xUnit.net 00:00:01.76]     Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_not_json_is_not_valid(body: "{} trailing") [FAIL]
+[xUnit.net 00:00:01.76]     Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_not_json_is_not_valid(body: "not json") [FAIL]
+[xUnit.net 00:00:01.76]     Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_not_json_is_not_valid(body: "{\"half\":") [FAIL]
+  Failed Academy.SessionStore.Tests.IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(status: 100) [< 1 ms]
+  Error Message:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Stack Trace:
+     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(Int32 status) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 105
+   at InvokeStub_IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Academy.SessionStore.Tests.IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(status: 201) [< 1 ms]
+  Error Message:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Stack Trace:
+     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(Int32 status) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 105
+   at InvokeStub_IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Academy.SessionStore.Tests.IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(status: 500) [< 1 ms]
+  Error Message:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Stack Trace:
+     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(Int32 status) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 105
+   at InvokeStub_IdempotencyRulesTests.Record_with_any_status_but_200_is_not_valid(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_not_json_is_not_valid(body: "{} trailing") [< 1 ms]
+  Error Message:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Stack Trace:
+     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_not_json_is_not_valid(String body) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 114
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_not_json_is_not_valid(body: "not json") [< 1 ms]
+  Error Message:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Stack Trace:
+     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_not_json_is_not_valid(String body) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 114
+   at InvokeStub_IdempotencyRulesTests.Record_whose_body_is_not_json_is_not_valid(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_not_json_is_not_valid(body: "{\"half\":") [< 1 ms]
+  Error Message:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Stack Trace:
+     at Academy.SessionStore.Tests.IdempotencyRulesTests.Record_whose_body_is_not_json_is_not_valid(String body) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/IdempotencyRulesTests.cs:line 114
+   at InvokeStub_IdempotencyRulesTests.Record_whose_body_is_not_json_is_not_valid(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:10.03]     Academy.SessionStore.Tests.BusyDatabaseTests.Move_route_answers_503_STORE_UNAVAILABLE_when_the_database_stays_locked_and_a_real_stale_version_stays_412 [FAIL]
+  Failed Academy.SessionStore.Tests.BusyDatabaseTests.Move_route_answers_503_STORE_UNAVAILABLE_when_the_database_stays_locked_and_a_real_stale_version_stays_412 [9 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   PreconditionFailed
+  Stack Trace:
+     at Academy.SessionStore.Tests.BusyDatabaseTests.Move_route_answers_503_STORE_UNAVAILABLE_when_the_database_stays_locked_and_a_real_stale_version_stays_412() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 75
+   at Academy.SessionStore.Tests.BusyDatabaseTests.Move_route_answers_503_STORE_UNAVAILABLE_when_the_database_stays_locked_and_a_real_stale_version_stays_412() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 78
+   at Academy.SessionStore.Tests.BusyDatabaseTests.Move_route_answers_503_STORE_UNAVAILABLE_when_the_database_stays_locked_and_a_real_stale_version_stays_412() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 78
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:12.12]     Academy.SessionStore.Tests.BusyDatabaseTests.Save_that_finds_the_database_write_locked_returns_Busy_and_writes_nothing [FAIL]
+  Failed Academy.SessionStore.Tests.BusyDatabaseTests.Save_that_finds_the_database_write_locked_returns_Busy_and_writes_nothing [2 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: Busy
+Actual:   StaleVersion
+  Stack Trace:
+     at Academy.SessionStore.Tests.BusyDatabaseTests.Save_that_finds_the_database_write_locked_returns_Busy_and_writes_nothing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 49
+   at Academy.SessionStore.Tests.BusyDatabaseTests.Save_that_finds_the_database_write_locked_returns_Busy_and_writes_nothing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 51
+   at Academy.SessionStore.Tests.BusyDatabaseTests.Save_that_finds_the_database_write_locked_returns_Busy_and_writes_nothing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 51
+   at Academy.SessionStore.Tests.BusyDatabaseTests.Save_that_finds_the_database_write_locked_returns_Busy_and_writes_nothing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BusyDatabaseTests.cs:line 51
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:    10, Passed:   118, Skipped:     0, Total:   128, Duration: 23 s - SessionStore.Tests.dll (net10.0)
+EXIT: 1

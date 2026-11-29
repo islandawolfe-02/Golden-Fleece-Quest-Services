@@ -1,0 +1,107 @@
+parent SHA: a2af5eadf2d381c0f8ac443e3c2883725026189f
+executed on work laptop (WSL, 2026-11-29): bash scripts/run-tests-linux-disk.sh all
+tested commit: a2af5ea (dirty: the working tree has uncommitted changes)
+ok   probe NullableProbe: build failed with CS8600, as required
+ok   probe BraceProbe: build failed with IDE0011, as required
+ok   probe NamingProbe: build failed with IDE1006, as required
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.B8ahzD/src/Rules/Rules.csproj (in 228 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/HttpRunner/HttpRunner.csproj (in 228 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.B8ahzD/src/Shared/Shared.csproj (in 300 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.B8ahzD/src/Boards/Boards.csproj (in 305 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.B8ahzD/src/GameApi/GameApi.csproj (in 1.59 sec).
+  Restored /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/Boards.Tests/Boards.Tests.csproj (in 1.95 sec).
+  Restored /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/Rules.Tests/Rules.Tests.csproj (in 1.59 sec).
+  Restored /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 2.07 sec).
+  Restored /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/GameApi.Tests/GameApi.Tests.csproj (in 2.07 sec).
+  Restored /home/bp-173lq/gfq-linux-copy.B8ahzD/src/SessionStore/SessionStore.csproj (in 2.12 sec).
+  Rules -> /home/bp-173lq/gfq-linux-copy.B8ahzD/src/Rules/bin/Debug/net10.0/Rules.dll
+  HttpRunner -> /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.B8ahzD/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.B8ahzD/src/Shared/bin/Debug/net10.0/Shared.dll
+  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.B8ahzD/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.B8ahzD/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:19.46
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.B8ahzD/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    50, Skipped:     0, Total:    50, Duration: 219 ms - Rules.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.B8ahzD/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.B8ahzD/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.B8ahzD/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 145 ms - Boards.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.B8ahzD/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.B8ahzD/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.B8ahzD/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.B8ahzD/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.B8ahzD/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.64]     Academy.Api.Tests.StoreBusyTests.Store_lock_wait_is_shorter_than_the_game_api_write_attempt_timeout [FAIL]
+  Failed Academy.Api.Tests.StoreBusyTests.Store_lock_wait_is_shorter_than_the_game_api_write_attempt_timeout [2 ms]
+  Error Message:
+   lock wait 00:00:05 must be at most half of the write attempt timeout 00:00:02
+  Stack Trace:
+     at Academy.Api.Tests.StoreBusyTests.Store_lock_wait_is_shorter_than_the_game_api_write_attempt_timeout() in /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/GameApi.Tests/StoreBusyTests.cs:line 38
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:08.67]     Academy.Api.Tests.StoreBusyTests.Move_while_the_database_is_locked_gives_503_nothing_changed_and_GET_shows_the_old_state [FAIL]
+[xUnit.net 00:00:08.77]     Academy.Api.Tests.StoreBusyTests.Store_busy_answers_open_the_circuit_breaker_like_any_other_outage [FAIL]
+  Failed Academy.Api.Tests.StoreBusyTests.Move_while_the_database_is_locked_gives_503_nothing_changed_and_GET_shows_the_old_state [8 s]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+                             ↓ (pos 18)
+Expected: "The session store is not available right "···
+Actual:   "The session store did not answer in time;"···
+                             ↑ (pos 18)
+  Stack Trace:
+     at Academy.Api.Tests.StoreBusyTests.Move_while_the_database_is_locked_gives_503_nothing_changed_and_GET_shows_the_old_state() in /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/GameApi.Tests/StoreBusyTests.cs:line 65
+   at Academy.Api.Tests.StoreBusyTests.Move_while_the_database_is_locked_gives_503_nothing_changed_and_GET_shows_the_old_state() in /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/GameApi.Tests/StoreBusyTests.cs:line 67
+   at Academy.Api.Tests.StoreBusyTests.Move_while_the_database_is_locked_gives_503_nothing_changed_and_GET_shows_the_old_state() in /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/GameApi.Tests/StoreBusyTests.cs:line 67
+   at Academy.Api.Tests.StoreBusyTests.Move_while_the_database_is_locked_gives_503_nothing_changed_and_GET_shows_the_old_state() in /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/GameApi.Tests/StoreBusyTests.cs:line 67
+--- End of stack trace from previous location ---
+  Failed Academy.Api.Tests.StoreBusyTests.Store_busy_answers_open_the_circuit_breaker_like_any_other_outage [99 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+                             ↓ (pos 18)
+Expected: "The session store is not available right "···
+Actual:   "The session store did not answer in time;"···
+                             ↑ (pos 18)
+  Stack Trace:
+     at Academy.Api.Tests.StoreBusyTests.Store_busy_answers_open_the_circuit_breaker_like_any_other_outage() in /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/GameApi.Tests/StoreBusyTests.cs:line 86
+   at Academy.Api.Tests.StoreBusyTests.Store_busy_answers_open_the_circuit_breaker_like_any_other_outage() in /home/bp-173lq/gfq-linux-copy.B8ahzD/tests/GameApi.Tests/StoreBusyTests.cs:line 89
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     3, Passed:   102, Skipped:     0, Total:   105, Duration: 8 s - GameApi.Tests.dll (net10.0)
+EXIT: 1
