@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Step 15: the contract test. Starts the three services in memory (WebApplicationFactory, ADR 0014: test only, never in an image)
+       and compares the OpenAPI document of each with the endpoint tables in docs/api-endpoints.md. -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\GameApi\GameApi.csproj" />
+    <!-- All three services define a Program class, so two get an alias (used as `extern alias store;` and `extern alias hint;`). -->
+    <ProjectReference Include="..\..\src\SessionStore\SessionStore.csproj">
+      <Aliases>store</Aliases>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\Hint\Hint.csproj">
+      <Aliases>hint</Aliases>
+    </ProjectReference>
+  </ItemGroup>
+</Project>
