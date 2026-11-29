@@ -8,10 +8,10 @@ import net from 'node:net';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readListenHost } from '../../hint-server/listen-host.mjs';
+import { readListenHost } from '../../model/listen-host.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const serverFile = path.join(here, '..', '..', 'hint-server', 'server.mjs');
+const serverFile = path.join(here, '..', '..', 'model', 'server.mjs');
 const WAIT_MS = 10000; // how long a started process may take to print its line or exit
 
 // A free port above the usual ranges (the operating system picks it), so the tests never meet the dev servers on 5055-5057.

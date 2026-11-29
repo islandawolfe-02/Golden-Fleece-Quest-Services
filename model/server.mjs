@@ -78,6 +78,12 @@ function validate(answer, permitted) {
 async function advise(board, state) {
   const permitted = permittedDirections(board, state);
   const answer = await Promise.race([simulatedModel(board, state, permitted), sleep(DEADLINE_MS).then(() => 'TIMEOUT')]);
+  // >>> P5 owned: O13, in validation mode the model's impossible answer is passed on as a model answer, because the C# hint
+  // service is the validator now (it rejects the answer and falls back with reason "validation"); this server must not fix it first.
+  if (MODE === 'validation' && answer !== 'TIMEOUT') {
+    return { hint: { action: move(answer.direction), explanation: answer.explanation }, source: 'model' };
+  }
+  // <<< P5 owned
   if (answer !== 'TIMEOUT' && validate(answer, permitted)) {
     return { hint: { action: move(answer.direction), explanation: answer.explanation }, source: 'model' };
   }
