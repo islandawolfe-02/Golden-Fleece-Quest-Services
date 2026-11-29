@@ -1,0 +1,49 @@
+parent SHA: 2362425; executed on work laptop (WSL, 2026-11-29), Linux-disk copy; GREEN run 2
+=== GameApi.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.Y6nbYW/src/Boards/Boards.csproj (in 246 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Y6nbYW/src/Shared/Shared.csproj (in 246 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Y6nbYW/src/Rules/Rules.csproj (in 245 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Y6nbYW/src/GameApi/GameApi.csproj (in 496 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Y6nbYW/tests/GameApi.Tests/GameApi.Tests.csproj (in 546 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Y6nbYW/src/SessionStore/SessionStore.csproj (in 553 ms).
+  Rules -> /home/bp-173lq/gfq-linux-copy.Y6nbYW/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.Y6nbYW/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.Y6nbYW/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.Y6nbYW/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.Y6nbYW/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.Y6nbYW/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.Y6nbYW/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:05.61]     Academy.Api.Tests.StoreErrorBodyTests.A_huge_503_body_from_the_store_is_read_only_up_to_the_cap_and_the_answer_is_503_STORE_UNAVAILABLE [FAIL]
+  Failed Academy.Api.Tests.StoreErrorBodyTests.A_huge_503_body_from_the_store_is_read_only_up_to_the_cap_and_the_answer_is_503_STORE_UNAVAILABLE [457 ms]
+  Error Message:
+   5259264 bytes were read from the body
+  Stack Trace:
+     at Academy.Api.Tests.StoreErrorBodyTests.A_huge_503_body_from_the_store_is_read_only_up_to_the_cap_and_the_answer_is_503_STORE_UNAVAILABLE() in /home/bp-173lq/gfq-linux-copy.Y6nbYW/tests/GameApi.Tests/StoreErrorBodyTests.cs:line 77
+   at Academy.Api.Tests.StoreErrorBodyTests.A_huge_503_body_from_the_store_is_read_only_up_to_the_cap_and_the_answer_is_503_STORE_UNAVAILABLE() in /home/bp-173lq/gfq-linux-copy.Y6nbYW/tests/GameApi.Tests/StoreErrorBodyTests.cs:line 77
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:   156, Skipped:     0, Total:   157, Duration: 11 s - GameApi.Tests.dll (net10.0)
+EXIT(GameApi)=1
+=== Hint.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.Y6nbYW/tests/Hint.Tests/Hint.Tests.csproj (in 535 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Y6nbYW/src/Hint/Hint.csproj (in 524 ms).
+  3 of 5 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.Y6nbYW/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.Y6nbYW/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.Y6nbYW/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/bp-173lq/gfq-linux-copy.Y6nbYW/src/Hint/bin/Debug/net10.0/Hint.dll
+  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.Y6nbYW/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.Y6nbYW/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    89, Skipped:     0, Total:    89, Duration: 2 s - Hint.Tests.dll (net10.0)
+EXIT(Hint)=0
