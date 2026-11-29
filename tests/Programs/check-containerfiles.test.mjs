@@ -5,6 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -45,6 +46,9 @@ const brokenCases = [
   ['no-healthcheck', 'healthcheck-missing'],
   ['wrong-health-path', 'healthcheck-path'],
   ['game-api-keeps-store', 'game-api-has-supplied-store-settings'],
+  // Step 20a: Docker accepts lower-case instructions, so the rules must not depend on the case.
+  ['lower-from', 'base-not-pinned-by-digest'],
+  ['lower-user-root', 'user-is-root'],
 ];
 
 for (const [name, rule] of brokenCases) {
@@ -78,4 +82,18 @@ test('the_smoke_script_refuses_to_run_without_the_explicit_allow_flag_and_has_va
   const run = spawnSync('bash', [smoke], { cwd: repoRoot, encoding: 'utf8', env });
   assert.equal(run.status, 2, run.stdout + run.stderr);
   assert.match(run.stdout, /refusing/);
+});
+
+test('lower_case_from_as_user_and_healthcheck_are_read_and_a_good_file_still_passes', () => {
+  const result = check(gameApi('lower-case-good'));
+  assert.equal(result.code, PASS, result.text);
+});
+
+test('the_smoke_script_never_ends_in_smoke_pass_when_a_check_was_skipped_in_ci', () => {
+  // The script cannot run here (it builds images), so the text is checked: a skipped platform check says PENDING and ends in exit 3 in CI.
+  const text = fs.readFileSync(path.join(repoRoot, 'scripts', 'smoke-containers.sh'), 'utf8');
+  assert.match(text, /PENDING platform check/);
+  assert.match(text, /SMOKE PENDING/);
+  assert.match(text, /exit 3/);
+  assert.match(text, /GFQ_PLATFORM_CHECK_ONLY/);
 });

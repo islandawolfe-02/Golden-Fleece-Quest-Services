@@ -1,0 +1,46 @@
+parent: cc08cb4c4089a9fc83d36bd1dd9cf000e1f00dd7 (main tip cc08cb4); executed on work laptop (WSL, 2026-11-29)
+$ dotnet test tests/GameApi.Tests --filter "FullyQualifiedName~StoreErrorBodyTests|FullyQualifiedName~ActionTelemetryTests"
+  Determining projects to restore...
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 328 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 335 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/Boards.csproj (in 342 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/SessionStore.csproj (in 648 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 565 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 613 ms).
+  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  GameApi.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:06.35]     Academy.Api.Tests.StoreErrorBodyTests.An_unrelated_InvalidOperationException_from_the_store_call_is_a_500_INTERNAL_ERROR_not_an_outage [FAIL]
+  Failed Academy.Api.Tests.StoreErrorBodyTests.An_unrelated_InvalidOperationException_from_the_store_call_is_a_500_INTERNAL_ERROR_not_an_outage [1 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: InternalServerError
+Actual:   ServiceUnavailable
+  Stack Trace:
+     at Academy.Api.Tests.StoreErrorBodyTests.An_unrelated_InvalidOperationException_from_the_store_call_is_a_500_INTERNAL_ERROR_not_an_outage() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreErrorBodyTests.cs:line 137
+   at Academy.Api.Tests.StoreErrorBodyTests.An_unrelated_InvalidOperationException_from_the_store_call_is_a_500_INTERNAL_ERROR_not_an_outage() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreErrorBodyTests.cs:line 138
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:07.88]     Academy.Api.Tests.ActionTelemetryTests.An_exception_that_escapes_the_pipeline_is_logged_and_traced_as_500_rejected_and_still_thrown [FAIL]
+  Failed Academy.Api.Tests.ActionTelemetryTests.An_exception_that_escapes_the_pipeline_is_logged_and_traced_as_500_rejected_and_still_thrown [1 s]
+  Error Message:
+   Assert.ThrowsAny() Failure: No exception was thrown
+Expected: typeof(System.Exception)
+  Stack Trace:
+     at Academy.Api.Tests.ActionTelemetryTests.An_exception_that_escapes_the_pipeline_is_logged_and_traced_as_500_rejected_and_still_thrown() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/ActionTelemetryTests.cs:line 156
+   at Academy.Api.Tests.ActionTelemetryTests.An_exception_that_escapes_the_pipeline_is_logged_and_traced_as_500_rejected_and_still_thrown() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/ActionTelemetryTests.cs:line 162
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     2, Passed:     8, Skipped:     0, Total:    10, Duration: 14 s - GameApi.Tests.dll (net10.0)
+exit=1
+
+$ dotnet test tests/Rules.Tests
+/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/RepositoryHygieneTests.cs(39,23): error CS0103: The name 'MissingHistoryIsAFailure' does not exist in the current context [/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/Rules.Tests.csproj]
+exit=1

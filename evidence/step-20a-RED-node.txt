@@ -1,0 +1,16 @@
+parent: cc08cb4c4089a9fc83d36bd1dd9cf000e1f00dd7 (main tip cc08cb4); executed on work laptop (WSL, 2026-11-29)
+command: node --test tests/Programs/*.test.mjs
+exit=1
+not ok 11 - lower_from_fails_with_rule_base_not_pinned_by_digest
+not ok 12 - lower_user_root_fails_with_rule_user_is_root
+not ok 16 - lower_case_from_as_user_and_healthcheck_are_read_and_a_good_file_still_passes
+not ok 17 - the_smoke_script_never_ends_in_smoke_pass_when_a_check_was_skipped_in_ci
+not ok 40 - release_tag_move_checks_all_five_images_before_it_retags_any
+not ok 41 - publish_refuses_a_version_tag_that_already_exists_and_runs_one_at_a_time
+not ok 42 - rollback_and_release_tag_move_wait_for_the_release_environment_and_share_one_queue
+not ok 43 - the_commit_message_check_also_runs_on_push
+not ok 44 - a_sentence_that_only_contains_generated_with_is_not_an_attribution_line
+not ok 46 - the_readme_tells_the_owner_to_create_the_release_environment_with_himself_as_reviewer
+# tests 60
+# pass 50
+# fail 10

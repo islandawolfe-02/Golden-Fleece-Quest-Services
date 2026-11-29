@@ -28,6 +28,20 @@ public class RepositoryHygieneTests
         }
     }
 
+    [Theory]
+    [InlineData("true", null, true)]
+    [InlineData("true", "yes", false)]
+    [InlineData("false", null, false)]
+    [InlineData(null, null, false)]
+    public void Missing_history_is_a_failure_only_in_ci_and_not_for_the_history_free_copy(string? ci, string? historyNotCopied, bool expectedFailure)
+    {
+        // Act
+        var failure = MissingHistoryIsAFailure(ci, historyNotCopied);
+
+        // Assert
+        Assert.Equal(expectedFailure, failure);
+    }
+
     [Fact]
     public void No_tracked_file_is_python_byte_code()
     {
