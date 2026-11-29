@@ -207,10 +207,10 @@ public class SessionStoreTests
         Assert.Equal(0, firstExit);
         Assert.Equal(0, secondExit);
         Assert.Equal(
-            $"Applied migrations: 20261010222958_InitialSessions, 20261128181449_AddBoardJsonAndSeed, 20261129050627_AddVersion\nDatabase: {host.DatabasePath}\n",
+            $"Applied migrations: 20261010222958_InitialSessions, 20261128181449_AddBoardJsonAndSeed, 20261129050627_AddVersion, 20261129053331_AddIdempotencyKeys\nDatabase: {host.DatabasePath}\n",
             firstOutput.ToString().ReplaceLineEndings("\n"));
         Assert.Equal(
-            $"No pending migrations. Applied: 20261010222958_InitialSessions, 20261128181449_AddBoardJsonAndSeed, 20261129050627_AddVersion\nDatabase: {host.DatabasePath}\n",
+            $"No pending migrations. Applied: 20261010222958_InitialSessions, 20261128181449_AddBoardJsonAndSeed, 20261129050627_AddVersion, 20261129053331_AddIdempotencyKeys\nDatabase: {host.DatabasePath}\n",
             secondOutput.ToString().ReplaceLineEndings("\n"));
     }
 

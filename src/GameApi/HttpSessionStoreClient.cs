@@ -14,6 +14,7 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
 {
     private const string requestIdHeader = "X-Request-Id";
     private const string sessionsPath = "/internal/sessions";
+    private const string idempotencyPath = "/internal/idempotency";
     private const string badResponsePrefix = "Bad store response:";
 
     /// <summary>Returns the stored session, or null when the id is unknown (or cannot be an id at all).</summary>
@@ -58,21 +59,60 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
         await ThrowIfFailedAsync(response);
     }
 
-    /// <summary>Stores the new state after an accepted move and returns the new version. A stale expectedVersion throws StaleVersionFailure.</summary>
-    public async Task<long> SaveAsync(Session session, string requestId, bool failAfterWrite = false, long? expectedVersion = null)
+    /// <summary>Stores the new state after an accepted move and returns the new version, or the stored answer of a replay. A stale expectedVersion throws StaleVersionFailure.</summary>
+    public async Task<SavedMove> SaveAsync(Session session, string requestId, bool failAfterWrite = false, long? expectedVersion = null, IdempotencyRecord? idempotency = null)
     {
-        var body = new SaveMoveRequest(session.State, failAfterWrite, expectedVersion);
+        var body = new SaveMoveRequest(session.State, failAfterWrite, expectedVersion, idempotency);
         using var request = BuildRequest(HttpMethod.Post, $"{sessionsPath}/{session.SessionId}/moves", requestId);
         request.Content = JsonContent.Create(body, options: JsonOptions.Web);
         using var response = await SendToStoreAsync(request);
         await ThrowIfFailedAsync(response);
+
+        // The store marks a replay with a header, and then sends the stored answer instead of the session.
+        if (response.Headers.Contains(IdempotencyRules.ReplayedHeader))
+        {
+            var replay = await response.Content.ReadFromJsonAsync<StoredIdempotency>(JsonOptions.Web);
+            if (replay is null || replay.ResponseBody is null)
+            {
+                throw new InvalidOperationException($"{badResponsePrefix} the replay is empty.");
+            }
+
+            return new SavedMove(replay.ResultVersion, replay);
+        }
+
         var saved = await response.Content.ReadFromJsonAsync<StoredSession>(JsonOptions.Web);
         if (saved is null)
         {
             throw new InvalidOperationException($"{badResponsePrefix} the body is empty.");
         }
 
-        return saved.Version;
+        return new SavedMove(saved.Version);
+    }
+
+    /// <summary>The remembered key, or null when it is unknown, expired, or cannot be a key at all.</summary>
+    public async Task<StoredIdempotency?> FindKeyAsync(string key, string requestId)
+    {
+        // Trust boundary: a key from a header is checked before it is put into a path for another service.
+        if (!IdempotencyRules.IsValidKey(key))
+        {
+            return null;
+        }
+
+        using var request = BuildRequest(HttpMethod.Get, $"{idempotencyPath}/{key}", requestId);
+        using var response = await SendToStoreAsync(request);
+        if (response.StatusCode == HttpStatusCode.NotFound)
+        {
+            return null;
+        }
+
+        await ThrowIfFailedAsync(response);
+        var known = await response.Content.ReadFromJsonAsync<StoredIdempotency>(JsonOptions.Web);
+        if (known is null || known.SessionId is null || known.BodyHash is null || known.ResponseBody is null)
+        {
+            throw new InvalidOperationException($"{badResponsePrefix} the key record is incomplete.");
+        }
+
+        return known;
     }
 
     // The one place that sends to the store. A failed or slow call becomes a StoreUnavailableFailure (503 STORE_UNAVAILABLE); for a write the result is
@@ -136,6 +176,11 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
         if (response.StatusCode == HttpStatusCode.PreconditionFailed && error is not null && error.Code == ErrorCodes.StaleVersion)
         {
             throw new StaleVersionFailure();
+        }
+
+        if (response.StatusCode == HttpStatusCode.UnprocessableEntity && error is not null && error.Code == ErrorCodes.IdempotencyKeyReused)
+        {
+            throw new IdempotencyKeyReusedFailure();
         }
 
         if (error is not null && error.Code == ErrorCodes.SaveFailed)

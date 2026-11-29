@@ -1,5 +1,6 @@
 using Academy.Api;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Academy.SessionStore;
 
@@ -14,6 +15,8 @@ public static class Registrations
 
     public static IServiceCollection AddSessionStore(this IServiceCollection services, IConfiguration config)
     {
+        // The clock for key expiry. A test replaces it; TryAdd keeps an earlier registration.
+        services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton(new TrainingFailures(config["TRAINING_FAILURES"] == "1"));
 
         // Without GAME_DB nothing is registered, so --migrate can say what is missing (exit 2).

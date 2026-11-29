@@ -37,7 +37,7 @@ public class BusyDatabaseTests
         await ExecuteAsync(rival, "BEGIN IMMEDIATE");
         var options = new DbContextOptionsBuilder<GameDb>().UseSqlite($"Data Source={host.DatabasePath};{shortBusyWait}").Options;
         await using var db = new GameDb(options);
-        var store = new SqliteStore(db);
+        var store = new SqliteStore(db, TimeProvider.System);
         var moved = JsonSerializer.Deserialize<GameState>(movedStateJson, JsonOptions.Web)!;
 
         // Act

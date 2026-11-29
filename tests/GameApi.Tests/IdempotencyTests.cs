@@ -195,7 +195,7 @@ public class IdempotencyTests
     [InlineData("bad key")]
     [InlineData("a,b")]
     [InlineData("key!")]
-    [InlineData("")]
+    // An empty value is not tested here: the in-memory test client does not send an empty header (the pure rule IdempotencyRules.IsValidKey("") is tested).
     public async Task Key_with_unsafe_characters_returns_400_and_GET_is_unchanged(string key)
     {
         // Arrange

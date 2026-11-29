@@ -139,7 +139,7 @@ public class SessionStoreReviewFixTests
             .AddInterceptors(new InsertRivalRowInterceptor())
             .Options;
         await using var db = new GameDb(options);
-        var store = new SqliteStore(db);
+        var store = new SqliteStore(db, TimeProvider.System);
         var session = new StoredSession(sessionId, "reference", JsonNode.Parse(startStateJson)!.Deserialize<Academy.Rules.GameState>(JsonOptions.Web)!, Academy.Shared.ReferenceBoard.Value);
 
         // Act

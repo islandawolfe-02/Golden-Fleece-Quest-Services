@@ -22,6 +22,7 @@ public static class SessionRoutes
         app.MapPost("/internal/sessions", Create);
         app.MapGet("/internal/sessions/{id}", Get);
         app.MapPost("/internal/sessions/{id}/moves", SaveMove);
+        app.MapGet("/internal/idempotency/{key}", GetKey);
     }
 
     /// <summary>POST /internal/sessions: 201 + Location + the stored session, 400 bad shape, 409 id exists.</summary>
@@ -83,13 +84,14 @@ public static class SessionRoutes
         }
 
         var request = await ReadBodyAsync<SaveMoveRequest>(context);
-        if (request is null || !IsValidState(request.State) || request.ExpectedVersion < 0)
+        if (request is null || !IsValidState(request.State) || request.ExpectedVersion < 0
+            || (request.Idempotency is not null && !IdempotencyRules.IsValidRecord(request.Idempotency)))
         {
-            return ErrorResponse.Create(context, 400, ErrorCodes.InvalidRequest, "Expected { state, failAfterWrite, expectedVersion (optional, not negative) }.");
+            return ErrorResponse.Create(context, 400, ErrorCodes.InvalidRequest, "Expected { state, failAfterWrite, expectedVersion (optional, not negative), idempotency (optional: key, bodyHash, responseStatus, responseBody) }.");
         }
 
         // The session lookup, the board check, the version check and the write all happen in one transaction in the store.
-        var result = await store.SaveMoveAsync(id, request.State, request.ExpectedVersion, request.FailAfterWrite && failures.Enabled);
+        var result = await store.SaveMoveAsync(id, request.State, request.ExpectedVersion, request.FailAfterWrite && failures.Enabled, request.Idempotency);
         switch (result.Outcome)
         {
             case SaveMoveOutcome.NotFound:
@@ -98,9 +100,31 @@ public static class SessionRoutes
                 return ErrorResponse.Create(context, 400, ErrorCodes.InvalidRequest, "The state does not fit the board of this session.");
             case SaveMoveOutcome.StaleVersion:
                 return ErrorResponse.Create(context, 412, ErrorCodes.StaleVersion, "The stored version is not the expected version; nothing was changed.");
+            case SaveMoveOutcome.KeyReused:
+                return ErrorResponse.Create(context, 422, ErrorCodes.IdempotencyKeyReused, "The key was already used for a different request or session; nothing was changed.");
+            case SaveMoveOutcome.Replayed:
+                context.Response.Headers[IdempotencyRules.ReplayedHeader] = "true";
+                return Results.Json(result.Replay, JsonOptions.Web);
             default:
                 return Results.Json(result.Session, JsonOptions.Web);
         }
+    }
+
+    /// <summary>GET /internal/idempotency/{key}: 200 the remembered key, or 404 NOT_FOUND (also when it is older than 24 hours).</summary>
+    public static async Task<IResult> GetKey(string key, HttpContext context, SqliteStore store)
+    {
+        if (!IdempotencyRules.IsValidKey(key))
+        {
+            return ErrorResponse.Create(context, 400, ErrorCodes.InvalidRequest, "The key in the path is not valid.");
+        }
+
+        var known = await store.FindKeyAsync(key);
+        if (known is null)
+        {
+            return ErrorResponse.Create(context, 404, ErrorCodes.NotFound, "Key not found");
+        }
+
+        return Results.Json(known, JsonOptions.Web);
     }
 
     private static IResult BadId(HttpContext context)
