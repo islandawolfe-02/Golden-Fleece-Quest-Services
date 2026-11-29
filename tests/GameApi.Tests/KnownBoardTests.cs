@@ -5,7 +5,7 @@ namespace Academy.Api.Tests;
 
 /// <summary>
 /// Step 8 helper checks: the facts in <see cref="KnownBoard"/> are proved against the real generator and the real
-/// rules, so the owner-written wall test can trust them. Expected values are the literals written in KnownBoard.
+/// rules, so the agent-assisted wall test can trust them. Expected values are the literals written in KnownBoard.
 /// </summary>
 public class KnownBoardTests
 {

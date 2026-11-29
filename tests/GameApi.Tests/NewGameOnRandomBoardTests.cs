@@ -8,7 +8,7 @@ namespace Academy.Api.Tests;
 /// <summary>
 /// Step 8: New game on the random 7 by 7 board, and moves on the stored board. The board is known because every test
 /// that needs it fixes the seed (see <see cref="KnownBoard"/>). Every rejection is followed by an independent GET.
-/// The wall-move test (criterion 2) is written by the owner in OwnerWrittenRejectionTests.
+/// The wall-move test (criterion 2) is agent-assisted, in WallMoveRejectionTests.
 /// </summary>
 public class NewGameOnRandomBoardTests
 {
