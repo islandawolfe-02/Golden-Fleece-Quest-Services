@@ -1,15 +1,15 @@
 parent SHA b192a73 (tested tree = the commit that adds this file; pre-fix tests added, no fix yet)
 executed on work laptop (WSL, 2026-11-29)
   Determining projects to restore...
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 147 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 155 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 301 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/SessionStore.csproj (in 315 ms).
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
-  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+  Restored <base>/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 147 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 155 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 301 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/SessionStore/SessionStore.csproj (in 315 ms).
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> <base>/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> <base>/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -19,46 +19,46 @@ A total of 1 test files matched the specified pattern.
   Error Message:
    empty object
   Stack Trace:
-     at Academy.SessionStore.Tests.StoredBoardShapeTests.Loading_a_session_whose_stored_board_is_missing_parts_is_a_500_not_a_board_with_nulls(String reason, String boardJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoredBoardShapeTests.cs:line 46
-   at Academy.SessionStore.Tests.StoredBoardShapeTests.Loading_a_session_whose_stored_board_is_missing_parts_is_a_500_not_a_board_with_nulls(String reason, String boardJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoredBoardShapeTests.cs:line 47
+     at Academy.SessionStore.Tests.StoredBoardShapeTests.Loading_a_session_whose_stored_board_is_missing_parts_is_a_500_not_a_board_with_nulls(String reason, String boardJson) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoredBoardShapeTests.cs:line 46
+   at Academy.SessionStore.Tests.StoredBoardShapeTests.Loading_a_session_whose_stored_board_is_missing_parts_is_a_500_not_a_board_with_nulls(String reason, String boardJson) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoredBoardShapeTests.cs:line 47
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:03.11]     Academy.SessionStore.Tests.StoredBoardShapeTests.Loading_a_session_whose_stored_board_is_missing_parts_is_a_500_not_a_board_with_nulls(reason: "only an id", boardJson: "{\"id\":\"x\"}") [FAIL]
   Failed Academy.SessionStore.Tests.StoredBoardShapeTests.Loading_a_session_whose_stored_board_is_missing_parts_is_a_500_not_a_board_with_nulls(reason: "only an id", boardJson: "{\"id\":\"x\"}") [1 s]
   Error Message:
    only an id
   Stack Trace:
-     at Academy.SessionStore.Tests.StoredBoardShapeTests.Loading_a_session_whose_stored_board_is_missing_parts_is_a_500_not_a_board_with_nulls(String reason, String boardJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoredBoardShapeTests.cs:line 46
-   at Academy.SessionStore.Tests.StoredBoardShapeTests.Loading_a_session_whose_stored_board_is_missing_parts_is_a_500_not_a_board_with_nulls(String reason, String boardJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoredBoardShapeTests.cs:line 47
+     at Academy.SessionStore.Tests.StoredBoardShapeTests.Loading_a_session_whose_stored_board_is_missing_parts_is_a_500_not_a_board_with_nulls(String reason, String boardJson) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoredBoardShapeTests.cs:line 46
+   at Academy.SessionStore.Tests.StoredBoardShapeTests.Loading_a_session_whose_stored_board_is_missing_parts_is_a_500_not_a_board_with_nulls(String reason, String boardJson) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoredBoardShapeTests.cs:line 47
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:03.95]     Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "position on a wall (2,1)", stateJson: "{\"position\":{\"x\":2,\"y\":1},\"movesRemaining\""···) [FAIL]
   Failed Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(reason: "position on a wall (2,1)", stateJson: "{\"position\":{\"x\":2,\"y\":1},\"movesRemaining\""···) [530 ms]
   Error Message:
    position on a wall (2,1)
   Stack Trace:
-     at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 183
-   at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 184
+     at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 183
+   at Academy.SessionStore.Tests.BoardStorageTests.Create_with_a_state_that_does_not_fit_the_board_is_400_and_stores_nothing(String reason, String stateJson) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 184
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:08.93]     Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "position on a wall (2,1)", stateJson: "{\"position\":{\"x\":2,\"y\":1},\"movesRemaining\""···) [FAIL]
   Failed Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(reason: "position on a wall (2,1)", stateJson: "{\"position\":{\"x\":2,\"y\":1},\"movesRemaining\""···) [430 ms]
   Error Message:
    position on a wall (2,1)
   Stack Trace:
-     at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 204
-   at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 205
+     at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 204
+   at Academy.SessionStore.Tests.BoardStorageTests.Save_with_a_state_that_does_not_fit_the_board_is_400_and_the_stored_state_is_unchanged(String reason, String stateJson) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/BoardStorageTests.cs:line 205
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     4, Passed:    68, Skipped:     0, Total:    72, Duration: 12 s - SessionStore.Tests.dll (net10.0)
 exit 1
   Determining projects to restore...
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 265 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 276 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 265 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 276 ms).
   3 of 5 projects are up-to-date for restore.
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
-  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  GameApi -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  GameApi.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> <base>/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> <base>/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi -> <base>/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  GameApi.Tests -> <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -72,8 +72,8 @@ Expected: "The session store did not answer in time;"···
 Actual:   "The session store is not available right "···
                              ↑ (pos 18)
   Stack Trace:
-     at Academy.Api.Tests.StoreUnavailableTests.Timeout_says_the_result_is_unknown_because_the_store_may_have_committed() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 171
-   at Academy.Api.Tests.StoreUnavailableTests.Timeout_says_the_result_is_unknown_because_the_store_may_have_committed() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 171
+     at Academy.Api.Tests.StoreUnavailableTests.Timeout_says_the_result_is_unknown_because_the_store_may_have_committed() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 171
+   at Academy.Api.Tests.StoreUnavailableTests.Timeout_says_the_result_is_unknown_because_the_store_may_have_committed() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 171
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     1, Passed:    26, Skipped:     0, Total:    27, Duration: 5 s - GameApi.Tests.dll (net10.0)

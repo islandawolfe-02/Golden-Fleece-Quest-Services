@@ -1,0 +1,20 @@
+4f955d76039ce3acefd616d6dd951a6f40810e8d
+parent SHA above; branch fix/step-20b-final-audit, items 1,4,5,6,2 GREEN (uncommitted); executed on work laptop (WSL, 2026-11-29)
+  duration_ms: 75.237649
+  type: 'test'
+  ...
+1..70
+# tests 70
+# suites 0
+# pass 70
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5969.478155
+PASS: every YAML file parses
+PENDING .github/workflows/rollback.yml:38: rule=action-pin-placeholder: docker/setup-buildx-action@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/rollback.yml:39: rule=action-pin-placeholder: docker/login-action@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING: no rule is broken, 25 placeholder(s) wait for the network (exit 3 is not a pass)
+PENDING collector/Containerfile: rule=base-placeholder: docker.io/library/python:TBD-blocked-network@sha256:TBD-blocked-network has a placeholder; the real tag and digest need the network
+PENDING: no rule is broken, 8 placeholder(s) wait for the network (exit 3 is not a pass)

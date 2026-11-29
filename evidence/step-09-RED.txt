@@ -1,19 +1,19 @@
 parent SHA 50ab7d1 (main 942517f); executed on work laptop (WSL, 2026-11-29)
 dotnet test tests/GameApi.Tests --filter VersionTests
   Determining projects to restore...
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 456 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 467 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/Boards.csproj (in 468 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 1.74 sec).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 1.78 sec).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/SessionStore.csproj (in 1.8 sec).
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
-  GameApi -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  GameApi.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+  Restored <base>/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 456 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 467 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/Boards/Boards.csproj (in 468 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 1.74 sec).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 1.78 sec).
+  Restored <base>/Golden-Fleece-Quest-Services/src/SessionStore/SessionStore.csproj (in 1.8 sec).
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> <base>/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> <base>/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> <base>/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> <base>/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -26,8 +26,8 @@ A total of 1 test files matched the specified pattern.
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 143
-   at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 147
+     at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 143
+   at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 147
 --- End of stack trace from previous location ---
   Failed Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(ifMatch: "\"99999999999999999999\"") [431 ms]
   Error Message:
@@ -35,8 +35,8 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 143
-   at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 147
+     at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 143
+   at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 147
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:03.24]     Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(ifMatch: "\"-1\"") [FAIL]
 [xUnit.net 00:00:03.56]     Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(ifMatch: "\"0\", \"1\"") [FAIL]
@@ -48,8 +48,8 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 143
-   at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 147
+     at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 143
+   at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 147
 --- End of stack trace from previous location ---
   Failed Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(ifMatch: "\"0\", \"1\"") [319 ms]
   Error Message:
@@ -57,8 +57,8 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 143
-   at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 147
+     at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 143
+   at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 147
 --- End of stack trace from previous location ---
   Failed Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(ifMatch: "\"\"") [320 ms]
   Error Message:
@@ -66,8 +66,8 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 143
-   at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 147
+     at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 143
+   at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 147
 --- End of stack trace from previous location ---
   Failed Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(ifMatch: "W/\"0\"") [318 ms]
   Error Message:
@@ -75,8 +75,8 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 143
-   at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 147
+     at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 143
+   at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 147
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:04.51]     Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(ifMatch: "\"abc\"") [FAIL]
 [xUnit.net 00:00:04.84]     Academy.Api.Tests.VersionTests.Rejected_move_does_not_change_the_version [FAIL]
@@ -89,8 +89,8 @@ Actual:   OK
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 143
-   at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 147
+     at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 143
+   at Academy.Api.Tests.VersionTests.Malformed_If_Match_returns_400_INVALID_REQUEST_and_GET_is_unchanged(String ifMatch) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 147
 --- End of stack trace from previous location ---
   Failed Academy.Api.Tests.VersionTests.Rejected_move_does_not_change_the_version [325 ms]
   Error Message:
@@ -98,8 +98,8 @@ Actual:   OK
 Expected: ""1""
 Actual:   null
   Stack Trace:
-     at Academy.Api.Tests.VersionTests.Rejected_move_does_not_change_the_version() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 184
-   at Academy.Api.Tests.VersionTests.Rejected_move_does_not_change_the_version() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 184
+     at Academy.Api.Tests.VersionTests.Rejected_move_does_not_change_the_version() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 184
+   at Academy.Api.Tests.VersionTests.Rejected_move_does_not_change_the_version() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 184
 --- End of stack trace from previous location ---
   Failed Academy.Api.Tests.VersionTests.Missing_If_Match_keeps_the_supplied_behaviour [314 ms]
   Error Message:
@@ -107,8 +107,8 @@ Actual:   null
 Expected: ""2""
 Actual:   null
   Stack Trace:
-     at Academy.Api.Tests.VersionTests.Missing_If_Match_keeps_the_supplied_behaviour() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 119
-   at Academy.Api.Tests.VersionTests.Missing_If_Match_keeps_the_supplied_behaviour() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 119
+     at Academy.Api.Tests.VersionTests.Missing_If_Match_keeps_the_supplied_behaviour() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 119
+   at Academy.Api.Tests.VersionTests.Missing_If_Match_keeps_the_supplied_behaviour() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 119
 --- End of stack trace from previous location ---
   Failed Academy.Api.Tests.VersionTests.Accepted_move_adds_one_to_the_version_and_returns_the_etag [327 ms]
   Error Message:
@@ -116,8 +116,8 @@ Actual:   null
 Expected: ""0""
 Actual:   null
   Stack Trace:
-     at Academy.Api.Tests.VersionTests.Accepted_move_adds_one_to_the_version_and_returns_the_etag() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 57
-   at Academy.Api.Tests.VersionTests.Accepted_move_adds_one_to_the_version_and_returns_the_etag() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 60
+     at Academy.Api.Tests.VersionTests.Accepted_move_adds_one_to_the_version_and_returns_the_etag() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 57
+   at Academy.Api.Tests.VersionTests.Accepted_move_adds_one_to_the_version_and_returns_the_etag() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 60
 --- End of stack trace from previous location ---
   Failed Academy.Api.Tests.VersionTests.Stale_If_Match_returns_412_STALE_VERSION_and_GET_is_unchanged [357 ms]
   Error Message:
@@ -125,8 +125,8 @@ Actual:   null
 Expected: PreconditionFailed
 Actual:   OK
   Stack Trace:
-     at Academy.Api.Tests.VersionTests.Stale_If_Match_returns_412_STALE_VERSION_and_GET_is_unchanged() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 77
-   at Academy.Api.Tests.VersionTests.Stale_If_Match_returns_412_STALE_VERSION_and_GET_is_unchanged() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 81
+     at Academy.Api.Tests.VersionTests.Stale_If_Match_returns_412_STALE_VERSION_and_GET_is_unchanged() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 77
+   at Academy.Api.Tests.VersionTests.Stale_If_Match_returns_412_STALE_VERSION_and_GET_is_unchanged() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 81
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:06.26]     Academy.Api.Tests.VersionTests.Same_If_Match_sent_twice_gives_one_move_and_one_412 [FAIL]
 [xUnit.net 00:00:06.65]     Academy.Api.Tests.VersionTests.Star_If_Match_skips_the_check [FAIL]
@@ -136,8 +136,8 @@ Actual:   OK
 Expected: PreconditionFailed
 Actual:   OK
   Stack Trace:
-     at Academy.Api.Tests.VersionTests.Same_If_Match_sent_twice_gives_one_move_and_one_412() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 98
-   at Academy.Api.Tests.VersionTests.Same_If_Match_sent_twice_gives_one_move_and_one_412() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 101
+     at Academy.Api.Tests.VersionTests.Same_If_Match_sent_twice_gives_one_move_and_one_412() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 98
+   at Academy.Api.Tests.VersionTests.Same_If_Match_sent_twice_gives_one_move_and_one_412() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 101
 --- End of stack trace from previous location ---
   Failed Academy.Api.Tests.VersionTests.Star_If_Match_skips_the_check [385 ms]
   Error Message:
@@ -145,8 +145,8 @@ Actual:   OK
 Expected: ""2""
 Actual:   null
   Stack Trace:
-     at Academy.Api.Tests.VersionTests.Star_If_Match_skips_the_check() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 164
-   at Academy.Api.Tests.VersionTests.Star_If_Match_skips_the_check() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 164
+     at Academy.Api.Tests.VersionTests.Star_If_Match_skips_the_check() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 164
+   at Academy.Api.Tests.VersionTests.Star_If_Match_skips_the_check() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/VersionTests.cs:line 164
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:    13, Passed:     0, Skipped:     0, Total:    13, Duration: 6 s - GameApi.Tests.dll (net10.0)
@@ -154,14 +154,14 @@ exit=1
 
 dotnet test tests/SessionStore.Tests --filter VersionStorageTests
   Determining projects to restore...
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 642 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 642 ms).
   4 of 5 projects are up-to-date for restore.
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
-  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> <base>/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> <base>/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> <base>/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -174,15 +174,15 @@ A total of 1 test files matched the specified pattern.
   Error Message:
    System.NullReferenceException : Object reference not set to an instance of an object.
   Stack Trace:
-     at Academy.SessionStore.Tests.VersionStorageTests.Old_schema_model_update_leaves_version_unchanged() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 172
-   at Academy.SessionStore.Tests.VersionStorageTests.Old_schema_model_update_leaves_version_unchanged() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 172
+     at Academy.SessionStore.Tests.VersionStorageTests.Old_schema_model_update_leaves_version_unchanged() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 172
+   at Academy.SessionStore.Tests.VersionStorageTests.Old_schema_model_update_leaves_version_unchanged() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 172
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.VersionStorageTests.Legacy_row_has_version_zero [292 ms]
   Error Message:
    System.NullReferenceException : Object reference not set to an instance of an object.
   Stack Trace:
-     at Academy.SessionStore.Tests.VersionStorageTests.Legacy_row_has_version_zero() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 78
-   at Academy.SessionStore.Tests.VersionStorageTests.Legacy_row_has_version_zero() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 78
+     at Academy.SessionStore.Tests.VersionStorageTests.Legacy_row_has_version_zero() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 78
+   at Academy.SessionStore.Tests.VersionStorageTests.Legacy_row_has_version_zero() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 78
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.VersionStorageTests.Lost_race_between_load_and_save_returns_412_and_writes_nothing [274 ms]
   Error Message:
@@ -190,8 +190,8 @@ A total of 1 test files matched the specified pattern.
 Expected: PreconditionFailed
 Actual:   OK
   Stack Trace:
-     at Academy.SessionStore.Tests.VersionStorageTests.Lost_race_between_load_and_save_returns_412_and_writes_nothing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 97
-   at Academy.SessionStore.Tests.VersionStorageTests.Lost_race_between_load_and_save_returns_412_and_writes_nothing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 100
+     at Academy.SessionStore.Tests.VersionStorageTests.Lost_race_between_load_and_save_returns_412_and_writes_nothing() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 97
+   at Academy.SessionStore.Tests.VersionStorageTests.Lost_race_between_load_and_save_returns_412_and_writes_nothing() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 100
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.VersionStorageTests.Version_is_a_concurrency_token_so_a_write_based_on_an_old_load_is_refused [283 ms]
   Error Message:
@@ -200,16 +200,16 @@ Actual:   OK
      at Microsoft.EntityFrameworkCore.Metadata.IReadOnlyTypeBase.GetProperty(String name)
    at Microsoft.EntityFrameworkCore.Metadata.IEntityType.GetProperty(String name)
    at Microsoft.EntityFrameworkCore.ChangeTracking.EntityEntry.Property(String propertyName)
-   at Academy.SessionStore.Tests.VersionStorageTests.Version_is_a_concurrency_token_so_a_write_based_on_an_old_load_is_refused() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 139
-   at Academy.SessionStore.Tests.VersionStorageTests.Version_is_a_concurrency_token_so_a_write_based_on_an_old_load_is_refused() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 147
+   at Academy.SessionStore.Tests.VersionStorageTests.Version_is_a_concurrency_token_so_a_write_based_on_an_old_load_is_refused() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 139
+   at Academy.SessionStore.Tests.VersionStorageTests.Version_is_a_concurrency_token_so_a_write_based_on_an_old_load_is_refused() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 147
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:03.36]     Academy.SessionStore.Tests.VersionStorageTests.Save_without_an_expected_version_still_adds_one [FAIL]
   Failed Academy.SessionStore.Tests.VersionStorageTests.Save_without_an_expected_version_still_adds_one [590 ms]
   Error Message:
    System.NullReferenceException : Object reference not set to an instance of an object.
   Stack Trace:
-     at Academy.SessionStore.Tests.VersionStorageTests.Save_without_an_expected_version_still_adds_one() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 118
-   at Academy.SessionStore.Tests.VersionStorageTests.Save_without_an_expected_version_still_adds_one() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 119
+     at Academy.SessionStore.Tests.VersionStorageTests.Save_without_an_expected_version_still_adds_one() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 118
+   at Academy.SessionStore.Tests.VersionStorageTests.Save_without_an_expected_version_still_adds_one() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/VersionStorageTests.cs:line 119
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     5, Passed:     0, Skipped:     0, Total:     5, Duration: 3 s - SessionStore.Tests.dll (net10.0)

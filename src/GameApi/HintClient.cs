@@ -19,6 +19,9 @@ public sealed class HintClient(HttpClient http, ILogger<HintClient> log)
     private const string hintPath = "/internal/hint";
     private const string fallbackReasonName = "fallbackReason";
 
+    // The only fields of the hint answer that may reach the browser. Everything else the hint service sends is internal.
+    private static readonly string[] publicFieldNames = ["hint", "source", "requestId", "stateVersion"];
+
     public async Task<JsonObject?> AskAsync(Board board, GameState state, int stateVersion, string requestId)
     {
         try
@@ -46,7 +49,8 @@ public sealed class HintClient(HttpClient http, ILogger<HintClient> log)
         }
     }
 
-    // The public body is { hint, source, requestId }. The reason for a fallback is internal: it goes to the log and is removed.
+    // The public body is { hint, source, requestId, stateVersion }: only those fields are copied, so a new internal field of the hint
+    // service can never leak by accident. The reason for a fallback is internal: it goes to the log and is not copied.
     private JsonObject? KeepPublicFields(JsonObject? reply, string requestId)
     {
         if (reply is null)
@@ -60,22 +64,33 @@ public sealed class HintClient(HttpClient http, ILogger<HintClient> log)
             log.LogInformation("Hint for {RequestId} used the fallback, reason {FallbackReason}", requestId, reason);
         }
 
-        reply.Remove(fallbackReasonName);
-        return reply;
+        var publicReply = new JsonObject();
+        foreach (var name in publicFieldNames)
+        {
+            if (reply.ContainsKey(name))
+            {
+                publicReply[name] = reply[name]?.DeepClone();
+            }
+        }
+
+        return publicReply;
     }
 }
 // <<< P5 owned
 
 public static class HintRegistration
 {
+    private const long maximumAnswerBytes = 16 * 1024;
+
     // >>> P5 owned: O9, the default address is the hint service's local port (plan 3.1), the HttpClient limit stays a backstop above the 3 s attempt timeout, and the pipeline is added
     public static IServiceCollection AddHintAdapter(this IServiceCollection services, IConfiguration config)
     {
-        var url = config["HINT_URL"] ?? "http://127.0.0.1:5058";
         services.AddHttpClient<HintClient>(client =>
         {
-            client.BaseAddress = new Uri(url);
+            client.BaseAddress = HintSettings.ReadUrl(config);
             client.Timeout = TimeSpan.FromSeconds(5);
+            // Step 20b: a hint answer is under 1 KB; nothing bigger is buffered, so a broken hint service cannot use up memory.
+            client.MaxResponseContentBufferSize = maximumAnswerBytes;
         }).AddHintResilience();
         return services;
     }

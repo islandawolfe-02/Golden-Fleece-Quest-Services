@@ -58,5 +58,5 @@ The given project `HttpRunner` has no vulnerable packages given the current sour
 --- dotnet tool (dotnet-ef 10.0.12, a dev tool, not in any image)
 Package Id      Version      Commands       Manifest                                                                                                                       
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-dotnet-ef       10.0.12      dotnet-ef      /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/.config/dotnet-tools.json
+dotnet-ef       10.0.12      dotnet-ef      <base>/Golden-Fleece-Quest-Services/.config/dotnet-tools.json
 --- dotnet-ef is a tool package, not in the project dependency graph; no vulnerability scan exists for tool packages here, so status: pending scan

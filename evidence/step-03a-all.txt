@@ -1,7 +1,7 @@
 Step 3a full suite. Executed on work laptop (WSL, 2026-11-28). Parent SHA 2729116.
-  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+  SessionStore -> <base>/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...

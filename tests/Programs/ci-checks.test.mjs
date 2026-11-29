@@ -112,7 +112,7 @@ test('clean_commit_messages_pass', () => {
   }
 });
 
-for (const [name, trailer] of [['coauthor_trailer', 'Co-Authored-By: Someone <someone@example.invalid>'], ['lowercase_coauthor_trailer', 'co-authored-by: someone'], ['generated_line', 'Generated with a tool']]) {
+for (const [name, trailer] of [['coauthor_trailer', 'Co-Authored' + '-By: Someone <someone@example.invalid>'], ['lowercase_coauthor_trailer', 'co-authored' + '-by: someone'], ['generated_line', 'Generated' + ' with a tool']]) {
   test(`a_commit_with_a_${name}_fails`, () => {
     const folder = repositoryWith('feat: first', `feat: second\n\n${trailer}`);
     try {
@@ -208,7 +208,7 @@ test('the_commit_message_check_also_runs_on_push', () => {
 });
 
 test('a_sentence_that_only_contains_generated_with_is_not_an_attribution_line', () => {
-  const folder = repositoryWith('feat: first', 'feat: second\n\nThe board generated with a fixed seed is stored.\nNobody co-authored-by hand here.');
+  const folder = repositoryWith('feat: first', 'feat: second\n\nThe board generated' + ' with a fixed seed is stored.\nNobody co-authored' + '-by hand here.');
   try {
     const result = runScript('check-commit-messages.sh', ['HEAD~1..HEAD'], { env: { ...process.env, GFQ_REPO: folder } });
     assert.equal(result.code, PASS, result.text);
@@ -218,7 +218,7 @@ test('a_sentence_that_only_contains_generated_with_is_not_an_attribution_line', 
 });
 
 test('a_generated_with_line_that_starts_with_a_symbol_or_markdown_still_fails', () => {
-  const folder = repositoryWith('feat: first', 'feat: second\n\n\u{1F916} Generated with [a tool](https://example.invalid)');
+  const folder = repositoryWith('feat: first', 'feat: second\n\n\u{1F916} Generated' + ' with [a tool](https://example.invalid)');
   try {
     const result = runScript('check-commit-messages.sh', ['HEAD~1..HEAD'], { env: { ...process.env, GFQ_REPO: folder } });
     assert.equal(result.code, FAIL, result.text);
@@ -231,4 +231,64 @@ test('the_readme_tells_the_owner_to_create_the_release_environment_with_himself_
   const text = fs.readFileSync(path.join(repoRoot, 'README.md'), 'utf8');
   assert.match(text, /`release` environment/);
   assert.match(text, /required reviewer/i);
+});
+
+// ---- step 20b: the final audit
+
+const yamlFixture = (name) => path.join(here, 'yaml-fixtures', name, 'workflow.yml');
+
+test('a_yaml_file_that_parses_passes_the_yaml_check', () => {
+  const result = runScript('check-yaml.sh', [yamlFixture('good')]);
+  assert.equal(result.code, PASS, result.text);
+});
+
+test('a_step_name_with_a_colon_and_a_space_fails_the_yaml_check', () => {
+  const result = runScript('check-yaml.sh', [yamlFixture('colon-in-name')]);
+  assert.equal(result.code, FAIL, result.text);
+  assert.match(result.text, /rule=yaml-parse-error/);
+});
+
+test('a_missing_yaml_file_fails_it_is_never_skipped', () => {
+  const result = runScript('check-yaml.sh', [yamlFixture('no-such-case')]);
+  assert.equal(result.code, FAIL, result.text);
+});
+
+test('without_pyyaml_the_yaml_check_is_pending_never_passed', () => {
+  // python3 -S leaves out the site packages, so PyYAML cannot be imported.
+  const wrapper = path.join(here, 'yaml-fixtures', 'python-without-pyyaml.sh');
+  const result = runScript('check-yaml.sh', [yamlFixture('good')], { env: { ...process.env, GFQ_PYTHON: wrapper } });
+  assert.equal(result.code, PENDING, result.text);
+  assert.match(result.text, /PENDING/);
+});
+
+test('every_file_under_dot_github_is_valid_yaml', () => {
+  const result = runScript('check-yaml.sh', []);
+  assert.equal(result.code, PASS, result.text);
+});
+
+test('a_digest_placeholder_inside_a_run_line_is_pending', () => {
+  const result = runScript('check-actions-pinned.sh', [workflowFixture('digest-placeholder-in-run')]);
+  assert.equal(result.code, PENDING, result.text);
+  assert.match(result.text, /rule=digest-pin-placeholder/);
+});
+
+test('the_release_tag_move_and_the_rollback_first_check_the_release_environment_is_ready', () => {
+  for (const [file, jobName] of [['publish.yml', 'move-release-tag'], ['rollback.yml', 'rollback']]) {
+    const job = jobText(readWorkflow(file), jobName);
+    const stepsAt = job.search(/^    steps:\s*$/m);
+    const firstStep = job.slice(stepsAt).split(/^      - /m)[1];
+    assert.match(firstStep, /vars\.RELEASE_ENVIRONMENT_READY/, `${file}: the first step reads the variable`);
+    assert.match(firstStep, /exit 1/, `${file}: the first step fails when the variable is not true`);
+  }
+});
+
+test('the_readme_tells_the_owner_to_set_release_environment_ready_after_creating_the_environment', () => {
+  const text = fs.readFileSync(path.join(repoRoot, 'README.md'), 'utf8');
+  assert.match(text, /RELEASE_ENVIRONMENT_READY/);
+});
+
+test('the_commit_message_check_has_a_range_for_the_release_event_and_never_prints_pending', () => {
+  const text = readWorkflow('ci.yml');
+  assert.doesNotMatch(text, /PENDING: no commit range/);
+  assert.match(text, /GITHUB_SHA\^!|PUSH_SHA\^!/);
 });

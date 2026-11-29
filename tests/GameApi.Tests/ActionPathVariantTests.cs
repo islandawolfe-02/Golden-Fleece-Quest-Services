@@ -6,7 +6,7 @@ using static Academy.Api.Tests.GameCalls;
 namespace Academy.Api.Tests;
 
 /// <summary>
-/// Step 14a (the parent's review of step 14): routing ignores the case of the path and a trailing slash, so
+/// Step 14a (review of step 14): routing ignores the case of the path and a trailing slash, so
 /// POST /api/sessions/{id}/Actions and /actions/ reach the same move handler as /actions. The move must still take the request
 /// gate and still produce the game.action span and the "Game action" log line (criterion 5 traces a failed move through them).
 /// </summary>

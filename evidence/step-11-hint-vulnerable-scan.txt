@@ -1,17 +1,17 @@
 executed on work laptop (WSL, 2026-11-29)
   Determining projects to restore...
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Hint/Hint.csproj (in 1.06 sec).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 923 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 1.09 sec).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 1.67 sec).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Boards.Tests/Boards.Tests.csproj (in 1.74 sec).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 1.83 sec).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/SessionStore.csproj (in 1.9 sec).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/HttpRunner/HttpRunner.csproj (in 107 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 1.82 sec).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/Rules.Tests.csproj (in 139 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/Boards.csproj (in 95 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Hint.Tests/Hint.Tests.csproj (in 195 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/Hint/Hint.csproj (in 1.06 sec).
+  Restored <base>/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 923 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 1.09 sec).
+  Restored <base>/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 1.67 sec).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/Boards.Tests/Boards.Tests.csproj (in 1.74 sec).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 1.83 sec).
+  Restored <base>/Golden-Fleece-Quest-Services/src/SessionStore/SessionStore.csproj (in 1.9 sec).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/HttpRunner/HttpRunner.csproj (in 107 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 1.82 sec).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/Rules.Tests.csproj (in 139 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/Boards/Boards.csproj (in 95 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/Hint.Tests/Hint.Tests.csproj (in 195 ms).
 
 The following sources were used:
    https://api.nuget.org/v3/index.json

@@ -4,7 +4,7 @@ namespace Academy.Contract.Tests;
 
 /// <summary>
 /// Reads the endpoint tables of docs/api-endpoints.md. A table row counts when its second column is `METHOD /path` (the format
-/// of the existing tables; plan-architect keeps that format). The headings decide which service a table belongs to.
+/// of the existing tables; the document keeps that format). The headings decide which service a table belongs to.
 /// Expected answers are read from the document, never from the code under test.
 /// </summary>
 internal static class DocumentedEndpoints

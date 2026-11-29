@@ -5,44 +5,44 @@ ok   probe NullableProbe: build failed with CS8600, as required
 ok   probe BraceProbe: build failed with IDE0011, as required
 ok   probe NamingProbe: build failed with IDE1006, as required
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Rules/Rules.csproj (in 528 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Shared/Shared.csproj (in 511 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Boards/Boards.csproj (in 516 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/HttpRunner/HttpRunner.csproj (in 1 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Hint/Hint.csproj (in 11 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.7ykPWz/src/GameApi/GameApi.csproj (in 975 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Boards.Tests/Boards.Tests.csproj (in 993 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/GameApi.Tests/GameApi.Tests.csproj (in 988 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 1.02 sec).
-  Restored /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Rules.Tests/Rules.Tests.csproj (in 352 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/Hint.Tests.csproj (in 307 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.7ykPWz/src/SessionStore/SessionStore.csproj (in 1.09 sec).
-  Rules -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Rules/bin/Debug/net10.0/Rules.dll
-  HttpRunner -> /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Boards/bin/Debug/net10.0/Boards.dll
-  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Shared/bin/Debug/net10.0/Shared.dll
-  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
-/home/bp-173lq/gfq-linux-copy.7ykPWz/src/Hint/HintAdvisor.cs(7,50): warning CS9113: Parameter 'model' is unread. [/home/bp-173lq/gfq-linux-copy.7ykPWz/src/Hint/Hint.csproj]
-  Hint -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Hint/bin/Debug/net10.0/Hint.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
-  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+  Restored /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Rules/Rules.csproj (in 528 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Shared/Shared.csproj (in 511 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Boards/Boards.csproj (in 516 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/HttpRunner/HttpRunner.csproj (in 1 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Hint/Hint.csproj (in 11 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/GameApi/GameApi.csproj (in 975 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Boards.Tests/Boards.Tests.csproj (in 993 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/GameApi.Tests/GameApi.Tests.csproj (in 988 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 1.02 sec).
+  Restored /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Rules.Tests/Rules.Tests.csproj (in 352 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/Hint.Tests.csproj (in 307 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/SessionStore/SessionStore.csproj (in 1.09 sec).
+  Rules -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Rules/bin/Debug/net10.0/Rules.dll
+  HttpRunner -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Boards/bin/Debug/net10.0/Boards.dll
+  Rules.Tests -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+/home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Hint/HintAdvisor.cs(7,50): warning CS9113: Parameter 'model' is unread. [/home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Hint/Hint.csproj]
+  Hint -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Hint/bin/Debug/net10.0/Hint.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  Hint.Tests -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+  SessionStore.Tests -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+  GameApi.Tests -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
 
 Build succeeded.
 
-/home/bp-173lq/gfq-linux-copy.7ykPWz/src/Hint/HintAdvisor.cs(7,50): warning CS9113: Parameter 'model' is unread. [/home/bp-173lq/gfq-linux-copy.7ykPWz/src/Hint/Hint.csproj]
+/home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Hint/HintAdvisor.cs(7,50): warning CS9113: Parameter 'model' is unread. [/home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Hint/Hint.csproj]
     1 Warning(s)
     0 Error(s)
 
 Time Elapsed 00:00:21.63
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Rules/bin/Debug/net10.0/Rules.dll
-  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -51,11 +51,11 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:    50, Skipped:     0, Total:    50, Duration: 168 ms - Rules.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Shared/bin/Debug/net10.0/Shared.dll
-  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -64,13 +64,13 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 102 ms - Boards.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Shared/bin/Debug/net10.0/Shared.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -79,12 +79,12 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:   105, Skipped:     0, Total:   105, Duration: 7 s - GameApi.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Shared/bin/Debug/net10.0/Shared.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -93,11 +93,11 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:   128, Skipped:     0, Total:   128, Duration: 4 s - SessionStore.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Rules/bin/Debug/net10.0/Rules.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Shared/bin/Debug/net10.0/Shared.dll
-  Hint -> /home/bp-173lq/gfq-linux-copy.7ykPWz/src/Hint/bin/Debug/net10.0/Hint.dll
-  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/src/Hint/bin/Debug/net10.0/Hint.dll
+  Hint.Tests -> /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -113,31 +113,31 @@ A total of 1 test files matched the specified pattern.
   Error Message:
    System.NullReferenceException : Object reference not set to an instance of an object.
   Stack Trace:
-     at Academy.Hint.Tests.HintAdvisorTests.Model_timeout_gives_fallback_with_reason_timeout() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 85
+     at Academy.Hint.Tests.HintAdvisorTests.Model_timeout_gives_fallback_with_reason_timeout() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 85
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintAdvisorTests.Fallback_is_the_first_permitted_direction_in_N_E_S_W_order(x: 0, y: 0, expected: "east") [< 1 ms]
   Error Message:
    System.NullReferenceException : Object reference not set to an instance of an object.
   Stack Trace:
-     at Academy.Hint.Tests.HintAdvisorTests.Fallback_is_the_first_permitted_direction_in_N_E_S_W_order(Int32 x, Int32 y, String expected) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 208
+     at Academy.Hint.Tests.HintAdvisorTests.Fallback_is_the_first_permitted_direction_in_N_E_S_W_order(Int32 x, Int32 y, String expected) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 208
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintAdvisorTests.Fallback_is_the_first_permitted_direction_in_N_E_S_W_order(x: 0, y: 1, expected: "north") [< 1 ms]
   Error Message:
    System.NullReferenceException : Object reference not set to an instance of an object.
   Stack Trace:
-     at Academy.Hint.Tests.HintAdvisorTests.Fallback_is_the_first_permitted_direction_in_N_E_S_W_order(Int32 x, Int32 y, String expected) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 208
+     at Academy.Hint.Tests.HintAdvisorTests.Fallback_is_the_first_permitted_direction_in_N_E_S_W_order(Int32 x, Int32 y, String expected) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 208
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintAdvisorTests.Fallback_is_the_first_permitted_direction_in_N_E_S_W_order(x: 1, y: 2, expected: "east") [< 1 ms]
   Error Message:
    System.NullReferenceException : Object reference not set to an instance of an object.
   Stack Trace:
-     at Academy.Hint.Tests.HintAdvisorTests.Fallback_is_the_first_permitted_direction_in_N_E_S_W_order(Int32 x, Int32 y, String expected) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 208
+     at Academy.Hint.Tests.HintAdvisorTests.Fallback_is_the_first_permitted_direction_in_N_E_S_W_order(Int32 x, Int32 y, String expected) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 208
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintAdvisorTests.Fallback_is_the_first_permitted_direction_in_N_E_S_W_order(x: 2, y: 0, expected: "south") [< 1 ms]
   Error Message:
    System.NullReferenceException : Object reference not set to an instance of an object.
   Stack Trace:
-     at Academy.Hint.Tests.HintAdvisorTests.Fallback_is_the_first_permitted_direction_in_N_E_S_W_order(Int32 x, Int32 y, String expected) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 208
+     at Academy.Hint.Tests.HintAdvisorTests.Fallback_is_the_first_permitted_direction_in_N_E_S_W_order(Int32 x, Int32 y, String expected) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 208
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintAdvisorTests.No_permitted_direction_gives_null_hint_and_the_model_is_not_called [22 ms]
   Error Message:
@@ -146,13 +146,13 @@ A total of 1 test files matched the specified pattern.
 Expected: "fallback"
 Actual:   ""
   Stack Trace:
-     at Academy.Hint.Tests.HintAdvisorTests.No_permitted_direction_gives_null_hint_and_the_model_is_not_called() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 115
+     at Academy.Hint.Tests.HintAdvisorTests.No_permitted_direction_gives_null_hint_and_the_model_is_not_called() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 115
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintAdvisorTests.Direction_up_gives_fallback_with_reason_validation [1 ms]
   Error Message:
    System.NullReferenceException : Object reference not set to an instance of an object.
   Stack Trace:
-     at Academy.Hint.Tests.HintAdvisorTests.Direction_up_gives_fallback_with_reason_validation() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 55
+     at Academy.Hint.Tests.HintAdvisorTests.Direction_up_gives_fallback_with_reason_validation() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 55
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:00.61]     Academy.Hint.Tests.HintAdvisorTests.Valid_model_answer_is_returned_with_source_model [FAIL]
 [xUnit.net 00:00:00.61]     Academy.Hint.Tests.HintAdvisorTests.Explanation_of_exactly_160_characters_is_accepted [FAIL]
@@ -167,7 +167,7 @@ Actual:   ""
   Error Message:
    System.NullReferenceException : Object reference not set to an instance of an object.
   Stack Trace:
-     at Academy.Hint.Tests.HintAdvisorTests.Valid_model_answer_is_returned_with_source_model() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 37
+     at Academy.Hint.Tests.HintAdvisorTests.Valid_model_answer_is_returned_with_source_model() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 37
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintAdvisorTests.Explanation_of_exactly_160_characters_is_accepted [< 1 ms]
   Error Message:
@@ -176,19 +176,19 @@ Actual:   ""
 Expected: "model"
 Actual:   ""
   Stack Trace:
-     at Academy.Hint.Tests.HintAdvisorTests.Explanation_of_exactly_160_characters_is_accepted() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 160
+     at Academy.Hint.Tests.HintAdvisorTests.Explanation_of_exactly_160_characters_is_accepted() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 160
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintAdvisorTests.Unreachable_model_gives_fallback_with_reason_unavailable [< 1 ms]
   Error Message:
    System.NullReferenceException : Object reference not set to an instance of an object.
   Stack Trace:
-     at Academy.Hint.Tests.HintAdvisorTests.Unreachable_model_gives_fallback_with_reason_unavailable() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 100
+     at Academy.Hint.Tests.HintAdvisorTests.Unreachable_model_gives_fallback_with_reason_unavailable() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 100
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintAdvisorTests.A_direction_the_rules_refuse_gives_fallback_with_reason_validation [< 1 ms]
   Error Message:
    System.NullReferenceException : Object reference not set to an instance of an object.
   Stack Trace:
-     at Academy.Hint.Tests.HintAdvisorTests.A_direction_the_rules_refuse_gives_fallback_with_reason_validation() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 71
+     at Academy.Hint.Tests.HintAdvisorTests.A_direction_the_rules_refuse_gives_fallback_with_reason_validation() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 71
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintAdvisorTests.Missing_direction_fails_validation [< 1 ms]
   Error Message:
@@ -196,7 +196,7 @@ Actual:   ""
 Expected: "validation"
 Actual:   null
   Stack Trace:
-     at Academy.Hint.Tests.HintAdvisorTests.Missing_direction_fails_validation() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 190
+     at Academy.Hint.Tests.HintAdvisorTests.Missing_direction_fails_validation() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 190
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintAdvisorTests.Missing_or_blank_explanation_fails_validation(explanation: null) [< 1 ms]
   Error Message:
@@ -204,7 +204,7 @@ Actual:   null
 Expected: "validation"
 Actual:   null
   Stack Trace:
-     at Academy.Hint.Tests.HintAdvisorTests.Missing_or_blank_explanation_fails_validation(String explanation) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 177
+     at Academy.Hint.Tests.HintAdvisorTests.Missing_or_blank_explanation_fails_validation(String explanation) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 177
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintAdvisorTests.Missing_or_blank_explanation_fails_validation(explanation: "   ") [< 1 ms]
   Error Message:
@@ -212,7 +212,7 @@ Actual:   null
 Expected: "validation"
 Actual:   null
   Stack Trace:
-     at Academy.Hint.Tests.HintAdvisorTests.Missing_or_blank_explanation_fails_validation(String explanation) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 177
+     at Academy.Hint.Tests.HintAdvisorTests.Missing_or_blank_explanation_fails_validation(String explanation) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 177
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintAdvisorTests.Missing_or_blank_explanation_fails_validation(explanation: "") [< 1 ms]
   Error Message:
@@ -220,7 +220,7 @@ Actual:   null
 Expected: "validation"
 Actual:   null
   Stack Trace:
-     at Academy.Hint.Tests.HintAdvisorTests.Missing_or_blank_explanation_fails_validation(String explanation) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 177
+     at Academy.Hint.Tests.HintAdvisorTests.Missing_or_blank_explanation_fails_validation(String explanation) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 177
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintAdvisorTests.Permitted_directions_query_equals_its_loop_twin [33 ms]
   Error Message:
@@ -229,7 +229,7 @@ Actual:   null
 Expected: List<string> ["east", "south"]
 Actual:   string[]     []
   Stack Trace:
-     at Academy.Hint.Tests.HintAdvisorTests.Permitted_directions_query_equals_its_loop_twin() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 233
+     at Academy.Hint.Tests.HintAdvisorTests.Permitted_directions_query_equals_its_loop_twin() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 233
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
 [xUnit.net 00:00:00.62]     Academy.Hint.Tests.HintAdvisorTests.Explanation_over_160_characters_fails_validation [FAIL]
@@ -246,7 +246,7 @@ Actual:   string[]     []
 Expected: "fallback"
 Actual:   ""
   Stack Trace:
-     at Academy.Hint.Tests.HintAdvisorTests.Explanation_over_160_characters_fails_validation() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 145
+     at Academy.Hint.Tests.HintAdvisorTests.Explanation_over_160_characters_fails_validation() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintAdvisorTests.cs:line 145
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(badBody: "{}") [384 ms]
   Error Message:
@@ -258,8 +258,8 @@ Actual:   ""
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsync[TReadBufferState,TStream](TStream utf8Json, TReadBufferState bufferState, CancellationToken cancellationToken)
    at System.Net.Http.Json.HttpContentJsonExtensions.ReadFromJsonAsyncCore[T](HttpContent content, JsonSerializerOptions options, CancellationToken cancellationToken)
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
 --- End of stack trace from previous location ---
 ----- Inner Stack Trace -----
    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
@@ -275,8 +275,8 @@ Actual:   ""
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsync[TReadBufferState,TStream](TStream utf8Json, TReadBufferState bufferState, CancellationToken cancellationToken)
    at System.Net.Http.Json.HttpContentJsonExtensions.ReadFromJsonAsyncCore[T](HttpContent content, JsonSerializerOptions options, CancellationToken cancellationToken)
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
 --- End of stack trace from previous location ---
 ----- Inner Stack Trace -----
    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
@@ -292,8 +292,8 @@ Actual:   ""
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsync[TReadBufferState,TStream](TStream utf8Json, TReadBufferState bufferState, CancellationToken cancellationToken)
    at System.Net.Http.Json.HttpContentJsonExtensions.ReadFromJsonAsyncCore[T](HttpContent content, JsonSerializerOptions options, CancellationToken cancellationToken)
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
 --- End of stack trace from previous location ---
 ----- Inner Stack Trace -----
    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
@@ -309,8 +309,8 @@ Actual:   ""
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsync[TReadBufferState,TStream](TStream utf8Json, TReadBufferState bufferState, CancellationToken cancellationToken)
    at System.Net.Http.Json.HttpContentJsonExtensions.ReadFromJsonAsyncCore[T](HttpContent content, JsonSerializerOptions options, CancellationToken cancellationToken)
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
 --- End of stack trace from previous location ---
 ----- Inner Stack Trace -----
    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
@@ -326,8 +326,8 @@ Actual:   ""
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsync[TReadBufferState,TStream](TStream utf8Json, TReadBufferState bufferState, CancellationToken cancellationToken)
    at System.Net.Http.Json.HttpContentJsonExtensions.ReadFromJsonAsyncCore[T](HttpContent content, JsonSerializerOptions options, CancellationToken cancellationToken)
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
 --- End of stack trace from previous location ---
 ----- Inner Stack Trace -----
    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
@@ -343,8 +343,8 @@ Actual:   ""
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsync[TReadBufferState,TStream](TStream utf8Json, TReadBufferState bufferState, CancellationToken cancellationToken)
    at System.Net.Http.Json.HttpContentJsonExtensions.ReadFromJsonAsyncCore[T](HttpContent content, JsonSerializerOptions options, CancellationToken cancellationToken)
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
 --- End of stack trace from previous location ---
 ----- Inner Stack Trace -----
    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
@@ -369,8 +369,8 @@ Actual:   ""
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsync[TReadBufferState,TStream](TStream utf8Json, TReadBufferState bufferState, CancellationToken cancellationToken)
    at System.Net.Http.Json.HttpContentJsonExtensions.ReadFromJsonAsyncCore[T](HttpContent content, JsonSerializerOptions options, CancellationToken cancellationToken)
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
 --- End of stack trace from previous location ---
 ----- Inner Stack Trace -----
    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
@@ -386,8 +386,8 @@ Actual:   ""
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsync[TReadBufferState,TStream](TStream utf8Json, TReadBufferState bufferState, CancellationToken cancellationToken)
    at System.Net.Http.Json.HttpContentJsonExtensions.ReadFromJsonAsyncCore[T](HttpContent content, JsonSerializerOptions options, CancellationToken cancellationToken)
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
 --- End of stack trace from previous location ---
 ----- Inner Stack Trace -----
    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
@@ -403,8 +403,8 @@ Actual:   ""
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsync[TReadBufferState,TStream](TStream utf8Json, TReadBufferState bufferState, CancellationToken cancellationToken)
    at System.Net.Http.Json.HttpContentJsonExtensions.ReadFromJsonAsyncCore[T](HttpContent content, JsonSerializerOptions options, CancellationToken cancellationToken)
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
-   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 126
+   at Academy.Hint.Tests.HintRouteTests.Request_with_a_bad_or_incomplete_body_is_400_INVALID_REQUEST_with_the_request_id(String badBody) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 132
 --- End of stack trace from previous location ---
 ----- Inner Stack Trace -----
    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
@@ -416,8 +416,8 @@ Actual:   ""
 Expected: OK
 Actual:   NotFound
   Stack Trace:
-     at Academy.Hint.Tests.HintRouteTests.Health_routes_answer_Healthy(String path) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 162
-   at Academy.Hint.Tests.HintRouteTests.Health_routes_answer_Healthy(String path) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 163
+     at Academy.Hint.Tests.HintRouteTests.Health_routes_answer_Healthy(String path) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 162
+   at Academy.Hint.Tests.HintRouteTests.Health_routes_answer_Healthy(String path) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 163
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintRouteTests.Health_routes_answer_Healthy(path: "/health") [7 ms]
   Error Message:
@@ -425,8 +425,8 @@ Actual:   NotFound
 Expected: OK
 Actual:   NotFound
   Stack Trace:
-     at Academy.Hint.Tests.HintRouteTests.Health_routes_answer_Healthy(String path) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 162
-   at Academy.Hint.Tests.HintRouteTests.Health_routes_answer_Healthy(String path) in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 163
+     at Academy.Hint.Tests.HintRouteTests.Health_routes_answer_Healthy(String path) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 162
+   at Academy.Hint.Tests.HintRouteTests.Health_routes_answer_Healthy(String path) in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 163
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintRouteTests.Body_not_sent_as_json_is_400_INVALID_REQUEST [18 ms]
   Error Message:
@@ -434,8 +434,8 @@ Actual:   NotFound
 Expected: BadRequest
 Actual:   NotFound
   Stack Trace:
-     at Academy.Hint.Tests.HintRouteTests.Body_not_sent_as_json_is_400_INVALID_REQUEST() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 146
-   at Academy.Hint.Tests.HintRouteTests.Body_not_sent_as_json_is_400_INVALID_REQUEST() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 146
+     at Academy.Hint.Tests.HintRouteTests.Body_not_sent_as_json_is_400_INVALID_REQUEST() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 146
+   at Academy.Hint.Tests.HintRouteTests.Body_not_sent_as_json_is_400_INVALID_REQUEST() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 146
 --- End of stack trace from previous location ---
   Failed Academy.Hint.Tests.HintRouteTests.Without_a_model_client_the_route_answers_with_the_unavailable_fallback [8 ms]
   Error Message:
@@ -447,8 +447,8 @@ Actual:   NotFound
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsync[TReadBufferState,TStream](TStream utf8Json, TReadBufferState bufferState, CancellationToken cancellationToken)
    at System.Net.Http.Json.HttpContentJsonExtensions.ReadFromJsonAsyncCore[T](HttpContent content, JsonSerializerOptions options, CancellationToken cancellationToken)
-   at Academy.Hint.Tests.HintRouteTests.Without_a_model_client_the_route_answers_with_the_unavailable_fallback() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 77
-   at Academy.Hint.Tests.HintRouteTests.Without_a_model_client_the_route_answers_with_the_unavailable_fallback() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 83
+   at Academy.Hint.Tests.HintRouteTests.Without_a_model_client_the_route_answers_with_the_unavailable_fallback() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 77
+   at Academy.Hint.Tests.HintRouteTests.Without_a_model_client_the_route_answers_with_the_unavailable_fallback() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 83
 --- End of stack trace from previous location ---
 ----- Inner Stack Trace -----
    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
@@ -464,8 +464,8 @@ Actual:   NotFound
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsync[TReadBufferState,TStream](TStream utf8Json, TReadBufferState bufferState, CancellationToken cancellationToken)
    at System.Net.Http.Json.HttpContentJsonExtensions.ReadFromJsonAsyncCore[T](HttpContent content, JsonSerializerOptions options, CancellationToken cancellationToken)
-   at Academy.Hint.Tests.HintRouteTests.Valid_request_gets_the_advice_the_model_gave_with_the_request_id() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 55
-   at Academy.Hint.Tests.HintRouteTests.Valid_request_gets_the_advice_the_model_gave_with_the_request_id() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 65
+   at Academy.Hint.Tests.HintRouteTests.Valid_request_gets_the_advice_the_model_gave_with_the_request_id() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 55
+   at Academy.Hint.Tests.HintRouteTests.Valid_request_gets_the_advice_the_model_gave_with_the_request_id() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 65
 --- End of stack trace from previous location ---
 ----- Inner Stack Trace -----
    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
@@ -481,8 +481,8 @@ Actual:   NotFound
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.ContinueDeserialize[TReadBufferState,TStream](TReadBufferState& bufferState, JsonReaderState& jsonReaderState, ReadStack& readStack, T& value)
    at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsync[TReadBufferState,TStream](TStream utf8Json, TReadBufferState bufferState, CancellationToken cancellationToken)
    at System.Net.Http.Json.HttpContentJsonExtensions.ReadFromJsonAsyncCore[T](HttpContent content, JsonSerializerOptions options, CancellationToken cancellationToken)
-   at Academy.Hint.Tests.HintRouteTests.A_finished_game_gets_a_null_hint_and_the_model_is_not_called() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 97
-   at Academy.Hint.Tests.HintRouteTests.A_finished_game_gets_a_null_hint_and_the_model_is_not_called() in /home/bp-173lq/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 102
+   at Academy.Hint.Tests.HintRouteTests.A_finished_game_gets_a_null_hint_and_the_model_is_not_called() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 97
+   at Academy.Hint.Tests.HintRouteTests.A_finished_game_gets_a_null_hint_and_the_model_is_not_called() in /home/<wsl-user>/gfq-linux-copy.7ykPWz/tests/Hint.Tests/HintRouteTests.cs:line 102
 --- End of stack trace from previous location ---
 ----- Inner Stack Trace -----
    at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)

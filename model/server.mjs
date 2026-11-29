@@ -20,6 +20,8 @@ const MODE = process.env.HINT_MODE ?? 'success';
 const DEADLINE_MS = Number(process.env.HINT_DEADLINE_MS ?? 400);
 const ORDER = ['north', 'east', 'south', 'west'];
 const MAX_EXPLANATION = 160; // JavaScript string units, as in W3.07
+// P5 owned: O13b. A hint request is a small board and state (about 1 KB); 16 KB is far above that and far below a memory problem.
+const MAX_BODY_BYTES = 16 * 1024;
 const move = (direction) => ({ type: 'move', direction });
 
 if (!['success', 'validation', 'timeout'].includes(MODE)) {
@@ -98,8 +100,34 @@ function send(res, status, body, requestId) {
   res.end(JSON.stringify({ ...body, requestId }));
 }
 
-const server = http.createServer(async (req, res) => {
-  const requestId = String(req.headers['x-request-id'] ?? `hint-${Date.now()}`);
+// >>> P5 owned: O13b. The supplied handler let a bad body crash Node (an unhandled error inside an async handler): the body is
+// capped and its shape checked, a bad body gets 400, and any other error gets 500, so the process keeps running.
+const isList = (value) => Array.isArray(value);
+const isPoint = (value) => value !== null && typeof value === 'object' && Number.isFinite(value.x) && Number.isFinite(value.y);
+
+/** True when the body has every field the rules read; a wrong shape would otherwise throw deep inside the rules. */
+function hasUsableShape(body) {
+  const { board, state } = body ?? {};
+  return board !== null && typeof board === 'object' && state !== null && typeof state === 'object'
+    && Number.isFinite(board.width) && Number.isFinite(board.height)
+    && isList(board.walls) && board.walls.every(isPoint)
+    && isList(board.treasures) && board.treasures.every((t) => isPoint(t) && typeof t.id === 'string' && Number.isFinite(t.value))
+    && isPoint(board.exit) && isPoint(state.position) && isList(state.collected);
+}
+
+/** Reads the body as text, or returns null when it is bigger than the cap (the rest is not read). */
+async function readBody(req) {
+  const chunks = [];
+  let total = 0;
+  for await (const chunk of req) {
+    total += chunk.length;
+    if (total > MAX_BODY_BYTES) return null;
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+async function handle(req, res, requestId) {
   if (req.method === 'GET' && req.url === '/healthz') {
     res.writeHead(200, { 'Content-Type': 'text/plain' });
     res.end('Healthy');
@@ -109,8 +137,12 @@ const server = http.createServer(async (req, res) => {
     send(res, 404, { code: 'NOT_FOUND', message: 'Unknown route' }, requestId);
     return;
   }
-  let raw = '';
-  for await (const chunk of req) raw += chunk;
+  const raw = await readBody(req);
+  if (raw === null) {
+    res.once('finish', () => req.destroy()); // stop the upload once the answer is out
+    send(res, 413, { code: 'PAYLOAD_TOO_LARGE', message: `Body must be at most ${MAX_BODY_BYTES} bytes.` }, requestId);
+    return;
+  }
   let body;
   try {
     body = JSON.parse(raw);
@@ -118,7 +150,7 @@ const server = http.createServer(async (req, res) => {
     send(res, 400, { code: 'INVALID_REQUEST', message: 'Body must be JSON.' }, requestId);
     return;
   }
-  if (!body?.board || !body?.state?.position) {
+  if (!hasUsableShape(body)) {
     send(res, 400, { code: 'INVALID_REQUEST', message: 'Expected { board, state, stateVersion }.' }, requestId);
     return;
   }
@@ -127,7 +159,22 @@ const server = http.createServer(async (req, res) => {
   console.log(JSON.stringify({ ts: new Date().toISOString(), requestId, mode: MODE, source: result.source,
     direction: result.hint?.action.direction ?? null, stateVersion: body.stateVersion ?? null }));
   send(res, 200, result, requestId);
+}
+
+const server = http.createServer(async (req, res) => {
+  const requestId = String(req.headers['x-request-id'] ?? `hint-${Date.now()}`);
+  try {
+    await handle(req, res, requestId);
+  } catch (error) {
+    console.error(JSON.stringify({ requestId, error: String(error) }));
+    if (!res.headersSent) {
+      send(res, 500, { code: 'INTERNAL_ERROR', message: 'The simulated model failed.' }, requestId);
+    } else {
+      res.end();
+    }
+  }
 });
+// <<< P5 owned
 
 // P5 owned: O19 (was the fixed address 127.0.0.1)
 server.listen(PORT, HOST, () => console.log(`Hint server (simulated model mode: ${MODE}) on http://${HOST}:${PORT}`));

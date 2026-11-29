@@ -4,37 +4,37 @@ ok   probe NullableProbe: build failed with CS8600, as required
 ok   probe BraceProbe: build failed with IDE0011, as required
 ok   probe NamingProbe: build failed with IDE1006, as required
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.Mx51Nf/tests/HttpRunner/HttpRunner.csproj (in 110 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.Mx51Nf/src/Rules/Rules.csproj (in 110 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.Mx51Nf/src/Boards/Boards.csproj (in 124 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.Mx51Nf/src/Shared/Shared.csproj (in 124 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj (in 232 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.Mx51Nf/tests/Boards.Tests/Boards.Tests.csproj (in 257 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.Mx51Nf/tests/Rules.Tests/Rules.Tests.csproj (in 257 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.Mx51Nf/src/SessionStore/SessionStore.csproj (in 327 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.Mx51Nf/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 178 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.Mx51Nf/tests/GameApi.Tests/GameApi.Tests.csproj (in 178 ms).
-  Rules -> /home/bp-173lq/gfq-linux-copy.Mx51Nf/src/Rules/bin/Debug/net10.0/Rules.dll
-  HttpRunner -> /home/bp-173lq/gfq-linux-copy.Mx51Nf/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.Mx51Nf/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.Mx51Nf/src/Shared/bin/Debug/net10.0/Shared.dll
-  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.Mx51Nf/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.Mx51Nf/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
-/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/Contracts.cs(66,125): error CS0246: The type or namespace name 'IdempotencyRecord' could not be found (are you missing a using directive or an assembly reference?) [/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
-/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/Contracts.cs(69,10): error CS0246: The type or namespace name 'StoredIdempotency' could not be found (are you missing a using directive or an assembly reference?) [/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
-/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/Contracts.cs(73,46): error CS0246: The type or namespace name 'StoredIdempotency' could not be found (are you missing a using directive or an assembly reference?) [/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
-/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/HttpSessionStoreClient.cs(13,63): error CS0535: 'HttpSessionStoreClient' does not implement interface member 'ISessionStore.SaveAsync(Session, string, bool, long?, IdempotencyRecord?)' [/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
-/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/HttpSessionStoreClient.cs(13,63): error CS0738: 'HttpSessionStoreClient' does not implement interface member 'ISessionStore.FindKeyAsync(string, string)'. 'HttpSessionStoreClient.FindKeyAsync(string, string)' cannot implement 'ISessionStore.FindKeyAsync(string, string)' because it does not have the matching return type of 'Task<StoredIdempotency?>'. [/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.Mx51Nf/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.Mx51Nf/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+  Restored /home/<wsl-user>/gfq-linux-copy.Mx51Nf/tests/HttpRunner/HttpRunner.csproj (in 110 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/Rules/Rules.csproj (in 110 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/Boards/Boards.csproj (in 124 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/Shared/Shared.csproj (in 124 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj (in 232 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.Mx51Nf/tests/Boards.Tests/Boards.Tests.csproj (in 257 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.Mx51Nf/tests/Rules.Tests/Rules.Tests.csproj (in 257 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/SessionStore/SessionStore.csproj (in 327 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.Mx51Nf/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 178 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.Mx51Nf/tests/GameApi.Tests/GameApi.Tests.csproj (in 178 ms).
+  Rules -> /home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/Rules/bin/Debug/net10.0/Rules.dll
+  HttpRunner -> /home/<wsl-user>/gfq-linux-copy.Mx51Nf/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/Shared/bin/Debug/net10.0/Shared.dll
+  Rules.Tests -> /home/<wsl-user>/gfq-linux-copy.Mx51Nf/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+  Boards.Tests -> /home/<wsl-user>/gfq-linux-copy.Mx51Nf/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/Contracts.cs(66,125): error CS0246: The type or namespace name 'IdempotencyRecord' could not be found (are you missing a using directive or an assembly reference?) [/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
+/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/Contracts.cs(69,10): error CS0246: The type or namespace name 'StoredIdempotency' could not be found (are you missing a using directive or an assembly reference?) [/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
+/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/Contracts.cs(73,46): error CS0246: The type or namespace name 'StoredIdempotency' could not be found (are you missing a using directive or an assembly reference?) [/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
+/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/HttpSessionStoreClient.cs(13,63): error CS0535: 'HttpSessionStoreClient' does not implement interface member 'ISessionStore.SaveAsync(Session, string, bool, long?, IdempotencyRecord?)' [/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
+/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/HttpSessionStoreClient.cs(13,63): error CS0738: 'HttpSessionStoreClient' does not implement interface member 'ISessionStore.FindKeyAsync(string, string)'. 'HttpSessionStoreClient.FindKeyAsync(string, string)' cannot implement 'ISessionStore.FindKeyAsync(string, string)' because it does not have the matching return type of 'Task<StoredIdempotency?>'. [/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/<wsl-user>/gfq-linux-copy.Mx51Nf/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
 
 Build FAILED.
 
-/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/Contracts.cs(66,125): error CS0246: The type or namespace name 'IdempotencyRecord' could not be found (are you missing a using directive or an assembly reference?) [/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
-/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/Contracts.cs(69,10): error CS0246: The type or namespace name 'StoredIdempotency' could not be found (are you missing a using directive or an assembly reference?) [/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
-/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/Contracts.cs(73,46): error CS0246: The type or namespace name 'StoredIdempotency' could not be found (are you missing a using directive or an assembly reference?) [/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
-/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/HttpSessionStoreClient.cs(13,63): error CS0535: 'HttpSessionStoreClient' does not implement interface member 'ISessionStore.SaveAsync(Session, string, bool, long?, IdempotencyRecord?)' [/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
-/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/HttpSessionStoreClient.cs(13,63): error CS0738: 'HttpSessionStoreClient' does not implement interface member 'ISessionStore.FindKeyAsync(string, string)'. 'HttpSessionStoreClient.FindKeyAsync(string, string)' cannot implement 'ISessionStore.FindKeyAsync(string, string)' because it does not have the matching return type of 'Task<StoredIdempotency?>'. [/home/bp-173lq/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
+/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/Contracts.cs(66,125): error CS0246: The type or namespace name 'IdempotencyRecord' could not be found (are you missing a using directive or an assembly reference?) [/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
+/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/Contracts.cs(69,10): error CS0246: The type or namespace name 'StoredIdempotency' could not be found (are you missing a using directive or an assembly reference?) [/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
+/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/Contracts.cs(73,46): error CS0246: The type or namespace name 'StoredIdempotency' could not be found (are you missing a using directive or an assembly reference?) [/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
+/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/HttpSessionStoreClient.cs(13,63): error CS0535: 'HttpSessionStoreClient' does not implement interface member 'ISessionStore.SaveAsync(Session, string, bool, long?, IdempotencyRecord?)' [/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
+/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/HttpSessionStoreClient.cs(13,63): error CS0738: 'HttpSessionStoreClient' does not implement interface member 'ISessionStore.FindKeyAsync(string, string)'. 'HttpSessionStoreClient.FindKeyAsync(string, string)' cannot implement 'ISessionStore.FindKeyAsync(string, string)' because it does not have the matching return type of 'Task<StoredIdempotency?>'. [/home/<wsl-user>/gfq-linux-copy.Mx51Nf/src/GameApi/GameApi.csproj]
     0 Warning(s)
     5 Error(s)
 

@@ -5,7 +5,7 @@ using static Academy.Api.Tests.GameCalls;
 namespace Academy.Api.Tests;
 
 /// <summary>
-/// Step 13b (the parent's review of step 13): the circuit breaker counts one outcome per request, not one per try, and
+/// Step 13b (review of step 13): the circuit breaker counts one outcome per request, not one per try, and
 /// only a store outage counts. Failures are injected by the test handler; nothing waits.
 /// </summary>
 public class StoreBreakerPerRequestTests

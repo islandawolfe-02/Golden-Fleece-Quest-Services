@@ -1,0 +1,5 @@
+d23019c2343401d8764e119758aaf4441afe36b3
+executed on work laptop (WSL, 2026-11-29): items 8 and 9 RED
+<base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/FinalAuditTests.cs(75,48): error CS0103: The name 'HintSettings' does not exist in the current context [<base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj]
+<base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/FinalAuditTests.cs(84,68): error CS0103: The name 'HintSettings' does not exist in the current context [<base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj]
+exit 1

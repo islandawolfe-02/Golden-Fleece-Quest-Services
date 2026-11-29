@@ -1,19 +1,19 @@
 parent SHA: c50d94c; step 15: the other test projects on the working tree after the OpenAPI metadata was added (checks that Accepts did not change any behaviour); GameApi, SessionStore, Hint, Rules, Boards; Linux-disk copy; executed on work laptop (WSL, 2026-11-29)
 === GameApi.Tests
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Boards/Boards.csproj (in 255 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Rules/Rules.csproj (in 238 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Shared/Shared.csproj (in 263 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/GameApi/GameApi.csproj (in 497 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/GameApi.Tests/GameApi.Tests.csproj (in 538 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/SessionStore/SessionStore.csproj (in 568 ms).
-  Rules -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Shared/bin/Debug/net10.0/Shared.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+  Restored /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Boards/Boards.csproj (in 255 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Rules/Rules.csproj (in 238 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Shared/Shared.csproj (in 263 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/GameApi/GameApi.csproj (in 497 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/GameApi.Tests/GameApi.Tests.csproj (in 538 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/SessionStore/SessionStore.csproj (in 568 ms).
+  Rules -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -23,14 +23,14 @@ Passed!  - Failed:     0, Passed:   142, Skipped:     0, Total:   142, Duration:
 EXIT(GameApi)=0
 === SessionStore.Tests
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 680 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 680 ms).
   4 of 5 projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Shared/bin/Debug/net10.0/Shared.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -42,9 +42,9 @@ A total of 1 test files matched the specified pattern.
 Expected: BadRequest
 Actual:   UnsupportedMediaType
   Stack Trace:
-     at Academy.SessionStore.Tests.SessionStoreReviewFixTests.AssertInvalidRequestAsync(HttpResponseMessage response) in /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 63
-   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.SaveMove_without_a_JSON_content_type_returns_400_and_the_stored_state_is_unchanged(String mediaType) in /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 113
-   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.SaveMove_without_a_JSON_content_type_returns_400_and_the_stored_state_is_unchanged(String mediaType) in /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 114
+     at Academy.SessionStore.Tests.SessionStoreReviewFixTests.AssertInvalidRequestAsync(HttpResponseMessage response) in /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 63
+   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.SaveMove_without_a_JSON_content_type_returns_400_and_the_stored_state_is_unchanged(String mediaType) in /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 113
+   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.SaveMove_without_a_JSON_content_type_returns_400_and_the_stored_state_is_unchanged(String mediaType) in /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 114
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:06.23]     Academy.SessionStore.Tests.SessionStoreReviewFixTests.Create_without_a_JSON_content_type_returns_400_and_stores_nothing(mediaType: "text/plain") [FAIL]
   Failed Academy.SessionStore.Tests.SessionStoreReviewFixTests.Create_without_a_JSON_content_type_returns_400_and_stores_nothing(mediaType: "text/plain") [87 ms]
@@ -53,24 +53,24 @@ Actual:   UnsupportedMediaType
 Expected: BadRequest
 Actual:   UnsupportedMediaType
   Stack Trace:
-     at Academy.SessionStore.Tests.SessionStoreReviewFixTests.AssertInvalidRequestAsync(HttpResponseMessage response) in /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 63
-   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.Create_without_a_JSON_content_type_returns_400_and_stores_nothing(String mediaType) in /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 95
-   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.Create_without_a_JSON_content_type_returns_400_and_stores_nothing(String mediaType) in /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 96
+     at Academy.SessionStore.Tests.SessionStoreReviewFixTests.AssertInvalidRequestAsync(HttpResponseMessage response) in /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 63
+   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.Create_without_a_JSON_content_type_returns_400_and_stores_nothing(String mediaType) in /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 95
+   at Academy.SessionStore.Tests.SessionStoreReviewFixTests.Create_without_a_JSON_content_type_returns_400_and_stores_nothing(String mediaType) in /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/SessionStore.Tests/SessionStoreReviewFixTests.cs:line 96
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     2, Passed:   136, Skipped:     0, Total:   138, Duration: 6 s - SessionStore.Tests.dll (net10.0)
 EXIT(SessionStore)=1
 === Hint.Tests
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Hint/Hint.csproj (in 513 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/Hint.Tests/Hint.Tests.csproj (in 525 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Hint/Hint.csproj (in 513 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/Hint.Tests/Hint.Tests.csproj (in 525 ms).
   3 of 5 projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Shared/bin/Debug/net10.0/Shared.dll
-  Hint -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Hint/bin/Debug/net10.0/Hint.dll
-  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Hint/bin/Debug/net10.0/Hint.dll
+  Hint.Tests -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -82,19 +82,19 @@ A total of 1 test files matched the specified pattern.
 Expected: BadRequest
 Actual:   UnsupportedMediaType
   Stack Trace:
-     at Academy.Hint.Tests.HintRouteTests.Body_not_sent_as_json_is_400_INVALID_REQUEST() in /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/Hint.Tests/HintRouteTests.cs:line 149
-   at Academy.Hint.Tests.HintRouteTests.Body_not_sent_as_json_is_400_INVALID_REQUEST() in /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/Hint.Tests/HintRouteTests.cs:line 149
+     at Academy.Hint.Tests.HintRouteTests.Body_not_sent_as_json_is_400_INVALID_REQUEST() in /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/Hint.Tests/HintRouteTests.cs:line 149
+   at Academy.Hint.Tests.HintRouteTests.Body_not_sent_as_json_is_400_INVALID_REQUEST() in /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/Hint.Tests/HintRouteTests.cs:line 149
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     1, Passed:    82, Skipped:     0, Total:    83, Duration: 1 s - Hint.Tests.dll (net10.0)
 EXIT(Hint)=1
 === Rules.Tests
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/Rules.Tests/Rules.Tests.csproj (in 359 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/Rules.Tests/Rules.Tests.csproj (in 359 ms).
   1 of 2 projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Rules/bin/Debug/net10.0/Rules.dll
-  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -104,13 +104,13 @@ Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration:
 EXIT(Rules)=0
 === Boards.Tests
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/Boards.Tests/Boards.Tests.csproj (in 400 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/Boards.Tests/Boards.Tests.csproj (in 400 ms).
   3 of 4 projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Rules/bin/Debug/net10.0/Rules.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Shared/bin/Debug/net10.0/Shared.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/src/Boards/bin/Debug/net10.0/Boards.dll
-  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.hmM4Zl/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/src/Boards/bin/Debug/net10.0/Boards.dll
+  Boards.Tests -> /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.hmM4Zl/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...

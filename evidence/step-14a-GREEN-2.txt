@@ -1,19 +1,19 @@
 parent SHA: 8941ef7; second GREEN run of group 1 (the first, step-14a-GREEN.txt, had 12 GameApi failures: the error body was read twice as a stream, the second read failed; now it is read as text); GameApi only, Linux-disk copy; executed on work laptop (WSL, 2026-11-29)
 === GameApi.Tests
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.DgbN8Q/src/Rules/Rules.csproj (in 205 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.DgbN8Q/src/Shared/Shared.csproj (in 215 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.DgbN8Q/src/Boards/Boards.csproj (in 214 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.DgbN8Q/src/GameApi/GameApi.csproj (in 407 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.DgbN8Q/tests/GameApi.Tests/GameApi.Tests.csproj (in 455 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.DgbN8Q/src/SessionStore/SessionStore.csproj (in 464 ms).
-  Rules -> /home/bp-173lq/gfq-linux-copy.DgbN8Q/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.DgbN8Q/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.DgbN8Q/src/Shared/bin/Debug/net10.0/Shared.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.DgbN8Q/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.DgbN8Q/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.DgbN8Q/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.DgbN8Q/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+  Restored /home/<wsl-user>/gfq-linux-copy.DgbN8Q/src/Rules/Rules.csproj (in 205 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.DgbN8Q/src/Shared/Shared.csproj (in 215 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.DgbN8Q/src/Boards/Boards.csproj (in 214 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.DgbN8Q/src/GameApi/GameApi.csproj (in 407 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.DgbN8Q/tests/GameApi.Tests/GameApi.Tests.csproj (in 455 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.DgbN8Q/src/SessionStore/SessionStore.csproj (in 464 ms).
+  Rules -> /home/<wsl-user>/gfq-linux-copy.DgbN8Q/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.DgbN8Q/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.DgbN8Q/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.DgbN8Q/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.DgbN8Q/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/<wsl-user>/gfq-linux-copy.DgbN8Q/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.DgbN8Q/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...

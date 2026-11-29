@@ -18,7 +18,7 @@ not ok 7 - validation_mode_returns_the_impossible_direction_with_source_model
   ---
   duration_ms: 298.832575
   type: 'test'
-  location: '/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/model-modes.test.mjs:69:1'
+  location: '<base>/Golden-Fleece-Quest-Services/tests/Programs/model-modes.test.mjs:69:1'
   failureType: 'testCodeFailure'
   error: |-
     Expected values to be strictly equal:
@@ -33,7 +33,7 @@ not ok 7 - validation_mode_returns_the_impossible_direction_with_source_model
   actual: 'fallback'
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone%20Project/Golden-Fleece-Quest-Services/tests/Programs/model-modes.test.mjs:74:12)
+    TestContext.<anonymous> (file://<base>/Golden-Fleece-Quest-Services/tests/Programs/model-modes.test.mjs:74:12)
     process.processTicksAndRejections (node:internal/process/task_queues:103:5)
     async Test.run (node:internal/test_runner/test:1054:7)
     async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)

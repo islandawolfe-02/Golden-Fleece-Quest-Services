@@ -1,10 +1,10 @@
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
-  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> <base>/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> <base>/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -16,7 +16,7 @@ A total of 1 test files matched the specified pattern.
 Expected: False
 Actual:   True
   Stack Trace:
-     at Academy.SessionStore.Tests.SessionStoreStep3bTests.IsSafeId_rejects_a_trailing_newline(String value, Boolean expected) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 42
+     at Academy.SessionStore.Tests.SessionStoreStep3bTests.IsSafeId_rejects_a_trailing_newline(String value, Boolean expected) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 42
    at InvokeStub_SessionStoreStep3bTests.IsSafeId_rejects_a_trailing_newline(Object, Span`1)
    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
 [xUnit.net 00:00:02.45]     Academy.SessionStore.Tests.SessionStoreStep3bTests.SaveMove_with_an_unsafe_id_returns_400_INVALID_REQUEST [FAIL]
@@ -27,17 +27,17 @@ Actual:   True
 Expected: BadRequest
 Actual:   NotFound
   Stack Trace:
-     at Academy.SessionStore.Tests.SessionStoreStep3bTests.SaveMove_with_an_unsafe_id_returns_400_INVALID_REQUEST() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 124
-   at Academy.SessionStore.Tests.SessionStoreStep3bTests.SaveMove_with_an_unsafe_id_returns_400_INVALID_REQUEST() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 126
+     at Academy.SessionStore.Tests.SessionStoreStep3bTests.SaveMove_with_an_unsafe_id_returns_400_INVALID_REQUEST() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 124
+   at Academy.SessionStore.Tests.SessionStoreStep3bTests.SaveMove_with_an_unsafe_id_returns_400_INVALID_REQUEST() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 126
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_whose_write_fails_for_a_reason_other_than_a_duplicate_id_throws_instead_of_returning_false(inner: Microsoft.Data.Sqlite.SqliteException (0x80004005): database or disk is full) [456 ms]
   Error Message:
    Assert.Throws() Failure: No exception was thrown
 Expected: typeof(Microsoft.EntityFrameworkCore.DbUpdateException)
   Stack Trace:
-     at Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_whose_write_fails_for_a_reason_other_than_a_duplicate_id_throws_instead_of_returning_false(Exception inner) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 95
-   at Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_whose_write_fails_for_a_reason_other_than_a_duplicate_id_throws_instead_of_returning_false(Exception inner) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 95
-   at Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_whose_write_fails_for_a_reason_other_than_a_duplicate_id_throws_instead_of_returning_false(Exception inner) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 95
+     at Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_whose_write_fails_for_a_reason_other_than_a_duplicate_id_throws_instead_of_returning_false(Exception inner) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 95
+   at Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_whose_write_fails_for_a_reason_other_than_a_duplicate_id_throws_instead_of_returning_false(Exception inner) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 95
+   at Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_whose_write_fails_for_a_reason_other_than_a_duplicate_id_throws_instead_of_returning_false(Exception inner) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 95
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:03.35]     Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_whose_write_fails_for_a_reason_other_than_a_duplicate_id_throws_instead_of_returning_false(inner: System.InvalidOperationException: not a database error) [FAIL]
 [xUnit.net 00:00:03.77]     Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_with_a_session_id_ending_in_a_newline_returns_400_and_stores_nothing [FAIL]
@@ -47,16 +47,16 @@ Expected: typeof(Microsoft.EntityFrameworkCore.DbUpdateException)
    Assert.Throws() Failure: No exception was thrown
 Expected: typeof(Microsoft.EntityFrameworkCore.DbUpdateException)
   Stack Trace:
-     at Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_whose_write_fails_for_a_reason_other_than_a_duplicate_id_throws_instead_of_returning_false(Exception inner) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 95
-   at Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_whose_write_fails_for_a_reason_other_than_a_duplicate_id_throws_instead_of_returning_false(Exception inner) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 95
-   at Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_whose_write_fails_for_a_reason_other_than_a_duplicate_id_throws_instead_of_returning_false(Exception inner) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 95
+     at Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_whose_write_fails_for_a_reason_other_than_a_duplicate_id_throws_instead_of_returning_false(Exception inner) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 95
+   at Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_whose_write_fails_for_a_reason_other_than_a_duplicate_id_throws_instead_of_returning_false(Exception inner) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 95
+   at Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_whose_write_fails_for_a_reason_other_than_a_duplicate_id_throws_instead_of_returning_false(Exception inner) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 95
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_with_a_session_id_ending_in_a_newline_returns_400_and_stores_nothing [418 ms]
   Error Message:
    BadRequest{"code":"INVALID_REQUEST","message":"Expected { sessionId, boardId, state, failAfterWrite }.","requestId":"req-8b90c41074c6"}
   Stack Trace:
-     at Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_with_a_session_id_ending_in_a_newline_returns_400_and_stores_nothing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 57
-   at Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_with_a_session_id_ending_in_a_newline_returns_400_and_stores_nothing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 58
+     at Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_with_a_session_id_ending_in_a_newline_returns_400_and_stores_nothing() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 57
+   at Academy.SessionStore.Tests.SessionStoreStep3bTests.Create_with_a_session_id_ending_in_a_newline_returns_400_and_stores_nothing() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 58
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.SessionStoreStep3bTests.Get_with_an_unsafe_id_returns_400_INVALID_REQUEST [343 ms]
   Error Message:
@@ -64,8 +64,8 @@ Expected: typeof(Microsoft.EntityFrameworkCore.DbUpdateException)
 Expected: BadRequest
 Actual:   NotFound
   Stack Trace:
-     at Academy.SessionStore.Tests.SessionStoreStep3bTests.Get_with_an_unsafe_id_returns_400_INVALID_REQUEST() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 108
-   at Academy.SessionStore.Tests.SessionStoreStep3bTests.Get_with_an_unsafe_id_returns_400_INVALID_REQUEST() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 110
+     at Academy.SessionStore.Tests.SessionStoreStep3bTests.Get_with_an_unsafe_id_returns_400_INVALID_REQUEST() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 108
+   at Academy.SessionStore.Tests.SessionStoreStep3bTests.Get_with_an_unsafe_id_returns_400_INVALID_REQUEST() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreStep3bTests.cs:line 110
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     6, Passed:     3, Skipped:     0, Total:     9, Duration: 3 s - SessionStore.Tests.dll (net10.0)

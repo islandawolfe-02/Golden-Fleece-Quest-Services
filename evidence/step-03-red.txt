@@ -2,11 +2,11 @@ Parent SHA: 5425e71. Tested tree = the commit that adds this file, except RED: p
 Executed on work laptop (WSL, 2026-11-28). Command: dotnet test tests/SessionStore.Tests/SessionStore.Tests.csproj
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
-  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> <base>/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> <base>/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -24,8 +24,8 @@ A total of 1 test files matched the specified pattern.
 Expected: 0
 Actual:   1
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
-   at Academy.SessionStore.Tests.SessionStoreTests.Move_for_unknown_session_returns_404_and_stores_nothing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 142
+     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
+   at Academy.SessionStore.Tests.SessionStoreTests.Move_for_unknown_session_returns_404_and_stores_nothing() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 142
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.SessionStoreTests.Created_session_is_returned_unchanged_by_a_later_GET [153 ms]
   Error Message:
@@ -33,8 +33,8 @@ Actual:   1
 Expected: 0
 Actual:   1
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
-   at Academy.SessionStore.Tests.SessionStoreTests.Created_session_is_returned_unchanged_by_a_later_GET() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 60
+     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
+   at Academy.SessionStore.Tests.SessionStoreTests.Created_session_is_returned_unchanged_by_a_later_GET() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 60
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.SessionStoreTests.Migrate_prints_applied_then_no_pending [280 ms]
   Error Message:
@@ -42,8 +42,8 @@ Actual:   1
 Expected: 0
 Actual:   1
   Stack Trace:
-     at Academy.SessionStore.Tests.SessionStoreTests.Migrate_prints_applied_then_no_pending() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 207
-   at Academy.SessionStore.Tests.SessionStoreTests.Migrate_prints_applied_then_no_pending() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 212
+     at Academy.SessionStore.Tests.SessionStoreTests.Migrate_prints_applied_then_no_pending() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 207
+   at Academy.SessionStore.Tests.SessionStoreTests.Migrate_prints_applied_then_no_pending() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 212
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.SessionStoreTests.Creating_an_existing_session_returns_409_SESSION_EXISTS_and_keeps_the_stored_state [147 ms]
   Error Message:
@@ -51,8 +51,8 @@ Actual:   1
 Expected: 0
 Actual:   1
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
-   at Academy.SessionStore.Tests.SessionStoreTests.Creating_an_existing_session_returns_409_SESSION_EXISTS_and_keeps_the_stored_state() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 157
+     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
+   at Academy.SessionStore.Tests.SessionStoreTests.Creating_an_existing_session_returns_409_SESSION_EXISTS_and_keeps_the_stored_state() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 157
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.SessionStoreTests.Malformed_create_body_returns_400_INVALID_REQUEST_and_stores_nothing(body: "{\"sessionId\":\"\",\"boardId\":\"reference\",\"st"···) [121 ms]
   Error Message:
@@ -60,8 +60,8 @@ Actual:   1
 Expected: 0
 Actual:   1
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
-   at Academy.SessionStore.Tests.SessionStoreTests.Malformed_create_body_returns_400_INVALID_REQUEST_and_stores_nothing(String body) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 181
+     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
+   at Academy.SessionStore.Tests.SessionStoreTests.Malformed_create_body_returns_400_INVALID_REQUEST_and_stores_nothing(String body) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 181
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.SessionStoreTests.Malformed_create_body_returns_400_INVALID_REQUEST_and_stores_nothing(body: "{\"sessionId\":\"s-002\",\"boardId\":\"reference\""···) [130 ms]
   Error Message:
@@ -69,8 +69,8 @@ Actual:   1
 Expected: 0
 Actual:   1
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
-   at Academy.SessionStore.Tests.SessionStoreTests.Malformed_create_body_returns_400_INVALID_REQUEST_and_stores_nothing(String body) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 181
+     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
+   at Academy.SessionStore.Tests.SessionStoreTests.Malformed_create_body_returns_400_INVALID_REQUEST_and_stores_nothing(String body) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 181
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:01.67]     Academy.SessionStore.Tests.SessionStoreTests.Malformed_create_body_returns_400_INVALID_REQUEST_and_stores_nothing(body: "[]") [FAIL]
 [xUnit.net 00:00:01.79]     Academy.SessionStore.Tests.SessionStoreTests.Malformed_create_body_returns_400_INVALID_REQUEST_and_stores_nothing(body: "{\"sessionId\":\"s-002\",\"boardId\":\"reference\""···) [FAIL]
@@ -86,8 +86,8 @@ Actual:   1
 Expected: 0
 Actual:   1
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
-   at Academy.SessionStore.Tests.SessionStoreTests.Malformed_create_body_returns_400_INVALID_REQUEST_and_stores_nothing(String body) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 181
+     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
+   at Academy.SessionStore.Tests.SessionStoreTests.Malformed_create_body_returns_400_INVALID_REQUEST_and_stores_nothing(String body) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 181
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.SessionStoreTests.Malformed_create_body_returns_400_INVALID_REQUEST_and_stores_nothing(body: "[]") [189 ms]
   Error Message:
@@ -95,8 +95,8 @@ Actual:   1
 Expected: 0
 Actual:   1
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
-   at Academy.SessionStore.Tests.SessionStoreTests.Malformed_create_body_returns_400_INVALID_REQUEST_and_stores_nothing(String body) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 181
+     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
+   at Academy.SessionStore.Tests.SessionStoreTests.Malformed_create_body_returns_400_INVALID_REQUEST_and_stores_nothing(String body) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 181
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.SessionStoreTests.Malformed_create_body_returns_400_INVALID_REQUEST_and_stores_nothing(body: "{\"sessionId\":\"s-002\",\"boardId\":\"reference\""···) [120 ms]
   Error Message:
@@ -104,8 +104,8 @@ Actual:   1
 Expected: 0
 Actual:   1
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
-   at Academy.SessionStore.Tests.SessionStoreTests.Malformed_create_body_returns_400_INVALID_REQUEST_and_stores_nothing(String body) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 181
+     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
+   at Academy.SessionStore.Tests.SessionStoreTests.Malformed_create_body_returns_400_INVALID_REQUEST_and_stores_nothing(String body) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 181
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.SessionStoreTests.Health_is_503_when_the_Sessions_table_is_missing [156 ms]
   Error Message:
@@ -113,8 +113,8 @@ Actual:   1
 Expected: ServiceUnavailable
 Actual:   NotFound
   Stack Trace:
-     at Academy.SessionStore.Tests.SessionStoreTests.Health_is_503_when_the_Sessions_table_is_missing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 243
-   at Academy.SessionStore.Tests.SessionStoreTests.Health_is_503_when_the_Sessions_table_is_missing() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 244
+     at Academy.SessionStore.Tests.SessionStoreTests.Health_is_503_when_the_Sessions_table_is_missing() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 243
+   at Academy.SessionStore.Tests.SessionStoreTests.Health_is_503_when_the_Sessions_table_is_missing() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 244
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.SessionStoreTests.Failure_after_write_returns_SAVE_FAILED_and_GET_is_unchanged [118 ms]
   Error Message:
@@ -122,8 +122,8 @@ Actual:   NotFound
 Expected: 0
 Actual:   1
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
-   at Academy.SessionStore.Tests.SessionStoreTests.Failure_after_write_returns_SAVE_FAILED_and_GET_is_unchanged() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 93
+     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
+   at Academy.SessionStore.Tests.SessionStoreTests.Failure_after_write_returns_SAVE_FAILED_and_GET_is_unchanged() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 93
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.SessionStoreTests.Saved_move_is_returned_by_a_later_GET [111 ms]
   Error Message:
@@ -131,8 +131,8 @@ Actual:   1
 Expected: 0
 Actual:   1
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
-   at Academy.SessionStore.Tests.SessionStoreTests.Saved_move_is_returned_by_a_later_GET() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 77
+     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
+   at Academy.SessionStore.Tests.SessionStoreTests.Saved_move_is_returned_by_a_later_GET() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 77
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.SessionStoreTests.Migrate_without_a_database_setting_exits_2 [< 1 ms]
   Error Message:
@@ -140,7 +140,7 @@ Actual:   1
 Expected: 2
 Actual:   1
   Stack Trace:
-     at Academy.SessionStore.Tests.SessionStoreTests.Migrate_without_a_database_setting_exits_2() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 229
+     at Academy.SessionStore.Tests.SessionStoreTests.Migrate_without_a_database_setting_exits_2() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 229
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.SessionStoreTests.Unknown_session_returns_404_NOT_FOUND_with_request_id [113 ms]
   Error Message:
@@ -148,8 +148,8 @@ Actual:   1
 Expected: 0
 Actual:   1
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
-   at Academy.SessionStore.Tests.SessionStoreTests.Unknown_session_returns_404_NOT_FOUND_with_request_id() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 127
+     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
+   at Academy.SessionStore.Tests.SessionStoreTests.Unknown_session_returns_404_NOT_FOUND_with_request_id() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 127
 --- End of stack trace from previous location ---
   Failed Academy.SessionStore.Tests.SessionStoreTests.Health_is_200_after_migration [111 ms]
   Error Message:
@@ -157,8 +157,8 @@ Actual:   1
 Expected: 0
 Actual:   1
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
-   at Academy.SessionStore.Tests.SessionStoreTests.Health_is_200_after_migration() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 251
+     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
+   at Academy.SessionStore.Tests.SessionStoreTests.Health_is_200_after_migration() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 251
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:02.52]     Academy.SessionStore.Tests.SessionStoreTests.Failure_flag_is_ignored_when_the_store_has_training_failures_off [FAIL]
   Failed Academy.SessionStore.Tests.SessionStoreTests.Failure_flag_is_ignored_when_the_store_has_training_failures_off [114 ms]
@@ -167,8 +167,8 @@ Actual:   1
 Expected: 0
 Actual:   1
   Stack Trace:
-     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
-   at Academy.SessionStore.Tests.SessionStoreTests.Failure_flag_is_ignored_when_the_store_has_training_failures_off() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 111
+     at Academy.SessionStore.Tests.StoreHost.StartMigratedAsync(Boolean trainingFailures) in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/StoreHost.cs:line 47
+   at Academy.SessionStore.Tests.SessionStoreTests.Failure_flag_is_ignored_when_the_store_has_training_failures_off() in <base>/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStoreTests.cs:line 111
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:    16, Passed:     0, Skipped:     0, Total:    16, Duration: 2 s - SessionStore.Tests.dll (net10.0)

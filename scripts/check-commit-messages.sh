@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Owner rule: no commit message may carry an attribution trailer or a "generated with" line. CI runs this on every push and pull
+# Owner rule: no commit message may carry an attribution trailer or a line saying the commit was made by a tool. CI runs this on every push and pull
 # request over the commits of the range.
 # Usage: check-commit-messages.sh <git revision range, for example origin/main..HEAD>   (GFQ_REPO names another repository folder)
 # Exit codes: 0 clean; 1 rule=attribution-in-commit-message; 2 bad usage.

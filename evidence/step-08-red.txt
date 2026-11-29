@@ -3,13 +3,13 @@ Command: dotnet test tests/GameApi.Tests/GameApi.Tests.csproj
 
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
-  GameApi -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  GameApi.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> <base>/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> <base>/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> <base>/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> <base>/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -23,9 +23,9 @@ A total of 1 test files matched the specified pattern.
 Expected: Created
 Actual:   NotFound
   Stack Trace:
-     at Academy.Api.Tests.GameCalls.CreateSessionAsync(SplitHost host, String boardId, String requestId) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameCalls.cs:line 48
-   at Academy.Api.Tests.NewGameOnRandomBoardTests.Seed_is_in_the_creation_log_line_with_request_id_and_session_id() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 65
-   at Academy.Api.Tests.NewGameOnRandomBoardTests.Seed_is_in_the_creation_log_line_with_request_id_and_session_id() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 68
+     at Academy.Api.Tests.GameCalls.CreateSessionAsync(SplitHost host, String boardId, String requestId) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameCalls.cs:line 48
+   at Academy.Api.Tests.NewGameOnRandomBoardTests.Seed_is_in_the_creation_log_line_with_request_id_and_session_id() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 65
+   at Academy.Api.Tests.NewGameOnRandomBoardTests.Seed_is_in_the_creation_log_line_with_request_id_and_session_id() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 68
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:03.22]     Academy.Api.Tests.NewGameOnRandomBoardTests.Startup_with_a_missing_fallback_board_file_fails_with_UNAVAILABLE_FILE [FAIL]
 [xUnit.net 00:00:04.24]     Academy.Api.Tests.NewGameOnRandomBoardTests.Move_after_win_on_generated_board_is_409_GAME_COMPLETE_and_GET_is_unchanged [FAIL]
@@ -34,7 +34,7 @@ Actual:   NotFound
    Assert.ThrowsAny() Failure: No exception was thrown
 Expected: typeof(System.Exception)
   Stack Trace:
-     at Academy.Api.Tests.NewGameOnRandomBoardTests.Startup_with_a_missing_fallback_board_file_fails_with_UNAVAILABLE_FILE() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 182
+     at Academy.Api.Tests.NewGameOnRandomBoardTests.Startup_with_a_missing_fallback_board_file_fails_with_UNAVAILABLE_FILE() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 182
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
   Failed Academy.Api.Tests.NewGameOnRandomBoardTests.Move_after_win_on_generated_board_is_409_GAME_COMPLETE_and_GET_is_unchanged [1 s]
@@ -43,9 +43,9 @@ Expected: typeof(System.Exception)
 Expected: Created
 Actual:   NotFound
   Stack Trace:
-     at Academy.Api.Tests.GameCalls.CreateSessionAsync(SplitHost host, String boardId, String requestId) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameCalls.cs:line 48
-   at Academy.Api.Tests.NewGameOnRandomBoardTests.Move_after_win_on_generated_board_is_409_GAME_COMPLETE_and_GET_is_unchanged() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 93
-   at Academy.Api.Tests.NewGameOnRandomBoardTests.Move_after_win_on_generated_board_is_409_GAME_COMPLETE_and_GET_is_unchanged() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 108
+     at Academy.Api.Tests.GameCalls.CreateSessionAsync(SplitHost host, String boardId, String requestId) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameCalls.cs:line 48
+   at Academy.Api.Tests.NewGameOnRandomBoardTests.Move_after_win_on_generated_board_is_409_GAME_COMPLETE_and_GET_is_unchanged() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 93
+   at Academy.Api.Tests.NewGameOnRandomBoardTests.Move_after_win_on_generated_board_is_409_GAME_COMPLETE_and_GET_is_unchanged() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 108
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:06.04]     Academy.Api.Tests.NewGameOnRandomBoardTests.Malformed_body_is_400_INVALID_REQUEST_and_GET_is_unchanged [FAIL]
 [xUnit.net 00:00:06.81]     Academy.Api.Tests.NewGameOnRandomBoardTests.Startup_with_a_damaged_fallback_board_file_fails_with_INVALID_FILE [FAIL]
@@ -55,16 +55,16 @@ Actual:   NotFound
 Expected: Created
 Actual:   NotFound
   Stack Trace:
-     at Academy.Api.Tests.GameCalls.CreateSessionAsync(SplitHost host, String boardId, String requestId) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameCalls.cs:line 48
-   at Academy.Api.Tests.NewGameOnRandomBoardTests.Malformed_body_is_400_INVALID_REQUEST_and_GET_is_unchanged() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 116
-   at Academy.Api.Tests.NewGameOnRandomBoardTests.Malformed_body_is_400_INVALID_REQUEST_and_GET_is_unchanged() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 129
+     at Academy.Api.Tests.GameCalls.CreateSessionAsync(SplitHost host, String boardId, String requestId) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameCalls.cs:line 48
+   at Academy.Api.Tests.NewGameOnRandomBoardTests.Malformed_body_is_400_INVALID_REQUEST_and_GET_is_unchanged() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 116
+   at Academy.Api.Tests.NewGameOnRandomBoardTests.Malformed_body_is_400_INVALID_REQUEST_and_GET_is_unchanged() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 129
 --- End of stack trace from previous location ---
   Failed Academy.Api.Tests.NewGameOnRandomBoardTests.Startup_with_a_damaged_fallback_board_file_fails_with_INVALID_FILE [112 ms]
   Error Message:
    Assert.ThrowsAny() Failure: No exception was thrown
 Expected: typeof(System.Exception)
   Stack Trace:
-     at Academy.Api.Tests.NewGameOnRandomBoardTests.Startup_with_a_damaged_fallback_board_file_fails_with_INVALID_FILE() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 199
+     at Academy.Api.Tests.NewGameOnRandomBoardTests.Startup_with_a_damaged_fallback_board_file_fails_with_INVALID_FILE() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 199
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
 [xUnit.net 00:00:07.65]     Academy.Api.Tests.NewGameOnRandomBoardTests.Start_random_board_returns_walls_treasures_and_budget_but_no_seed [FAIL]
@@ -74,8 +74,8 @@ Expected: typeof(System.Exception)
 Expected: Created
 Actual:   NotFound
   Stack Trace:
-     at Academy.Api.Tests.NewGameOnRandomBoardTests.Start_random_board_returns_walls_treasures_and_budget_but_no_seed() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 36
-   at Academy.Api.Tests.NewGameOnRandomBoardTests.Start_random_board_returns_walls_treasures_and_budget_but_no_seed() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 51
+     at Academy.Api.Tests.NewGameOnRandomBoardTests.Start_random_board_returns_walls_treasures_and_budget_but_no_seed() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 36
+   at Academy.Api.Tests.NewGameOnRandomBoardTests.Start_random_board_returns_walls_treasures_and_budget_but_no_seed() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 51
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:08.67]     Academy.Api.Tests.NewGameOnRandomBoardTests.Restart_returns_the_same_board_and_state [FAIL]
   Failed Academy.Api.Tests.NewGameOnRandomBoardTests.Restart_returns_the_same_board_and_state [1 s]
@@ -84,9 +84,9 @@ Actual:   NotFound
 Expected: Created
 Actual:   NotFound
   Stack Trace:
-     at Academy.Api.Tests.GameCalls.CreateSessionAsync(SplitHost host, String boardId, String requestId) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameCalls.cs:line 48
-   at Academy.Api.Tests.NewGameOnRandomBoardTests.Restart_returns_the_same_board_and_state() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 159
-   at Academy.Api.Tests.NewGameOnRandomBoardTests.Restart_returns_the_same_board_and_state() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 171
+     at Academy.Api.Tests.GameCalls.CreateSessionAsync(SplitHost host, String boardId, String requestId) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameCalls.cs:line 48
+   at Academy.Api.Tests.NewGameOnRandomBoardTests.Restart_returns_the_same_board_and_state() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 159
+   at Academy.Api.Tests.NewGameOnRandomBoardTests.Restart_returns_the_same_board_and_state() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/NewGameOnRandomBoardTests.cs:line 171
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     7, Passed:    46, Skipped:     1, Total:    54, Duration: 12 s - GameApi.Tests.dll (net10.0)

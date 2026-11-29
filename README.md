@@ -38,6 +38,8 @@ Five Containerfiles, built with the repo root as the context: `src/GameApi`, `sr
 
 Moving the `release` tag of the images (the release-tag job in `publish.yml`) and a rollback (`rollback.yml`) both run in a GitHub environment called `release`, so GitHub waits for a reviewer before either job starts. The owner creates the `release` environment on GitHub during the Mac setup, with himself as the required reviewer. **Until that setting exists, these two jobs are PENDING that setting** (nothing here creates it or calls GitHub). The two jobs also share one queue (`release-tag`), and `publish.yml` refuses to push a `vX.Y.Z` tag that already exists for an image.
 
+GitHub creates a missing environment with no reviewers, so both jobs also start with a step that fails unless the repository variable `RELEASE_ENVIRONMENT_READY` is `true`. Mac setup, in this order: (1) create the `release` environment with the owner as required reviewer; (2) only then set the repository variable `RELEASE_ENVIRONMENT_READY` to `true`.
+
 ## Mutation testing (step 20)
 
 `dotnet tool restore` installs the pinned local tool Stryker.NET (5.1.0, `.config/dotnet-tools.json`). `bash scripts/run-mutation.sh all` copies the repo to the WSL disk and, for each pure-logic target (the rules, the board code, the board generator and loader, the move-safety checks, the hint advisor), breaks the code on purpose and re-runs the tests. A change no test notices is a survivor. The score must stay at or above 70 (`stryker-config.json`); the first scores, the tests added for each survivor and the survivors that remain (with a written reason) are in `evidence/mutation-survivors.md`. The tool is a dev and CI tool: it is never in a project, a package or an image, and its security scan is `pending scan (needs network: Mac or CI)`.
@@ -52,3 +54,9 @@ Every service writes one JSON object per line. A line written while a request ru
 |---|---|---|---|
 | O19: the optional `LISTEN_HOST` setting (default `127.0.0.1`; an IPv4 address only; anything else exits with code 2) | `model/listen-host.mjs` (new), `model/server.mjs`, `collector/collector.py` (each change is wrapped in `P5 owned: O19` markers), and `model/Containerfile` (copies the new file) | A pod that listens on `127.0.0.1` cannot be reached by its Service, so only the pod's environment on the Mac's cluster sets `LISTEN_HOST=0.0.0.0`. On a laptop nothing sets it, so every process stays on `127.0.0.1`. | `tests/Programs/listen-host.test.mjs` (`node --test`) and `tests/Programs/test_listen_host.py` (`unittest`), run by `scripts/run-tests.sh all`. They never start a server on `0.0.0.0`. |
 | O13: in `HINT_MODE=validation` the model passes its impossible answer (`up`) on as a model answer instead of falling back itself | `model/server.mjs` (`advise`, wrapped in `P5 owned: O13` markers) | The C# `hint` service is the validator now: it must see the bad answer to reject it and fall back with reason `validation`. If the model fixed the answer first, the validation fallback could never be shown. The `success` and `timeout` modes are unchanged. | `tests/Programs/model-modes.test.mjs` (`node --test`): the validation test failed first (step 17 RED), the success and timeout tests are guards. |
+
+## Evidence
+
+The raw outputs of the red and green test runs of every step are in `evidence/`, named `step-NN-...`; a re-run gets a new file name and no file is overwritten. The first line of a file from step 20b is the commit the run was made on.
+
+Evidence redacted 2026-11-29: local user names and the local folder path replaced with placeholders; nothing else changed.

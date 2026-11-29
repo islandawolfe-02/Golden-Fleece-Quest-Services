@@ -68,6 +68,12 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
     /// <summary>Stores the new state after an accepted move and returns the new version, or the stored answer of a replay. A stale expectedVersion throws StaleVersionFailure.</summary>
     public async Task<SavedMove> SaveAsync(Session session, string requestId, bool failAfterWrite = false, long? expectedVersion = null, IdempotencyRecord? idempotency = null)
     {
+        // Trust boundary: the id is put into a path for another service, so it is checked here as in LoadAsync (step 20b).
+        if (!LabHeaders.IsSafeId(session.SessionId))
+        {
+            throw new ArgumentException("The session id cannot be an id.", nameof(session));
+        }
+
         var body = new SaveMoveRequest(session.State, failAfterWrite, expectedVersion, idempotency);
         using var request = BuildRequest(HttpMethod.Post, $"{sessionsPath}/{session.SessionId}/moves", requestId);
         request.Content = JsonContent.Create(body, options: JsonOptions.Web);

@@ -42,6 +42,10 @@ case "${1:-all}" in
     # Step 11b: the owned LISTEN_HOST setting of the two supplied programs, with the built-in test tools only.
     node --test tests/Programs/*.test.mjs || exit 1
     python3 -m unittest discover -s tests/Programs -p "test_*.py" || exit 1
+    # Step 20b: every file under .github/ must parse as YAML (exit 3 = PyYAML missing = PENDING, which is not a pass).
+    bash "$(dirname "$0")/check-yaml.sh"
+    yaml_exit=$?
+    if [ "$yaml_exit" -eq 3 ]; then echo "PENDING: the YAML check could not run here"; elif [ "$yaml_exit" -ne 0 ]; then exit 1; fi
     bash "$(dirname "$0")/run-local.sh" ;;
   *) echo "usage: run-tests.sh [probes|all]"; exit 2 ;;
 esac

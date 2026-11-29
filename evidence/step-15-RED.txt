@@ -1,21 +1,21 @@
 parent SHA: c50d94c (main after step 14a); step 15 RED: Contract.Tests on a Linux-disk copy (no OpenAPI package or route exists yet); executed on work laptop (WSL, 2026-11-29)
 === Contract.Tests
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.dtCWRy/src/Shared/Shared.csproj (in 359 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.dtCWRy/src/Rules/Rules.csproj (in 295 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.dtCWRy/src/Boards/Boards.csproj (in 354 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.dtCWRy/src/GameApi/GameApi.csproj (in 650 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.dtCWRy/src/Hint/Hint.csproj (in 659 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/Contract.Tests.csproj (in 744 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.dtCWRy/src/SessionStore/SessionStore.csproj (in 831 ms).
-  Rules -> /home/bp-173lq/gfq-linux-copy.dtCWRy/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.dtCWRy/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.dtCWRy/src/Shared/bin/Debug/net10.0/Shared.dll
-  Hint -> /home/bp-173lq/gfq-linux-copy.dtCWRy/src/Hint/bin/Debug/net10.0/Hint.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.dtCWRy/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.dtCWRy/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  Contract.Tests -> /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll (.NETCoreApp,Version=v10.0)
+  Restored /home/<wsl-user>/gfq-linux-copy.dtCWRy/src/Shared/Shared.csproj (in 359 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.dtCWRy/src/Rules/Rules.csproj (in 295 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.dtCWRy/src/Boards/Boards.csproj (in 354 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.dtCWRy/src/GameApi/GameApi.csproj (in 650 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.dtCWRy/src/Hint/Hint.csproj (in 659 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/Contract.Tests.csproj (in 744 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.dtCWRy/src/SessionStore/SessionStore.csproj (in 831 ms).
+  Rules -> /home/<wsl-user>/gfq-linux-copy.dtCWRy/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.dtCWRy/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.dtCWRy/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/<wsl-user>/gfq-linux-copy.dtCWRy/src/Hint/bin/Debug/net10.0/Hint.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.dtCWRy/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.dtCWRy/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  Contract.Tests -> /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -32,65 +32,65 @@ A total of 1 test files matched the specified pattern.
   Error Message:
    game-api: GET /openapi/v1.json answered 404
   Stack Trace:
-     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
-   at Academy.Contract.Tests.OpenApiContractTests.OpenApi_document_lists_every_documented_status_code(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 66
+     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
+   at Academy.Contract.Tests.OpenApiContractTests.OpenApi_document_lists_every_documented_status_code(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 66
 --- End of stack trace from previous location ---
   Failed Academy.Contract.Tests.OpenApiContractTests.OpenApi_document_lists_every_documented_status_code(service: "session-store") [132 ms]
   Error Message:
    session-store: GET /openapi/v1.json answered 404
   Stack Trace:
-     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
-   at Academy.Contract.Tests.OpenApiContractTests.OpenApi_document_lists_every_documented_status_code(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 66
+     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
+   at Academy.Contract.Tests.OpenApiContractTests.OpenApi_document_lists_every_documented_status_code(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 66
 --- End of stack trace from previous location ---
   Failed Academy.Contract.Tests.OpenApiContractTests.OpenApi_document_lists_every_documented_status_code(service: "hint") [28 ms]
   Error Message:
    hint: GET /openapi/v1.json answered 404
   Stack Trace:
-     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
-   at Academy.Contract.Tests.OpenApiContractTests.OpenApi_document_lists_every_documented_status_code(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 66
+     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
+   at Academy.Contract.Tests.OpenApiContractTests.OpenApi_document_lists_every_documented_status_code(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 66
 --- End of stack trace from previous location ---
   Failed Academy.Contract.Tests.OpenApiContractTests.OpenApi_document_lists_every_documented_endpoint_method_and_path(service: "game-api") [35 ms]
   Error Message:
    game-api: GET /openapi/v1.json answered 404
   Stack Trace:
-     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
-   at Academy.Contract.Tests.OpenApiContractTests.OpenApi_document_lists_every_documented_endpoint_method_and_path(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 47
+     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
+   at Academy.Contract.Tests.OpenApiContractTests.OpenApi_document_lists_every_documented_endpoint_method_and_path(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 47
 --- End of stack trace from previous location ---
   Failed Academy.Contract.Tests.OpenApiContractTests.OpenApi_document_lists_every_documented_endpoint_method_and_path(service: "session-store") [16 ms]
   Error Message:
    session-store: GET /openapi/v1.json answered 404
   Stack Trace:
-     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
-   at Academy.Contract.Tests.OpenApiContractTests.OpenApi_document_lists_every_documented_endpoint_method_and_path(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 47
+     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
+   at Academy.Contract.Tests.OpenApiContractTests.OpenApi_document_lists_every_documented_endpoint_method_and_path(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 47
 --- End of stack trace from previous location ---
   Failed Academy.Contract.Tests.OpenApiContractTests.OpenApi_document_lists_every_documented_endpoint_method_and_path(service: "hint") [15 ms]
   Error Message:
    hint: GET /openapi/v1.json answered 404
   Stack Trace:
-     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
-   at Academy.Contract.Tests.OpenApiContractTests.OpenApi_document_lists_every_documented_endpoint_method_and_path(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 47
+     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
+   at Academy.Contract.Tests.OpenApiContractTests.OpenApi_document_lists_every_documented_endpoint_method_and_path(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 47
 --- End of stack trace from previous location ---
   Failed Academy.Contract.Tests.OpenApiContractTests.Every_OpenAPI_path_is_documented_in_api_endpoints_md(service: "hint") [12 ms]
   Error Message:
    hint: GET /openapi/v1.json answered 404
   Stack Trace:
-     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
-   at Academy.Contract.Tests.OpenApiContractTests.Every_OpenAPI_path_is_documented_in_api_endpoints_md(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 89
+     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
+   at Academy.Contract.Tests.OpenApiContractTests.Every_OpenAPI_path_is_documented_in_api_endpoints_md(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 89
 --- End of stack trace from previous location ---
   Failed Academy.Contract.Tests.OpenApiContractTests.Every_OpenAPI_path_is_documented_in_api_endpoints_md(service: "session-store") [38 ms]
   Error Message:
    session-store: GET /openapi/v1.json answered 404
   Stack Trace:
-     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
-   at Academy.Contract.Tests.OpenApiContractTests.Every_OpenAPI_path_is_documented_in_api_endpoints_md(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 89
+     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
+   at Academy.Contract.Tests.OpenApiContractTests.Every_OpenAPI_path_is_documented_in_api_endpoints_md(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 89
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:01.36]     Academy.Contract.Tests.OpenApiContractTests.Every_OpenAPI_path_is_documented_in_api_endpoints_md(service: "game-api") [FAIL]
   Failed Academy.Contract.Tests.OpenApiContractTests.Every_OpenAPI_path_is_documented_in_api_endpoints_md(service: "game-api") [53 ms]
   Error Message:
    game-api: GET /openapi/v1.json answered 404
   Stack Trace:
-     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
-   at Academy.Contract.Tests.OpenApiContractTests.Every_OpenAPI_path_is_documented_in_api_endpoints_md(String service) in /home/bp-173lq/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 89
+     at Academy.Contract.Tests.ServiceDocuments.ReadAsync(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/ServiceDocuments.cs:line 29
+   at Academy.Contract.Tests.OpenApiContractTests.Every_OpenAPI_path_is_documented_in_api_endpoints_md(String service) in /home/<wsl-user>/gfq-linux-copy.dtCWRy/tests/Contract.Tests/OpenApiContractTests.cs:line 89
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     9, Passed:     1, Skipped:     0, Total:    10, Duration: 1 s - Contract.Tests.dll (net10.0)

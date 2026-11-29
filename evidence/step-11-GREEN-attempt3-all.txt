@@ -4,26 +4,26 @@ ok   probe NullableProbe: build failed with CS8600, as required
 ok   probe BraceProbe: build failed with IDE0011, as required
 ok   probe NamingProbe: build failed with IDE1006, as required
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/HttpRunner/HttpRunner.csproj (in 97 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.rvIJOq/src/Boards/Boards.csproj (in 96 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.rvIJOq/src/Shared/Shared.csproj (in 96 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.rvIJOq/src/Rules/Rules.csproj (in 0.7 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/Rules.Tests/Rules.Tests.csproj (in 193 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.rvIJOq/src/GameApi/GameApi.csproj (in 190 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/Boards.Tests/Boards.Tests.csproj (in 193 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 71 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/GameApi.Tests.csproj (in 201 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.rvIJOq/src/SessionStore/SessionStore.csproj (in 224 ms).
-  Rules -> /home/bp-173lq/gfq-linux-copy.rvIJOq/src/Rules/bin/Debug/net10.0/Rules.dll
-  HttpRunner -> /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.rvIJOq/src/Shared/bin/Debug/net10.0/Shared.dll
-  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.rvIJOq/src/Boards/bin/Debug/net10.0/Boards.dll
-  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.rvIJOq/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.rvIJOq/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+  Restored /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/HttpRunner/HttpRunner.csproj (in 97 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/Boards/Boards.csproj (in 96 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/Shared/Shared.csproj (in 96 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/Rules/Rules.csproj (in 0.7 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/Rules.Tests/Rules.Tests.csproj (in 193 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/GameApi/GameApi.csproj (in 190 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/Boards.Tests/Boards.Tests.csproj (in 193 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 71 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/GameApi.Tests.csproj (in 201 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/SessionStore/SessionStore.csproj (in 224 ms).
+  Rules -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/Rules/bin/Debug/net10.0/Rules.dll
+  HttpRunner -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/Shared/bin/Debug/net10.0/Shared.dll
+  Rules.Tests -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/Boards/bin/Debug/net10.0/Boards.dll
+  Boards.Tests -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+  GameApi.Tests -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
 
 Build succeeded.
     0 Warning(s)
@@ -32,9 +32,9 @@ Build succeeded.
 Time Elapsed 00:00:08.04
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.rvIJOq/src/Rules/bin/Debug/net10.0/Rules.dll
-  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -43,11 +43,11 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:    50, Skipped:     0, Total:    50, Duration: 145 ms - Rules.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.rvIJOq/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.rvIJOq/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.rvIJOq/src/Shared/bin/Debug/net10.0/Shared.dll
-  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -56,13 +56,13 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 88 ms - Boards.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.rvIJOq/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.rvIJOq/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.rvIJOq/src/Shared/bin/Debug/net10.0/Shared.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.rvIJOq/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.rvIJOq/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -76,11 +76,11 @@ Expected: typeof(System.InvalidOperationException)
 Actual:   typeof(Academy.Shared.StoreUnavailableFailure)
 ---- Academy.Shared.StoreUnavailableFailure : The session-store answered 502.
   Stack Trace:
-     at Academy.Api.Tests.StoreClientErrorTests.Html_502_from_the_store_still_names_the_status_in_the_error(String contentType) in /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/StoreClientErrorTests.cs:line 94
+     at Academy.Api.Tests.StoreClientErrorTests.Html_502_from_the_store_still_names_the_status_in_the_error(String contentType) in /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/StoreClientErrorTests.cs:line 94
 --- End of stack trace from previous location ---
 ----- Inner Stack Trace -----
-   at Academy.Api.HttpSessionStoreClient.ThrowIfFailedAsync(HttpResponseMessage response) in /home/bp-173lq/gfq-linux-copy.rvIJOq/src/GameApi/HttpSessionStoreClient.cs:line 200
-   at Academy.Api.HttpSessionStoreClient.SaveAsync(Session session, String requestId, Boolean failAfterWrite, Nullable`1 expectedVersion, IdempotencyRecord idempotency) in /home/bp-173lq/gfq-linux-copy.rvIJOq/src/GameApi/HttpSessionStoreClient.cs:line 72
+   at Academy.Api.HttpSessionStoreClient.ThrowIfFailedAsync(HttpResponseMessage response) in /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/GameApi/HttpSessionStoreClient.cs:line 200
+   at Academy.Api.HttpSessionStoreClient.SaveAsync(Session session, String requestId, Boolean failAfterWrite, Nullable`1 expectedVersion, IdempotencyRecord idempotency) in /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/GameApi/HttpSessionStoreClient.cs:line 72
   Failed Academy.Api.Tests.StoreClientErrorTests.Html_502_from_the_store_still_names_the_status_in_the_error(contentType: "text/html") [< 1 ms]
   Error Message:
    Assert.Throws() Failure: Exception type was not an exact match
@@ -88,11 +88,11 @@ Expected: typeof(System.InvalidOperationException)
 Actual:   typeof(Academy.Shared.StoreUnavailableFailure)
 ---- Academy.Shared.StoreUnavailableFailure : The session-store answered 502.
   Stack Trace:
-     at Academy.Api.Tests.StoreClientErrorTests.Html_502_from_the_store_still_names_the_status_in_the_error(String contentType) in /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/StoreClientErrorTests.cs:line 94
+     at Academy.Api.Tests.StoreClientErrorTests.Html_502_from_the_store_still_names_the_status_in_the_error(String contentType) in /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/StoreClientErrorTests.cs:line 94
 --- End of stack trace from previous location ---
 ----- Inner Stack Trace -----
-   at Academy.Api.HttpSessionStoreClient.ThrowIfFailedAsync(HttpResponseMessage response) in /home/bp-173lq/gfq-linux-copy.rvIJOq/src/GameApi/HttpSessionStoreClient.cs:line 200
-   at Academy.Api.HttpSessionStoreClient.SaveAsync(Session session, String requestId, Boolean failAfterWrite, Nullable`1 expectedVersion, IdempotencyRecord idempotency) in /home/bp-173lq/gfq-linux-copy.rvIJOq/src/GameApi/HttpSessionStoreClient.cs:line 72
+   at Academy.Api.HttpSessionStoreClient.ThrowIfFailedAsync(HttpResponseMessage response) in /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/GameApi/HttpSessionStoreClient.cs:line 200
+   at Academy.Api.HttpSessionStoreClient.SaveAsync(Session session, String requestId, Boolean failAfterWrite, Nullable`1 expectedVersion, IdempotencyRecord idempotency) in /home/<wsl-user>/gfq-linux-copy.rvIJOq/src/GameApi/HttpSessionStoreClient.cs:line 72
 [xUnit.net 00:00:03.10]     Academy.Api.Tests.StoreUnavailableTests.Store_down_on_a_move_leaves_the_stored_state_unchanged [FAIL]
   Failed Academy.Api.Tests.StoreUnavailableTests.Store_down_on_a_move_leaves_the_stored_state_unchanged [245 ms]
   Error Message:
@@ -100,8 +100,8 @@ Actual:   typeof(Academy.Shared.StoreUnavailableFailure)
 Expected: True
 Actual:   False
   Stack Trace:
-     at Academy.Api.Tests.StoreUnavailableTests.Store_down_on_a_move_leaves_the_stored_state_unchanged() in /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/StoreUnavailableTests.cs:line 236
-   at Academy.Api.Tests.StoreUnavailableTests.Store_down_on_a_move_leaves_the_stored_state_unchanged() in /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/StoreUnavailableTests.cs:line 236
+     at Academy.Api.Tests.StoreUnavailableTests.Store_down_on_a_move_leaves_the_stored_state_unchanged() in /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/StoreUnavailableTests.cs:line 236
+   at Academy.Api.Tests.StoreUnavailableTests.Store_down_on_a_move_leaves_the_stored_state_unchanged() in /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/StoreUnavailableTests.cs:line 236
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:03.76]     Academy.Api.Tests.StoreResilienceTests.Read_retries_stop_at_the_limit_and_the_answer_is_503_STORE_UNAVAILABLE [FAIL]
   Failed Academy.Api.Tests.StoreResilienceTests.Read_retries_stop_at_the_limit_and_the_answer_is_503_STORE_UNAVAILABLE [95 ms]
@@ -110,8 +110,8 @@ Actual:   False
 Expected: 3
 Actual:   2
   Stack Trace:
-     at Academy.Api.Tests.StoreResilienceTests.Read_retries_stop_at_the_limit_and_the_answer_is_503_STORE_UNAVAILABLE() in /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/StoreResilienceTests.cs:line 97
-   at Academy.Api.Tests.StoreResilienceTests.Read_retries_stop_at_the_limit_and_the_answer_is_503_STORE_UNAVAILABLE() in /home/bp-173lq/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/StoreResilienceTests.cs:line 100
+     at Academy.Api.Tests.StoreResilienceTests.Read_retries_stop_at_the_limit_and_the_answer_is_503_STORE_UNAVAILABLE() in /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/StoreResilienceTests.cs:line 97
+   at Academy.Api.Tests.StoreResilienceTests.Read_retries_stop_at_the_limit_and_the_answer_is_503_STORE_UNAVAILABLE() in /home/<wsl-user>/gfq-linux-copy.rvIJOq/tests/GameApi.Tests/StoreResilienceTests.cs:line 100
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     4, Passed:    95, Skipped:     0, Total:    99, Duration: 3 s - GameApi.Tests.dll (net10.0)

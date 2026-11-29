@@ -3,10 +3,10 @@ RED reason: compile error, the Boards types do not exist yet (new pure code, so 
 executed on work laptop (WSL, 2026-11-29)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
-  GameApi -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs(1,19): error CS0234: The type or namespace name 'Boards' does not exist in the namespace 'Academy.Api' (are you missing an assembly reference?) [/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj]
-/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/RouteCalculatorTests.cs(1,19): error CS0234: The type or namespace name 'Boards' does not exist in the namespace 'Academy.Api' (are you missing an assembly reference?) [/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj]
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> <base>/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> <base>/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> <base>/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+<base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/BoardValidatorTests.cs(1,19): error CS0234: The type or namespace name 'Boards' does not exist in the namespace 'Academy.Api' (are you missing an assembly reference?) [<base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj]
+<base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/RouteCalculatorTests.cs(1,19): error CS0234: The type or namespace name 'Boards' does not exist in the namespace 'Academy.Api' (are you missing an assembly reference?) [<base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj]
 exit 1

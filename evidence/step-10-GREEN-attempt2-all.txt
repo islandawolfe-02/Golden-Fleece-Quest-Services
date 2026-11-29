@@ -4,26 +4,26 @@ ok   probe NullableProbe: build failed with CS8600, as required
 ok   probe BraceProbe: build failed with IDE0011, as required
 ok   probe NamingProbe: build failed with IDE1006, as required
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/HttpRunner/HttpRunner.csproj (in 125 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.7NJR7w/src/Shared/Shared.csproj (in 134 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.7NJR7w/src/Boards/Boards.csproj (in 134 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.7NJR7w/src/Rules/Rules.csproj (in 126 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.7NJR7w/src/GameApi/GameApi.csproj (in 1.38 sec).
-  Restored /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/Rules.Tests/Rules.Tests.csproj (in 1.3 sec).
-  Restored /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/Boards.Tests/Boards.Tests.csproj (in 1.46 sec).
-  Restored /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/GameApi.Tests/GameApi.Tests.csproj (in 1.56 sec).
-  Restored /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 1.56 sec).
-  Restored /home/bp-173lq/gfq-linux-copy.7NJR7w/src/SessionStore/SessionStore.csproj (in 1.42 sec).
-  Rules -> /home/bp-173lq/gfq-linux-copy.7NJR7w/src/Rules/bin/Debug/net10.0/Rules.dll
-  HttpRunner -> /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.7NJR7w/src/Boards/bin/Debug/net10.0/Boards.dll
-  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.7NJR7w/src/Shared/bin/Debug/net10.0/Shared.dll
-  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.7NJR7w/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.7NJR7w/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+  Restored /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/HttpRunner/HttpRunner.csproj (in 125 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/Shared/Shared.csproj (in 134 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/Boards/Boards.csproj (in 134 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/Rules/Rules.csproj (in 126 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/GameApi/GameApi.csproj (in 1.38 sec).
+  Restored /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/Rules.Tests/Rules.Tests.csproj (in 1.3 sec).
+  Restored /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/Boards.Tests/Boards.Tests.csproj (in 1.46 sec).
+  Restored /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/GameApi.Tests/GameApi.Tests.csproj (in 1.56 sec).
+  Restored /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 1.56 sec).
+  Restored /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/SessionStore/SessionStore.csproj (in 1.42 sec).
+  Rules -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/Rules/bin/Debug/net10.0/Rules.dll
+  HttpRunner -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/Boards/bin/Debug/net10.0/Boards.dll
+  Rules.Tests -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+  GameApi.Tests -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
 
 Build succeeded.
     0 Warning(s)
@@ -32,9 +32,9 @@ Build succeeded.
 Time Elapsed 00:00:10.70
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.7NJR7w/src/Rules/bin/Debug/net10.0/Rules.dll
-  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -43,11 +43,11 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:    50, Skipped:     0, Total:    50, Duration: 187 ms - Rules.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.7NJR7w/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.7NJR7w/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.7NJR7w/src/Shared/bin/Debug/net10.0/Shared.dll
-  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -56,13 +56,13 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 65 ms - Boards.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.7NJR7w/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.7NJR7w/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.7NJR7w/src/Shared/bin/Debug/net10.0/Shared.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.7NJR7w/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.7NJR7w/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -74,8 +74,8 @@ A total of 1 test files matched the specified pattern.
 Expected: BadRequest
 Actual:   OK
   Stack Trace:
-     at Academy.Api.Tests.IdempotencyTests.Key_with_unsafe_characters_returns_400_and_GET_is_unchanged(String key) in /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/GameApi.Tests/IdempotencyTests.cs:line 212
-   at Academy.Api.Tests.IdempotencyTests.Key_with_unsafe_characters_returns_400_and_GET_is_unchanged(String key) in /home/bp-173lq/gfq-linux-copy.7NJR7w/tests/GameApi.Tests/IdempotencyTests.cs:line 215
+     at Academy.Api.Tests.IdempotencyTests.Key_with_unsafe_characters_returns_400_and_GET_is_unchanged(String key) in /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/GameApi.Tests/IdempotencyTests.cs:line 212
+   at Academy.Api.Tests.IdempotencyTests.Key_with_unsafe_characters_returns_400_and_GET_is_unchanged(String key) in /home/<wsl-user>/gfq-linux-copy.7NJR7w/tests/GameApi.Tests/IdempotencyTests.cs:line 215
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     1, Passed:    90, Skipped:     0, Total:    91, Duration: 3 s - GameApi.Tests.dll (net10.0)

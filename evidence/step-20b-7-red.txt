@@ -1,0 +1,14 @@
+5c8e93ba6b8584bcb2f1c58176504b48e624fac3
+executed on work laptop (WSL, 2026-11-29): item 7 model RED
+ok 1 - validation_mode_returns_the_impossible_direction_with_source_model
+ok 2 - success_mode_is_unchanged
+ok 3 - timeout_mode_still_answers_with_its_own_fallback_after_the_deadline
+not ok 4 - a_body_that_is_board_is_a_number_gets_400_and_the_server_keeps_running
+not ok 5 - a_body_that_is_board_has_no_treasures_gets_400_and_the_server_keeps_running
+not ok 6 - a_body_that_is_state_has_no_collected_list_gets_400_and_the_server_keeps_running
+not ok 7 - a_body_that_is_walls_is_a_string_gets_400_and_the_server_keeps_running
+not ok 8 - a_body_over_16_kilobytes_gets_413_and_the_server_keeps_running
+ok 9 - a_body_just_under_the_cap_is_still_answered
+# pass 4
+# fail 5
+exit 1

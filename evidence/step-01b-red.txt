@@ -3,9 +3,9 @@ evidence rule: the tested tree = the commit that adds this file. EXCEPTION for t
 == dotnet test tests/Rules.Tests/Rules.Tests.csproj --filter FullyQualifiedName~ExemptionListTests|FullyQualifiedName~RulesGuardTests
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Rules.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -17,7 +17,7 @@ A total of 1 test files matched the specified pattern.
    Assert.Empty() Failure: Collection was not empty
 Collection: ["src/Rules/**.cs", "**/Migrations/**.cs"]
   Stack Trace:
-     at Academy.Rules.Tests.ExemptionListTests.Exemption_list_names_files_and_uses_no_wildcards() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 74
+     at Academy.Rules.Tests.ExemptionListTests.Exemption_list_names_files_and_uses_no_wildcards() in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 74
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
   Failed Academy.Rules.Tests.ExemptionListTests.Every_exempted_file_exists [10 ms]
@@ -25,7 +25,7 @@ Collection: ["src/Rules/**.cs", "**/Migrations/**.cs"]
    Assert.Empty() Failure: Collection was not empty
 Collection: ["src/Rules/**.cs", "**/Migrations/**.cs"]
   Stack Trace:
-     at Academy.Rules.Tests.ExemptionListTests.Every_exempted_file_exists() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 97
+     at Academy.Rules.Tests.ExemptionListTests.Every_exempted_file_exists() in <base>/Golden-Fleece-Quest-Services/tests/Rules.Tests/ExemptionListTests.cs:line 97
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
 

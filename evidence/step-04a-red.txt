@@ -1,15 +1,15 @@
 parent SHA cb08d5d; executed on work laptop (WSL, 2026-11-29)
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 288 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 260 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/SessionStore.csproj (in 403 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 371 ms).
-  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 395 ms).
-  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
-  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
-  GameApi -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  GameApi.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+  Restored <base>/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 288 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 260 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/SessionStore/SessionStore.csproj (in 403 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 371 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 395 ms).
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> <base>/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> <base>/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> <base>/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -21,9 +21,9 @@ A total of 1 test files matched the specified pattern.
 Expected: ServiceUnavailable
 Actual:   InternalServerError
   Stack Trace:
-     at Academy.Api.Tests.StoreUnavailableTests.AssertStoreUnavailableAsync(HttpResponseMessage response, String requestId) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 86
-   at Academy.Api.Tests.StoreUnavailableTests.Store_slower_than_the_timeout_gives_503_STORE_UNAVAILABLE() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 136
-   at Academy.Api.Tests.StoreUnavailableTests.Store_slower_than_the_timeout_gives_503_STORE_UNAVAILABLE() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 136
+     at Academy.Api.Tests.StoreUnavailableTests.AssertStoreUnavailableAsync(HttpResponseMessage response, String requestId) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 86
+   at Academy.Api.Tests.StoreUnavailableTests.Store_slower_than_the_timeout_gives_503_STORE_UNAVAILABLE() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 136
+   at Academy.Api.Tests.StoreUnavailableTests.Store_slower_than_the_timeout_gives_503_STORE_UNAVAILABLE() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 136
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:03.98]     Academy.Api.Tests.StoreUnavailableTests.Store_down_on_a_move_leaves_the_stored_state_unchanged [FAIL]
 [xUnit.net 00:00:04.46]     Academy.Api.Tests.StoreUnavailableTests.Store_refusing_connections_gives_503_STORE_UNAVAILABLE_with_request_id_on_create [FAIL]
@@ -33,8 +33,8 @@ Actual:   InternalServerError
 Expected: ServiceUnavailable
 Actual:   InternalServerError
   Stack Trace:
-     at Academy.Api.Tests.StoreUnavailableTests.Store_down_on_a_move_leaves_the_stored_state_unchanged() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 156
-   at Academy.Api.Tests.StoreUnavailableTests.Store_down_on_a_move_leaves_the_stored_state_unchanged() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 157
+     at Academy.Api.Tests.StoreUnavailableTests.Store_down_on_a_move_leaves_the_stored_state_unchanged() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 156
+   at Academy.Api.Tests.StoreUnavailableTests.Store_down_on_a_move_leaves_the_stored_state_unchanged() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 157
 --- End of stack trace from previous location ---
   Failed Academy.Api.Tests.StoreUnavailableTests.Store_refusing_connections_gives_503_STORE_UNAVAILABLE_with_request_id_on_create [480 ms]
   Error Message:
@@ -42,9 +42,9 @@ Actual:   InternalServerError
 Expected: ServiceUnavailable
 Actual:   InternalServerError
   Stack Trace:
-     at Academy.Api.Tests.StoreUnavailableTests.AssertStoreUnavailableAsync(HttpResponseMessage response, String requestId) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 86
-   at Academy.Api.Tests.StoreUnavailableTests.Store_refusing_connections_gives_503_STORE_UNAVAILABLE_with_request_id_on_create() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 104
-   at Academy.Api.Tests.StoreUnavailableTests.Store_refusing_connections_gives_503_STORE_UNAVAILABLE_with_request_id_on_create() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 104
+     at Academy.Api.Tests.StoreUnavailableTests.AssertStoreUnavailableAsync(HttpResponseMessage response, String requestId) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 86
+   at Academy.Api.Tests.StoreUnavailableTests.Store_refusing_connections_gives_503_STORE_UNAVAILABLE_with_request_id_on_create() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 104
+   at Academy.Api.Tests.StoreUnavailableTests.Store_refusing_connections_gives_503_STORE_UNAVAILABLE_with_request_id_on_create() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 104
 --- End of stack trace from previous location ---
 [xUnit.net 00:00:05.25]     Academy.Api.Tests.StoreUnavailableTests.Store_down_is_logged_at_Warning_with_the_request_id [FAIL]
 [xUnit.net 00:00:05.67]     Academy.Api.Tests.StoreUnavailableTests.Store_refusing_connections_gives_503_STORE_UNAVAILABLE_on_load [FAIL]
@@ -54,8 +54,8 @@ Actual:   InternalServerError
 Expected: ServiceUnavailable
 Actual:   InternalServerError
   Stack Trace:
-     at Academy.Api.Tests.StoreUnavailableTests.Store_down_is_logged_at_Warning_with_the_request_id() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 188
-   at Academy.Api.Tests.StoreUnavailableTests.Store_down_is_logged_at_Warning_with_the_request_id() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 189
+     at Academy.Api.Tests.StoreUnavailableTests.Store_down_is_logged_at_Warning_with_the_request_id() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 188
+   at Academy.Api.Tests.StoreUnavailableTests.Store_down_is_logged_at_Warning_with_the_request_id() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 189
 --- End of stack trace from previous location ---
   Failed Academy.Api.Tests.StoreUnavailableTests.Store_refusing_connections_gives_503_STORE_UNAVAILABLE_on_load [423 ms]
   Error Message:
@@ -63,9 +63,9 @@ Actual:   InternalServerError
 Expected: ServiceUnavailable
 Actual:   InternalServerError
   Stack Trace:
-     at Academy.Api.Tests.StoreUnavailableTests.AssertStoreUnavailableAsync(HttpResponseMessage response, String requestId) in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 86
-   at Academy.Api.Tests.StoreUnavailableTests.Store_refusing_connections_gives_503_STORE_UNAVAILABLE_on_load() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 121
-   at Academy.Api.Tests.StoreUnavailableTests.Store_refusing_connections_gives_503_STORE_UNAVAILABLE_on_load() in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 121
+     at Academy.Api.Tests.StoreUnavailableTests.AssertStoreUnavailableAsync(HttpResponseMessage response, String requestId) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 86
+   at Academy.Api.Tests.StoreUnavailableTests.Store_refusing_connections_gives_503_STORE_UNAVAILABLE_on_load() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 121
+   at Academy.Api.Tests.StoreUnavailableTests.Store_refusing_connections_gives_503_STORE_UNAVAILABLE_on_load() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/StoreUnavailableTests.cs:line 121
 --- End of stack trace from previous location ---
 
 Failed!  - Failed:     5, Passed:     1, Skipped:     0, Total:     6, Duration: 5 s - GameApi.Tests.dll (net10.0)

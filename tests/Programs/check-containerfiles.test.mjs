@@ -97,3 +97,10 @@ test('the_smoke_script_never_ends_in_smoke_pass_when_a_check_was_skipped_in_ci',
   assert.match(text, /exit 3/);
   assert.match(text, /GFQ_PLATFORM_CHECK_ONLY/);
 });
+
+// Step 20b: the model image must default to the supplied mode (success), like model/server.mjs; the pod sets any other mode.
+test('a_model_image_whose_default_hint_mode_is_not_success_fails', () => {
+  const result = check(path.join(fixtures, 'model-default-timeout', 'model', 'Containerfile'));
+  assert.equal(result.code, FAIL, result.text);
+  assert.match(result.text, /rule=model-default-mode/);
+});
