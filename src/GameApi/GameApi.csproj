@@ -8,6 +8,8 @@
   <ItemGroup>
     <!-- Action spans: OpenTelemetry SDK with a small JSON exporter to the local collector bridge. -->
     <PackageReference Include="OpenTelemetry.Extensions.Hosting" />
+    <!-- ADR 0006: timeout, retry and circuit breaker around the calls to the session-store. -->
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
   </ItemGroup>
   <ItemGroup>
     <!-- The known-good fallback board travels with the app (build output and publish), in a boards folder beside it. -->
