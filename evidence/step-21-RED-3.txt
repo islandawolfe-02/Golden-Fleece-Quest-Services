@@ -1,0 +1,48 @@
+a428274d046ad85a3dddb84ebe4a8791839bdb00
+executed on work laptop (WSL, 2026-11-29): GameApi.Tests filter='FullyQualifiedName~VoyageCrashTests'
+     at Academy.Api.Tests.VoyageCrashTests.Rock_move_on_the_known_board_wrecks_the_voyage_with_200_and_the_GET_agrees() in <base>/Golden-Fleece-Quest-Serv
+   at Academy.Api.Tests.VoyageCrashTests.Rock_move_on_the_known_board_wrecks_the_voyage_with_200_and_the_GET_agrees() in <base>/Golden-Fleece-Quest-Servic
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:40.84]     Academy.Api.Tests.VoyageCrashTests.Edge_move_on_generated_board_wrecks_the_voyage_with_200_and_the_GET_agrees [FAIL]
+  Failed Academy.Api.Tests.VoyageCrashTests.Edge_move_on_generated_board_wrecks_the_voyage_with_200_and_the_GET_agrees [1 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: OK
+Actual:   Conflict
+  Stack Trace:
+     at Academy.Api.Tests.VoyageCrashTests.Edge_move_on_generated_board_wrecks_the_voyage_with_200_and_the_GET_agrees() in <base>/Golden-Fleece-Quest-Serv
+   at Academy.Api.Tests.VoyageCrashTests.Edge_move_on_generated_board_wrecks_the_voyage_with_200_and_the_GET_agrees() in <base>/Golden-Fleece-Quest-Servic
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:45.44]     Academy.Api.Tests.VoyageCrashTests.Crash_writes_one_log_line_with_the_request_id_and_the_reason [FAIL]
+  Failed Academy.Api.Tests.VoyageCrashTests.Crash_writes_one_log_line_with_the_request_id_and_the_reason [3 s]
+  Error Message:
+   Assert.Single() Failure: The collection did not contain any matching items
+Expected:   (predicate expression)
+Collection: ["Release unknown; session-store http://session-stor"···, "Application started. Press Ctrl+C to shut down.", "Hosting environment: Development", "Content root path: /mnt/c/Offline_Codes/Repositori"···, "New g
+  Stack Trace:
+     at Academy.Api.Tests.VoyageCrashTests.Crash_writes_one_log_line_with_the_request_id_and_the_reason() in <base>/Golden-Fleece-Quest-Services/tests/Gam
+   at Academy.Api.Tests.VoyageCrashTests.Crash_writes_one_log_line_with_the_request_id_and_the_reason() in <base>/Golden-Fleece-Quest-Services/tests/GameA
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:47.74]     Academy.Api.Tests.VoyageCrashTests.Replayed_crash_with_the_same_key_is_the_same_bytes_and_makes_no_second_change [FAIL]
+  Failed Academy.Api.Tests.VoyageCrashTests.Replayed_crash_with_the_same_key_is_the_same_bytes_and_makes_no_second_change [2 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: OK
+Actual:   Conflict
+  Stack Trace:
+     at Academy.Api.Tests.VoyageCrashTests.Replayed_crash_with_the_same_key_is_the_same_bytes_and_makes_no_second_change() in <base>/Golden-Fleece-Quest-S
+   at Academy.Api.Tests.VoyageCrashTests.Replayed_crash_with_the_same_key_is_the_same_bytes_and_makes_no_second_change() in <base>/Golden-Fleece-Quest-Ser
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:49.36]     Academy.Api.Tests.VoyageCrashTests.Move_after_a_crash_is_409_GAME_COMPLETE_and_the_GET_is_unchanged [FAIL]
+  Failed Academy.Api.Tests.VoyageCrashTests.Move_after_a_crash_is_409_GAME_COMPLETE_and_the_GET_is_unchanged [1 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: Conflict
+Actual:   OK
+  Stack Trace:
+     at Academy.Api.Tests.VoyageCrashTests.Move_after_a_crash_is_409_GAME_COMPLETE_and_the_GET_is_unchanged() in <base>/Golden-Fleece-Quest-Services/tests
+   at Academy.Api.Tests.VoyageCrashTests.Move_after_a_crash_is_409_GAME_COMPLETE_and_the_GET_is_unchanged() in <base>/Golden-Fleece-Quest-Services/tests/G
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     5, Passed:     4, Skipped:     0, Total:     9, Duration: 48 s - GameApi.Tests.dll (net10.0)
+exit 1
