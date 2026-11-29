@@ -1,0 +1,78 @@
+parent SHA: 19228b1 (main after step 13a)
+executed on work laptop (WSL, 2026-11-29): bash scripts/run-tests-linux-disk.sh all
+tested commit: 19228b1 (dirty: the working tree has uncommitted changes)
+ok   probe NullableProbe: build failed with CS8600, as required
+ok   probe BraceProbe: build failed with IDE0011, as required
+ok   probe NamingProbe: build failed with IDE1006, as required
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.Vs6wOC/src/Shared/Shared.csproj (in 208 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Vs6wOC/src/Rules/Rules.csproj (in 185 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Vs6wOC/src/Boards/Boards.csproj (in 207 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Vs6wOC/src/Hint/Hint.csproj (in 217 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/HttpRunner/HttpRunner.csproj (in 2 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Rules.Tests/Rules.Tests.csproj (in 443 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Boards.Tests/Boards.Tests.csproj (in 166 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj (in 171 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Vs6wOC/src/GameApi/GameApi.csproj (in 473 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 219 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/GameApi.Tests/GameApi.Tests.csproj (in 606 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Vs6wOC/src/SessionStore/SessionStore.csproj (in 632 ms).
+  Rules -> /home/bp-173lq/gfq-linux-copy.Vs6wOC/src/Rules/bin/Debug/net10.0/Rules.dll
+  HttpRunner -> /home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.Vs6wOC/src/Boards/bin/Debug/net10.0/Boards.dll
+  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.Vs6wOC/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/src/Hint/HintAdvisor.cs(7,50): warning CS9113: Parameter 'model' is unread. [/home/bp-173lq/gfq-linux-copy.Vs6wOC/src/Hint/Hint.csproj]
+  Hint -> /home/bp-173lq/gfq-linux-copy.Vs6wOC/src/Hint/bin/Debug/net10.0/Hint.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.Vs6wOC/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.Vs6wOC/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(34,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(52,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(68,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(82,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(97,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(111,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(142,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(157,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(174,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(187,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(205,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(216,29): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(218,33): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(229,59): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(230,42): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(259,52): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(264,47): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(265,48): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(270,60): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+
+Build FAILED.
+
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/src/Hint/HintAdvisor.cs(7,50): warning CS9113: Parameter 'model' is unread. [/home/bp-173lq/gfq-linux-copy.Vs6wOC/src/Hint/Hint.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(34,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(52,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(68,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(82,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(97,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(111,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(142,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(157,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(174,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(187,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(205,58): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(216,29): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(218,33): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(229,59): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(230,42): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(259,52): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(264,47): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(265,48): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/HintAdvisorTests.cs(270,60): error CS0229: Ambiguity between 'ReferenceCase.Board' and 'Board' [/home/bp-173lq/gfq-linux-copy.Vs6wOC/tests/Hint.Tests/Hint.Tests.csproj]
+    1 Warning(s)
+    19 Error(s)
+
+Time Elapsed 00:00:17.87
+EXIT: 1

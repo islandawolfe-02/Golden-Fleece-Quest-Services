@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- The hint service (plan step 11): validated advice with a fallback. It reads no storage and writes nothing. -->
+  <PropertyGroup>
+    <RootNamespace>Academy.Hint</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Rules\Rules.csproj" />
+    <ProjectReference Include="..\Shared\Shared.csproj" />
+  </ItemGroup>
+</Project>
