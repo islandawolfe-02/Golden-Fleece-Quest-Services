@@ -1,0 +1,62 @@
+parent SHA: 9d37963 (the rename commit on this branch; main bafafd3); executed on work laptop (WSL, 2026-11-29); node --test tests/Programs/*.test.mjs
+  type: 'test'
+  ...
+# Subtest: model_without_LISTEN_HOST_listens_on_127_0_0_1
+ok 5 - model_without_LISTEN_HOST_listens_on_127_0_0_1
+  ---
+  duration_ms: 323.436893
+  type: 'test'
+  ...
+# Subtest: model_with_LISTEN_HOST_127_0_0_1_listens_there
+ok 6 - model_with_LISTEN_HOST_127_0_0_1_listens_there
+  ---
+  duration_ms: 267.949297
+  type: 'test'
+  ...
+# Subtest: validation_mode_returns_the_impossible_direction_with_source_model
+not ok 7 - validation_mode_returns_the_impossible_direction_with_source_model
+  ---
+  duration_ms: 298.832575
+  type: 'test'
+  location: '/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/model-modes.test.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'fallback'
+    - 'model'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'model'
+  actual: 'fallback'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone%20Project/Golden-Fleece-Quest-Services/tests/Programs/model-modes.test.mjs:74:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: success_mode_is_unchanged
+ok 8 - success_mode_is_unchanged
+  ---
+  duration_ms: 268.108309
+  type: 'test'
+  ...
+# Subtest: timeout_mode_still_answers_with_its_own_fallback_after_the_deadline
+ok 9 - timeout_mode_still_answers_with_its_own_fallback_after_the_deadline
+  ---
+  duration_ms: 313.910893
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 8
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1148.323234
+EXIT=1
