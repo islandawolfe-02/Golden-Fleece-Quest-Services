@@ -20,12 +20,7 @@ if (!migrate && string.IsNullOrWhiteSpace(builder.Configuration["GAME_DB"]))
 }
 
 // Structured logs: one JSON object per line on stdout (named template fields stay queryable).
-builder.Logging.ClearProviders();
-builder.Logging.AddJsonConsole(options =>
-{
-    options.UseUtcTimestamp = true;
-    options.TimestampFormat = "yyyy-MM-ddTHH:mm:ss.fffZ";
-});
+builder.Logging.AddStructuredConsole(); // JSON lines with the RequestId and TraceId scopes (step 16)
 
 builder.Services.AddSessionStore(builder.Configuration);
 builder.Services.AddOpenApi(); // step 15: the OpenAPI document of this service (ADR 0006)

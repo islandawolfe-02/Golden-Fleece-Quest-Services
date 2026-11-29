@@ -88,9 +88,9 @@ public class HintCallTests
         using var response = await HintAsync(host, id, "req-12-public");
         var body = (JsonObject)await ReadJsonAsync(response);
 
-        // Assert: exactly the public keys (api-endpoints S1 row 5), our request id, and the reason only in the log.
+        // Assert: exactly the public keys (api-endpoints S1 row 5, plus stateVersion since step 16), our request id, and the reason only in the log.
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Equal(["hint", "requestId", "source"], body.Select(pair => pair.Key).Order().ToArray());
+        Assert.Equal(["hint", "requestId", "source", "stateVersion"], body.Select(pair => pair.Key).Order().ToArray());
         Assert.Equal("fallback", body["source"]!.GetValue<string>());
         Assert.Equal("req-12-public", body["requestId"]!.GetValue<string>());
         Assert.Contains(logs.Messages, line => line.Contains("timeout") && line.Contains("req-12-public"));

@@ -99,7 +99,8 @@ public class ActionTelemetryTests
 
         // Assert: one record was posted for the move, carrying the request id and the outcome as tags.
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        var post = await collector.WaitForAsync(received => received.Method == "POST").WaitAsync(guard);
+        // The span source is shared by every host in the test process, so the collector may also get spans of moves made by tests running at the same time: pick this one by its request id.
+        var post = await collector.WaitForAsync(received => received.Method == "POST" && received.Body.Contains("req-16-collected", StringComparison.Ordinal)).WaitAsync(guard);
 
         Assert.Equal("/v1/action-spans", post.Path);
         Assert.Contains("\"requestId\":\"req-16-collected\"", post.Body);

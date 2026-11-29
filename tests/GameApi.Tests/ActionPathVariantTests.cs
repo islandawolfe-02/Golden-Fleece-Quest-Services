@@ -35,40 +35,33 @@ public class ActionPathVariantTests
     [MemberData(nameof(PathVariants))]
     public async Task Move_sent_to_a_path_variant_produces_the_action_span_and_the_action_log_line(string lastSegment)
     {
-        // Arrange: a listener that keeps the request id tag of every finished game.action span.
+        // Arrange: a listener that completes when the span with this request id has finished, and a collector for the log lines.
         var requestId = "req-14a-span-" + lastSegment.Trim('/');
-        var spanRequestIds = new List<object?>();
+        var spanSeen = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         using var listener = new ActivityListener
         {
             ShouldListenTo = source => source.Name == Telemetry.SourceName,
             Sample = (ref ActivityCreationOptions<ActivityContext> _) => ActivitySamplingResult.AllData,
             ActivityStopped = activity =>
             {
-                lock (spanRequestIds)
+                if (activity.GetTagItem("requestId")?.ToString() == requestId)
                 {
-                    spanRequestIds.Add(activity.GetTagItem("requestId"));
+                    spanSeen.TrySetResult();
                 }
             },
         };
         ActivitySource.AddActivityListener(listener);
-        var logs = new MessageCollector();
+        var logs = new ScopeCollector();
         await using var host = await SplitHost.StartAsync(extraLogProvider: logs);
         var id = await CreateSessionAsync(host, ReferenceBoardId);
 
         // Act
         using var response = await PostMoveAtAsync(host, id, lastSegment, requestId);
 
-        // Assert: the move was accepted, and the span and the log line carry the request id.
+        // Assert: the move was accepted, and the span and the log line carry the request id (both can arrive just after the answer).
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        lock (spanRequestIds)
-        {
-            Assert.Contains(requestId, spanRequestIds);
-        }
-
-        lock (logs.Messages)
-        {
-            Assert.Contains(logs.Messages, text => text.StartsWith("Game action " + requestId + " completed 200 accepted", StringComparison.Ordinal));
-        }
+        await spanSeen.Task.WaitAsync(hangGuard);
+        await logs.WaitForAsync(line => line.Text.StartsWith("Game action " + requestId + " completed 200 accepted", StringComparison.Ordinal)).WaitAsync(hangGuard);
     }
 
     [Theory]

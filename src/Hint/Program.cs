@@ -8,12 +8,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 var builder = WebApplication.CreateBuilder(args);
 
 // Structured logs: one JSON object per line on stdout (named template fields stay queryable).
-builder.Logging.ClearProviders();
-builder.Logging.AddJsonConsole(options =>
-{
-    options.UseUtcTimestamp = true;
-    options.TimestampFormat = "yyyy-MM-ddTHH:mm:ss.fffZ";
-});
+builder.Logging.AddStructuredConsole(); // JSON lines with the RequestId and TraceId scopes (step 16)
 
 // The model is reached over HTTP (through the egress gateway in the cluster) with a timeout, a retry and a circuit breaker.
 builder.Services.TryAddSingleton(TimeProvider.System);
