@@ -24,6 +24,9 @@ var release = ReleaseLabel.FromSetting(app.Configuration["RELEASE_LABEL"]);
 app.UseLabHeaders(release, environment);
 app.UseErrorMapping();
 
+app.MapHealth();
+HintRoutes.Map(app);
+
 app.Logger.LogInformation("Release {Release}", release);
 await app.RunAsync();
 

@@ -1,0 +1,183 @@
+parent SHA: 19228b1 (main after step 13a)
+executed on work laptop (WSL, 2026-11-29): bash scripts/run-tests-linux-disk.sh all
+tested commit: de77e4b (dirty: the working tree has uncommitted changes)
+ok   probe NullableProbe: build failed with CS8600, as required
+ok   probe BraceProbe: build failed with IDE0011, as required
+ok   probe NamingProbe: build failed with IDE1006, as required
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Rules/Rules.csproj (in 301 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Hint/Hint.csproj (in 331 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Shared/Shared.csproj (in 381 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/HttpRunner/HttpRunner.csproj (in 2 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Boards/Boards.csproj (in 3 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.nCYGDz/src/GameApi/GameApi.csproj (in 180 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/Rules.Tests/Rules.Tests.csproj (in 687 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/Boards.Tests/Boards.Tests.csproj (in 690 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 207 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/Hint.Tests/Hint.Tests.csproj (in 694 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/GameApi.Tests/GameApi.Tests.csproj (in 711 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.nCYGDz/src/SessionStore/SessionStore.csproj (in 759 ms).
+  Rules -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Rules/bin/Debug/net10.0/Rules.dll
+  HttpRunner -> /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Boards/bin/Debug/net10.0/Boards.dll
+  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+  Hint -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Hint/bin/Debug/net10.0/Hint.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:25.80
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    50, Skipped:     0, Total:    50, Duration: 194 ms - Rules.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 208 ms - Boards.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   105, Skipped:     0, Total:   105, Duration: 9 s - GameApi.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   128, Skipped:     0, Total:   128, Duration: 15 s - SessionStore.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/bp-173lq/gfq-linux-copy.nCYGDz/src/Hint/bin/Debug/net10.0/Hint.dll
+  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.nCYGDz/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    35, Skipped:     0, Total:    35, Duration: 1 s - Hint.Tests.dll (net10.0)
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:14.03
+{"Timestamp":"2026-11-29T06:26:34.500Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (10ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nPRAGMA journal_mode = \u0027wal\u0027;","State":{"elapsed":"10","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"PRAGMA journal_mode = \u0027wal\u0027;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.532Z","EventId":20411,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Migrations","Message":"Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.","State":{"{OriginalFormat}":"Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long."}}
+{"Timestamp":"2026-11-29T06:26:34.542Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (4ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nSELECT COUNT(*) FROM \u0022sqlite_master\u0022 WHERE \u0022name\u0022 = \u0027__EFMigrationsLock\u0027 AND \u0022type\u0022 = \u0027table\u0027;","State":{"elapsed":"4","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"SELECT COUNT(*) FROM \u0022sqlite_master\u0022 WHERE \u0022name\u0022 = \u0027__EFMigrationsLock\u0027 AND \u0022type\u0022 = \u0027table\u0027;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.552Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (1ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nCREATE TABLE IF NOT EXISTS \u0022__EFMigrationsLock\u0022 (\r\n    \u0022Id\u0022 INTEGER NOT NULL CONSTRAINT \u0022PK___EFMigrationsLock\u0022 PRIMARY KEY,\r\n    \u0022Timestamp\u0022 TEXT NOT NULL\r\n);","State":{"elapsed":"1","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"CREATE TABLE IF NOT EXISTS \u0022__EFMigrationsLock\u0022 (\r\n    \u0022Id\u0022 INTEGER NOT NULL CONSTRAINT \u0022PK___EFMigrationsLock\u0022 PRIMARY KEY,\r\n    \u0022Timestamp\u0022 TEXT NOT NULL\r\n);","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.555Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (1ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nINSERT OR IGNORE INTO \u0022__EFMigrationsLock\u0022(\u0022Id\u0022, \u0022Timestamp\u0022) VALUES(1, \u00272026-11-29 06:26:34.5540802\u002B00:00\u0027);\r\nSELECT changes();","State":{"elapsed":"1","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"INSERT OR IGNORE INTO \u0022__EFMigrationsLock\u0022(\u0022Id\u0022, \u0022Timestamp\u0022) VALUES(1, \u00272026-11-29 06:26:34.5540802\u002B00:00\u0027);\r\nSELECT changes();","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.668Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nCREATE TABLE IF NOT EXISTS \u0022__EFMigrationsHistory\u0022 (\n    \u0022MigrationId\u0022 TEXT NOT NULL CONSTRAINT \u0022PK___EFMigrationsHistory\u0022 PRIMARY KEY,\n    \u0022ProductVersion\u0022 TEXT NOT NULL\n);","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"CREATE TABLE IF NOT EXISTS \u0022__EFMigrationsHistory\u0022 (\n    \u0022MigrationId\u0022 TEXT NOT NULL CONSTRAINT \u0022PK___EFMigrationsHistory\u0022 PRIMARY KEY,\n    \u0022ProductVersion\u0022 TEXT NOT NULL\n);","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.685Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nSELECT COUNT(*) FROM \u0022sqlite_master\u0022 WHERE \u0022name\u0022 = \u0027__EFMigrationsHistory\u0027 AND \u0022type\u0022 = \u0027table\u0027;","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"SELECT COUNT(*) FROM \u0022sqlite_master\u0022 WHERE \u0022name\u0022 = \u0027__EFMigrationsHistory\u0027 AND \u0022type\u0022 = \u0027table\u0027;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.690Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (1ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nSELECT \u0022MigrationId\u0022, \u0022ProductVersion\u0022\nFROM \u0022__EFMigrationsHistory\u0022\nORDER BY \u0022MigrationId\u0022;","State":{"elapsed":"1","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"SELECT \u0022MigrationId\u0022, \u0022ProductVersion\u0022\nFROM \u0022__EFMigrationsHistory\u0022\nORDER BY \u0022MigrationId\u0022;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.705Z","EventId":20402,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Migrations","Message":"Applying migration \u002720261010222958_InitialSessions\u0027.","State":{"migration":"20261010222958_InitialSessions","{OriginalFormat}":"Applying migration \u0027{migration}\u0027."}}
+{"Timestamp":"2026-11-29T06:26:34.712Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nCREATE TABLE \u0022Sessions\u0022 (\n    \u0022SessionId\u0022 TEXT NOT NULL CONSTRAINT \u0022PK_Sessions\u0022 PRIMARY KEY,\n    \u0022BoardId\u0022 TEXT NOT NULL,\n    \u0022StateJson\u0022 TEXT NOT NULL\n);","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"CREATE TABLE \u0022Sessions\u0022 (\n    \u0022SessionId\u0022 TEXT NOT NULL CONSTRAINT \u0022PK_Sessions\u0022 PRIMARY KEY,\n    \u0022BoardId\u0022 TEXT NOT NULL,\n    \u0022StateJson\u0022 TEXT NOT NULL\n);","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.713Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nINSERT INTO \u0022__EFMigrationsHistory\u0022 (\u0022MigrationId\u0022, \u0022ProductVersion\u0022)\nVALUES (\u002720261010222958_InitialSessions\u0027, \u002710.0.12\u0027);","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"INSERT INTO \u0022__EFMigrationsHistory\u0022 (\u0022MigrationId\u0022, \u0022ProductVersion\u0022)\nVALUES (\u002720261010222958_InitialSessions\u0027, \u002710.0.12\u0027);","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.713Z","EventId":20402,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Migrations","Message":"Applying migration \u002720261128181449_AddBoardJsonAndSeed\u0027.","State":{"migration":"20261128181449_AddBoardJsonAndSeed","{OriginalFormat}":"Applying migration \u0027{migration}\u0027."}}
+{"Timestamp":"2026-11-29T06:26:34.718Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (1ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nALTER TABLE \u0022Sessions\u0022 ADD \u0022BoardJson\u0022 TEXT NULL;","State":{"elapsed":"1","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"ALTER TABLE \u0022Sessions\u0022 ADD \u0022BoardJson\u0022 TEXT NULL;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.722Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nALTER TABLE \u0022Sessions\u0022 ADD \u0022Seed\u0022 INTEGER NULL;","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"ALTER TABLE \u0022Sessions\u0022 ADD \u0022Seed\u0022 INTEGER NULL;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.722Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nINSERT INTO \u0022__EFMigrationsHistory\u0022 (\u0022MigrationId\u0022, \u0022ProductVersion\u0022)\nVALUES (\u002720261128181449_AddBoardJsonAndSeed\u0027, \u002710.0.12\u0027);","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"INSERT INTO \u0022__EFMigrationsHistory\u0022 (\u0022MigrationId\u0022, \u0022ProductVersion\u0022)\nVALUES (\u002720261128181449_AddBoardJsonAndSeed\u0027, \u002710.0.12\u0027);","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.722Z","EventId":20402,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Migrations","Message":"Applying migration \u002720261129050627_AddVersion\u0027.","State":{"migration":"20261129050627_AddVersion","{OriginalFormat}":"Applying migration \u0027{migration}\u0027."}}
+{"Timestamp":"2026-11-29T06:26:34.724Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nALTER TABLE \u0022Sessions\u0022 ADD \u0022Version\u0022 INTEGER NOT NULL DEFAULT 0;","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"ALTER TABLE \u0022Sessions\u0022 ADD \u0022Version\u0022 INTEGER NOT NULL DEFAULT 0;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.724Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nINSERT INTO \u0022__EFMigrationsHistory\u0022 (\u0022MigrationId\u0022, \u0022ProductVersion\u0022)\nVALUES (\u002720261129050627_AddVersion\u0027, \u002710.0.12\u0027);","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"INSERT INTO \u0022__EFMigrationsHistory\u0022 (\u0022MigrationId\u0022, \u0022ProductVersion\u0022)\nVALUES (\u002720261129050627_AddVersion\u0027, \u002710.0.12\u0027);","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.724Z","EventId":20402,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Migrations","Message":"Applying migration \u002720261129053331_AddIdempotencyKeys\u0027.","State":{"migration":"20261129053331_AddIdempotencyKeys","{OriginalFormat}":"Applying migration \u0027{migration}\u0027."}}
+{"Timestamp":"2026-11-29T06:26:34.728Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nCREATE TABLE \u0022IdempotencyKeys\u0022 (\n    \u0022IdempotencyKey\u0022 TEXT NOT NULL CONSTRAINT \u0022PK_IdempotencyKeys\u0022 PRIMARY KEY,\n    \u0022SessionId\u0022 TEXT NOT NULL,\n    \u0022BodyHash\u0022 TEXT NOT NULL,\n    \u0022ResponseStatus\u0022 INTEGER NOT NULL,\n    \u0022ResponseBody\u0022 TEXT NOT NULL,\n    \u0022ResultVersion\u0022 INTEGER NOT NULL,\n    \u0022CreatedAtUtc\u0022 TEXT NOT NULL\n);","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"CREATE TABLE \u0022IdempotencyKeys\u0022 (\n    \u0022IdempotencyKey\u0022 TEXT NOT NULL CONSTRAINT \u0022PK_IdempotencyKeys\u0022 PRIMARY KEY,\n    \u0022SessionId\u0022 TEXT NOT NULL,\n    \u0022BodyHash\u0022 TEXT NOT NULL,\n    \u0022ResponseStatus\u0022 INTEGER NOT NULL,\n    \u0022ResponseBody\u0022 TEXT NOT NULL,\n    \u0022ResultVersion\u0022 INTEGER NOT NULL,\n    \u0022CreatedAtUtc\u0022 TEXT NOT NULL\n);","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.728Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nINSERT INTO \u0022__EFMigrationsHistory\u0022 (\u0022MigrationId\u0022, \u0022ProductVersion\u0022)\nVALUES (\u002720261129053331_AddIdempotencyKeys\u0027, \u002710.0.12\u0027);","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"INSERT INTO \u0022__EFMigrationsHistory\u0022 (\u0022MigrationId\u0022, \u0022ProductVersion\u0022)\nVALUES (\u002720261129053331_AddIdempotencyKeys\u0027, \u002710.0.12\u0027);","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.730Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (1ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nDELETE FROM \u0022__EFMigrationsLock\u0022;","State":{"elapsed":"1","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"DELETE FROM \u0022__EFMigrationsLock\u0022;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.732Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nSELECT COUNT(*) FROM \u0022sqlite_master\u0022 WHERE \u0022name\u0022 = \u0027__EFMigrationsHistory\u0027 AND \u0022type\u0022 = \u0027table\u0027;","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"SELECT COUNT(*) FROM \u0022sqlite_master\u0022 WHERE \u0022name\u0022 = \u0027__EFMigrationsHistory\u0027 AND \u0022type\u0022 = \u0027table\u0027;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+{"Timestamp":"2026-11-29T06:26:34.732Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nSELECT \u0022MigrationId\u0022, \u0022ProductVersion\u0022\nFROM \u0022__EFMigrationsHistory\u0022\nORDER BY \u0022MigrationId\u0022;","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"SELECT \u0022MigrationId\u0022, \u0022ProductVersion\u0022\nFROM \u0022__EFMigrationsHistory\u0022\nORDER BY \u0022MigrationId\u0022;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+Applied migrations: 20261010222958_InitialSessions, 20261128181449_AddBoardJsonAndSeed, 20261129050627_AddVersion, 20261129053331_AddIdempotencyKeys
+Database: /tmp/tmp.Bxmfus0hIq/game.db
+Testing http://127.0.0.1:5055
+  ok   create returns 201
+  ok   created state equals F01
+  ok   legal East returns 200
+  ok   East moves to x=1
+  ok   East leaves five moves
+  ok   GET /api/sessions/4a6325a5b8744efbba312fb56501e352 returns 200
+  ok   subsequent GET equals the confirmed envelope
+  ok   South into the wall returns 409
+  ok   South into the wall: code ILLEGAL_ACTION
+  ok   South into the wall: non-empty requestId
+  ok   GET /api/sessions/4a6325a5b8744efbba312fb56501e352 returns 200
+  ok   GET after the wall equals the confirmed envelope
+  ok   malformed JSON returns 400
+  ok   malformed JSON: code INVALID_REQUEST
+  ok   malformed JSON: non-empty requestId
+  ok   GET /api/sessions/4a6325a5b8744efbba312fb56501e352 returns 200
+  ok   GET after malformed JSON equals the confirmed envelope
+  ok   unknown direction 'up' returns 400
+  ok   unknown direction: code INVALID_REQUEST
+  ok   unknown direction: non-empty requestId
+  ok   GET /api/sessions/4a6325a5b8744efbba312fb56501e352 returns 200
+  ok   GET after the unknown direction is unchanged
+  ok   after-write failure returns 500
+  ok   after-write failure: code SAVE_FAILED
+  ok   after-write failure: non-empty requestId
+  ok   GET /api/sessions/4a6325a5b8744efbba312fb56501e352 returns 200
+  ok   GET after SAVE_FAILED keeps every confirmed field
+  ok   create random-7x7 returns 201
+  ok   random board has 10 walls
+  ok   random board has 3 treasures
+  ok   the created session does not show the seed
+  ok   GET /api/sessions/e9e65f97c7524ae49c66275ce3e29a37 returns 200
+  ok   GET equals the created random session
+  ok   unknown board id returns 404
+  ok   unknown board id: code NOT_FOUND
+  ok   unknown board id: non-empty requestId
+  ok   keyed East returns 200
+  ok   the first keyed answer is not marked as a replay
+  ok   the same key again returns 200
+  ok   the second answer carries Idempotent-Replayed: true
+  ok   the replay is the original answer, byte for byte
+  ok   GET /api/sessions/bd888972cef54639b15c29fddda32cb8 returns 200
+  ok   after the double click the position is x=1
+  ok   after the double click exactly one move is applied
+  ok   the replayed answer equals an independent GET
+PASS HTTP integration tests (session 4a6325a5b8744efbba312fb56501e352)
+EXIT: 0
