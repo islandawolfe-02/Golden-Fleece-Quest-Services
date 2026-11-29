@@ -13,6 +13,7 @@
 #                                         numeric id); Kubernetes cannot prove a user NAME is not root
 #   healthcheck-missing / healthcheck-path
 #                                         the last stage has a HEALTHCHECK on the path the plan names for that component
+#   model-default-mode                    the model image must not default HINT_MODE to anything but success (the server.mjs default)
 #   game-api-has-supplied-store-settings  game-api has no database any more, so STORE and GAME_DB must not be in its file
 # A placeholder (the word TBD in a base image) is not a failure and not a pass: it is PENDING until the network can give the
 # real tag and digest. Exit codes: 0 all rules hold; 1 a rule is broken; 3 nothing is broken but something is PENDING.
@@ -105,6 +106,14 @@ check_game_api_has_no_database() {
   fi
 }
 
+# Rule model-default-mode: the pod environment sets any other mode; an image default of timeout would silently break hints.
+check_model_default_mode() {
+  local file="$1" text="$2"
+  if grep -Eq 'HINT_MODE=(timeout|validation)' <<<"$text"; then
+    fail "$file" "model-default-mode" "HINT_MODE is set to something other than success; the image default must match server.mjs"
+  fi
+}
+
 check_file() {
   local file="$1" component text
   component="$(basename "$(dirname "$file")")"
@@ -117,6 +126,9 @@ check_file() {
   check_bases "$file" "$text"
   check_user "$file" "$text"
   check_healthcheck "$file" "$text" "$component"
+  if [ "$component" = "model" ]; then
+    check_model_default_mode "$file" "$text"
+  fi
   if [ "$component" = "GameApi" ]; then
     check_game_api_has_no_database "$file" "$text"
   fi

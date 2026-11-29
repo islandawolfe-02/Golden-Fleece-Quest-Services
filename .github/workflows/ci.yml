@@ -41,8 +41,7 @@ jobs:
           elif [ "$EVENT" = "push" ]; then
             range="$PUSH_SHA^!" # a new branch: only the newest commit
           else
-            echo "PENDING: no commit range for the $EVENT event; it is checked when the commits arrive by push or pull request"
-            exit 0
+            range="$PUSH_SHA^!" # a release (or any other event): the commit it was made from, so nothing is skipped
           fi
           bash scripts/check-commit-messages.sh "$range"
       - name: Test logs and evidence files (kept even when a step failed)
@@ -68,8 +67,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
-      - name: Every action is pinned to a commit SHA, and every Containerfile rule holds (exit 3 fails here: a placeholder is left)
+      - name: "Every YAML file parses, every action is pinned to a commit SHA, and every Containerfile rule holds (exit 3 fails here: a placeholder is left)"
         run: |
+          bash scripts/check-yaml.sh
           bash scripts/check-actions-pinned.sh
           bash scripts/check-containerfiles.sh
 
