@@ -1,0 +1,284 @@
+parent SHA: 8941ef7 (main after step 14); tested working tree on top of RED commit f4910c9; GameApi, SessionStore, Hint run one by one on a Linux-disk copy; Rules, Boards, node and python directly on /mnt/c; executed on work laptop (WSL, 2026-11-29)
+=== GameApi.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.CIXVH1/src/Rules/Rules.csproj (in 220 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.CIXVH1/src/Shared/Shared.csproj (in 243 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.CIXVH1/src/Boards/Boards.csproj (in 243 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.CIXVH1/src/GameApi/GameApi.csproj (in 506 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.CIXVH1/src/SessionStore/SessionStore.csproj (in 668 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/GameApi.Tests.csproj (in 673 ms).
+  Rules -> /home/bp-173lq/gfq-linux-copy.CIXVH1/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.CIXVH1/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.CIXVH1/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.CIXVH1/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.CIXVH1/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:04.07]     Academy.Api.Tests.StoreBusyTests.Move_while_the_database_is_locked_gives_503_nothing_changed_and_GET_shows_the_old_state [FAIL]
+  Failed Academy.Api.Tests.StoreBusyTests.Move_while_the_database_is_locked_gives_503_nothing_changed_and_GET_shows_the_old_state [3 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.StoreBusyTests.Move_while_the_database_is_locked_gives_503_nothing_changed_and_GET_shows_the_old_state() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBusyTests.cs:line 63
+   at Academy.Api.Tests.StoreBusyTests.Move_while_the_database_is_locked_gives_503_nothing_changed_and_GET_shows_the_old_state() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBusyTests.cs:line 67
+   at Academy.Api.Tests.StoreBusyTests.Move_while_the_database_is_locked_gives_503_nothing_changed_and_GET_shows_the_old_state() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBusyTests.cs:line 67
+   at Academy.Api.Tests.StoreBusyTests.Move_while_the_database_is_locked_gives_503_nothing_changed_and_GET_shows_the_old_state() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBusyTests.cs:line 67
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:04.38]     Academy.Api.Tests.StoreBusyTests.Store_busy_answers_do_not_open_the_circuit_breaker [FAIL]
+  Failed Academy.Api.Tests.StoreBusyTests.Store_busy_answers_do_not_open_the_circuit_breaker [302 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.StoreBusyTests.Store_busy_answers_do_not_open_the_circuit_breaker() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBusyTests.cs:line 86
+   at Academy.Api.Tests.StoreBusyTests.Store_busy_answers_do_not_open_the_circuit_breaker() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBusyTests.cs:line 90
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:04.60]     Academy.Api.Tests.StoreBreakerPerRequestTests.Write_answered_with_the_stores_own_busy_503_is_not_retried_and_nothing_was_changed [FAIL]
+  Failed Academy.Api.Tests.StoreBreakerPerRequestTests.Write_answered_with_the_stores_own_busy_503_is_not_retried_and_nothing_was_changed [302 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.StoreBreakerPerRequestTests.Write_answered_with_the_stores_own_busy_503_is_not_retried_and_nothing_was_changed() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBreakerPerRequestTests.cs:line 121
+   at Academy.Api.Tests.StoreBreakerPerRequestTests.Write_answered_with_the_stores_own_busy_503_is_not_retried_and_nothing_was_changed() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBreakerPerRequestTests.cs:line 122
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:04.81]     Academy.Api.Tests.StoreBusyTests.A_store_503_that_does_not_say_nothing_was_changed_still_opens_the_circuit_breaker [FAIL]
+  Failed Academy.Api.Tests.StoreBusyTests.A_store_503_that_does_not_say_nothing_was_changed_still_opens_the_circuit_breaker [414 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.StoreBusyTests.A_store_503_that_does_not_say_nothing_was_changed_still_opens_the_circuit_breaker() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBusyTests.cs:line 109
+   at Academy.Api.Tests.StoreBusyTests.A_store_503_that_does_not_say_nothing_was_changed_still_opens_the_circuit_breaker() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBusyTests.cs:line 112
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:05.02]     Academy.Api.Tests.StoreBreakerPerRequestTests.Write_answered_502_503_or_504_is_not_retried_and_the_result_is_unknown(answer: BadGateway) [FAIL]
+[xUnit.net 00:00:05.42]     Academy.Api.Tests.StoreBreakerPerRequestTests.Write_answered_502_503_or_504_is_not_retried_and_the_result_is_unknown(answer: ServiceUnavailable) [FAIL]
+  Failed Academy.Api.Tests.StoreBreakerPerRequestTests.Write_answered_502_503_or_504_is_not_retried_and_the_result_is_unknown(answer: BadGateway) [384 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.StoreBreakerPerRequestTests.Write_answered_502_503_or_504_is_not_retried_and_the_result_is_unknown(HttpStatusCode answer) in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBreakerPerRequestTests.cs:line 102
+   at Academy.Api.Tests.StoreBreakerPerRequestTests.Write_answered_502_503_or_504_is_not_retried_and_the_result_is_unknown(HttpStatusCode answer) in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBreakerPerRequestTests.cs:line 103
+--- End of stack trace from previous location ---
+  Failed Academy.Api.Tests.StoreBreakerPerRequestTests.Write_answered_502_503_or_504_is_not_retried_and_the_result_is_unknown(answer: ServiceUnavailable) [399 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.StoreBreakerPerRequestTests.Write_answered_502_503_or_504_is_not_retried_and_the_result_is_unknown(HttpStatusCode answer) in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBreakerPerRequestTests.cs:line 102
+   at Academy.Api.Tests.StoreBreakerPerRequestTests.Write_answered_502_503_or_504_is_not_retried_and_the_result_is_unknown(HttpStatusCode answer) in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBreakerPerRequestTests.cs:line 103
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:05.72]     Academy.Api.Tests.StoreResilienceTests.Open_breaker_fails_fast_without_calling_the_store_and_says_Retry_After [FAIL]
+  Failed Academy.Api.Tests.StoreResilienceTests.Open_breaker_fails_fast_without_calling_the_store_and_says_Retry_After [466 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.StoreResilienceTests.OpenTheBreakerAsync(SplitHost host, String id) in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreResilienceTests.cs:line 49
+   at Academy.Api.Tests.StoreResilienceTests.Open_breaker_fails_fast_without_calling_the_store_and_says_Retry_After() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreResilienceTests.cs:line 166
+   at Academy.Api.Tests.StoreResilienceTests.Open_breaker_fails_fast_without_calling_the_store_and_says_Retry_After() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreResilienceTests.cs:line 179
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:05.74]     Academy.Api.Tests.StoreBreakerPerRequestTests.Write_answered_502_503_or_504_is_not_retried_and_the_result_is_unknown(answer: GatewayTimeout) [FAIL]
+  Failed Academy.Api.Tests.StoreBreakerPerRequestTests.Write_answered_502_503_or_504_is_not_retried_and_the_result_is_unknown(answer: GatewayTimeout) [311 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.StoreBreakerPerRequestTests.Write_answered_502_503_or_504_is_not_retried_and_the_result_is_unknown(HttpStatusCode answer) in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBreakerPerRequestTests.cs:line 102
+   at Academy.Api.Tests.StoreBreakerPerRequestTests.Write_answered_502_503_or_504_is_not_retried_and_the_result_is_unknown(HttpStatusCode answer) in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBreakerPerRequestTests.cs:line 103
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:06.22]     Academy.Api.Tests.StoreBreakerPerRequestTests.One_failed_read_leaves_the_breaker_closed_and_the_next_request_still_reaches_the_store [FAIL]
+  Failed Academy.Api.Tests.StoreBreakerPerRequestTests.One_failed_read_leaves_the_breaker_closed_and_the_next_request_still_reaches_the_store [191 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.StoreBreakerPerRequestTests.One_failed_read_leaves_the_breaker_closed_and_the_next_request_still_reaches_the_store() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBreakerPerRequestTests.cs:line 47
+   at Academy.Api.Tests.StoreBreakerPerRequestTests.One_failed_read_leaves_the_breaker_closed_and_the_next_request_still_reaches_the_store() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreBreakerPerRequestTests.cs:line 49
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:06.34]     Academy.Api.Tests.StoreResilienceTests.Open_breaker_stops_a_move_before_anything_is_written [FAIL]
+  Failed Academy.Api.Tests.StoreResilienceTests.Open_breaker_stops_a_move_before_anything_is_written [168 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.StoreResilienceTests.OpenTheBreakerAsync(SplitHost host, String id) in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreResilienceTests.cs:line 49
+   at Academy.Api.Tests.StoreResilienceTests.Open_breaker_stops_a_move_before_anything_is_written() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreResilienceTests.cs:line 189
+   at Academy.Api.Tests.StoreResilienceTests.Open_breaker_stops_a_move_before_anything_is_written() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreResilienceTests.cs:line 197
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:06.69]     Academy.Api.Tests.StoreResilienceTests.Read_retries_stop_at_the_limit_and_the_answer_is_503_STORE_UNAVAILABLE [FAIL]
+[xUnit.net 00:00:06.86]     Academy.Api.Tests.StoreResilienceTests.Breaker_closes_after_a_good_probe_and_GET_returns_the_unchanged_state [FAIL]
+  Failed Academy.Api.Tests.StoreResilienceTests.Read_retries_stop_at_the_limit_and_the_answer_is_503_STORE_UNAVAILABLE [175 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.StoreResilienceTests.Read_retries_stop_at_the_limit_and_the_answer_is_503_STORE_UNAVAILABLE() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreResilienceTests.cs:line 103
+   at Academy.Api.Tests.StoreResilienceTests.Read_retries_stop_at_the_limit_and_the_answer_is_503_STORE_UNAVAILABLE() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreResilienceTests.cs:line 105
+--- End of stack trace from previous location ---
+  Failed Academy.Api.Tests.StoreResilienceTests.Breaker_closes_after_a_good_probe_and_GET_returns_the_unchanged_state [168 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.StoreResilienceTests.OpenTheBreakerAsync(SplitHost host, String id) in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreResilienceTests.cs:line 49
+   at Academy.Api.Tests.StoreResilienceTests.Breaker_closes_after_a_good_probe_and_GET_returns_the_unchanged_state() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreResilienceTests.cs:line 209
+   at Academy.Api.Tests.StoreResilienceTests.Breaker_closes_after_a_good_probe_and_GET_returns_the_unchanged_state() in /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/GameApi.Tests/StoreResilienceTests.cs:line 220
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:    12, Passed:   118, Skipped:     0, Total:   130, Duration: 7 s - GameApi.Tests.dll (net10.0)
+EXIT(GameApi)=1
+=== SessionStore.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 611 ms).
+  4 of 5 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.CIXVH1/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.CIXVH1/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.CIXVH1/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.CIXVH1/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   135, Skipped:     0, Total:   135, Duration: 6 s - SessionStore.Tests.dll (net10.0)
+EXIT(SessionStore)=0
+=== Hint.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/Hint.Tests/Hint.Tests.csproj (in 468 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.CIXVH1/src/Hint/Hint.csproj (in 468 ms).
+  3 of 5 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.CIXVH1/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.CIXVH1/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.CIXVH1/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/bp-173lq/gfq-linux-copy.CIXVH1/src/Hint/bin/Debug/net10.0/Hint.dll
+  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.CIXVH1/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    82, Skipped:     0, Total:    82, Duration: 1 s - Hint.Tests.dll (net10.0)
+EXIT(Hint)=0
+=== Rules.Tests (on /mnt/c)
+  Determining projects to restore...
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 245 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/Rules.Tests.csproj (in 463 ms).
+  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 1 s - Rules.Tests.dll (net10.0)
+EXIT(Rules)=0
+=== Boards.Tests (on /mnt/c)
+  Determining projects to restore...
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 306 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/Boards.csproj (in 306 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Boards.Tests/Boards.Tests.csproj (in 497 ms).
+  1 of 4 projects are up-to-date for restore.
+  Rules -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+Test run for /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 282 ms - Boards.Tests.dll (net10.0)
+EXIT(Boards)=0
+=== node tests
+TAP version 13
+# Subtest: model_listen_host_defaults_to_127_0_0_1
+ok 1 - model_listen_host_defaults_to_127_0_0_1
+  ---
+  duration_ms: 1.659086
+  type: 'test'
+  ...
+# Subtest: model_uses_LISTEN_HOST_when_set
+ok 2 - model_uses_LISTEN_HOST_when_set
+  ---
+  duration_ms: 1.247861
+  type: 'test'
+  ...
+# Subtest: model_refuses_an_invalid_listen_host_in_the_function
+ok 3 - model_refuses_an_invalid_listen_host_in_the_function
+  ---
+  duration_ms: 1.792691
+  type: 'test'
+  ...
+# Subtest: model_refuses_an_invalid_listen_host_at_startup
+ok 4 - model_refuses_an_invalid_listen_host_at_startup
+  ---
+  duration_ms: 236.26792
+  type: 'test'
+  ...
+# Subtest: model_without_LISTEN_HOST_listens_on_127_0_0_1
+ok 5 - model_without_LISTEN_HOST_listens_on_127_0_0_1
+  ---
+  duration_ms: 268.29127
+  type: 'test'
+  ...
+# Subtest: model_with_LISTEN_HOST_127_0_0_1_listens_there
+ok 6 - model_with_LISTEN_HOST_127_0_0_1_listens_there
+  ---
+  duration_ms: 361.107844
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1170.166466
+EXIT(node)=0
+=== python tests
+.../usr/lib/python3.14/unittest/case.py:704: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='UTF-8'>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/unittest/case.py:704: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='UTF-8'>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.14/subprocess.py:1139: ResourceWarning: subprocess 4543 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.14/subprocess.py:1139: ResourceWarning: subprocess 4545 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 6 tests in 0.701s
+
+OK
+<sys>:0: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='UTF-8'>
+<sys>:0: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='UTF-8'>
+EXIT(python)=0
