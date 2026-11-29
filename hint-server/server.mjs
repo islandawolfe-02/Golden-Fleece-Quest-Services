@@ -13,6 +13,7 @@
 // Fallback: the first permitted direction in N, E, S, W order, or null. Advice never changes state.
 import http from 'node:http';
 import { DIRECTIONS, evaluate } from './treasure-rules.mjs';
+import { readListenHost } from './listen-host.mjs'; // P5 owned: O19
 
 const PORT = Number(process.env.HINT_PORT ?? 5056);
 const MODE = process.env.HINT_MODE ?? 'success';
@@ -25,6 +26,16 @@ if (!['success', 'validation', 'timeout'].includes(MODE)) {
   console.error(`Unknown HINT_MODE '${MODE}'. Use success, validation or timeout.`);
   process.exit(2);
 }
+
+// >>> P5 owned: O19, the listen address is the optional LISTEN_HOST setting (default 127.0.0.1); a bad value stops the start-up
+let HOST;
+try {
+  HOST = readListenHost(process.env);
+} catch (error) {
+  console.error(error.message);
+  process.exit(2);
+}
+// <<< P5 owned
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -112,4 +123,5 @@ const server = http.createServer(async (req, res) => {
   send(res, 200, result, requestId);
 });
 
-server.listen(PORT, '127.0.0.1', () => console.log(`Hint server (simulated model mode: ${MODE}) on http://127.0.0.1:${PORT}`));
+// P5 owned: O19 (was the fixed address 127.0.0.1)
+server.listen(PORT, HOST, () => console.log(`Hint server (simulated model mode: ${MODE}) on http://${HOST}:${PORT}`));

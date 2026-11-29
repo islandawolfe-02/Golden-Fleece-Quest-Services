@@ -1,0 +1,71 @@
+parent SHA: ff22afe (main after step 11)
+executed on work laptop (WSL, 2026-11-29): node --test tests/Programs/*.test.mjs, then python3 -m unittest
+  ...
+# Subtest: model_uses_LISTEN_HOST_when_set
+ok 2 - model_uses_LISTEN_HOST_when_set
+  ---
+  duration_ms: 0.803177
+  type: 'test'
+  ...
+# Subtest: model_refuses_an_invalid_listen_host_in_the_function
+ok 3 - model_refuses_an_invalid_listen_host_in_the_function
+  ---
+  duration_ms: 1.841098
+  type: 'test'
+  ...
+# Subtest: model_refuses_an_invalid_listen_host_at_startup
+ok 4 - model_refuses_an_invalid_listen_host_at_startup
+  ---
+  duration_ms: 299.706594
+  type: 'test'
+  ...
+# Subtest: model_without_LISTEN_HOST_listens_on_127_0_0_1
+ok 5 - model_without_LISTEN_HOST_listens_on_127_0_0_1
+  ---
+  duration_ms: 319.243598
+  type: 'test'
+  ...
+# Subtest: model_with_LISTEN_HOST_127_0_0_1_listens_there
+ok 6 - model_with_LISTEN_HOST_127_0_0_1_listens_there
+  ---
+  duration_ms: 311.565874
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1480.99773
+NODE EXIT: 0
+test_collector_listen_host_defaults_to_127_0_0_1 (test_listen_host.ReadListenHostTests.test_collector_listen_host_defaults_to_127_0_0_1) ... ok
+test_collector_refuses_an_invalid_listen_host_in_the_function (test_listen_host.ReadListenHostTests.test_collector_refuses_an_invalid_listen_host_in_the_function) ... ok
+test_collector_uses_LISTEN_HOST_when_set (test_listen_host.ReadListenHostTests.test_collector_uses_LISTEN_HOST_when_set) ... ok
+test_collector_refuses_an_invalid_listen_host_at_startup (test_listen_host.StartupTests.test_collector_refuses_an_invalid_listen_host_at_startup) ... /usr/lib/python3.14/unittest/case.py:704: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='UTF-8'>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/unittest/case.py:704: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='UTF-8'>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_collector_with_LISTEN_HOST_127_0_0_1_listens_there (test_listen_host.StartupTests.test_collector_with_LISTEN_HOST_127_0_0_1_listens_there) ... /usr/lib/python3.14/subprocess.py:1139: ResourceWarning: subprocess 34194 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_collector_without_LISTEN_HOST_listens_on_127_0_0_1 (test_listen_host.StartupTests.test_collector_without_LISTEN_HOST_listens_on_127_0_0_1) ... /usr/lib/python3.14/subprocess.py:1139: ResourceWarning: subprocess 34208 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.200s
+
+OK
+<sys>:0: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='UTF-8'>
+<sys>:0: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='UTF-8'>
+<sys>:0: ResourceWarning: unclosed file <_io.TextIOWrapper name=8 encoding='UTF-8'>
+<sys>:0: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='UTF-8'>
+PYTHON EXIT: 0

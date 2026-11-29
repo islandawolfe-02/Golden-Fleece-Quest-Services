@@ -29,3 +29,9 @@ The game rules stay pure: `src/Rules` has no clock, randomness or I/O (the rule 
 |---|---|---|---|
 | `RELEASE_LABEL` | `game-api`, `session-store` | The release the image reports in the `X-Lab-Release` response header and in the start-up log line. Leading and trailing spaces are removed. | `unknown`. An empty or blank value also gives `unknown` (Kubernetes writes `value: ""` for an unset label), so a build with no label never claims to be a known-good release. |
 | `SESSION_STORE_URL` | `game-api` | The address of the session-store service, for example `http://127.0.0.1:5057`. Every create, load and save goes there. | None. `game-api` refuses to start when it is missing, empty, or not an `http`/`https` URL, and the error names the setting. |
+
+## Owned changes to the supplied programs that are not C#
+
+| Change | Where | Why | Tests |
+|---|---|---|---|
+| O19: the optional `LISTEN_HOST` setting (default `127.0.0.1`; an IPv4 address only; anything else exits with code 2) | `hint-server/listen-host.mjs` (new), `hint-server/server.mjs`, `collector/collector.py` (each change is wrapped in `P5 owned: O19` markers), and `hint-server/Containerfile` (copies the new file) | A pod that listens on `127.0.0.1` cannot be reached by its Service, so only the pod's environment on the Mac's cluster sets `LISTEN_HOST=0.0.0.0`. On a laptop nothing sets it, so every process stays on `127.0.0.1`. | `tests/Programs/listen-host.test.mjs` (`node --test`) and `tests/Programs/test_listen_host.py` (`unittest`), run by `scripts/run-tests.sh all`. They never start a server on `0.0.0.0`. |
