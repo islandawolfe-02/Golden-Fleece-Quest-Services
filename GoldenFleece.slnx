@@ -6,6 +6,7 @@
   <Project Path="src/SessionStore/SessionStore.csproj" />
   <Project Path="src/Shared/Shared.csproj" />
   <Project Path="tests/Boards.Tests/Boards.Tests.csproj" />
+  <Project Path="tests/Contract.Tests/Contract.Tests.csproj" />
   <Project Path="tests/GameApi.Tests/GameApi.Tests.csproj" />
   <Project Path="tests/Hint.Tests/Hint.Tests.csproj" />
   <Project Path="tests/HttpRunner/HttpRunner.csproj" />

@@ -3,6 +3,10 @@
     <RootNamespace>Academy.SessionStore</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <!-- ADR 0006: serves the OpenAPI document of this service (step 15). -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- SQLite via Entity Framework Core (the supplied pin). -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
     <!-- Design-time only (ADR 0014), so dotnet-ef can author migrations. Never copied to an image. -->

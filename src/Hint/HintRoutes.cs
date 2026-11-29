@@ -8,7 +8,9 @@ public static class HintRoutes
 {
     public static void Map(WebApplication app)
     {
-        app.MapPost("/internal/hint", Advise);
+        // Step 15: the route also describes itself to the OpenAPI document (name, body, answers); behaviour is unchanged.
+        app.MapPost("/internal/hint", Advise)
+            .WithName("Advise").AcceptsBody<HintRequest>().Produces<HintReply>(200).ProducesErrors(400, 413, 429, 500);
     }
 
     /// <summary>POST /internal/hint: 200 the advice, or 400 INVALID_REQUEST. Changes nothing and reads no storage.</summary>

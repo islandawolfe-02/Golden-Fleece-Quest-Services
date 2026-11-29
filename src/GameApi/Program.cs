@@ -20,6 +20,7 @@ builder.Logging.AddJsonConsole(options =>
 
 builder.Services.AddGameServices(); // P5 owned: O5 (the configuration is read when first needed)
 builder.Services.AddHintAdapter(builder.Configuration);
+builder.Services.AddOpenApi(); // P5 owned: step 15, the OpenAPI document of this service (ADR 0006)
 Telemetry.Start(builder.Services, builder.Configuration);
 
 var app = builder.Build();
@@ -81,6 +82,7 @@ app.UseRequestGate();
 
 app.MapHealth();
 Routes.Map(app);
+app.MapOpenApi(); // P5 owned: step 15, GET /openapi/v1.json
 
 // P5 owned: O3 (was the constant) and O5 (the store is now the session-store service, logged by its address)
 app.Logger.LogInformation("Release {Release}; session-store {SessionStoreUrl}; training failures {Failures}", release,
