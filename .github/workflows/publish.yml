@@ -1,0 +1,115 @@
+# Publishes the five images to GHCR after the gates pass (plan section 8). It never touches a cluster: Argo CD Image Updater
+# in the cluster watches GHCR (ADR 0001). Actions are pinned by SHA; the real SHAs are TBD (blocked: network).
+name: publish
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  push-images:
+    needs: [ci]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write # the only job that may push images
+    strategy:
+      matrix:
+        include:
+          - component: game-api
+            containerfile: src/GameApi/Containerfile
+          - component: session-store
+            containerfile: src/SessionStore/Containerfile
+          - component: hint
+            containerfile: src/Hint/Containerfile
+          - component: model
+            containerfile: model/Containerfile
+          - component: collector
+            containerfile: collector/Containerfile
+    steps:
+      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+      - name: Work out the image name and the tags
+        id: names
+        env:
+          OWNER: ${{ github.repository_owner }}
+          SHA: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          COMPONENT: ${{ matrix.component }}
+        run: |
+          image="ghcr.io/${OWNER,,}/golden-fleece-quest-services/${COMPONENT}"
+          tags="${image}:sha-${SHA:0:12}"
+          if [ "$EVENT" = "release" ]; then
+            if ! [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "refusing: the release tag $RELEASE_TAG is not vX.Y.Z"
+              exit 1
+            fi
+            tags="${tags},${image}:${RELEASE_TAG}"
+          fi
+          echo "image=${image}" >> "$GITHUB_OUTPUT"
+          echo "tags=${tags}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-qemu-action@TBD-blocked-network # version TBD (blocked: network)
+      - uses: docker/setup-buildx-action@TBD-blocked-network # version TBD (blocked: network)
+      - uses: docker/login-action@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push both platforms
+        id: build
+        uses: docker/build-push-action@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          context: .
+          file: ${{ matrix.containerfile }}
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.names.outputs.tags }}
+          labels: |
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+      - name: Print the digest
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+          IMAGE: ${{ steps.names.outputs.image }}
+        run: echo "${IMAGE}@${DIGEST}" >> "$GITHUB_STEP_SUMMARY"
+
+  move-release-tag:
+    # Only a published GitHub release moves the `release` tag that Argo CD Image Updater follows (ADR 0001 addendum M1).
+    if: github.event_name == 'release'
+    needs: [push-images]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: docker/setup-buildx-action@TBD-blocked-network # version TBD (blocked: network)
+      - uses: docker/login-action@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check both platforms, then move the release tag of each image
+        env:
+          OWNER: ${{ github.repository_owner }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          # The --format value of imagetools inspect is TBD (verify on the first online run).
+          echo "| image | old digest | new digest |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          for component in game-api session-store hint model collector; do
+            image="ghcr.io/${OWNER,,}/golden-fleece-quest-services/${component}"
+            listing="$(docker buildx imagetools inspect "${image}:${RELEASE_TAG}")"
+            grep -q "linux/amd64" <<<"$listing" && grep -q "linux/arm64" <<<"$listing" || { echo "refusing: ${component}:${RELEASE_TAG} is missing a platform"; exit 1; }
+            old="$(docker buildx imagetools inspect "${image}:release" --format '{{.Manifest.Digest}}' 2>/dev/null || echo none)"
+            docker buildx imagetools create -t "${image}:release" "${image}:${RELEASE_TAG}"
+            new="$(docker buildx imagetools inspect "${image}:release" --format '{{.Manifest.Digest}}')"
+            echo "| ${component} | ${old} | ${new} |" >> "$GITHUB_STEP_SUMMARY"
+          done

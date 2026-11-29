@@ -1,0 +1,35 @@
+# Dependency updates (plan section 8). The one Directory.Packages.props holds every NuGet pin. There is no npm entry: the model
+# has no npm dependencies. The dotnet tools (dotnet-ef, dotnet-stryker) are checked by hand at each release, because Dependabot
+# may not read .config/dotnet-tools.json (TBD, verify online).
+# TBD (verify online): Dependabot's docker ecosystem may only look for files named Dockerfile, not Containerfile; if so, the
+# digests are bumped by hand and this section changes.
+version: 2
+updates:
+  - package-ecosystem: "nuget"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/src/GameApi"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/src/SessionStore"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/src/Hint"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/model"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/collector"
+    schedule:
+      interval: "weekly"

@@ -1,0 +1,56 @@
+# Manual rollback (plan section 8, ADR 0001 addendum M3): moves the `release` tag of every image back to an earlier release.
+# It does not touch Git, a cluster or the database (every migration is expand-only, so the schema stays newer than the image).
+# Actions are pinned by SHA; the real SHAs are TBD (blocked: network).
+name: rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "The release to go back to, for example v1.2.3"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: docker/setup-buildx-action@TBD-blocked-network # version TBD (blocked: network)
+      - uses: docker/login-action@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check the version, check all five images, then retag release
+        env:
+          OWNER: ${{ github.repository_owner }}
+          VERSION: ${{ inputs.version }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          if ! [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "refusing: $VERSION is not vX.Y.Z"
+            exit 1
+          fi
+          components="game-api session-store hint model collector"
+          # First check everything, so a missing image never leaves the five images on different releases.
+          for component in $components; do
+            image="ghcr.io/${OWNER,,}/golden-fleece-quest-services/${component}"
+            listing="$(docker buildx imagetools inspect "${image}:${VERSION}")" || { echo "refusing: ${component}:${VERSION} does not exist"; exit 1; }
+            grep -q "linux/amd64" <<<"$listing" && grep -q "linux/arm64" <<<"$listing" || { echo "refusing: ${component}:${VERSION} is missing a platform"; exit 1; }
+          done
+          echo "Rollback to ${VERSION} by ${ACTOR} at $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_STEP_SUMMARY"
+          echo "| image | from digest | to digest |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          for component in $components; do
+            image="ghcr.io/${OWNER,,}/golden-fleece-quest-services/${component}"
+            old="$(docker buildx imagetools inspect "${image}:release" --format '{{.Manifest.Digest}}' 2>/dev/null || echo none)"
+            docker buildx imagetools create -t "${image}:release" "${image}:${VERSION}"
+            new="$(docker buildx imagetools inspect "${image}:release" --format '{{.Manifest.Digest}}')"
+            echo "| ${component} | ${old} | ${new} |" >> "$GITHUB_STEP_SUMMARY"
+          done
