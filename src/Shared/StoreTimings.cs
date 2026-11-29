@@ -7,6 +7,8 @@ namespace Academy.Shared;
 public static class StoreTimings
 {
     // How long a save waits for the database write lock before the store gives up and answers 503 STORE_UNAVAILABLE.
-    // Why 5 now: the value before step 13a, kept so the step-13a test fails first.
-    public const int DatabaseLockWaitSeconds = 5;
+    // Why 1: saving one row takes milliseconds, so one second only ends a request stuck behind a hung writer. It must stay
+    // at most half of game-api's write attempt timeout (2 s, StoreResilienceSettings), so the store gives its own
+    // "busy, nothing was changed" answer before game-api gives up and has to say "result unknown".
+    public const int DatabaseLockWaitSeconds = 1;
 }

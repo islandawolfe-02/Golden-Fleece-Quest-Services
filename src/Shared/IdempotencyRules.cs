@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
 
 namespace Academy.Shared;
 
@@ -25,8 +26,8 @@ public static class IdempotencyRules
     // Why a cap: a stored answer is one session envelope (about 2 KB), so anything near this size is not a real answer.
     private const int largestStoredAnswerLength = 16 * 1024;
 
-    private const int lowestHttpStatus = 100;
-    private const int highestHttpStatus = 599;
+    // Only an accepted move is ever stored (a rejection writes nothing, not even a key; ADR-0007), and that is a 200.
+    private const int storedAnswerStatus = 200;
 
     /// <summary>True when the key is 1 to 64 letters, digits, dots, underscores or dashes (the same rule as the request id).</summary>
     public static bool IsValidKey(string? key)
@@ -34,7 +35,11 @@ public static class IdempotencyRules
         return key is not null && LabHeaders.IsSafeId(key);
     }
 
-    /// <summary>The text two requests are compared by: the type and the direction, so spacing in the JSON does not matter.</summary>
+    /// <summary>
+    /// The text two requests are compared by: the type and the direction, so spacing in the JSON does not matter.
+    /// If-Match is deliberately NOT part of it: it says which version the client saw, not what the client asked for, so a
+    /// resend of the same move with a different If-Match is still the same request and is replayed.
+    /// </summary>
     public static string CanonicalBody(string type, string direction)
     {
         return type + ":" + direction;
@@ -74,10 +79,24 @@ public static class IdempotencyRules
         return record is not null
             && IsValidKey(record.Key)
             && IsValidHash(record.BodyHash)
-            && record.ResponseStatus >= lowestHttpStatus
-            && record.ResponseStatus <= highestHttpStatus
+            && record.ResponseStatus == storedAnswerStatus
             && !string.IsNullOrEmpty(record.ResponseBody)
-            && record.ResponseBody.Length <= largestStoredAnswerLength;
+            && record.ResponseBody.Length <= largestStoredAnswerLength
+            && IsJson(record.ResponseBody);
+    }
+
+    // A replay sends the stored text back as JSON, so text that is not JSON can never be a stored answer.
+    private static bool IsJson(string text)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(text);
+            return true;
+        }
+        catch (JsonException)
+        {
+            return false;
+        }
     }
 
     /// <summary>The oldest creation time a key may have at this moment (24 hours ago) and still count.</summary>

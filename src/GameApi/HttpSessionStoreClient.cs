@@ -193,15 +193,19 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
             throw new NotFoundFailure("The session-store does not know this session.");
         }
 
+        var error = await ReadErrorAsync(response);
+
         // 502, 503 and 504 (still there after the reads were tried again) mean the store is down: the same 503 as a refused connection.
         if (StoreResilience.IsUnavailableStatus(response.StatusCode))
         {
-            // Only a proven read leaves nothing unknown; a request we cannot see is treated as a write, which is the honest side.
+            // The store's own STORE_UNAVAILABLE answer (its database was busy) says nothing was written. Any other 5xx, for
+            // example from a proxy, proves nothing: only a proven read leaves nothing unknown, and a request we cannot see is
+            // treated as a write, which is the honest side.
+            var storeSaysNothingChanged = error is not null && error.Code == ErrorCodes.StoreUnavailable;
             var isRead = response.RequestMessage is not null && response.RequestMessage.Method == HttpMethod.Get;
-            throw new StoreUnavailableFailure($"The session-store answered {(int)response.StatusCode}.", resultUnknown: !isRead);
+            throw new StoreUnavailableFailure($"The session-store answered {(int)response.StatusCode}.", resultUnknown: !isRead && !storeSaysNothingChanged);
         }
 
-        var error = await ReadErrorAsync(response);
         if (response.StatusCode == HttpStatusCode.PreconditionFailed && error is not null && error.Code == ErrorCodes.StaleVersion)
         {
             throw new StaleVersionFailure();

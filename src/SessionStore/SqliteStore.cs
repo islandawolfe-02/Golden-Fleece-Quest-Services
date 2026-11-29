@@ -90,15 +90,16 @@ public sealed class SqliteStore(GameDb db, TimeProvider clock)
         {
             return await SaveMoveInTransactionAsync(id, state, expectedVersion, failAfterWrite, idempotency);
         }
-        // A request that cannot get the database lock lost the race to another writer, the same as a version
-        // mismatch, so the caller answers 412 and nothing was written. Any other database error stays a 500.
+        // A request that cannot get the database lock in time is not a version mismatch: the lock is taken by the first
+        // statement, before anything is written, so nothing was changed and the caller answers 503 STORE_UNAVAILABLE.
+        // A real version mismatch stays StaleVersion (412). Any other database error stays a 500.
         catch (SqliteException error) when (IsBusyOrLocked(error))
         {
-            return new SaveMoveResult(SaveMoveOutcome.StaleVersion);
+            return new SaveMoveResult(SaveMoveOutcome.Busy);
         }
         catch (DbUpdateException error) when (error.InnerException is SqliteException inner && IsBusyOrLocked(inner))
         {
-            return new SaveMoveResult(SaveMoveOutcome.StaleVersion);
+            return new SaveMoveResult(SaveMoveOutcome.Busy);
         }
     }
 
@@ -170,6 +171,7 @@ public sealed class SqliteStore(GameDb db, TimeProvider clock)
     {
         var now = clock.GetUtcNow().UtcDateTime;
         var cutoff = IdempotencyRules.ExpiryCutoff(now);
+        // shortcut: no index on CreatedAtUtc, so this delete scans the table; fine for one player with 24 h of keys, add an index (a new migration) if the table ever grows large.
         await db.IdempotencyKeys.Where(k => k.CreatedAtUtc < cutoff).ExecuteDeleteAsync();
         db.IdempotencyKeys.Add(new IdempotencyKeyRow
         {
