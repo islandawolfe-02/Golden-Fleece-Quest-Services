@@ -43,4 +43,25 @@ public class StoreBackstopLimitTests
         Assert.Equal(HttpStatusCode.OK, health.StatusCode);
         Assert.Equal(HttpStatusCode.OK, healthz.StatusCode);
     }
+
+    [Theory]
+    [InlineData("/Health")]
+    [InlineData("/HEALTHZ")]
+    [InlineData("/health/")]
+    public async Task Health_probe_written_in_another_case_or_with_a_trailing_slash_is_not_counted(string probePath)
+    {
+        // Arrange (step 14a): a backstop of one request per window, and the health route answers whatever the case (routing ignores case).
+        await using var host = await StoreHost.StartMigratedWithBackstopAsync(new RateLimitRule(1, window));
+
+        // Act: three probes in a row.
+        var statuses = new List<HttpStatusCode>();
+        for (var number = 0; number < 3; number++)
+        {
+            using var probe = await host.Client.GetAsync(probePath);
+            statuses.Add(probe.StatusCode);
+        }
+
+        // Assert: none of them was counted, so none was refused.
+        Assert.All(statuses, status => Assert.Equal(HttpStatusCode.OK, status));
+    }
 }

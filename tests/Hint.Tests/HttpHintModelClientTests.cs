@@ -301,6 +301,23 @@ public class HttpHintModelClientTests
     }
 
     [Fact]
+    public async Task Reply_that_never_ends_is_stopped_at_the_size_cap_and_is_unavailable()
+    {
+        // Arrange (step 14a): a reply with no announced length that would write 20 MB. The cap is 16 KB.
+        var cap = ModelResilienceSettings.Default.MaximumResponseBytes;
+        var runaway = new EndlessContent();
+        var model = new ScriptedModelHandler().ThenContent(runaway);
+        using var provider = Build(model);
+
+        // Act
+        var reply = await AskAsync(provider);
+
+        // Assert: unavailable, and the reader gave up soon after the cap instead of taking the whole body into memory.
+        Assert.Equal(ModelOutcome.Unavailable, reply.Outcome);
+        Assert.True(runaway.BytesWritten < cap * 2, $"{runaway.BytesWritten} bytes were read; the cap is {cap}");
+    }
+
+    [Fact]
     public async Task Request_goes_to_the_model_path_with_the_board_state_version_and_request_id()
     {
         // Arrange

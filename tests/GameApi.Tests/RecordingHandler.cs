@@ -39,12 +39,22 @@ internal sealed class RecordingHandler(HttpMessageHandler inner) : DelegatingHan
     /// <summary>When true, AnswerEveryCallWith applies only to writes (not GET).</summary>
     internal bool AnswerOnlyWrites { get; set; }
 
+    /// <summary>When set, every write (not GET) is answered with what this makes instead of reaching the store (for example the store's own 429 or 413).</summary>
+    internal Func<HttpResponseMessage>? WriteAnswer { get; set; }
+
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
         Attempts++;
         if (AnswerEveryCallWith is not null && (!AnswerOnlyWrites || request.Method != HttpMethod.Get))
         {
             return new HttpResponseMessage(AnswerEveryCallWith.Value) { RequestMessage = request };
+        }
+
+        if (WriteAnswer is not null && request.Method != HttpMethod.Get)
+        {
+            var answer = WriteAnswer();
+            answer.RequestMessage = request;
+            return answer;
         }
 
         if (WritesToAnswerWithStoreBusy > 0 && request.Method != HttpMethod.Get)

@@ -28,6 +28,13 @@ internal sealed class ScriptedModelHandler : HttpMessageHandler
         return this;
     }
 
+    /// <summary>A 200 answer whose body is the given content (for example one that never ends).</summary>
+    internal ScriptedModelHandler ThenContent(HttpContent content)
+    {
+        script.Add(() => new HttpResponseMessage(HttpStatusCode.OK) { Content = content });
+        return this;
+    }
+
     internal ScriptedModelHandler ThenThrow(Exception error)
     {
         script.Add(() => throw error);

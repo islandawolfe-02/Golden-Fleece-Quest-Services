@@ -154,4 +154,27 @@ public class HintCallTests
         Assert.Equal("HINT_UNAVAILABLE", body["code"]!.GetValue<string>());
         Assert.Equal(3, failing.Calls);
     }
+
+    [Theory]
+    [InlineData("application/json", "<html>oops</html>")]
+    [InlineData("text/html", "<html>oops</html>")]
+    [InlineData("text/plain", "")]
+    public async Task Hint_service_answer_that_is_not_json_gives_503_HINT_UNAVAILABLE(string contentType, string text)
+    {
+        // Arrange (step 14a): a 200 whose body is not the JSON the hint service promises (a proxy page, for example).
+        var odd = new ScriptedHintHandler(HttpStatusCode.OK, text, contentType: contentType);
+        await using var host = await SplitHost.StartAsync(hintHandler: odd);
+        var id = await CreateSessionAsync(host, ReferenceBoardId);
+        var before = (await GetSessionAsync(host, id)).ToJsonString();
+
+        // Act
+        using var response = await HintAsync(host, id, "req-14a-odd");
+        var body = await ReadJsonAsync(response);
+
+        // Assert: the same clean answer as an unreachable hint service (not a 500), and the game is unchanged.
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        Assert.Equal("HINT_UNAVAILABLE", body["code"]!.GetValue<string>());
+        Assert.Equal("req-14a-odd", body["requestId"]!.GetValue<string>());
+        Assert.Equal(before, (await GetSessionAsync(host, id)).ToJsonString());
+    }
 }
