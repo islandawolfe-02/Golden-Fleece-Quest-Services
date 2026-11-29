@@ -1,0 +1,65 @@
+parent SHA: 44c71ac; step 16 GREEN (tested working tree on top of RED commit 5a46a15): Contract and GameApi test projects, Linux-disk copy; executed on work laptop (WSL, 2026-11-29)
+=== Contract.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.S5kceQ/src/Shared/Shared.csproj (in 224 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.S5kceQ/src/Rules/Rules.csproj (in 217 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.S5kceQ/src/Boards/Boards.csproj (in 234 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.S5kceQ/src/GameApi/GameApi.csproj (in 524 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.S5kceQ/src/Hint/Hint.csproj (in 525 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.S5kceQ/tests/Contract.Tests/Contract.Tests.csproj (in 725 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.S5kceQ/src/SessionStore/SessionStore.csproj (in 735 ms).
+  Rules -> /home/bp-173lq/gfq-linux-copy.S5kceQ/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.S5kceQ/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.S5kceQ/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/bp-173lq/gfq-linux-copy.S5kceQ/src/Hint/bin/Debug/net10.0/Hint.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.S5kceQ/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.S5kceQ/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  Contract.Tests -> /home/bp-173lq/gfq-linux-copy.S5kceQ/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.S5kceQ/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    16, Skipped:     0, Total:    16, Duration: 1 s - Contract.Tests.dll (net10.0)
+EXIT(Contract)=0
+=== GameApi.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.S5kceQ/tests/GameApi.Tests/GameApi.Tests.csproj (in 550 ms).
+  5 of 6 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.S5kceQ/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.S5kceQ/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.S5kceQ/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.S5kceQ/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.S5kceQ/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.S5kceQ/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.S5kceQ/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:06.40]     Academy.Api.Tests.HintCallTests.Public_hint_answer_has_hint_source_and_request_id_but_not_the_internal_fallback_reason [FAIL]
+  Failed Academy.Api.Tests.HintCallTests.Public_hint_answer_has_hint_source_and_request_id_but_not_the_internal_fallback_reason [372 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+Expected: ["hint", "requestId", "source"]
+Actual:   ["hint", "requestId", "source", "stateVersion"]
+                                          ↑ (pos 3)
+  Stack Trace:
+     at Academy.Api.Tests.HintCallTests.Public_hint_answer_has_hint_source_and_request_id_but_not_the_internal_fallback_reason() in /home/bp-173lq/gfq-linux-copy.S5kceQ/tests/GameApi.Tests/HintCallTests.cs:line 93
+   at Academy.Api.Tests.HintCallTests.Public_hint_answer_has_hint_source_and_request_id_but_not_the_internal_fallback_reason() in /home/bp-173lq/gfq-linux-copy.S5kceQ/tests/GameApi.Tests/HintCallTests.cs:line 96
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:08.24]     Academy.Api.Tests.ActionTelemetryTests.Collector_url_receives_the_action_span_with_the_request_id [FAIL]
+  Failed Academy.Api.Tests.ActionTelemetryTests.Collector_url_receives_the_action_span_with_the_request_id [417 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "[{"ts":"2026-11-29T08:59:33.8764860Z","jo"···
+Not found: ""requestId":"req-16-collected""
+  Stack Trace:
+     at Academy.Api.Tests.ActionTelemetryTests.Collector_url_receives_the_action_span_with_the_request_id() in /home/bp-173lq/gfq-linux-copy.S5kceQ/tests/GameApi.Tests/ActionTelemetryTests.cs:line 105
+   at Academy.Api.Tests.ActionTelemetryTests.Collector_url_receives_the_action_span_with_the_request_id() in /home/bp-173lq/gfq-linux-copy.S5kceQ/tests/GameApi.Tests/ActionTelemetryTests.cs:line 106
+   at Academy.Api.Tests.ActionTelemetryTests.Collector_url_receives_the_action_span_with_the_request_id() in /home/bp-173lq/gfq-linux-copy.S5kceQ/tests/GameApi.Tests/ActionTelemetryTests.cs:line 106
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     2, Passed:   149, Skipped:     0, Total:   151, Duration: 9 s - GameApi.Tests.dll (net10.0)
+EXIT(GameApi)=1
