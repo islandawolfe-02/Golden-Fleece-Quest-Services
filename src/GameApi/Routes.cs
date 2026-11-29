@@ -70,7 +70,7 @@ public static class Routes
 
     /// <summary>POST /api/sessions/{id}/actions { "type": "move", "direction": "east" }.</summary>
     public static async Task<IResult> Act(
-        string id, HttpContext context, IGameRules rules, ISessionStore store, TrainingFailures failures)
+        string id, HttpContext context, IGameRules rules, ISessionStore store, TrainingFailures failures, ILoggerFactory loggers)
     {
         // Supplied input-shape validation: string type "move" and a known direction.
         var body = await RequestParser.ReadObjectAsync(context);
@@ -123,6 +123,16 @@ public static class Routes
 
         // P5 owned: O7, the move is checked against the stored board, not the reference board
         var result = rules.Apply(session.Board, session.State, new MoveAction(type, direction));
+
+        // >>> P5 owned: step 21 (owner decision D6), on a generated board a rock or an edge wrecks the voyage: lost, nothing else changes
+        if (VoyageRules.IsCrash(session.Board, result))
+        {
+            var reason = VoyageRules.ReasonFor(session.Board, session.State, direction);
+            loggers.CreateLogger("Academy.Api.Voyage").LogWarning(
+                "Voyage wrecked on {BoardId}: reason {Reason}, session {SessionId}, request {RequestId}", session.Board.Id, reason, id, context.TraceIdentifier);
+            result = new MoveResult(true, null, VoyageRules.Wreck(session.State));
+        }
+        // <<< P5 owned
 
         if (!result.Accepted) return Error(context, 409, result.Reason!, "Move rejected; confirmed state is unchanged.");
 

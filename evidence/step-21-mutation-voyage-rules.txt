@@ -1,0 +1,43 @@
+a428274d046ad85a3dddb84ebe4a8791839bdb00
+executed on work laptop (WSL, 2026-11-29/30): Stryker voyage-rules
+│                                    │ uded │      │       │        │     │    │
+│ Boards/SeededRandom.cs             │ Excl │    0 │     0 │      2 │   0 │  0 │
+│                                    │ uded │      │       │        │     │    │
+│ Contracts.cs                       │  N/A │    0 │     0 │      8 │   0 │  1 │
+│ GameRateLimits.cs                  │  N/A │    0 │     0 │      0 │   0 │  0 │
+│ HealthEndpoint.cs                  │  N/A │    0 │     0 │      9 │   0 │  0 │
+│ HintClient.cs                      │  N/A │    0 │     0 │     37 │   0 │  2 │
+│ HintResilience.cs                  │  N/A │    0 │     0 │     16 │   0 │  0 │
+│ HintSettings.cs                    │  N/A │    0 │     0 │     15 │   0 │  0 │
+│ HttpSessionStoreClient.cs          │  N/A │    0 │     0 │    163 │   0 │  1 │
+│ OpenApiBodies.cs                   │  N/A │    0 │     0 │      0 │   0 │  0 │
+│ Program.cs                         │  N/A │    0 │     0 │     70 │   0 │  0 │
+│ Registrations.cs                   │  N/A │    0 │     0 │     27 │   0 │  0 │
+│ RequestGate.cs                     │  N/A │    0 │     0 │      6 │   0 │  0 │
+│ RequestGateMiddleware.cs           │  N/A │    0 │     0 │      7 │   0 │  0 │
+│ Routes.cs                          │  N/A │    0 │     0 │    125 │   0 │ 12 │
+│ SessionStoreSettings.cs            │  N/A │    0 │     0 │     17 │   0 │  0 │
+│ StartGameService.cs                │  N/A │    0 │     0 │      9 │   0 │  0 │
+│ StoreErrors.cs                     │  N/A │    0 │     0 │      9 │   0 │  0 │
+│ StoreResilience.cs                 │  N/A │    0 │     0 │     36 │   0 │  0 │
+│ StoreResilienceSettings.cs         │  N/A │    0 │     0 │      5 │   0 │  0 │
+│ Telemetry.cs                       │  N/A │    0 │     0 │     34 │   0 │  0 │
+│ TrainingFailures.cs                │  N/A │    0 │     0 │      2 │   0 │  0 │
+│ VersionTag.cs                      │  N/A │    0 │     0 │     18 │   0 │  9 │
+│ VoyageRules.cs                     │ 95.4 │   21 │     0 │      5 │   0 │  0 │
+│                                    │    5 │      │       │        │     │    │
+╰────────────────────────────────────┴──────┴──────┴───────┴────────┴─────┴────╯
+
+Your json report has been generated at:
+file://<wsl-home>/gfq-mutation.N5GILv/mutation-output/voyage-rules/reports/m
+utation-report.json
+
+Your html report has been generated at:
+file://<wsl-home>/gfq-mutation.N5GILv/mutation-output/voyage-rules/reports/m
+utation-report.html
+You can open it in your browser of choice.
+[18:38:01 INF] Time Elapsed 00:02:39.0487652
+[18:38:01 INF] The final mutation score is 95.45 %
+=== voyage-rules finished with exit code 0 after 2 min 40 s
+reports kept in: evidence/mutation/run-20261129T183516Z
+exit 0

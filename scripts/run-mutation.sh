@@ -8,7 +8,7 @@
 # back to evidence/mutation/<label>-<UTC time>/ (a new folder every time; evidence is never overwritten). A target that runs
 # longer than the time limit below is stopped, its output is kept, and the script reports it.
 # Usage: run-mutation.sh <target>... [--break-at N]
-#   targets: rules  boards  gameapi-boards  move-safety-shared  move-safety-api  hint  all
+#   targets: rules  boards  gameapi-boards  move-safety-shared  move-safety-api  voyage-rules  hint  all
 # Exit code: 0 every target met the threshold; 1 a target is below it or failed; 2 bad usage.
 set -u -o pipefail
 set -f # the mutate globs below must reach Stryker as written, never expanded by this shell
@@ -20,9 +20,9 @@ break_at=""
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --break-at) break_at="${2:-}"; shift 2 ;;
-    all) targets+=(rules boards gameapi-boards move-safety-shared move-safety-api hint); shift ;;
-    rules | boards | gameapi-boards | move-safety-shared | move-safety-api | hint) targets+=("$1"); shift ;;
-    *) echo "usage: run-mutation.sh <rules|boards|gameapi-boards|move-safety-shared|move-safety-api|hint|all>... [--break-at N]"; exit 2 ;;
+    all) targets+=(rules boards gameapi-boards move-safety-shared move-safety-api voyage-rules hint); shift ;;
+    rules | boards | gameapi-boards | move-safety-shared | move-safety-api | voyage-rules | hint) targets+=("$1"); shift ;;
+    *) echo "usage: run-mutation.sh <rules|boards|gameapi-boards|move-safety-shared|move-safety-api|voyage-rules|hint|all>... [--break-at N]"; exit 2 ;;
   esac
 done
 if [ "${#targets[@]}" -eq 0 ]; then
@@ -97,6 +97,7 @@ for target in "${targets[@]}"; do
     gameapi-boards) run_target gameapi-boards GameApi.csproj "GameApi.Tests" "Boards/*.cs" ;;
     move-safety-shared) run_target move-safety-shared Shared.csproj "SessionStore.Tests" "IdempotencyRules.cs LabHeaders.cs{19..29}" ;;
     move-safety-api) run_target move-safety-api GameApi.csproj "GameApi.Tests" "VersionTag.cs" ;;
+    voyage-rules) run_target voyage-rules GameApi.csproj "GameApi.Tests" "VoyageRules.cs" ;;
     hint) run_target hint Hint.csproj "Hint.Tests" "HintAdvisor.cs HintReasons.cs HintRequestChecks.cs" ;;
   esac || failed=1
 done
