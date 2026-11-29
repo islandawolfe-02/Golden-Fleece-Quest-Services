@@ -1,7 +1,7 @@
 # Golden-Fleece-Quest-Services
 
 The C# backend of the Golden Fleece Quest game (a treasure hunt on a grid). Run every test with
-`bash scripts/run-tests.sh all`; `bash scripts/run-tests.sh probes` runs only the style-gate proofs.
+`bash scripts/run-tests.sh all`; `bash scripts/run-tests.sh probes` runs only the style-gate proofs. `bash scripts/run-tests-linux-disk.sh all` does the same on a temporary copy on the WSL disk (about twice as fast; it prints the tested commit and always deletes the copy; `--selftest` checks that). The real gate is still `run-tests.sh all` in the repo.
 
 ## Build rules and why
 
