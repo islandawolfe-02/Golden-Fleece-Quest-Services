@@ -57,6 +57,12 @@ public static class ErrorMapping
                 context.Response.Clear();
                 await ErrorResponse.Create(context, 422, ErrorCodes.IdempotencyKeyReused, keyReusedMessage).ExecuteAsync(context);
             }
+            // A real server stops reading a body that grows past the limit (UseRequestSizeLimit) with this exception: same 413 answer.
+            catch (BadHttpRequestException ex) when (ex.StatusCode == StatusCodes.Status413PayloadTooLarge && !context.Response.HasStarted)
+            {
+                context.Response.Clear();
+                await RequestSizeLimit.Refuse(context);
+            }
             catch (NotFoundFailure) when (!context.Response.HasStarted)
             {
                 context.Response.Clear();

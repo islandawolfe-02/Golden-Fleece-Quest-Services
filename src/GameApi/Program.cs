@@ -41,6 +41,12 @@ var release = ReleaseLabel.FromSetting(app.Configuration["RELEASE_LABEL"]);
 // <<< P5 owned
 app.UseLabHeaders(release, environment);
 
+// >>> P5 owned: O8, the limits come right after the request id (so a 429 or 413 carries it) and before the gate (so a flood
+// cannot queue behind it): the rate limit first, then the body size
+app.UseRateLimiter();
+app.UseRequestSizeLimit(RequestLimits.GameApiMaximumBodyBytes);
+// <<< P5 owned
+
 // Action telemetry wraps the error mapping, so a failed save is already a 500 when it is tagged.
 app.Use(async (context, next) =>
 {

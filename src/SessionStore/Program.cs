@@ -38,6 +38,8 @@ if (migrate)
 var environment = app.Configuration["LAB_ENV"] ?? "local";
 var release = ReleaseLabel.FromSetting(app.Configuration["RELEASE_LABEL"]);
 app.UseLabHeaders(release, environment);
+app.UseRateLimiter();
+app.UseRequestSizeLimit(RequestLimits.StoreMaximumBodyBytes);
 app.UseErrorMapping();
 
 app.MapHealth();

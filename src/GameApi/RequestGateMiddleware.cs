@@ -1,16 +1,17 @@
 namespace Academy.Api;
 
-// >>> P5 owned: O5, the supplied UseRequestGate (was in Plumbing.cs) moved here, behaviour unchanged (O8 narrows it in step 14)
+// >>> P5 owned: O5, the supplied UseRequestGate (was in Plumbing.cs) moved here; O8 narrows it: only the actions (the writes) take the gate
 public static class RequestGateMiddleware
 {
-    private const string apiPrefix = "/api";
-
-    /// <summary>Only one /api request at a time in this training host.</summary>
+    /// <summary>
+    /// Only one action (move) at a time in this host. Reads, hints and starts do not wait for the gate, so a slow hint
+    /// cannot block a move (the supplied gate covered every /api request).
+    /// </summary>
     public static IApplicationBuilder UseRequestGate(this IApplicationBuilder app)
     {
         return app.Use(async (context, next) =>
         {
-            if (!context.Request.Path.StartsWithSegments(apiPrefix))
+            if (!Telemetry.IsAction(context))
             {
                 await next(context);
                 return;

@@ -15,11 +15,12 @@ public static class Routes
 
     public static void Map(WebApplication app)
     {
-        app.MapGet("/api/boards/{id}", GetBoard);
-        app.MapPost("/api/sessions", Create);
-        app.MapGet("/api/sessions/{id}", Get);
-        app.MapPost("/api/sessions/{id}/actions", Act);
-        app.MapPost("/api/sessions/{id}/hint", Hint);
+        // P5 owned: O8, each route asks for its rate limit policy
+        app.MapGet("/api/boards/{id}", GetBoard).RequireRateLimiting(RatePolicies.Reads);
+        app.MapPost("/api/sessions", Create).RequireRateLimiting(RatePolicies.Starts);
+        app.MapGet("/api/sessions/{id}", Get).RequireRateLimiting(RatePolicies.Reads);
+        app.MapPost("/api/sessions/{id}/actions", Act).RequireRateLimiting(RatePolicies.Moves);
+        app.MapPost("/api/sessions/{id}/hint", Hint).RequireRateLimiting(RatePolicies.Hints);
     }
 
     public static IResult GetBoard(string id, HttpContext context) =>

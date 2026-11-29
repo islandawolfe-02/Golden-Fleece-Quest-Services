@@ -27,4 +27,13 @@ public sealed record GameRateLimits
     /// <summary>The production values.</summary>
     public static GameRateLimits Default { get; } = new();
 }
+
+/// <summary>The names of the rate limit policies, used where the limits are registered and where the routes ask for one.</summary>
+public static class RatePolicies
+{
+    public const string Moves = "moves";
+    public const string Hints = "hints";
+    public const string Reads = "reads";
+    public const string Starts = "starts";
+}
 // <<< P5 owned
