@@ -1,0 +1,31 @@
+parent SHA: f399dff (f399dff, the step 14 feature commit; step 12 and 13b added no package beyond the pinned Microsoft.Extensions.Http.Resilience 10.11.1); executed on work laptop (WSL, 2026-11-29)
+  Determining projects to restore...
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 1.12 sec).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Boards/Boards.csproj (in 1.16 sec).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 1.17 sec).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/HttpRunner/HttpRunner.csproj (in 61 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Rules.Tests/Rules.Tests.csproj (in 868 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/Hint/Hint.csproj (in 2.72 sec).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 2.72 sec).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Boards.Tests/Boards.Tests.csproj (in 2.72 sec).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Hint.Tests/Hint.Tests.csproj (in 867 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/src/SessionStore/SessionStore.csproj (in 2.77 sec).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 683 ms).
+  Restored /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 2.72 sec).
+
+The following sources were used:
+   https://api.nuget.org/v3/index.json
+
+The given project `Boards` has no vulnerable packages given the current sources.
+The given project `GameApi` has no vulnerable packages given the current sources.
+The given project `Hint` has no vulnerable packages given the current sources.
+The given project `Rules` has no vulnerable packages given the current sources.
+The given project `SessionStore` has no vulnerable packages given the current sources.
+The given project `Shared` has no vulnerable packages given the current sources.
+The given project `Boards.Tests` has no vulnerable packages given the current sources.
+The given project `GameApi.Tests` has no vulnerable packages given the current sources.
+The given project `Hint.Tests` has no vulnerable packages given the current sources.
+The given project `HttpRunner` has no vulnerable packages given the current sources.
+The given project `Rules.Tests` has no vulnerable packages given the current sources.
+The given project `SessionStore.Tests` has no vulnerable packages given the current sources.
+EXIT=0

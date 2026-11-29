@@ -11,4 +11,6 @@ public static class ErrorCodes
     public const string SaveFailed = "SAVE_FAILED";
     public const string StoreUnavailable = "STORE_UNAVAILABLE";
     public const string InternalError = "INTERNAL_ERROR";
+    public const string PayloadTooLarge = "PAYLOAD_TOO_LARGE";
+    public const string TooManyRequests = "TOO_MANY_REQUESTS";
 }

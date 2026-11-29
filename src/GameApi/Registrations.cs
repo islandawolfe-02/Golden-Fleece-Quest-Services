@@ -1,4 +1,6 @@
 using Academy.Api.Boards;
+using Academy.Shared;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Academy.Api;
@@ -34,6 +36,19 @@ public static class Registrations
             return new BoardGenerator(fallback, provider.GetRequiredService<ILogger<BoardGenerator>>(), seed => new SeededRandom(seed));
         });
         services.AddSingleton<StartGameService>();
+        // <<< P5 owned
+
+        // >>> P5 owned: O8, the rate limit of each public route policy (the numbers are in GameRateLimits; a test replaces them)
+        services.TryAddSingleton(GameRateLimits.Default);
+        services.AddRateLimiter(_ => { });
+        services.AddOptions<RateLimiterOptions>().Configure<GameRateLimits>((options, limits) =>
+        {
+            options.RejectWithTooManyRequests();
+            options.AddFixedPolicy(RatePolicies.Moves, limits.Moves);
+            options.AddFixedPolicy(RatePolicies.Hints, limits.Hints);
+            options.AddFixedPolicy(RatePolicies.Reads, limits.Reads);
+            options.AddFixedPolicy(RatePolicies.Starts, limits.Starts);
+        });
         // <<< P5 owned
 
         // >>> P5 owned: O5, the supplied STORE switch (memory, traced, sqlite) is replaced by the one real store:

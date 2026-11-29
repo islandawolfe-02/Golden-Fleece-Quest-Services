@@ -15,16 +15,18 @@ internal sealed class StoreHost : IAsyncDisposable
     private readonly string? trainingFailuresSetting;
     private readonly string? releaseLabelSetting;
     private readonly TimeProvider? clock;
+    private readonly Academy.Shared.RateLimitRule? backstop;
     private WebApplicationFactory<Program> factory;
 
-    private StoreHost(string folder, string databasePath, string? trainingFailuresSetting, string? releaseLabelSetting, TimeProvider? clock)
+    private StoreHost(string folder, string databasePath, string? trainingFailuresSetting, string? releaseLabelSetting, TimeProvider? clock, Academy.Shared.RateLimitRule? backstop)
     {
+        this.backstop = backstop;
         this.clock = clock;
         this.folder = folder;
         this.trainingFailuresSetting = trainingFailuresSetting;
         this.releaseLabelSetting = releaseLabelSetting;
         DatabasePath = databasePath;
-        factory = BuildFactory(databasePath, trainingFailuresSetting, releaseLabelSetting, clock);
+        factory = BuildFactory(databasePath, trainingFailuresSetting, releaseLabelSetting, clock, backstop);
         Client = factory.CreateClient();
     }
 
@@ -55,15 +57,15 @@ internal sealed class StoreHost : IAsyncDisposable
         return StartWithSetting("0", releaseLabel);
     }
 
-    private static StoreHost StartWithSetting(string? trainingFailuresSetting, string? releaseLabelSetting = null, TimeProvider? clock = null)
+    private static StoreHost StartWithSetting(string? trainingFailuresSetting, string? releaseLabelSetting = null, TimeProvider? clock = null, Academy.Shared.RateLimitRule? backstop = null)
     {
         var folder = Path.Combine(Path.GetTempPath(), "gfq-store-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
         var databasePath = Path.Combine(folder, "game.db");
-        return new StoreHost(folder, databasePath, trainingFailuresSetting, releaseLabelSetting, clock);
+        return new StoreHost(folder, databasePath, trainingFailuresSetting, releaseLabelSetting, clock, backstop);
     }
 
-    private static WebApplicationFactory<Program> BuildFactory(string databasePath, string? trainingFailuresSetting, string? releaseLabelSetting, TimeProvider? clock)
+    private static WebApplicationFactory<Program> BuildFactory(string databasePath, string? trainingFailuresSetting, string? releaseLabelSetting, TimeProvider? clock, Academy.Shared.RateLimitRule? backstop)
     {
         return new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
@@ -75,7 +77,22 @@ internal sealed class StoreHost : IAsyncDisposable
                 // The test clock replaces the real one, so key expiry is decided by the test.
                 builder.ConfigureTestServices(services => services.AddSingleton(clock));
             }
+
+            if (backstop is not null)
+            {
+                // A small backstop limit, so a test can reach it with a few requests.
+                builder.ConfigureTestServices(services => services.AddSingleton(backstop));
+            }
         });
+    }
+
+    /// <summary>Starts a migrated host whose service-wide backstop rate limit is the given small one.</summary>
+    internal static async Task<StoreHost> StartMigratedWithBackstopAsync(Academy.Shared.RateLimitRule backstop)
+    {
+        var host = StartWithSetting("0", backstop: backstop);
+        var exitCode = await MigrateCommand.RunAsync(host.Services, TextWriter.Null, TextWriter.Null);
+        Assert.Equal(0, exitCode);
+        return host;
     }
 
     /// <summary>Starts a host and applies the migrations, the way the init container does before the service runs. A clock replaces the real time.</summary>
@@ -93,7 +110,7 @@ internal sealed class StoreHost : IAsyncDisposable
         Client.Dispose();
         await factory.DisposeAsync();
         SqliteConnection.ClearAllPools();
-        factory = BuildFactory(DatabasePath, trainingFailuresSetting, releaseLabelSetting, clock);
+        factory = BuildFactory(DatabasePath, trainingFailuresSetting, releaseLabelSetting, clock, backstop);
         Client = factory.CreateClient();
     }
 

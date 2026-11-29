@@ -23,6 +23,10 @@ builder.Services.AddHttpClient<IHintModelClient, HttpHintModelClient>((provider,
     .AddModelResilience();
 builder.Services.AddSingleton<HintAdvisor>();
 
+// Why 200 per 10 s: only game-api calls this service, one call per player hint, so this is far above real use and only stops a
+// loop with a bug. It is not a user limit (the public limits are in game-api). A proposal until the load test.
+builder.Services.AddServiceBackstopLimiter(new RateLimitRule(200, TimeSpan.FromSeconds(10)));
+
 var app = builder.Build();
 
 // Fail fast: without the model address every hint would fall back, so stop at start-up and name the setting.
@@ -30,6 +34,8 @@ ModelSettings.ReadUrl(app.Configuration);
 var environment = app.Configuration["LAB_ENV"] ?? "local";
 var release = ReleaseLabel.FromSetting(app.Configuration["RELEASE_LABEL"]);
 app.UseLabHeaders(release, environment);
+app.UseRateLimiter();
+app.UseRequestSizeLimit(RequestLimits.HintMaximumBodyBytes);
 app.UseErrorMapping();
 
 app.MapHealth();
