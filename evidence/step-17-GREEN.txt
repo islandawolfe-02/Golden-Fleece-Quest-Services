@@ -1,0 +1,42 @@
+parent SHA: bd2ba86 (the RED commit on this branch; main bafafd3); executed on work laptop (WSL, 2026-11-29); node --test tests/Programs/*.test.mjs
+  ...
+# Subtest: model_without_LISTEN_HOST_listens_on_127_0_0_1
+ok 5 - model_without_LISTEN_HOST_listens_on_127_0_0_1
+  ---
+  duration_ms: 316.75351
+  type: 'test'
+  ...
+# Subtest: model_with_LISTEN_HOST_127_0_0_1_listens_there
+ok 6 - model_with_LISTEN_HOST_127_0_0_1_listens_there
+  ---
+  duration_ms: 261.429213
+  type: 'test'
+  ...
+# Subtest: validation_mode_returns_the_impossible_direction_with_source_model
+ok 7 - validation_mode_returns_the_impossible_direction_with_source_model
+  ---
+  duration_ms: 300.664213
+  type: 'test'
+  ...
+# Subtest: success_mode_is_unchanged
+ok 8 - success_mode_is_unchanged
+  ---
+  duration_ms: 316.573108
+  type: 'test'
+  ...
+# Subtest: timeout_mode_still_answers_with_its_own_fallback_after_the_deadline
+ok 9 - timeout_mode_still_answers_with_its_own_fallback_after_the_deadline
+  ---
+  duration_ms: 313.9422
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1298.667288
+EXIT=0
