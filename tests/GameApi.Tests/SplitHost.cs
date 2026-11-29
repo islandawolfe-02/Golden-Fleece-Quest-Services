@@ -43,6 +43,9 @@ internal sealed class SplitHost : IAsyncDisposable
     /// <summary>Straight to the session-store, for the independent check of what is stored.</summary>
     internal HttpClient Store { get; }
 
+    /// <summary>The store's SQLite file, so a test can read a stored row directly (the independent check).</summary>
+    internal string DatabasePath => Path.Combine(folder, "game.db");
+
     /// <summary>Every call game-api made to the store.</summary>
     internal RecordingHandler Recorder { get; }
 
@@ -88,6 +91,8 @@ internal sealed class SplitHost : IAsyncDisposable
             builder.ConfigureTestServices(services =>
             {
                 services.AddHttpClient<ISessionStore, HttpSessionStoreClient>().ConfigurePrimaryHttpMessageHandler(() => Recorder);
+                // No real hint server is started: every hint request gets this fixed answer, so a hint call is deterministic.
+                services.AddHttpClient<HintClient>().ConfigurePrimaryHttpMessageHandler(() => new FixedHintHandler());
                 if (extraLogProvider is not null)
                 {
                     services.AddLogging(logging => logging.AddProvider(extraLogProvider));
@@ -99,6 +104,18 @@ internal sealed class SplitHost : IAsyncDisposable
                 }
             });
         });
+    }
+
+    private sealed class FixedHintHandler : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            var reply = new HttpResponseMessage(System.Net.HttpStatusCode.OK)
+            {
+                Content = new StringContent("{\"advice\":\"east\"}", System.Text.Encoding.UTF8, "application/json"),
+            };
+            return Task.FromResult(reply);
+        }
     }
 
     public async ValueTask DisposeAsync()

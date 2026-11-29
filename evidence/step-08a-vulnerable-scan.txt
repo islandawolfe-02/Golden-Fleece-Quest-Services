@@ -1,0 +1,17 @@
+parent SHA 5dd2e84; executed on work laptop (WSL, 2026-11-29)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+
+The following sources were used:
+   https://api.nuget.org/v3/index.json
+
+The given project `Boards` has no vulnerable packages given the current sources.
+The given project `GameApi` has no vulnerable packages given the current sources.
+The given project `Rules` has no vulnerable packages given the current sources.
+The given project `SessionStore` has no vulnerable packages given the current sources.
+The given project `Shared` has no vulnerable packages given the current sources.
+The given project `Boards.Tests` has no vulnerable packages given the current sources.
+The given project `GameApi.Tests` has no vulnerable packages given the current sources.
+The given project `HttpRunner` has no vulnerable packages given the current sources.
+The given project `Rules.Tests` has no vulnerable packages given the current sources.
+The given project `SessionStore.Tests` has no vulnerable packages given the current sources.

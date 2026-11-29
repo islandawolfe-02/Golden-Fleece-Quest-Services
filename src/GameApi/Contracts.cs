@@ -53,8 +53,8 @@ public interface ISessionStore
     /// <summary>The stored session, or null when the id is unknown.</summary>
     Task<Session?> LoadAsync(string id, string requestId);
 
-    /// <summary>Stores a new session.</summary>
-    Task CreateAsync(Session session, string requestId);
+    /// <summary>Stores a new session. The seed of a generated board is stored with it (never returned); null for the reference board.</summary>
+    Task CreateAsync(Session session, string requestId, int? seed = null);
 
     /// <summary>Stores the new state of an existing session after an accepted move.</summary>
     Task SaveAsync(Session session, string requestId, bool failAfterWrite = false);

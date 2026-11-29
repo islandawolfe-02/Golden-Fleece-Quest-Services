@@ -92,7 +92,7 @@ public class SessionStoreStep3bTests
         var session = new StoredSession("s-001", "reference", JsonNode.Parse(startStateJson)!.Deserialize<Academy.Rules.GameState>(JsonOptions.Web)!, Academy.Shared.ReferenceBoard.Value);
 
         // Act and Assert: the error reaches the caller, so the error mapping can answer 500.
-        await Assert.ThrowsAsync<DbUpdateException>(() => store.CreateAsync(session, failAfterWrite: false));
+        await Assert.ThrowsAsync<DbUpdateException>(() => store.CreateAsync(session, seed: null, failAfterWrite: false));
     }
 
     [Fact]

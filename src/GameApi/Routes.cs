@@ -31,12 +31,14 @@ public static class Routes
             return Error(context, 400, "INVALID_REQUEST", "boardId must be a string.");
 
         // >>> P5 owned: O7, the use case makes the session for either board; an unknown id stores nothing
-        var session = games.Start(boardId, context.TraceIdentifier);
-        if (session is null) return Error(context, 404, "NOT_FOUND", "Board not found");
+        var started = games.Start(boardId, context.TraceIdentifier);
+        if (started is null) return Error(context, 404, "NOT_FOUND", "Board not found");
         // <<< P5 owned
 
-        await store.CreateAsync(session, context.TraceIdentifier);
-        return Results.Created($"/api/sessions/{session.SessionId}", session);
+        // >>> P5 owned: O7, the seed is stored with the session but only the session itself is returned
+        await store.CreateAsync(started.Session, context.TraceIdentifier, started.Seed);
+        // <<< P5 owned
+        return Results.Created($"/api/sessions/{started.Session.SessionId}", started.Session);
     }
 
     /// <summary>GET /api/sessions/{id} -> 200 envelope or 404 NOT_FOUND.</summary>
