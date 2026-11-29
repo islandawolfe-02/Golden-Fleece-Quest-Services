@@ -1,0 +1,10 @@
+.git
+**/bin
+**/obj
+evidence
+node_modules
+**/__pycache__
+*.db
+*.db-shm
+*.db-wal
+publish

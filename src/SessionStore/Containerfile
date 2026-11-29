@@ -1,0 +1,25 @@
+# SessionStore image (plan section 7). Build context is the repo root:
+#   docker buildx build --platform linux/amd64,linux/arm64 -f src/SessionStore/Containerfile .
+# Both base images are TBD (blocked: network): the real tag and the manifest-list digest (one pin covers both platforms) are
+# chosen when the network is available, and scripts/check-containerfiles.sh reports them as PENDING until then. Never guess one.
+# The build stage runs on the build machine's own architecture and publishes framework-dependent IL, so the whole SDK never
+# runs under emulation; only the small run stage differs per platform.
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:TBD-blocked-network@sha256:TBD-blocked-network AS build
+COPY . /src
+RUN dotnet publish /src/src/SessionStore/SessionStore.csproj -c Release -o /out -p:UseAppHost=false
+# The SQLite native library comes from the package and is copied for every runtime; the arm64 one must really be in the image
+# (plan risk 2), so the build fails here when it is missing. The name is checked loosely, and the exact file on the first online build.
+RUN find /out/runtimes/linux-arm64/native -name "*sqlite3*" | grep -q .
+FROM mcr.microsoft.com/dotnet/aspnet:TBD-blocked-network@sha256:TBD-blocked-network
+WORKDIR /app
+COPY --from=build /out/ ./
+# 0.0.0.0 is allowed here (inside the container's own network), and only here: on the work laptop nothing binds it.
+ENV ASPNETCORE_URLS=http://0.0.0.0:8080 GAME_DB=/data/game.db
+EXPOSE 8080
+# /data is hidden by the volume in the cluster, so the deploy repo sets fsGroup; here it only has to exist for a plain docker run.
+USER root
+RUN mkdir -p /data && chown $APP_UID:$APP_UID /data
+USER $APP_UID
+# Docker only (Kubernetes uses its own probes): the runtime image has no curl, so bash opens the connection itself.
+HEALTHCHECK --interval=10s --timeout=3s --start-period=15s --retries=3 CMD ["bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /health HTTP/1.0\r\n\r\n' >&3 && head -n 1 <&3 | grep -q ' 200 '"]
+ENTRYPOINT ["dotnet", "SessionStore.dll"]

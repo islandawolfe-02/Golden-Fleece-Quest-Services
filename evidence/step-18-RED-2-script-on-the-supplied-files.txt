@@ -1,0 +1,26 @@
+parent SHA: 159d0ea; executed on work laptop (WSL, 2026-11-29); bash scripts/check-containerfiles.sh on the Containerfiles as they were before step 18 (static read only; nothing built)
+FAIL src/GameApi/Containerfile: rule=base-not-pinned-by-digest: mcr.microsoft.com/dotnet/aspnet:10.0.2 has no @sha256: digest
+FAIL src/GameApi/Containerfile: rule=healthcheck-missing: the last stage has no HEALTHCHECK
+FAIL src/GameApi/Containerfile: rule=game-api-has-supplied-store-settings: STORE or GAME_DB is set; the sessions live in session-store
+FAIL src/SessionStore/Containerfile: rule=file-missing: the Containerfile does not exist
+FAIL src/Hint/Containerfile: rule=file-missing: the Containerfile does not exist
+FAIL model/Containerfile: rule=base-not-pinned-by-digest: docker.io/library/node:22.23.2-alpine has no @sha256: digest
+FAIL model/Containerfile: rule=user-not-numeric: USER node is a name; use a numeric id
+FAIL model/Containerfile: rule=healthcheck-missing: the last stage has no HEALTHCHECK
+FAIL collector/Containerfile: rule=file-missing: the Containerfile does not exist
+FAIL: 9 rule(s) broken
+EXIT=1
+ok 1 - a_containerfile_with_digests_a_numeric_user_and_the_right_healthcheck_passes
+ok 2 - placeholder_digests_are_pending_not_passing
+ok 3 - tag_only_fails_with_rule_base_not_pinned_by_digest
+ok 4 - bad_digest_fails_with_rule_base_digest_invalid
+ok 5 - no_user_fails_with_rule_user_missing
+ok 6 - root_user_fails_with_rule_user_is_root
+ok 7 - name_user_fails_with_rule_user_not_numeric
+ok 8 - no_healthcheck_fails_with_rule_healthcheck_missing
+ok 9 - wrong_health_path_fails_with_rule_healthcheck_path
+ok 10 - game_api_keeps_store_fails_with_rule_game_api_has_supplied_store_settings
+ok 11 - a_missing_file_fails_it_is_never_skipped
+not ok 12 - the_five_real_containerfiles_break_no_rule
+# pass 11
+# fail 1

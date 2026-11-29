@@ -1,9 +1,15 @@
-# Supplied hint-server image, now the model/ folder (simulated model only; no keys). Built by the facilitator for the
-# classroom deployment; the local reconcile in release.py builds it on demand.
-FROM docker.io/library/node:22.23.2-alpine
-WORKDIR /hint
-COPY server.mjs listen-host.mjs treasure-rules.mjs ./
-ENV HINT_PORT=5056 HINT_MODE=timeout
+# model image: the supplied simulated model (the Node server), now the external AI provider behind the egress gateway.
+# Build context is the repo root:  docker buildx build --platform linux/amd64,linux/arm64 -f model/Containerfile .
+# The tag is the supplied one; the digest is TBD (blocked: network), so scripts/check-containerfiles.sh reports it PENDING.
+FROM docker.io/library/node:22.23.2-alpine@sha256:TBD-blocked-network
+WORKDIR /model
+COPY model/server.mjs model/listen-host.mjs model/treasure-rules.mjs ./
+# 0.0.0.0 is allowed here (inside the container's own network), and only here: on the work laptop nothing binds it.
+# HINT_MODE keeps the supplied default; the pod environment sets the mode it needs.
+ENV HINT_PORT=5056 HINT_MODE=timeout LISTEN_HOST=0.0.0.0
 EXPOSE 5056
-USER node
+# A numeric id (the node image's own user is 1000), because Kubernetes cannot prove that a user NAME is not root.
+USER 1000
+# Docker only (Kubernetes uses its own probes): the Alpine image has no curl but busybox wget.
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5056/healthz"]
 CMD ["node", "server.mjs"]

@@ -67,3 +67,15 @@ test('the_five_real_containerfiles_break_no_rule', () => {
   assert.notEqual(result.code, FAIL, result.text);
   assert.ok(result.code === PASS || result.code === PENDING, result.text);
 });
+
+test('the_smoke_script_refuses_to_run_without_the_explicit_allow_flag_and_has_valid_syntax', () => {
+  // The refusal happens before any docker command, so this is safe on the work laptop.
+  const smoke = path.join(repoRoot, 'scripts', 'smoke-containers.sh');
+  const syntax = spawnSync('bash', ['-n', smoke], { encoding: 'utf8' });
+  assert.equal(syntax.status, 0, syntax.stderr);
+  const env = { ...process.env };
+  delete env.GFQ_SMOKE_ALLOWED;
+  const run = spawnSync('bash', [smoke], { cwd: repoRoot, encoding: 'utf8', env });
+  assert.equal(run.status, 2, run.stdout + run.stderr);
+  assert.match(run.stdout, /refusing/);
+});
