@@ -10,6 +10,10 @@
     <PackageReference Include="OpenTelemetry.Extensions.Hosting" />
   </ItemGroup>
   <ItemGroup>
+    <!-- The known-good fallback board travels with the app (build output and publish), in a boards folder beside it. -->
+    <Content Include="..\..\boards\fallback-7x7.json" Link="boards\fallback-7x7.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\Boards\Boards.csproj" />
     <ProjectReference Include="..\Rules\Rules.csproj" />
     <ProjectReference Include="..\Shared\Shared.csproj" />

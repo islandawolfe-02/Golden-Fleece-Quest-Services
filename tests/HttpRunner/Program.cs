@@ -58,5 +58,20 @@ if (Environment.GetEnvironmentVariable("TRAINING_FAILURES") == "1")
     Check(JsonNode.DeepEquals(confirmed, await GetSessionAsync(client, id)), "GET after SAVE_FAILED keeps every confirmed field");
 }
 
+// >>> P5 owned: O7, step 8: New game on the random 7 by 7 board (the seed is random here, so only what every seed gives is checked)
+var randomCreated = await client.PostAsJsonAsync("/api/sessions", new { boardId = "random-7x7" });
+Check((int)randomCreated.StatusCode == 201, "create random-7x7 returns 201");
+var randomSession = await ReadJsonAsync(randomCreated);
+var randomId = randomSession["sessionId"]!.GetValue<string>();
+Check(randomSession["board"]!["walls"]!.AsArray().Count == 10, "random board has 10 walls");
+Check(randomSession["board"]!["treasures"]!.AsArray().Count == 3, "random board has 3 treasures");
+Check(!randomSession.AsObject().ContainsKey("seed"), "the created session does not show the seed");
+Check(JsonNode.DeepEquals(randomSession, await GetSessionAsync(client, randomId)), "GET equals the created random session");
+
+var noSuchBoard = await client.PostAsJsonAsync("/api/sessions", new { boardId = "no-such-board" });
+Check((int)noSuchBoard.StatusCode == 404, "unknown board id returns 404");
+CheckError(await ReadJsonAsync(noSuchBoard), "NOT_FOUND", "unknown board id");
+// <<< P5 owned
+
 Console.WriteLine($"PASS HTTP integration tests (session {id})");
 return 0;
