@@ -35,6 +35,10 @@ namespace Academy.Api.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("SessionId");
 
                     b.ToTable("Sessions", (string)null);

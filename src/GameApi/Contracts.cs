@@ -5,11 +5,12 @@ namespace Academy.Api;
 
 // >>> P5 owned: O7, the envelope also carries the whole board (the browser draws walls and treasures from it).
 // The seed a generated board came from is never part of it.
+// Version (step 9) is carried for the ETag header only, so it is kept out of the JSON body.
 /// <summary>
 /// The session envelope returned by the API: a generated session ID, the board it uses, the authoritative state
 /// and the board itself. JSON output is camelCase: { "sessionId", "boardId", "state", "board", "id" }.
 /// </summary>
-public sealed record Session(string SessionId, string BoardId, GameState State, Board Board)
+public sealed record Session(string SessionId, string BoardId, GameState State, Board Board, [property: JsonIgnore] long Version = 0)
 {
     /// <summary>Alias required by API-CONTRACT.md (`id`); always equal to SessionId.</summary>
     [JsonPropertyName("id")]
@@ -56,7 +57,7 @@ public interface ISessionStore
     /// <summary>Stores a new session. The seed of a generated board is stored with it (never returned); null for the reference board.</summary>
     Task CreateAsync(Session session, string requestId, int? seed = null);
 
-    /// <summary>Stores the new state of an existing session after an accepted move.</summary>
-    Task SaveAsync(Session session, string requestId, bool failAfterWrite = false);
+    /// <summary>Stores the new state of an existing session after an accepted move and returns the new version. A given expectedVersion that is not the stored one throws StaleVersionFailure and writes nothing.</summary>
+    Task<long> SaveAsync(Session session, string requestId, bool failAfterWrite = false, long? expectedVersion = null);
 }
 // <<< P5 owned

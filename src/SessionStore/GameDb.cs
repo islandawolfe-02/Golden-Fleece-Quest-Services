@@ -19,6 +19,17 @@ public sealed class SessionRow
 
     /// <summary>The seed the board was generated from (written from step 8a). Never returned by any API.</summary>
     public long? Seed { get; set; }
+
+    // M3: how many accepted moves this session has had. Rows from before M3 read as 0 (the column default).
+    // The private setter means only RaiseVersion can change it (Week 4 C6); EF still reads and writes it.
+    /// <summary>The version of the stored session; each accepted move raises it by exactly one.</summary>
+    public long Version { get; private set; }
+
+    /// <summary>Adds one to the version. Called only by the store, in the same transaction as the write.</summary>
+    public void RaiseVersion()
+    {
+        Version++;
+    }
     // <<< P5 owned
 }
 
@@ -38,6 +49,8 @@ public sealed class GameDb(DbContextOptions<GameDb> options) : DbContext(options
             row.HasKey(s => s.SessionId);
             row.Property(s => s.BoardId).IsRequired();
             row.Property(s => s.StateJson).IsRequired();
+            // M3: the write only succeeds if the row still has the version that was read (compare and swap).
+            row.Property(s => s.Version).IsConcurrencyToken();
         });
     }
 }

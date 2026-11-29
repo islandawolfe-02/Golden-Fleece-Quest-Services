@@ -37,6 +37,7 @@ public static class Routes
 
         // >>> P5 owned: O7, the seed is stored with the session but only the session itself is returned
         await store.CreateAsync(started.Session, context.TraceIdentifier, started.Seed);
+        context.Response.Headers.ETag = VersionTag.Format(started.Session.Version);
         // <<< P5 owned
         return Results.Created($"/api/sessions/{started.Session.SessionId}", started.Session);
     }
@@ -45,9 +46,12 @@ public static class Routes
     public static async Task<IResult> Get(string id, HttpContext context, ISessionStore store)
     {
         var session = await store.LoadAsync(id, context.TraceIdentifier);
-        return session is null
-            ? Error(context, 404, "NOT_FOUND", "Session not found")
-            : Results.Ok(session);
+        if (session is null) return Error(context, 404, "NOT_FOUND", "Session not found");
+
+        // >>> P5 owned: O7, the version goes out as the ETag (ADR-0007)
+        context.Response.Headers.ETag = VersionTag.Format(session.Version);
+        // <<< P5 owned
+        return Results.Ok(session);
     }
 
     /// <summary>POST /api/sessions/{id}/actions { "type": "move", "direction": "east" }.</summary>
@@ -64,9 +68,20 @@ public static class Routes
             return Error(context, 400, "INVALID_REQUEST", "Expected { \"type\": \"move\", \"direction\": \"north|east|south|west\" }.");
         }
 
+        // >>> P5 owned: O7, If-Match (ADR-0007): a malformed value is refused before anything is read or written
+        var ifMatch = VersionTag.ParseIfMatch(context.Request.Headers.TryGetValue("If-Match", out var ifMatchValues) ? ifMatchValues.ToString() : null);
+        if (ifMatch.Kind == IfMatchKind.Malformed)
+            return Error(context, 400, "INVALID_REQUEST", "If-Match must be * or one quoted version number such as \"3\".");
+        // <<< P5 owned
+
         // Supplied load of the authoritative session.
         var session = await store.LoadAsync(id, context.TraceIdentifier);
         if (session is null) return Error(context, 404, "NOT_FOUND", "Session not found");
+
+        // >>> P5 owned: O7, a version that is not the stored one is stale: refused before the rules run, nothing is written
+        if (ifMatch.Kind == IfMatchKind.Version && ifMatch.Version != session.Version)
+            return Error(context, 412, ErrorCodes.StaleVersion, "The session changed since you loaded it; reload it and try again. Nothing was changed.");
+        // <<< P5 owned
 
         // Supplied training-failure flag (TRAINING_FAILURES=1 and X-Training-Failure: after-write).
         var failAfterWrite = failures.Requested(context);
@@ -77,7 +92,11 @@ public static class Routes
         if (!result.Accepted) return Error(context, 409, result.Reason!, "Move rejected; confirmed state is unchanged.");
 
         var updated = session with { State = result.State };
-        await store.SaveAsync(updated, context.TraceIdentifier, failAfterWrite);
+        // >>> P5 owned: O7, the store checks the same version again inside its write transaction (a lost race gives 412 too) and returns the new one
+        long? expectedVersion = ifMatch.Kind == IfMatchKind.Version ? ifMatch.Version : null;
+        var newVersion = await store.SaveAsync(updated, context.TraceIdentifier, failAfterWrite, expectedVersion);
+        context.Response.Headers.ETag = VersionTag.Format(newVersion);
+        // <<< P5 owned
         return Results.Ok(updated);
     }
 

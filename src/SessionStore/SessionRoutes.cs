@@ -74,7 +74,7 @@ public static class SessionRoutes
         return Results.Json(session, JsonOptions.Web);
     }
 
-    /// <summary>POST /internal/sessions/{id}/moves: saves the new state. 200, 400 bad shape, 404 unknown session.</summary>
+    /// <summary>POST /internal/sessions/{id}/moves: saves the new state. 200, 400 bad shape, 404 unknown session, 412 stale version.</summary>
     public static async Task<IResult> SaveMove(string id, HttpContext context, SqliteStore store, TrainingFailures failures)
     {
         if (!IsValidId(id))
@@ -83,31 +83,24 @@ public static class SessionRoutes
         }
 
         var request = await ReadBodyAsync<SaveMoveRequest>(context);
-        if (request is null || !IsValidState(request.State))
+        if (request is null || !IsValidState(request.State) || request.ExpectedVersion < 0)
         {
-            return ErrorResponse.Create(context, 400, ErrorCodes.InvalidRequest, "Expected { state, failAfterWrite }.");
+            return ErrorResponse.Create(context, 400, ErrorCodes.InvalidRequest, "Expected { state, failAfterWrite, expectedVersion (optional, not negative) }.");
         }
 
-        // The state must fit the board this session was created with, so the board is read first.
-        var current = await store.LoadAsync(id);
-        if (current is null)
+        // The session lookup, the board check, the version check and the write all happen in one transaction in the store.
+        var result = await store.SaveMoveAsync(id, request.State, request.ExpectedVersion, request.FailAfterWrite && failures.Enabled);
+        switch (result.Outcome)
         {
-            return NotFound(context);
+            case SaveMoveOutcome.NotFound:
+                return NotFound(context);
+            case SaveMoveOutcome.StateDoesNotFitBoard:
+                return ErrorResponse.Create(context, 400, ErrorCodes.InvalidRequest, "The state does not fit the board of this session.");
+            case SaveMoveOutcome.StaleVersion:
+                return ErrorResponse.Create(context, 412, ErrorCodes.StaleVersion, "The stored version is not the expected version; nothing was changed.");
+            default:
+                return Results.Json(result.Session, JsonOptions.Web);
         }
-
-        if (!BoardChecks.StateFitsBoard(current.Board, request.State))
-        {
-            return ErrorResponse.Create(context, 400, ErrorCodes.InvalidRequest, "The state does not fit the board of this session.");
-        }
-
-        var saved = await store.SaveMoveAsync(id, request.State, request.FailAfterWrite && failures.Enabled);
-        if (!saved)
-        {
-            return NotFound(context);
-        }
-
-        var session = await store.LoadAsync(id);
-        return Results.Json(session, JsonOptions.Web);
     }
 
     private static IResult BadId(HttpContext context)
