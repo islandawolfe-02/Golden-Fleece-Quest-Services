@@ -10,11 +10,12 @@ if [ "$#" -ne 1 ]; then
   exit 2
 fi
 
+# Anchored to the start of a line (after any bullet, symbol or emphasis): a sentence that only contains these words in the middle is not an attribution.
 # The patterns are built from two halves, so this file itself is never a match for a scan of the repository text.
-coauthor="co-authored""-by"
-generated="generated"" with"
+coauthor="^[[:space:]]*co-authored""-by:"
+generated="^[^[:alnum:]]*generated"" with[[:space:]]"
 
-messages="$(git -C "${GFQ_REPO:-.}" log --format='%H %B' "$1" 2>&1)" || {
+messages="$(git -C "${GFQ_REPO:-.}" log --format='%B' "$1" 2>&1)" || {
   echo "FAIL: rule=git-log-failed: $messages"
   exit 1
 }

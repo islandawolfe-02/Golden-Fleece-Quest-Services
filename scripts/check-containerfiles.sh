@@ -3,6 +3,7 @@
 # laptop; the images themselves are proved by scripts/smoke-containers.sh (CI or the Mac).
 # Usage: check-containerfiles.sh [Containerfile ...]     (no argument: the five real ones)
 # The component is the name of the folder that holds the file (GameApi, SessionStore, Hint, model, collector).
+# Instruction words (FROM, AS, USER, HEALTHCHECK) are read in any case, because Docker accepts lower case.
 # Rules (each failure prints "FAIL <file>: rule=<name>: <why>"):
 #   file-missing                          the file must exist (a missing file is never skipped)
 #   base-not-pinned-by-digest             every base image must be image@sha256:<64 hex>, so one pin covers both platforms
@@ -42,7 +43,7 @@ expected_health_path() {
 
 # Rule base-*: every FROM line that is not an earlier build stage and not scratch.
 check_bases() {
-  local file="$1" text="$2" line image words stage_names=" "
+  local file="$1" text="$2" line image words next_word stage_names=" "
   while IFS= read -r line; do
     read -ra words <<<"$line"
     local index=1
@@ -50,7 +51,8 @@ check_bases() {
     image="${words[$index]:-}"
     local next=$((index + 1))
     local stage_name=""
-    if [ "${words[$next]:-}" = "AS" ]; then
+    next_word="${words[$next]:-}"
+    if [ "${next_word,,}" = "as" ]; then
       stage_name="${words[$((next + 1))]:-}"
     fi
     if [ "$image" != "scratch" ] && [[ "$stage_names" != *" $image "* ]]; then
@@ -65,13 +67,13 @@ check_bases() {
     if [ -n "$stage_name" ]; then
       stage_names="$stage_names$stage_name "
     fi
-  done < <(grep -E '^FROM ' <<<"$text")
+  done < <(grep -Ei '^FROM ' <<<"$text")
 }
 
 # Rule user-*: the last USER of the last stage.
 check_user() {
   local file="$1" text="$2" user
-  user="$(awk '/^FROM /{user=""} /^USER /{user=$2} END{print user}' <<<"$text")"
+  user="$(awk 'tolower($1)=="from"{user=""} tolower($1)=="user"{user=$2} END{print user}' <<<"$text")"
   if [ -z "$user" ]; then
     fail "$file" "user-missing" "the last stage never sets USER, so it would run as root"
   elif [[ "$user" == "0" || "$user" == 0:* || "$user" == "root" || "$user" == root:* ]]; then
@@ -84,7 +86,7 @@ check_user() {
 # Rule healthcheck-*: a HEALTHCHECK in the last stage that names the right path.
 check_healthcheck() {
   local file="$1" text="$2" component="$3" health wanted
-  health="$(awk '/^FROM /{hc=""} /^HEALTHCHECK /{hc=$0} END{print hc}' <<<"$text")"
+  health="$(awk 'tolower($1)=="from"{hc=""} tolower($1)=="healthcheck"{hc=$0} END{print hc}' <<<"$text")"
   wanted="$(expected_health_path "$component")"
   if [ -z "$health" ]; then
     fail "$file" "healthcheck-missing" "the last stage has no HEALTHCHECK"

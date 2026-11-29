@@ -1,0 +1,4 @@
+parent: cc08cb4c4089a9fc83d36bd1dd9cf000e1f00dd7 (main tip cc08cb4; RED commit eab2ca3); executed on work laptop (WSL, 2026-11-29)
+command: node --test tests/Programs/*.test.mjs
+exit=0
+# tests 60  # pass 60  # fail 0

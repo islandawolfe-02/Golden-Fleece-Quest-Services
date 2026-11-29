@@ -101,4 +101,40 @@ public class StoreErrorBodyTests
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
         Assert.Equal("STORE_UNAVAILABLE", (await ReadJsonAsync(response))["code"]!.GetValue<string>());
     }
+
+    // Step 20a: only an answer over the size limit is "could not be read" (503); any other InvalidOperationException is a bug in our own code.
+    [Fact]
+    public async Task A_200_answer_over_the_size_limit_is_an_outage_503_STORE_UNAVAILABLE()
+    {
+        // Arrange
+        await using var host = await SplitHost.StartAsync();
+        var id = await CreateSessionAsync(host, ReferenceBoardId);
+        host.Recorder.WriteAnswer = () => new HttpResponseMessage(HttpStatusCode.OK) { Content = new MadeUpContent(hugeBodyBytes) };
+
+        // Act
+        using var response = await MoveEastAsync(host, id, "req-20a-huge-ok-body");
+        host.Recorder.WriteAnswer = null;
+
+        // Assert
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        Assert.Equal("STORE_UNAVAILABLE", (await ReadJsonAsync(response))["code"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public async Task An_unrelated_InvalidOperationException_from_the_store_call_is_a_500_INTERNAL_ERROR_not_an_outage()
+    {
+        // Arrange: a programming error (not an oversized answer) surfaces while the save is sent.
+        await using var host = await SplitHost.StartAsync();
+        var id = await CreateSessionAsync(host, ReferenceBoardId);
+        host.Recorder.FailWith = new InvalidOperationException("A bug in our own code.");
+        host.Recorder.FailOnlyWrites = true;
+
+        // Act
+        using var response = await MoveEastAsync(host, id, "req-20a-bug");
+        host.Recorder.FailWith = null;
+
+        // Assert
+        Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
+        Assert.Equal("INTERNAL_ERROR", (await ReadJsonAsync(response))["code"]!.GetValue<string>());
+    }
 }

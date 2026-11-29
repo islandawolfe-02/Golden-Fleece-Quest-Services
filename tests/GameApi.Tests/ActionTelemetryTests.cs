@@ -138,4 +138,28 @@ public class ActionTelemetryTests
         Assert.Equal(expectedStatus, tags["status"]);
         Assert.Equal("rejected", tags["outcome"]);
     }
+
+    [Fact]
+    public async Task An_exception_that_escapes_the_pipeline_is_logged_and_traced_as_500_rejected()
+    {
+        // Arrange: an invalid permit limit makes the rate limiter throw when it first builds the moves limiter, which is outside the error mapping.
+        const string requestId = "req-20a-escape";
+        var logs = new ScopeCollector();
+        using var watcher = new SpanWatcher(requestId);
+        var rateLimits = new GameRateLimits { Moves = new Academy.Shared.RateLimitRule(-1, window) };
+        await using var host = await SplitHost.StartAsync(extraLogProvider: logs, rateLimits: rateLimits);
+        var id = await CreateSessionAsync(host, ReferenceBoardId);
+
+        // Act
+        using var request = new HttpRequestMessage(HttpMethod.Post, $"/api/sessions/{id}/actions") { Content = Json("{\"type\":\"move\",\"direction\":\"east\"}") };
+        request.Headers.Add(requestIdHeader, requestId);
+        using var response = await host.Game.SendAsync(request);
+        Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode); // the test host answers an escaped exception with a 500 (developer page)
+
+        // Assert: the line and the span say 500 rejected, not the untouched default 200 accepted.
+        await logs.WaitForAsync(line => line.Text.StartsWith($"Game action {requestId} completed 500 rejected", StringComparison.Ordinal)).WaitAsync(guard);
+        var tags = await watcher.Tags.WaitAsync(guard);
+        Assert.Equal(500, tags["status"]);
+        Assert.Equal("rejected", tags["outcome"]);
+    }
 }

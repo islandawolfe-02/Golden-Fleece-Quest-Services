@@ -75,5 +75,6 @@ fi
 # top of the repo and to the project output folders, so a source folder that happens to be called bin or obj is kept.
 tar -C "$repo" --anchored --wildcards-match-slash --exclude=./.git --exclude='./src/*/bin' --exclude='./src/*/obj'   --exclude='./tests/*/bin' --exclude='./tests/*/obj' -cf - . | tar -C "$copy" -xf - || exit 1
 
-(cd "$copy" && bash scripts/run-tests.sh "${1:-all}")
+# The copy has no history, so the tracked-file check of the hygiene test is told that on purpose.
+(cd "$copy" && GFQ_HISTORY_NOT_COPIED=yes bash scripts/run-tests.sh "${1:-all}")
 exit $?

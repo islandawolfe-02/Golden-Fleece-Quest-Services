@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Xunit;
+using Xunit.Abstractions;
 
 namespace Academy.Rules.Tests;
 
@@ -8,7 +9,7 @@ namespace Academy.Rules.Tests;
 /// always; the list of tracked files is checked whenever the repository has its history next to the tests (a copy made
 /// without .git, as the Linux-disk test run uses, has nothing to list).
 /// </summary>
-public class RepositoryHygieneTests
+public class RepositoryHygieneTests(ITestOutputHelper output)
 {
     private static readonly string[] requiredIgnoreLines = ["__pycache__/", "*.pyc"];
 
@@ -28,6 +29,20 @@ public class RepositoryHygieneTests
         }
     }
 
+    [Theory]
+    [InlineData("true", null, true)]
+    [InlineData("true", "yes", false)]
+    [InlineData("false", null, false)]
+    [InlineData(null, null, false)]
+    public void Missing_history_is_a_failure_only_in_ci_and_not_for_the_history_free_copy(string? ci, string? historyNotCopied, bool expectedFailure)
+    {
+        // Act
+        var failure = MissingHistoryIsAFailure(ci, historyNotCopied);
+
+        // Assert
+        Assert.Equal(expectedFailure, failure);
+    }
+
     [Fact]
     public void No_tracked_file_is_python_byte_code()
     {
@@ -37,6 +52,7 @@ public class RepositoryHygieneTests
         var gitPath = Path.Combine(root, ".git");
         if (!Directory.Exists(gitPath) && !File.Exists(gitPath))
         {
+            SkipOrFail("there is no .git next to the tests");
             return;
         }
 
@@ -44,12 +60,26 @@ public class RepositoryHygieneTests
         var tracked = RunGit(root, "ls-files");
         if (tracked is null)
         {
+            SkipOrFail("git is not installed");
             return;
         }
 
         // Assert
         var byteCode = tracked.Where(path => path.EndsWith(".pyc", StringComparison.Ordinal)).ToList();
         Assert.True(byteCode.Count == 0, "tracked byte-code files: " + string.Join(", ", byteCode));
+    }
+
+    // The check cannot run: in CI that is a failure (a skipped control must not read as a pass); elsewhere the skip is printed.
+    internal static bool MissingHistoryIsAFailure(string? ciSetting, string? historyNotCopiedSetting)
+    {
+        return ciSetting == "true" && historyNotCopiedSetting != "yes";
+    }
+
+    private void SkipOrFail(string reason)
+    {
+        var failure = MissingHistoryIsAFailure(Environment.GetEnvironmentVariable("CI"), Environment.GetEnvironmentVariable("GFQ_HISTORY_NOT_COPIED"));
+        Assert.False(failure, "the tracked-file check cannot run in CI: " + reason);
+        output.WriteLine("SKIPPED (not checked): the tracked-file check did not run because " + reason + ".");
     }
 
     // The lines git prints for one command (a plain list of tracked paths), or null when git is not installed (the check is skipped).

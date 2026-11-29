@@ -26,12 +26,25 @@ jobs:
           node-version: 22.23.2
       - name: Style probes, build, every test project, node and python tests, composed run
         run: CI=true bash scripts/run-tests.sh all
-      - name: Commit messages carry no attribution line
-        if: github.event_name == 'pull_request'
+      - name: Commit messages carry no attribution line (pull request, and push through the publish workflow)
         env:
+          EVENT: ${{ github.event_name }}
           BASE_REF: ${{ github.event.pull_request.base.sha }}
           HEAD_REF: ${{ github.event.pull_request.head.sha }}
-        run: bash scripts/check-commit-messages.sh "$BASE_REF..$HEAD_REF"
+          BEFORE_SHA: ${{ github.event.before }}
+          PUSH_SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            range="$BASE_REF..$HEAD_REF"
+          elif [ "$EVENT" = "push" ] && [ "${BEFORE_SHA#0000000000000000000000000000000000000000}" != "" ]; then
+            range="$BEFORE_SHA..$PUSH_SHA"
+          elif [ "$EVENT" = "push" ]; then
+            range="$PUSH_SHA^!" # a new branch: only the newest commit
+          else
+            echo "PENDING: no commit range for the $EVENT event; it is checked when the commits arrive by push or pull request"
+            exit 0
+          fi
+          bash scripts/check-commit-messages.sh "$range"
       - name: Test logs and evidence files (kept even when a step failed)
         if: always()
         uses: actions/upload-artifact@TBD-blocked-network # version TBD (blocked: network)
@@ -72,7 +85,8 @@ jobs:
       - name: Smoke test of the five images
         env:
           GFQ_SMOKE_ALLOWED: "yes" # only CI and the Mac may build and run images, never the work laptop
-        run: bash scripts/smoke-containers.sh
+        # Exit 3 is PENDING (the platform check needs pushed images; the publish workflow runs it). Any other non-zero exit fails.
+        run: bash scripts/smoke-containers.sh || [ $? -eq 3 ]
       # The scanner runs from a container pinned by digest; its version and digest are TBD (blocked: network).
       - name: Image scan (fails on HIGH or CRITICAL)
         run: |

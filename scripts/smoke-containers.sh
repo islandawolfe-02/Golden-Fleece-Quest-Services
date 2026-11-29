@@ -38,6 +38,16 @@ containerfile_of() {
   esac
 }
 
+# Step 5: every pushed image lists both platforms.
+check_platforms() {
+  local name listing
+  for name in $components; do
+    listing="$(docker buildx imagetools inspect "$GFQ_IMAGE_PREFIX/$name:${GFQ_IMAGE_TAG:-release}" 2>&1)"
+    grep -q "linux/amd64" <<<"$listing" && grep -q "linux/arm64" <<<"$listing"
+    check "$name lists linux/amd64 and linux/arm64" $?
+  done
+}
+
 check() {
   # check "<what is proved>" <exit code of the test>
   if [ "$2" -eq 0 ]; then
@@ -56,6 +66,21 @@ cleanup() {
   docker volume rm "$volume" >/dev/null 2>&1
 }
 trap cleanup EXIT
+
+# The post-push job only needs step 5, so it builds and runs nothing.
+if [ "${GFQ_PLATFORM_CHECK_ONLY:-}" = "yes" ]; then
+  if [ -z "${GFQ_IMAGE_PREFIX:-}" ]; then
+    echo "FAIL GFQ_PLATFORM_CHECK_ONLY needs GFQ_IMAGE_PREFIX"
+    exit 1
+  fi
+  check_platforms
+  if [ "$failed" -ne 0 ]; then
+    echo "SMOKE FAIL"
+    exit 1
+  fi
+  echo "PLATFORM CHECK PASS"
+  exit 0
+fi
 
 cleanup
 docker network create "$network" >/dev/null || exit 1
@@ -102,19 +127,22 @@ done
 dotnet build tests/HttpRunner/HttpRunner.csproj -c Release -v quiet >/dev/null && BASE_URL="http://127.0.0.1:$game_api_port" TRAINING_FAILURES=1 dotnet tests/HttpRunner/bin/Release/net10.0/HttpRunner.dll
 check "the HttpRunner passes against game-api in containers" $?
 
-# 5. Both platforms in the registry (CI only: it needs pushed images).
+# 5. Both platforms in the registry (needs pushed images).
+platform_check_pending=0
 if [ -n "${GFQ_IMAGE_PREFIX:-}" ]; then
-  for name in $components; do
-    listing="$(docker buildx imagetools inspect "$GFQ_IMAGE_PREFIX/$name:${GFQ_IMAGE_TAG:-release}" 2>&1)"
-    grep -q "linux/amd64" <<<"$listing" && grep -q "linux/arm64" <<<"$listing"
-    check "$name lists linux/amd64 and linux/arm64" $?
-  done
+  check_platforms
 else
-  echo "skip platform check: GFQ_IMAGE_PREFIX is not set (it runs in CI after the push)"
+  echo "PENDING platform check: GFQ_IMAGE_PREFIX is not set (the publish workflow runs it after the push with GFQ_PLATFORM_CHECK_ONLY=yes)"
+  platform_check_pending=1
 fi
 
 if [ "$failed" -ne 0 ]; then
   echo "SMOKE FAIL"
   exit 1
+fi
+# A skipped control must not read as a pass: in CI the run ends PENDING (exit 3), and the ci workflow accepts exactly that exit.
+if [ "$platform_check_pending" -eq 1 ] && [ "${CI:-}" = "true" ]; then
+  echo "SMOKE PENDING: the platform check did not run"
+  exit 3
 fi
 echo "SMOKE PASS"

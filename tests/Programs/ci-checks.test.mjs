@@ -163,3 +163,72 @@ test('the_pull_request_template_asks_for_the_evidence', () => {
   assert.match(text, /failing test/i);
   assert.match(text, /evidence/i);
 });
+
+// ---- step 20a: the review of the release files
+
+const readWorkflow = (name) => fs.readFileSync(path.join(workflowFolder, name), 'utf8');
+
+// The text of one job: from its name line to the next job (a line with two spaces and a name) or the end of the file.
+function jobText(text, jobName) {
+  const start = text.search(new RegExp(`^  ${jobName}:`, 'm'));
+  assert.ok(start >= 0, `job ${jobName} not found`);
+  const rest = text.slice(start + 1);
+  const next = rest.search(/^  [a-z][a-z-]*:\s*$/m);
+  return next < 0 ? rest : rest.slice(0, next);
+}
+
+test('release_tag_move_checks_all_five_images_before_it_retags_any', () => {
+  const job = jobText(readWorkflow('publish.yml'), 'move-release-tag');
+  const firstRetag = job.indexOf('imagetools create');
+  assert.ok(firstRetag > 0, 'the job retags');
+  assert.match(job.slice(0, firstRetag), /\bdone\b/, 'the check loop is closed before the first retag');
+  assert.match(job.slice(0, firstRetag), /missing a platform/, 'the platforms are checked before the first retag');
+});
+
+test('publish_refuses_a_version_tag_that_already_exists_and_runs_one_at_a_time', () => {
+  const text = readWorkflow('publish.yml');
+  assert.match(text, /already exists/, 'a version tag is never repointed');
+  assert.match(text, /^concurrency:\s*\n\s+group:/m, 'release runs are serialised');
+  assert.match(text, /cancel-in-progress:\s*false/);
+});
+
+test('rollback_and_release_tag_move_wait_for_the_release_environment_and_share_one_queue', () => {
+  const rollback = jobText(readWorkflow('rollback.yml'), 'rollback');
+  const move = jobText(readWorkflow('publish.yml'), 'move-release-tag');
+  for (const [name, job] of [['rollback', rollback], ['move-release-tag', move]]) {
+    assert.match(job, /^    environment:\s*release\s*$/m, `${name} needs environment: release`);
+    assert.match(job, /^    concurrency:\s*\n\s+group:\s*release-tag/m, `${name} shares the release-tag queue`);
+  }
+});
+
+test('the_commit_message_check_also_runs_on_push', () => {
+  const text = readWorkflow('ci.yml');
+  assert.match(text, /github\.event\.before/);
+  assert.doesNotMatch(text, /if:\s*github\.event_name == 'pull_request'\s*\n\s+env:\s*\n\s+BASE_REF/);
+});
+
+test('a_sentence_that_only_contains_generated_with_is_not_an_attribution_line', () => {
+  const folder = repositoryWith('feat: first', 'feat: second\n\nThe board generated with a fixed seed is stored.\nNobody co-authored-by hand here.');
+  try {
+    const result = runScript('check-commit-messages.sh', ['HEAD~1..HEAD'], { env: { ...process.env, GFQ_REPO: folder } });
+    assert.equal(result.code, PASS, result.text);
+  } finally {
+    fs.rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test('a_generated_with_line_that_starts_with_a_symbol_or_markdown_still_fails', () => {
+  const folder = repositoryWith('feat: first', 'feat: second\n\n\u{1F916} Generated with [a tool](https://example.invalid)');
+  try {
+    const result = runScript('check-commit-messages.sh', ['HEAD~1..HEAD'], { env: { ...process.env, GFQ_REPO: folder } });
+    assert.equal(result.code, FAIL, result.text);
+  } finally {
+    fs.rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test('the_readme_tells_the_owner_to_create_the_release_environment_with_himself_as_reviewer', () => {
+  const text = fs.readFileSync(path.join(repoRoot, 'README.md'), 'utf8');
+  assert.match(text, /`release` environment/);
+  assert.match(text, /required reviewer/i);
+});
