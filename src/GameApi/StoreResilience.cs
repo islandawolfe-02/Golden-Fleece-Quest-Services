@@ -35,7 +35,7 @@ public static class StoreResilience
                 MinimumThroughput = settings.BreakerMinimumThroughput,
                 SamplingDuration = settings.BreakerSamplingDuration,
                 BreakDuration = settings.BreakerBreakDuration,
-                ShouldHandle = async args => await IsStoreOutageAsync(args.Outcome),
+                ShouldHandle = async args => await IsStoreOutageAsync(args.Outcome, args.Context.CancellationToken),
             });
 
             // Only a read has a total time (all its tries); a write has one try, so its attempt timeout is its total.
@@ -51,7 +51,7 @@ public static class StoreResilience
                 BackoffType = DelayBackoffType.Exponential,
                 Delay = settings.ReadRetryBaseDelay,
                 UseJitter = true,
-                ShouldHandle = async args => IsRead(args.Context) && await IsStoreOutageAsync(args.Outcome),
+                ShouldHandle = async args => IsRead(args.Context) && await IsStoreOutageAsync(args.Outcome, args.Context.CancellationToken),
             });
 
             pipeline.AddTimeout(new TimeoutStrategyOptions
@@ -68,7 +68,7 @@ public static class StoreResilience
     /// One 503 is not an outage either: the store's own "database busy, nothing was changed" answer comes from a store that is
     /// up and answering, so it must not open the breaker (a busy second is not a dead service).
     /// </summary>
-    internal static async ValueTask<bool> IsStoreOutageAsync(Outcome<HttpResponseMessage> outcome)
+    internal static async ValueTask<bool> IsStoreOutageAsync(Outcome<HttpResponseMessage> outcome, CancellationToken cancellationToken)
     {
         if (outcome.Exception is not null)
         {
@@ -83,7 +83,7 @@ public static class StoreResilience
             return false;
         }
 
-        return !StoreBusyAnswer.Matches(await StoreErrors.ReadAsync(response));
+        return !StoreBusyAnswer.Matches(await StoreErrors.ReadAsync(response, cancellationToken));
     }
 
     /// <summary>True for 502, 503 and 504, the three answers that mean the store (or the way to it) is down.</summary>

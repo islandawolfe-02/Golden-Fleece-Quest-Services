@@ -22,11 +22,19 @@ public class StoreErrorBodyTests
     private sealed class MadeUpContent(long length, long breakAfter = -1) : HttpContent
     {
         private long handedOut;
+        private bool used;
 
         internal long BytesRead => Interlocked.Read(ref handedOut);
 
         protected override async Task SerializeToStreamAsync(Stream stream, TransportContext? context)
         {
+            // Like a body read from a socket: it can be read once, and a second read is an error.
+            if (used)
+            {
+                throw new InvalidOperationException("The stream was already consumed.");
+            }
+
+            used = true;
             var chunk = new byte[8192];
             Array.Fill(chunk, (byte)'x');
             long written = 0;

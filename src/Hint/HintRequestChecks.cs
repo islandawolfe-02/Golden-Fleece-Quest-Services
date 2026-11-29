@@ -7,7 +7,7 @@ namespace Academy.Hint;
 /// <summary>
 /// The guard clauses at the trust boundary of the hint service. JSON reading does not enforce non-null fields, and the
 /// caller is not trusted to send a sane board, so the request is checked against the same board rules as the session-store
-/// (BoardChecks and the numbers in BoardConstants) before the advisor runs. Pure: no I/O.
+/// (BoardChecks, BoardValidator and the numbers in BoardConstants) before the advisor runs. Pure: no I/O.
 /// </summary>
 public static class HintRequestChecks
 {
@@ -33,7 +33,7 @@ public static class HintRequestChecks
             return false;
         }
 
-        // The caps come first, so the cell loops below never run over a huge list.
+        // The caps come first, so the loops below never run over a huge list.
         if (board.Width > BoardConstants.BoardSize || board.Height > BoardConstants.BoardSize
             || board.Walls.Count > BoardConstants.WallCount
             || board.Treasures.Count > TreasureOrders.MaxSupportedCount)
@@ -41,11 +41,7 @@ public static class HintRequestChecks
             return false;
         }
 
-        if (!IsOpenCell(board, board.Start) || !IsOpenCell(board, board.Exit))
-        {
-            return false;
-        }
-
+        // The validator does not look at walls outside the grid, so they are checked here before it searches the grid.
         foreach (var wall in board.Walls)
         {
             if (!BoardChecks.IsOnGrid(board, wall))
@@ -54,21 +50,24 @@ public static class HintRequestChecks
             }
         }
 
+        // Step 16a: the same rules as the session-store (start, exit and treasures on open cells, nothing overlapping,
+        // no duplicate walls or treasures, everything reachable, a budget the shortest route fits in).
+        return BoardValidator.Check(board).Count == 0 && HasUniqueTreasureIds(board);
+    }
+
+    // The validator compares treasure cells; two treasures on different cells may still share an id, which would make "collected" ambiguous.
+    private static bool HasUniqueTreasureIds(Board board)
+    {
+        var seen = new HashSet<string>();
         foreach (var treasure in board.Treasures)
         {
-            if (!BoardChecks.IsOnGrid(board, new Position(treasure.X, treasure.Y)))
+            if (!seen.Add(treasure.Id))
             {
                 return false;
             }
         }
 
         return true;
-    }
-
-    // A cell a piece can stand on: on the grid and not a wall.
-    private static bool IsOpenCell(Board board, Position cell)
-    {
-        return BoardChecks.IsOnGrid(board, cell) && !board.Walls.Contains(cell);
     }
 
     private static bool IsAcceptableState(Board board, GameState state)
@@ -80,6 +79,12 @@ public static class HintRequestChecks
 
         // A player cannot have collected more than the board holds (this also stops a long list of repeated ids).
         if (state.Collected.Count > board.Treasures.Count)
+        {
+            return false;
+        }
+
+        // The same treasure cannot be collected twice.
+        if (new HashSet<string>(state.Collected).Count != state.Collected.Count)
         {
             return false;
         }
