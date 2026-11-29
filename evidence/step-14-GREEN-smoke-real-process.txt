@@ -1,0 +1,16 @@
+parent SHA: aaccecf plus the uncommitted GREEN work; real game-api process, 127.0.0.1 only, a one-off script kept outside the repo; executed on work laptop (WSL, 2026-11-29)
+== 1. body with Content-Length 2000 (limit 1024)
+HTTP/1.1 413 Payload Too Large
+X-Request-Id: smoke-14-a
+{"code":"PAYLOAD_TOO_LARGE","message":"The request body is too large; nothing was changed.","requestId":"smoke-14-a"}== 2. chunked body of about 2000 bytes (no Content-Length)
+HTTP/1.1 413 Payload Too Large
+X-Request-Id: smoke-14-b
+{"code":"PAYLOAD_TOO_LARGE","message":"The request body is too large; nothing was changed.","requestId":"smoke-14-b"}== 3. 70 small moves on a session that does not exist (moves limit 60 per 10 s): status counts
+     12 429
+     58 503
+== 4. the 429 itself
+HTTP/1.1 429 Too Many Requests
+Retry-After: 10
+X-Request-Id: smoke-14-c
+{"code":"TOO_MANY_REQUESTS","message":"Too many requests; nothing was changed. Try again shortly.","requestId":"smoke-14-c"}port 5055 closed again
+EXIT=0

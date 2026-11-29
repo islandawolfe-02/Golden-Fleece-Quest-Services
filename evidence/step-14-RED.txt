@@ -1,0 +1,143 @@
+parent SHA: eb648d9 (main eb648d9 after step 12); the three affected test projects run one by one on a Linux-disk copy; executed on work laptop (WSL, 2026-11-29)
+=== GameApi.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.p5iGxM/src/Boards/Boards.csproj (in 250 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.p5iGxM/src/Shared/Shared.csproj (in 255 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.p5iGxM/src/Rules/Rules.csproj (in 225 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.p5iGxM/src/GameApi/GameApi.csproj (in 446 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/GameApi.Tests/GameApi.Tests.csproj (in 542 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.p5iGxM/src/SessionStore/SessionStore.csproj (in 570 ms).
+  Rules -> /home/bp-173lq/gfq-linux-copy.p5iGxM/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.p5iGxM/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.p5iGxM/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.p5iGxM/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.p5iGxM/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:04.31]     Academy.Api.Tests.LimitsTests.Burst_above_the_limit_returns_429_with_Retry_After_and_request_id_and_GET_is_unchanged [FAIL]
+  Failed Academy.Api.Tests.LimitsTests.Burst_above_the_limit_returns_429_with_Retry_After_and_request_id_and_GET_is_unchanged [952 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: TooManyRequests
+Actual:   OK
+  Stack Trace:
+     at Academy.Api.Tests.LimitsTests.Burst_above_the_limit_returns_429_with_Retry_After_and_request_id_and_GET_is_unchanged() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/GameApi.Tests/LimitsTests.cs:line 67
+   at Academy.Api.Tests.LimitsTests.Burst_above_the_limit_returns_429_with_Retry_After_and_request_id_and_GET_is_unchanged() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/GameApi.Tests/LimitsTests.cs:line 73
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:04.75]     Academy.Api.Tests.LimitsTests.Store_oversized_body_returns_413_PAYLOAD_TOO_LARGE_and_the_stored_session_is_unchanged [FAIL]
+  Failed Academy.Api.Tests.LimitsTests.Store_oversized_body_returns_413_PAYLOAD_TOO_LARGE_and_the_stored_session_is_unchanged [450 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: RequestEntityTooLarge
+Actual:   BadRequest
+  Stack Trace:
+     at Academy.Api.Tests.LimitsTests.Store_oversized_body_returns_413_PAYLOAD_TOO_LARGE_and_the_stored_session_is_unchanged() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/GameApi.Tests/LimitsTests.cs:line 205
+   at Academy.Api.Tests.LimitsTests.Store_oversized_body_returns_413_PAYLOAD_TOO_LARGE_and_the_stored_session_is_unchanged() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/GameApi.Tests/LimitsTests.cs:line 209
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:05.17]     Academy.Api.Tests.LimitsTests.Oversized_body_returns_413_PAYLOAD_TOO_LARGE_and_GET_is_unchanged [FAIL]
+  Failed Academy.Api.Tests.LimitsTests.Oversized_body_returns_413_PAYLOAD_TOO_LARGE_and_GET_is_unchanged [400 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: RequestEntityTooLarge
+Actual:   OK
+  Stack Trace:
+     at Academy.Api.Tests.LimitsTests.Oversized_body_returns_413_PAYLOAD_TOO_LARGE_and_GET_is_unchanged() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/GameApi.Tests/LimitsTests.cs:line 165
+   at Academy.Api.Tests.LimitsTests.Oversized_body_returns_413_PAYLOAD_TOO_LARGE_and_GET_is_unchanged() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/GameApi.Tests/LimitsTests.cs:line 168
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:05.94]     Academy.Api.Tests.LimitsTests.Unsafe_request_id_is_replaced_with_a_generated_one [FAIL]
+  Failed Academy.Api.Tests.LimitsTests.Unsafe_request_id_is_replaced_with_a_generated_one [772 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: TooManyRequests
+Actual:   OK
+  Stack Trace:
+     at Academy.Api.Tests.LimitsTests.Unsafe_request_id_is_replaced_with_a_generated_one() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/GameApi.Tests/LimitsTests.cs:line 92
+   at Academy.Api.Tests.LimitsTests.Unsafe_request_id_is_replaced_with_a_generated_one() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/GameApi.Tests/LimitsTests.cs:line 95
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:06.84]     Academy.Api.Tests.LimitsTests.Slow_hint_does_not_block_a_move [FAIL]
+  Failed Academy.Api.Tests.LimitsTests.Slow_hint_does_not_block_a_move [1 m]
+  Error Message:
+   System.TimeoutException : The operation has timed out.
+  Stack Trace:
+     at Academy.Api.Tests.LimitsTests.Slow_hint_does_not_block_a_move() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/GameApi.Tests/LimitsTests.cs:line 140
+   at Academy.Api.Tests.LimitsTests.Slow_hint_does_not_block_a_move() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/GameApi.Tests/LimitsTests.cs:line 148
+--- End of stack trace from previous location ---
+[xUnit.net 00:02:07.02]     Academy.Api.Tests.LimitsTests.Limiter_runs_before_the_gate [FAIL]
+  Failed Academy.Api.Tests.LimitsTests.Limiter_runs_before_the_gate [1 m]
+  Error Message:
+   System.TimeoutException : The operation has timed out.
+  Stack Trace:
+     at Academy.Api.Tests.LimitsTests.Limiter_runs_before_the_gate() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/GameApi.Tests/LimitsTests.cs:line 116
+   at Academy.Api.Tests.LimitsTests.Limiter_runs_before_the_gate() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/GameApi.Tests/LimitsTests.cs:line 124
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     6, Passed:   123, Skipped:     0, Total:   129, Duration: 2 m 6 s - GameApi.Tests.dll (net10.0)
+EXIT(GameApi)=1
+=== SessionStore.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 641 ms).
+  4 of 5 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.p5iGxM/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.p5iGxM/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.p5iGxM/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.p5iGxM/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:03.47]     Academy.SessionStore.Tests.StoreBackstopLimitTests.Requests_over_the_backstop_get_429_with_Retry_After_and_request_id_and_health_is_not_counted [FAIL]
+  Failed Academy.SessionStore.Tests.StoreBackstopLimitTests.Requests_over_the_backstop_get_429_with_Retry_After_and_request_id_and_health_is_not_counted [469 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: TooManyRequests
+Actual:   NotFound
+  Stack Trace:
+     at Academy.SessionStore.Tests.StoreBackstopLimitTests.Requests_over_the_backstop_get_429_with_Retry_After_and_request_id_and_health_is_not_counted() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 35
+   at Academy.SessionStore.Tests.StoreBackstopLimitTests.Requests_over_the_backstop_get_429_with_Retry_After_and_request_id_and_health_is_not_counted() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/SessionStore.Tests/StoreBackstopLimitTests.cs:line 44
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:   128, Skipped:     0, Total:   129, Duration: 6 s - SessionStore.Tests.dll (net10.0)
+EXIT(SessionStore)=1
+=== Hint.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/Hint.Tests/Hint.Tests.csproj (in 568 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.p5iGxM/src/Hint/Hint.csproj (in 558 ms).
+  2 of 4 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.p5iGxM/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.p5iGxM/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/bp-173lq/gfq-linux-copy.p5iGxM/src/Hint/bin/Debug/net10.0/Hint.dll
+  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:01.34]     Academy.Hint.Tests.HintLimitsTests.Requests_over_the_backstop_get_429_with_Retry_After_and_request_id_and_health_is_not_counted [FAIL]
+  Failed Academy.Hint.Tests.HintLimitsTests.Requests_over_the_backstop_get_429_with_Retry_After_and_request_id_and_health_is_not_counted [786 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: TooManyRequests
+Actual:   BadRequest
+  Stack Trace:
+     at Academy.Hint.Tests.HintLimitsTests.Requests_over_the_backstop_get_429_with_Retry_After_and_request_id_and_health_is_not_counted() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/Hint.Tests/HintLimitsTests.cs:line 83
+   at Academy.Hint.Tests.HintLimitsTests.Requests_over_the_backstop_get_429_with_Retry_After_and_request_id_and_health_is_not_counted() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/Hint.Tests/HintLimitsTests.cs:line 90
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:01.37]     Academy.Hint.Tests.HintLimitsTests.Oversized_body_returns_413_PAYLOAD_TOO_LARGE_with_the_request_id [FAIL]
+  Failed Academy.Hint.Tests.HintLimitsTests.Oversized_body_returns_413_PAYLOAD_TOO_LARGE_with_the_request_id [52 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: RequestEntityTooLarge
+Actual:   BadRequest
+  Stack Trace:
+     at Academy.Hint.Tests.HintLimitsTests.Oversized_body_returns_413_PAYLOAD_TOO_LARGE_with_the_request_id() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/Hint.Tests/HintLimitsTests.cs:line 59
+   at Academy.Hint.Tests.HintLimitsTests.Oversized_body_returns_413_PAYLOAD_TOO_LARGE_with_the_request_id() in /home/bp-173lq/gfq-linux-copy.p5iGxM/tests/Hint.Tests/HintLimitsTests.cs:line 61
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     2, Passed:    61, Skipped:     0, Total:    63, Duration: 1 s - Hint.Tests.dll (net10.0)
+EXIT(Hint)=1
