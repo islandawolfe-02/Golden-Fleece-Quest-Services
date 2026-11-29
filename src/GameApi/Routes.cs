@@ -78,7 +78,9 @@ public static class Routes
         var session = await store.LoadAsync(id, context.TraceIdentifier);
         if (session is null) return Error(context, 404, "NOT_FOUND", "Session not found");
 
-        // >>> P5 owned: O7, a version that is not the stored one is stale: refused before the rules run, nothing is written
+        // >>> P5 owned: O7, a version that is not the stored one is stale: refused before the rules run, nothing is written.
+        // The order of the checks is: body shape 400, If-Match format 400, session 404, version 412, rules 409, save.
+        // So a stale If-Match on a finished game is 412, not GAME_COMPLETE (tested in MoveCheckOrderTests).
         if (ifMatch.Kind == IfMatchKind.Version && ifMatch.Version != session.Version)
             return Error(context, 412, ErrorCodes.StaleVersion, "The session changed since you loaded it; reload it and try again. Nothing was changed.");
         // <<< P5 owned
@@ -92,12 +94,13 @@ public static class Routes
         if (!result.Accepted) return Error(context, 409, result.Reason!, "Move rejected; confirmed state is unchanged.");
 
         var updated = session with { State = result.State };
-        // >>> P5 owned: O7, the store checks the same version again inside its write transaction (a lost race gives 412 too) and returns the new one
-        long? expectedVersion = ifMatch.Kind == IfMatchKind.Version ? ifMatch.Version : null;
-        var newVersion = await store.SaveAsync(updated, context.TraceIdentifier, failAfterWrite, expectedVersion);
+        // >>> P5 owned: O7, the save always names the version THIS request loaded, even when the client sent no If-Match
+        // (or "*"; those only skip the comparison with the client's tag). So a second writer that loaded the same
+        // version gets 412 instead of silently overwriting the first (a lost update). The store returns the new version.
+        var newVersion = await store.SaveAsync(updated, context.TraceIdentifier, failAfterWrite, session.Version);
         context.Response.Headers.ETag = VersionTag.Format(newVersion);
         // <<< P5 owned
-        return Results.Ok(updated);
+        return Results.Ok(updated with { Version = newVersion });
     }
 
     /// <summary>

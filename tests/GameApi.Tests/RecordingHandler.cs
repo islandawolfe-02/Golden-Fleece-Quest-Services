@@ -18,8 +18,18 @@ internal sealed class RecordingHandler(HttpMessageHandler inner) : DelegatingHan
     /// <summary>When true, FailWith applies only to writes (not GET), so a move can load the session and then fail to save it.</summary>
     internal bool FailOnlyWrites { get; set; }
 
-    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    /// <summary>Runs once, just before the next write is sent: lets a test make another writer (a second game-api instance) save first.</summary>
+    internal Func<Task>? BeforeNextWrite { get; set; }
+
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
+        if (BeforeNextWrite is not null && request.Method != HttpMethod.Get)
+        {
+            var rivalWrite = BeforeNextWrite;
+            BeforeNextWrite = null;
+            await rivalWrite();
+        }
+
         if (FailWith is not null && (!FailOnlyWrites || request.Method != HttpMethod.Get))
         {
             throw FailWith;
@@ -32,6 +42,6 @@ internal sealed class RecordingHandler(HttpMessageHandler inner) : DelegatingHan
         }
 
         calls.Add(new StoreCall(request.Method.Method, request.RequestUri!.AbsolutePath, requestId));
-        return base.SendAsync(request, cancellationToken);
+        return await base.SendAsync(request, cancellationToken);
     }
 }

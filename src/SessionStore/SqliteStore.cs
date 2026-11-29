@@ -20,6 +20,10 @@ public sealed class SqliteStore(GameDb db)
     private const int sqlitePrimaryKeyCode = 1555;
     private const int sqliteUniqueCode = 2067;
 
+    // SQLITE_BUSY (5): another connection holds the lock. SQLITE_LOCKED (6): a lock inside this process.
+    private const int sqliteBusyCode = 5;
+    private const int sqliteLockedCode = 6;
+
     /// <summary>Returns the stored session, or null when the id is unknown.</summary>
     public async Task<StoredSession?> LoadAsync(string id)
     {
@@ -67,7 +71,30 @@ public sealed class SqliteStore(GameDb db)
     /// </summary>
     public async Task<SaveMoveResult> SaveMoveAsync(string id, GameState state, long? expectedVersion, bool failAfterWrite)
     {
+        try
+        {
+            return await SaveMoveInTransactionAsync(id, state, expectedVersion, failAfterWrite);
+        }
+        // A request that cannot get the database lock lost the race to another writer, the same as a version
+        // mismatch, so the caller answers 412 and nothing was written. Any other database error stays a 500.
+        catch (SqliteException error) when (IsBusyOrLocked(error))
+        {
+            return new SaveMoveResult(SaveMoveOutcome.StaleVersion);
+        }
+        catch (DbUpdateException error) when (error.InnerException is SqliteException inner && IsBusyOrLocked(inner))
+        {
+            return new SaveMoveResult(SaveMoveOutcome.StaleVersion);
+        }
+    }
+
+    private async Task<SaveMoveResult> SaveMoveInTransactionAsync(string id, GameState state, long? expectedVersion, bool failAfterWrite)
+    {
         await using var transaction = await db.Database.BeginTransactionAsync();
+
+        // Take the database write lock up front. A transaction that first reads and only later writes can be refused
+        // the lock after another request got it (SQLITE_BUSY); a first statement that writes waits for it instead.
+        // The statement changes nothing: it sets the id to itself.
+        await db.Database.ExecuteSqlInterpolatedAsync($"UPDATE Sessions SET SessionId = SessionId WHERE SessionId = {id}");
         var row = await db.Sessions.SingleOrDefaultAsync(s => s.SessionId == id);
         if (row is null)
         {
@@ -101,6 +128,11 @@ public sealed class SqliteStore(GameDb db)
         ThrowIfRequested(failAfterWrite);
         await transaction.CommitAsync();
         return new SaveMoveResult(SaveMoveOutcome.Saved, SessionMapping.FromRow(row));
+    }
+
+    private static bool IsBusyOrLocked(SqliteException error)
+    {
+        return error.SqliteErrorCode == sqliteBusyCode || error.SqliteErrorCode == sqliteLockedCode;
     }
 
     // True only when SQLite refused the row because the primary key (or a unique index) already has it.
