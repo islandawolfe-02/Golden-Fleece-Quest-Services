@@ -9,10 +9,6 @@ namespace Academy.Api;
 /// </summary>
 public static class Registrations
 {
-    // The HttpClient's own limit is only a last backstop. The pipeline's timeouts (1 s a read try, 3.5 s all read tries,
-    // 2 s a write) fire first; this must stay above the longest of them, or it would cut a retrying read short.
-    private const int storeBackstopTimeoutSeconds = 10;
-
     public static IServiceCollection AddGameServices(this IServiceCollection services)
     {
         // Supplied plumbing: one request gate (serialises this single training host's requests)
@@ -48,7 +44,8 @@ public static class Registrations
         {
             var config = provider.GetRequiredService<IConfiguration>();
             client.BaseAddress = SessionStoreSettings.ReadUrl(config);
-            client.Timeout = TimeSpan.FromSeconds(storeBackstopTimeoutSeconds);
+            // The last backstop, derived from the pipeline numbers (see StoreResilienceSettings.BackstopTimeout).
+            client.Timeout = provider.GetRequiredService<StoreResilienceSettings>().BackstopTimeout;
         }).AddStoreResilience();
         // <<< P5 owned
 

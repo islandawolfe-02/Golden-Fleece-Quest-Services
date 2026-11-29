@@ -11,8 +11,9 @@ namespace Academy.Api;
 /// <summary>
 /// Builds the resilience pipeline of the session-store client with visible steps (not a hidden default). The numbers
 /// come from <see cref="StoreResilienceSettings"/>.
-/// Order, outermost first: total timeout, retry, circuit breaker, attempt timeout. The retry sits outside the breaker,
-/// so every try is counted by the breaker, and the breaker sits outside the attempt timeout, so a slow call counts as a failure.
+/// Order, outermost first: circuit breaker, total timeout, retry, attempt timeout. The breaker sits OUTSIDE the retry, so it
+/// counts one outcome per request: one failed read (all its tries) is one failure and cannot open the breaker on its own,
+/// and a read that ran out of total time counts too. The attempt timeout is inside, so a slow call becomes a failure first.
 /// </summary>
 public static class StoreResilience
 {
@@ -26,6 +27,15 @@ public static class StoreResilience
             var settings = context.ServiceProvider.GetRequiredService<StoreResilienceSettings>();
             // The clock comes from DI, so a test can move time without sleeping.
             pipeline.TimeProvider = context.ServiceProvider.GetRequiredService<TimeProvider>();
+
+            pipeline.AddCircuitBreaker(new CircuitBreakerStrategyOptions<HttpResponseMessage>
+            {
+                FailureRatio = settings.BreakerFailureRatio,
+                MinimumThroughput = settings.BreakerMinimumThroughput,
+                SamplingDuration = settings.BreakerSamplingDuration,
+                BreakDuration = settings.BreakerBreakDuration,
+                ShouldHandle = args => ValueTask.FromResult(IsStoreOutage(args.Outcome)),
+            });
 
             // Only a read has a total time (all its tries); a write has one try, so its attempt timeout is its total.
             pipeline.AddTimeout(new TimeoutStrategyOptions
@@ -41,15 +51,6 @@ public static class StoreResilience
                 Delay = settings.ReadRetryBaseDelay,
                 UseJitter = true,
                 ShouldHandle = args => ValueTask.FromResult(IsRead(args.Context) && IsStoreOutage(args.Outcome)),
-            });
-
-            pipeline.AddCircuitBreaker(new CircuitBreakerStrategyOptions<HttpResponseMessage>
-            {
-                FailureRatio = settings.BreakerFailureRatio,
-                MinimumThroughput = settings.BreakerMinimumThroughput,
-                SamplingDuration = settings.BreakerSamplingDuration,
-                BreakDuration = settings.BreakerBreakDuration,
-                ShouldHandle = args => ValueTask.FromResult(IsStoreOutage(args.Outcome)),
             });
 
             pipeline.AddTimeout(new TimeoutStrategyOptions
