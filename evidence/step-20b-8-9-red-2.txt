@@ -1,0 +1,10 @@
+d23019c2343401d8764e119758aaf4441afe36b3
+executed on work laptop (WSL, 2026-11-29): items 8 and 9 RED 2 (HintSettings added only so the tests compile; the other behaviours still fail)
+  Failed Academy.Api.Tests.FinalAuditTests.Bad_HINT_URL_stops_startup_and_names_the_setting [848 ms]
+  Failed Academy.Api.Tests.FinalAuditTests.Hint_answer_over_the_size_limit_gives_503_HINT_UNAVAILABLE [5 s]
+  Failed Academy.Api.Tests.FinalAuditTests.Saving_a_move_for_an_id_that_cannot_be_an_id_throws_and_sends_nothing(badId: "") [7 ms]
+  Failed Academy.Api.Tests.FinalAuditTests.Saving_a_move_for_an_id_that_cannot_be_an_id_throws_and_sends_nothing(badId: "a/b") [< 1 ms]
+  Failed Academy.Api.Tests.FinalAuditTests.Saving_a_move_for_an_id_that_cannot_be_an_id_throws_and_sends_nothing(badId: "../other") [< 1 ms]
+  Failed Academy.Api.Tests.FinalAuditTests.Hint_answer_keeps_only_the_public_fields_and_drops_every_other_one [4 s]
+Failed!  - Failed:     6, Passed:     6, Skipped:     0, Total:    12, Duration: 10 s - GameApi.Tests.dll (net10.0)
+exit 1

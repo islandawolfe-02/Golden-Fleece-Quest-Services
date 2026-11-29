@@ -24,6 +24,7 @@ var app = builder.Build();
 
 // >>> P5 owned: O5, fail fast: without the store's address every request would fail, so stop at start-up and name the setting
 SessionStoreSettings.ReadUrl(app.Configuration);
+HintSettings.ReadUrl(app.Configuration); // step 20b: a bad HINT_URL stops start-up too (a missing one means the local default)
 // <<< P5 owned
 
 // >>> P5 owned: O7, fail fast: a missing or damaged fallback board file stops start-up (UNAVAILABLE_FILE or INVALID_FILE)
