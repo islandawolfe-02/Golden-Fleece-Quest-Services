@@ -18,7 +18,7 @@ Actual:   Conflict
   Error Message:
    Assert.Single() Failure: The collection did not contain any matching items
 Expected:   (predicate expression)
-Collection: ["Release unknown; session-store http://session-stor"···, "Application started. Press Ctrl+C to shut down.", "Hosting environment: Development", "Content root path: /mnt/c/Offline_Codes/Repositori"···, "New g
+Collection: ["Release unknown; session-store http://session-stor"···, "Application started. Press Ctrl+C to shut down.", "Hosting environment: Development", "Content root path: <base>des/Repositori"···, "New g
   Stack Trace:
      at Academy.Api.Tests.VoyageCrashTests.Crash_writes_one_log_line_with_the_request_id_and_the_reason() in <base>/Golden-Fleece-Quest-Services/tests/Gam
    at Academy.Api.Tests.VoyageCrashTests.Crash_writes_one_log_line_with_the_request_id_and_the_reason() in <base>/Golden-Fleece-Quest-Services/tests/GameA
