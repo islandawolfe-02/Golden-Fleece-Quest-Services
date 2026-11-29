@@ -61,21 +61,46 @@ public sealed class SqliteStore(GameDb db)
         return true;
     }
 
-    /// <summary>Replaces the stored state. Returns false, and writes nothing, when the id is unknown.</summary>
-    public async Task<bool> SaveMoveAsync(string id, GameState state, bool failAfterWrite)
+    /// <summary>
+    /// Replaces the stored state and raises the version by one, all in one transaction. Nothing is written when the id is
+    /// unknown, the state does not fit the session's board, or expectedVersion (when given) is not the stored version.
+    /// </summary>
+    public async Task<SaveMoveResult> SaveMoveAsync(string id, GameState state, long? expectedVersion, bool failAfterWrite)
     {
         await using var transaction = await db.Database.BeginTransactionAsync();
         var row = await db.Sessions.SingleOrDefaultAsync(s => s.SessionId == id);
         if (row is null)
         {
-            return false;
+            return new SaveMoveResult(SaveMoveOutcome.NotFound);
+        }
+
+        // The board is checked here, in the same transaction as the write, so it cannot change between check and write.
+        if (!BoardChecks.StateFitsBoard(SessionMapping.FromRow(row).Board, state))
+        {
+            return new SaveMoveResult(SaveMoveOutcome.StateDoesNotFitBoard);
+        }
+
+        if (expectedVersion is not null && expectedVersion != row.Version)
+        {
+            return new SaveMoveResult(SaveMoveOutcome.StaleVersion);
         }
 
         row.StateJson = SessionMapping.StateToJson(state);
-        await db.SaveChangesAsync();
+        row.RaiseVersion();
+        try
+        {
+            // The version is a concurrency token: the UPDATE only matches a row that still has the version read above.
+            await db.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            // Another request changed the row after it was read here. Nothing of ours was written.
+            return new SaveMoveResult(SaveMoveOutcome.StaleVersion);
+        }
+
         ThrowIfRequested(failAfterWrite);
         await transaction.CommitAsync();
-        return true;
+        return new SaveMoveResult(SaveMoveOutcome.Saved, SessionMapping.FromRow(row));
     }
 
     // True only when SQLite refused the row because the primary key (or a unique index) already has it.

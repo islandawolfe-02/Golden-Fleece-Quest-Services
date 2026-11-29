@@ -45,7 +45,7 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
             throw new InvalidOperationException($"{badResponsePrefix} a required field is missing.");
         }
 
-        return new Session(stored.SessionId, stored.BoardId, stored.State, stored.Board);
+        return new Session(stored.SessionId, stored.BoardId, stored.State, stored.Board, stored.Version);
     }
 
     /// <summary>Stores a new session.</summary>
@@ -58,14 +58,21 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
         await ThrowIfFailedAsync(response);
     }
 
-    /// <summary>Stores the new state of an existing session after an accepted move.</summary>
-    public async Task SaveAsync(Session session, string requestId, bool failAfterWrite = false)
+    /// <summary>Stores the new state after an accepted move and returns the new version. A stale expectedVersion throws StaleVersionFailure.</summary>
+    public async Task<long> SaveAsync(Session session, string requestId, bool failAfterWrite = false, long? expectedVersion = null)
     {
-        var body = new SaveMoveRequest(session.State, failAfterWrite);
+        var body = new SaveMoveRequest(session.State, failAfterWrite, expectedVersion);
         using var request = BuildRequest(HttpMethod.Post, $"{sessionsPath}/{session.SessionId}/moves", requestId);
         request.Content = JsonContent.Create(body, options: JsonOptions.Web);
         using var response = await SendToStoreAsync(request);
         await ThrowIfFailedAsync(response);
+        var saved = await response.Content.ReadFromJsonAsync<StoredSession>(JsonOptions.Web);
+        if (saved is null)
+        {
+            throw new InvalidOperationException($"{badResponsePrefix} the body is empty.");
+        }
+
+        return saved.Version;
     }
 
     // The one place that sends to the store. A failed or slow call becomes a StoreUnavailableFailure (503 STORE_UNAVAILABLE); for a write the result is
@@ -126,6 +133,11 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
         }
 
         var error = await ReadErrorAsync(response);
+        if (response.StatusCode == HttpStatusCode.PreconditionFailed && error is not null && error.Code == ErrorCodes.StaleVersion)
+        {
+            throw new StaleVersionFailure();
+        }
+
         if (error is not null && error.Code == ErrorCodes.SaveFailed)
         {
             throw new SaveFailure(error.Message);

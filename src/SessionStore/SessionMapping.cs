@@ -28,7 +28,7 @@ public static class SessionMapping
             throw new InvalidOperationException($"Session {row.SessionId} has empty state.");
         }
 
-        return new StoredSession(row.SessionId, row.BoardId, state, ReadBoard(row));
+        return new StoredSession(row.SessionId, row.BoardId, state, ReadBoard(row), row.Version);
     }
 
     public static string StateToJson(GameState state)
