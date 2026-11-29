@@ -21,8 +21,21 @@ internal sealed class RecordingHandler(HttpMessageHandler inner) : DelegatingHan
     /// <summary>Runs once, just before the next write is sent: lets a test make another writer (a second game-api instance) save first.</summary>
     internal Func<Task>? BeforeNextWrite { get; set; }
 
+    /// <summary>Every request that arrived, also the ones that were answered with a failure (the store itself may never have seen them).</summary>
+    internal int Attempts { get; private set; }
+
+    /// <summary>The number of next reads (GET) that are answered with 503 instead of reaching the store (a store that is starting up).</summary>
+    internal int ReadsToAnswerWith503 { get; set; }
+
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
+        Attempts++;
+        if (ReadsToAnswerWith503 > 0 && request.Method == HttpMethod.Get)
+        {
+            ReadsToAnswerWith503--;
+            return new HttpResponseMessage(System.Net.HttpStatusCode.ServiceUnavailable) { RequestMessage = request };
+        }
+
         if (BeforeNextWrite is not null && request.Method != HttpMethod.Get)
         {
             var rivalWrite = BeforeNextWrite;

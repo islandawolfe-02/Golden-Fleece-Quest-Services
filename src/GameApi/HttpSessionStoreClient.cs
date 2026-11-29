@@ -2,6 +2,8 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Academy.Shared;
+using Polly.CircuitBreaker;
+using Polly.Timeout;
 
 namespace Academy.Api;
 
@@ -10,12 +12,13 @@ namespace Academy.Api;
 /// The game-api side of the storage contract: every call goes to the session-store over HTTP (plan 3.3, rows 1 to 3).
 /// It sends the caller's request id on every call, so one request can be followed through both services' logs.
 /// </summary>
-public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
+public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSettings resilience) : ISessionStore
 {
     private const string requestIdHeader = "X-Request-Id";
     private const string sessionsPath = "/internal/sessions";
     private const string idempotencyPath = "/internal/idempotency";
     private const string badResponsePrefix = "Bad store response:";
+    private const int minimumRetryAfterSeconds = 1;
 
     /// <summary>Returns the stored session, or null when the id is unknown (or cannot be an id at all).</summary>
     public async Task<Session?> LoadAsync(string id, string requestId)
@@ -116,8 +119,8 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
     }
 
     // The one place that sends to the store. A failed or slow call becomes a StoreUnavailableFailure (503 STORE_UNAVAILABLE); for a write the result is
-    // "unknown" unless the connection itself failed. Step 11 adds retry and a circuit breaker around this call
-    // without changing that contract.
+    // "unknown" unless the connection itself failed. The pipeline of step 11 (StoreResilience) retries reads and
+    // opens a circuit breaker; an open breaker means the store was not called, so nothing was changed.
     private async Task<HttpResponseMessage> SendToStoreAsync(HttpRequestMessage request)
     {
         try
@@ -134,6 +137,24 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
         {
             throw new StoreUnavailableFailure("The session-store did not answer in time.", resultUnknown: IsWrite(request));
         }
+        // The pipeline's own timeout (an attempt or all the tries took too long).
+        catch (TimeoutRejectedException)
+        {
+            throw new StoreUnavailableFailure("The session-store did not answer in time.", resultUnknown: IsWrite(request));
+        }
+        // The breaker is open: the request was never sent, so nothing was changed, and the answer says when to come back.
+        catch (BrokenCircuitException)
+        {
+            throw new StoreUnavailableFailure("The session-store circuit breaker is open.", resultUnknown: false, RetryAfterSeconds());
+        }
+    }
+
+    // The whole break time, rounded up and at least one: the breaker tries the store again after at most this long
+    // (the exception does not say how much of the break is left; a Retry-After of 0 would mean "retry now").
+    private int RetryAfterSeconds()
+    {
+        var seconds = (int)Math.Ceiling(resilience.BreakerBreakDuration.TotalSeconds);
+        return Math.Max(seconds, minimumRetryAfterSeconds);
     }
 
     // A read cannot change anything, so only a write can leave an unknown result.
@@ -170,6 +191,14 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
         if (response.StatusCode == HttpStatusCode.NotFound)
         {
             throw new NotFoundFailure("The session-store does not know this session.");
+        }
+
+        // 502, 503 and 504 (still there after the reads were tried again) mean the store is down: the same 503 as a refused connection.
+        if (StoreResilience.IsUnavailableStatus(response.StatusCode))
+        {
+            // Only a proven read leaves nothing unknown; a request we cannot see is treated as a write, which is the honest side.
+            var isRead = response.RequestMessage is not null && response.RequestMessage.Method == HttpMethod.Get;
+            throw new StoreUnavailableFailure($"The session-store answered {(int)response.StatusCode}.", resultUnknown: !isRead);
         }
 
         var error = await ReadErrorAsync(response);

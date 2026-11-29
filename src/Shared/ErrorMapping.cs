@@ -40,6 +40,11 @@ public static class ErrorMapping
                 log.LogWarning("Session-store unavailable for {RequestId}: {Reason}", context.TraceIdentifier, failure.Message);
                 context.Response.Clear();
                 var message = failure.ResultUnknown ? storeTimeoutMessage : storeRefusedMessage;
+                if (failure.RetryAfterSeconds is not null)
+                {
+                    context.Response.Headers.RetryAfter = failure.RetryAfterSeconds.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                }
+
                 await ErrorResponse.Create(context, 503, ErrorCodes.StoreUnavailable, message).ExecuteAsync(context);
             }
             catch (StaleVersionFailure) when (!context.Response.HasStarted)

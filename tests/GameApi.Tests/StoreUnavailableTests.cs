@@ -16,6 +16,9 @@ public class StoreUnavailableTests
     private const string sessionsUrl = "/api/sessions";
     private const string requestIdHeader = "X-Request-Id";
 
+    // Longer than the 10 second break of the circuit breaker (plan 3.7).
+    private const int breakTimePassedSeconds = 11;
+
     /// <summary>Remembers every Warning message, so a test can look for the request id in it.</summary>
     private sealed class WarningCollector : ILoggerProvider, ILogger
     {
@@ -219,15 +222,18 @@ public class StoreUnavailableTests
     public async Task Store_down_on_a_move_leaves_the_stored_state_unchanged()
     {
         // Arrange: one accepted move, then the store goes down for the next one.
-        await using var host = await SplitHost.StartAsync();
+        var clock = new ManualClock();
+        await using var host = await SplitHost.StartAsync(clock: clock);
         var id = await CreateSessionAsync(host);
         using var first = await MoveEastAsync(host, id, "req-4a-first");
         var confirmed = await ReadJsonAsync(first);
         host.Recorder.FailWith = ConnectionRefused();
 
-        // Act: the move fails, the store comes back, and an independent GET reads the session.
+        // Act: the move fails (its load fails 3 times, so the circuit breaker opens), the store comes back, the break
+        // time passes (step 11), and an independent GET reads the session.
         using var failed = await MoveEastAsync(host, id, "req-4a-down");
         host.Recorder.FailWith = null;
+        clock.Advance(TimeSpan.FromSeconds(breakTimePassedSeconds));
         using var later = await host.Game.GetAsync($"{sessionsUrl}/{id}");
         var laterBody = await ReadJsonAsync(later);
 
