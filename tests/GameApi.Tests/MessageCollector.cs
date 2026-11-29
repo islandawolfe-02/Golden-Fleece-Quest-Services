@@ -7,6 +7,9 @@ internal sealed class MessageCollector : ILoggerProvider, ILogger
 {
     internal List<string> Messages { get; } = [];
 
+    /// <summary>The same lines with their level, for a test that checks how loud a line was.</summary>
+    internal List<(LogLevel Level, string Text)> Entries { get; } = [];
+
     public ILogger CreateLogger(string categoryName) => this;
 
     public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
@@ -17,7 +20,9 @@ internal sealed class MessageCollector : ILoggerProvider, ILogger
     {
         lock (Messages)
         {
-            Messages.Add(formatter(state, exception));
+            var text = formatter(state, exception);
+            Messages.Add(text);
+            Entries.Add((logLevel, text));
         }
     }
 

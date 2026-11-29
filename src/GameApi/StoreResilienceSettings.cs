@@ -36,6 +36,9 @@ public sealed record StoreResilienceSettings
     // Why 10 s: a Recreate pod should be back in seconds. This is also the Retry-After the player is given.
     public TimeSpan BreakerBreakDuration { get; init; } = TimeSpan.FromSeconds(10);
 
+    // RED stub (step 13b): returns zero so the new test compiles and fails on its behaviour; the next commit derives it.
+    public TimeSpan BackstopTimeout => TimeSpan.Zero;
+
     /// <summary>The production values.</summary>
     public static StoreResilienceSettings Default { get; } = new();
 }
