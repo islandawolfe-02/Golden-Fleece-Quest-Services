@@ -64,6 +64,12 @@ public class HintRequestRuleTests
         { "more collected ids than treasures", Request(Board(), State(collected: """["t1","t1"]""")) },
         { "a collected id that is not a treasure", Request(Board(), State(collected: """["t9"]""")) },
         { "more moves left than the board allows", Request(Board(), State(movesRemaining: 99)) },
+        { "a treasure on a wall", Request(Board(treasures: """[{"id":"t1","x":1,"y":1,"value":10}]"""), State()) },
+        { "a treasure on the start", Request(Board(treasures: """[{"id":"t1","x":0,"y":0,"value":10}]"""), State()) },
+        { "two walls on the same cell", Request(Board(walls: """[{"x":1,"y":1},{"x":1,"y":1}]"""), State()) },
+        { "two treasures with the same id", Request(Board(treasures: """[{"id":"t1","x":2,"y":0,"value":10},{"id":"t1","x":0,"y":2,"value":10}]"""), State()) },
+        { "an unreachable treasure", Request(Board(walls: """[{"x":1,"y":0},{"x":1,"y":1},{"x":0,"y":1}]"""), State()) },
+        { "a collected id repeated", Request(Board(treasures: """[{"id":"t1","x":2,"y":0,"value":10},{"id":"t2","x":0,"y":2,"value":10}]"""), State(collected: """["t1","t1"]""")) },
         { "a very long wall list", Request(Board(walls: "[" + string.Join(",", Enumerable.Repeat("""{"x":1,"y":1}""", 600)) + "]"), State()) },
     };
 
