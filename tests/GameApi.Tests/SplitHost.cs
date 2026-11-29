@@ -1,5 +1,6 @@
 extern alias store;
 using Academy.Api.Boards;
+using Academy.Shared;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
@@ -22,6 +23,10 @@ internal sealed class SplitHost : IAsyncDisposable
     // The production numbers, except that a retry waits no time at all, so no test sleeps.
     private static readonly StoreResilienceSettings noDelaySettings = StoreResilienceSettings.Default with { ReadRetryBaseDelay = TimeSpan.Zero };
 
+    // So many requests per window that no test reaches the limit unless it passes its own numbers.
+    private static readonly RateLimitRule tooHighToReach = new(1_000_000, TimeSpan.FromSeconds(10));
+    private static readonly GameRateLimits unlimited = new() { Moves = tooHighToReach, Hints = tooHighToReach, Reads = tooHighToReach, Starts = tooHighToReach };
+
     private readonly string folder;
     private readonly WebApplicationFactory<StoreProgram> storeFactory;
     private readonly ILoggerProvider? extraLogProvider;
@@ -29,11 +34,13 @@ internal sealed class SplitHost : IAsyncDisposable
     private readonly StoreResilienceSettings resilience;
     private readonly TimeProvider? clock;
     private readonly HttpMessageHandler hintHandler;
+    private readonly GameRateLimits rateLimits;
     private WebApplicationFactory<Program> gameFactory;
 
-    private SplitHost(string folder, WebApplicationFactory<StoreProgram> storeFactory, RecordingHandler recorder, ILoggerProvider? extraLogProvider, ISeedSource? seedSource, StoreResilienceSettings resilience, TimeProvider? clock, HttpMessageHandler hintHandler)
+    private SplitHost(string folder, WebApplicationFactory<StoreProgram> storeFactory, RecordingHandler recorder, ILoggerProvider? extraLogProvider, ISeedSource? seedSource, StoreResilienceSettings resilience, TimeProvider? clock, HttpMessageHandler hintHandler, GameRateLimits rateLimits)
     {
         this.hintHandler = hintHandler;
+        this.rateLimits = rateLimits;
         this.resilience = resilience;
         this.clock = clock;
         this.folder = folder;
@@ -62,8 +69,9 @@ internal sealed class SplitHost : IAsyncDisposable
     /// <param name="seedSource">Chooses the seed of every new random board (a <see cref="FixedSeedSource"/> makes the board known).</param>
     /// <param name="resilience">The store-call timeout, retry and breaker numbers; the default has no retry delay, so no test waits.</param>
     /// <param name="clock">The clock of the circuit breaker; a <see cref="ManualClock"/> lets a test move time without sleeping.</param>
+    /// <param name="rateLimits">The rate limit of each public route policy; the default is so high that no test meets it.</param>
     /// <param name="hintHandler">Answers every call game-api makes to the hint service (no hint server is started); the default gives one fixed answer.</param>
-    internal static async Task<SplitHost> StartAsync(ILoggerProvider? extraLogProvider = null, ISeedSource? seedSource = null, StoreResilienceSettings? resilience = null, TimeProvider? clock = null, HttpMessageHandler? hintHandler = null)
+    internal static async Task<SplitHost> StartAsync(ILoggerProvider? extraLogProvider = null, ISeedSource? seedSource = null, StoreResilienceSettings? resilience = null, TimeProvider? clock = null, HttpMessageHandler? hintHandler = null, GameRateLimits? rateLimits = null)
     {
         var folder = Path.Combine(Path.GetTempPath(), "gfq-split-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
@@ -78,7 +86,7 @@ internal sealed class SplitHost : IAsyncDisposable
         Assert.Equal(0, exitCode);
 
         var recorder = new RecordingHandler(storeFactory.Server.CreateHandler());
-        return new SplitHost(folder, storeFactory, recorder, extraLogProvider, seedSource, resilience ?? noDelaySettings, clock, hintHandler ?? new FixedHintHandler());
+        return new SplitHost(folder, storeFactory, recorder, extraLogProvider, seedSource, resilience ?? noDelaySettings, clock, hintHandler ?? new FixedHintHandler(), rateLimits ?? unlimited);
     }
 
     /// <summary>
@@ -116,6 +124,7 @@ internal sealed class SplitHost : IAsyncDisposable
                 }
 
                 services.AddSingleton(resilience);
+                services.AddSingleton(rateLimits);
                 if (clock is not null)
                 {
                     services.AddSingleton(clock);

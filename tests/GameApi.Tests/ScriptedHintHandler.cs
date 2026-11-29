@@ -7,8 +7,13 @@ namespace Academy.Api.Tests;
 /// A stand-in for the hint service (no socket is opened). Every call gets the same answer: a status and body, or an
 /// exception to throw. It remembers how many calls arrived and what the last one carried.
 /// </summary>
-internal sealed class ScriptedHintHandler(HttpStatusCode status, string body, Exception? error = null) : HttpMessageHandler
+internal sealed class ScriptedHintHandler(HttpStatusCode status, string body, Exception? error = null, Task? waitFor = null) : HttpMessageHandler
 {
+    private readonly TaskCompletionSource arrived = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+    /// <summary>Completes when a request has reached the hint service (before it waits for <c>waitFor</c>).</summary>
+    internal Task Arrived => arrived.Task;
+
     /// <summary>How many requests reached the hint service.</summary>
     internal int Calls { get; private set; }
 
@@ -24,6 +29,12 @@ internal sealed class ScriptedHintHandler(HttpStatusCode status, string body, Ex
         LastPath = request.RequestUri!.AbsolutePath;
         LastRequestId = request.Headers.TryGetValues("X-Request-Id", out var values) ? values.Single() : null;
         LastBody = request.Content is null ? null : await request.Content.ReadAsStringAsync(cancellationToken);
+        arrived.TrySetResult();
+        if (waitFor is not null)
+        {
+            await waitFor;
+        }
+
         if (error is not null)
         {
             throw error;
