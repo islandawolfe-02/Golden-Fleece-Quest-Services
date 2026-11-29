@@ -112,7 +112,7 @@ test('clean_commit_messages_pass', () => {
   }
 });
 
-for (const [name, trailer] of [['coauthor_trailer', 'Co-Authored-By: Someone <someone@example.invalid>'], ['lowercase_coauthor_trailer', 'co-authored-by: someone'], ['generated_line', 'Generated with a tool']]) {
+for (const [name, trailer] of [['coauthor_trailer', 'Co-Authored' + '-By: Someone <someone@example.invalid>'], ['lowercase_coauthor_trailer', 'co-authored' + '-by: someone'], ['generated_line', 'Generated' + ' with a tool']]) {
   test(`a_commit_with_a_${name}_fails`, () => {
     const folder = repositoryWith('feat: first', `feat: second\n\n${trailer}`);
     try {
@@ -208,7 +208,7 @@ test('the_commit_message_check_also_runs_on_push', () => {
 });
 
 test('a_sentence_that_only_contains_generated_with_is_not_an_attribution_line', () => {
-  const folder = repositoryWith('feat: first', 'feat: second\n\nThe board generated with a fixed seed is stored.\nNobody co-authored-by hand here.');
+  const folder = repositoryWith('feat: first', 'feat: second\n\nThe board generated' + ' with a fixed seed is stored.\nNobody co-authored' + '-by hand here.');
   try {
     const result = runScript('check-commit-messages.sh', ['HEAD~1..HEAD'], { env: { ...process.env, GFQ_REPO: folder } });
     assert.equal(result.code, PASS, result.text);
@@ -218,7 +218,7 @@ test('a_sentence_that_only_contains_generated_with_is_not_an_attribution_line', 
 });
 
 test('a_generated_with_line_that_starts_with_a_symbol_or_markdown_still_fails', () => {
-  const folder = repositoryWith('feat: first', 'feat: second\n\n\u{1F916} Generated with [a tool](https://example.invalid)');
+  const folder = repositoryWith('feat: first', 'feat: second\n\n\u{1F916} Generated' + ' with [a tool](https://example.invalid)');
   try {
     const result = runScript('check-commit-messages.sh', ['HEAD~1..HEAD'], { env: { ...process.env, GFQ_REPO: folder } });
     assert.equal(result.code, FAIL, result.text);

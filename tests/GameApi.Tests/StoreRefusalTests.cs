@@ -7,7 +7,7 @@ using static Academy.Api.Tests.GameCalls;
 namespace Academy.Api.Tests;
 
 /// <summary>
-/// Step 14a (the parent's review of step 14): the session-store has its own limits, and game-api must answer clearly when
+/// Step 14a (review of step 14): the session-store has its own limits, and game-api must answer clearly when
 /// the store refuses a write for one of them. A 429 is "busy, nothing was changed, come back after Retry-After" (503
 /// STORE_UNAVAILABLE); a 413 is OUR OWN oversized call (step 16a), so it is a 500 INTERNAL_ERROR and never blamed on the player. The stored state stays the same.
 /// </summary>

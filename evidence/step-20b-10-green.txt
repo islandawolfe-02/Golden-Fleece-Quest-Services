@@ -1,0 +1,5 @@
+4bc7fa343d5bb61c583b763c7dc74a1736588125
+executed on work laptop (WSL, 2026-11-29): item 10 Contract.Tests and Programs tests (uncommitted docs rewrite)
+Passed!  - Failed:     0, Passed:    16, Skipped:     0, Total:    16, Duration: 34 s - Contract.Tests.dll (net10.0)
+# pass 76
+# fail 0

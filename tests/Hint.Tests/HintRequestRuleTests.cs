@@ -10,7 +10,7 @@ using Xunit;
 namespace Academy.Hint.Tests;
 
 /// <summary>
-/// Step 14a (the parent's review of step 11): the hint service does not trust its caller, so a request that breaks the board
+/// Step 14a (review of step 11): the hint service does not trust its caller, so a request that breaks the board
 /// rules (a start, exit, wall or position off the grid, a position on a wall, a board bigger than 7 by 7, too many walls,
 /// treasures or collected ids, a negative version) is 400 INVALID_REQUEST and the model is never asked. The cell lists are
 /// written out by hand (a 7 by 7 board has room for them all).

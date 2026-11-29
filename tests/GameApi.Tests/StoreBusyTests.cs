@@ -7,7 +7,7 @@ using static Academy.Api.Tests.GameCalls;
 namespace Academy.Api.Tests;
 
 /// <summary>
-/// Step 13a (the parent's step-10 review): the store's database lock wait must end BEFORE game-api gives up on a write,
+/// Step 13a (review of step 10): the store's database lock wait must end BEFORE game-api gives up on a write,
 /// so "result unknown" cannot happen because of a lock. A busy database answers 503 STORE_UNAVAILABLE with "nothing was
 /// changed" (a real version mismatch stays 412), and (step 14a) the circuit breaker does not count that busy 503 as an outage.
 /// </summary>
