@@ -1,0 +1,107 @@
+parent SHA: c50d94c; step 15: third run of all test projects (run 1: Accepts made text/plain a 415; run 2 did not compile, kept as step-15-GREEN-all-projects-2-compile-error.txt: a missing 'where T : notnull'); Contract, GameApi, SessionStore, Hint, Rules, Boards; Linux-disk copy; executed on work laptop (WSL, 2026-11-29)
+=== Contract.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Rules/Rules.csproj (in 279 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Shared/Shared.csproj (in 279 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Boards/Boards.csproj (in 291 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Hint/Hint.csproj (in 657 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.LXzVCL/src/GameApi/GameApi.csproj (in 653 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.LXzVCL/src/SessionStore/SessionStore.csproj (in 823 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/Contract.Tests/Contract.Tests.csproj (in 854 ms).
+  Rules -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  Hint -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Hint/bin/Debug/net10.0/Hint.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  Contract.Tests -> /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 1 s - Contract.Tests.dll (net10.0)
+EXIT(Contract)=0
+=== GameApi.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/GameApi.Tests/GameApi.Tests.csproj (in 521 ms).
+  5 of 6 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   142, Skipped:     0, Total:   142, Duration: 8 s - GameApi.Tests.dll (net10.0)
+EXIT(GameApi)=0
+=== SessionStore.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 544 ms).
+  4 of 5 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   138, Skipped:     0, Total:   138, Duration: 7 s - SessionStore.Tests.dll (net10.0)
+EXIT(SessionStore)=0
+=== Hint.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/Hint.Tests/Hint.Tests.csproj (in 594 ms).
+  4 of 5 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Hint/bin/Debug/net10.0/Hint.dll
+  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    83, Skipped:     0, Total:    83, Duration: 1 s - Hint.Tests.dll (net10.0)
+EXIT(Hint)=0
+=== Rules.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/Rules.Tests/Rules.Tests.csproj (in 363 ms).
+  1 of 2 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 132 ms - Rules.Tests.dll (net10.0)
+EXIT(Rules)=0
+=== Boards.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/Boards.Tests/Boards.Tests.csproj (in 509 ms).
+  3 of 4 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.LXzVCL/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.LXzVCL/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 177 ms - Boards.Tests.dll (net10.0)
+EXIT(Boards)=0

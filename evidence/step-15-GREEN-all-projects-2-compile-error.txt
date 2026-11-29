@@ -1,0 +1,60 @@
+parent SHA: c50d94c; step 15: second run of all test projects (the first, step-15-GREEN-all-projects.txt, found that Accepts with application/json made a text/plain body a bare 415 instead of 400; the body is now documented as */* through OpenApiMetadata.AcceptsBody); Contract, GameApi, SessionStore, Hint, Rules, Boards; Linux-disk copy; executed on work laptop (WSL, 2026-11-29)
+=== Contract.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.70ctaM/src/Boards/Boards.csproj (in 212 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.70ctaM/src/Rules/Rules.csproj (in 210 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.70ctaM/src/Shared/Shared.csproj (in 210 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.70ctaM/src/Hint/Hint.csproj (in 567 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.70ctaM/src/GameApi/GameApi.csproj (in 564 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.70ctaM/src/SessionStore/SessionStore.csproj (in 754 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.70ctaM/tests/Contract.Tests/Contract.Tests.csproj (in 802 ms).
+  Rules -> /home/bp-173lq/gfq-linux-copy.70ctaM/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.70ctaM/src/Boards/bin/Debug/net10.0/Boards.dll
+/home/bp-173lq/gfq-linux-copy.70ctaM/src/Shared/OpenApiMetadata.cs(21,16): error CS8714: The type 'T' cannot be used as type parameter 'TRequest' in the generic type or method 'OpenApiRouteHandlerBuilderExtensions.Accepts<TRequest>(RouteHandlerBuilder, string, params string[])'. Nullability of type argument 'T' doesn't match 'notnull' constraint. [/home/bp-173lq/gfq-linux-copy.70ctaM/src/Shared/Shared.csproj]
+EXIT(Contract)=1
+=== GameApi.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.70ctaM/tests/GameApi.Tests/GameApi.Tests.csproj (in 570 ms).
+  5 of 6 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.70ctaM/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.70ctaM/src/Boards/bin/Debug/net10.0/Boards.dll
+/home/bp-173lq/gfq-linux-copy.70ctaM/src/Shared/OpenApiMetadata.cs(21,16): error CS8714: The type 'T' cannot be used as type parameter 'TRequest' in the generic type or method 'OpenApiRouteHandlerBuilderExtensions.Accepts<TRequest>(RouteHandlerBuilder, string, params string[])'. Nullability of type argument 'T' doesn't match 'notnull' constraint. [/home/bp-173lq/gfq-linux-copy.70ctaM/src/Shared/Shared.csproj]
+EXIT(GameApi)=1
+=== SessionStore.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.70ctaM/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 664 ms).
+  4 of 5 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.70ctaM/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.70ctaM/src/Boards/bin/Debug/net10.0/Boards.dll
+/home/bp-173lq/gfq-linux-copy.70ctaM/src/Shared/OpenApiMetadata.cs(21,16): error CS8714: The type 'T' cannot be used as type parameter 'TRequest' in the generic type or method 'OpenApiRouteHandlerBuilderExtensions.Accepts<TRequest>(RouteHandlerBuilder, string, params string[])'. Nullability of type argument 'T' doesn't match 'notnull' constraint. [/home/bp-173lq/gfq-linux-copy.70ctaM/src/Shared/Shared.csproj]
+EXIT(SessionStore)=1
+=== Hint.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.70ctaM/tests/Hint.Tests/Hint.Tests.csproj (in 573 ms).
+  4 of 5 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.70ctaM/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.70ctaM/src/Boards/bin/Debug/net10.0/Boards.dll
+/home/bp-173lq/gfq-linux-copy.70ctaM/src/Shared/OpenApiMetadata.cs(21,16): error CS8714: The type 'T' cannot be used as type parameter 'TRequest' in the generic type or method 'OpenApiRouteHandlerBuilderExtensions.Accepts<TRequest>(RouteHandlerBuilder, string, params string[])'. Nullability of type argument 'T' doesn't match 'notnull' constraint. [/home/bp-173lq/gfq-linux-copy.70ctaM/src/Shared/Shared.csproj]
+EXIT(Hint)=1
+=== Rules.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.70ctaM/tests/Rules.Tests/Rules.Tests.csproj (in 536 ms).
+  1 of 2 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.70ctaM/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.70ctaM/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.70ctaM/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 196 ms - Rules.Tests.dll (net10.0)
+EXIT(Rules)=0
+=== Boards.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.70ctaM/tests/Boards.Tests/Boards.Tests.csproj (in 439 ms).
+  3 of 4 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.70ctaM/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.70ctaM/src/Boards/bin/Debug/net10.0/Boards.dll
+/home/bp-173lq/gfq-linux-copy.70ctaM/src/Shared/OpenApiMetadata.cs(21,16): error CS8714: The type 'T' cannot be used as type parameter 'TRequest' in the generic type or method 'OpenApiRouteHandlerBuilderExtensions.Accepts<TRequest>(RouteHandlerBuilder, string, params string[])'. Nullability of type argument 'T' doesn't match 'notnull' constraint. [/home/bp-173lq/gfq-linux-copy.70ctaM/src/Shared/Shared.csproj]
+EXIT(Boards)=1
