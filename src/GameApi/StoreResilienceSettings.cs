@@ -36,6 +36,13 @@ public sealed record StoreResilienceSettings
     // Why 10 s: a Recreate pod should be back in seconds. This is also the Retry-After the player is given.
     public TimeSpan BreakerBreakDuration { get; init; } = TimeSpan.FromSeconds(10);
 
+    // Why 5 s of margin: the HttpClient's own limit is only a last backstop. It must stay above the longest path through the
+    // pipeline, or it would cut a retrying read short; the margin only has to cover scheduling, not a real wait.
+    private static readonly TimeSpan backstopMargin = TimeSpan.FromSeconds(5);
+
+    /// <summary>The HttpClient's own timeout: the longest pipeline path (all read tries, or one write) plus the margin. Derived, so it follows the numbers above.</summary>
+    public TimeSpan BackstopTimeout => (ReadTotalTimeout > WriteAttemptTimeout ? ReadTotalTimeout : WriteAttemptTimeout) + backstopMargin;
+
     /// <summary>The production values.</summary>
     public static StoreResilienceSettings Default { get; } = new();
 }

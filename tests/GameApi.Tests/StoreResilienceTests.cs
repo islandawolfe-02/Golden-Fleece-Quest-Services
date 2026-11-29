@@ -38,13 +38,16 @@ public class StoreResilienceTests
         return await host.Game.SendAsync(request);
     }
 
-    // The create (a success) and two failed tries are 3 calls, 2 of them failed (over 50 percent), so the breaker opens
-    // during the second retry round: the third try of this read is never sent.
+    // The breaker counts one outcome per request (step 13b). The create (a success) and two failed reads are 3 requests,
+    // 2 of them failed (over 50 percent), so the breaker opens when the second read fails: the next request is not sent.
     private static async Task OpenTheBreakerAsync(SplitHost host, string id)
     {
         host.Recorder.ReadsToAnswerWith503 = int.MaxValue;
-        using var response = await GetSessionAsync(host, id, "req-11-open");
-        Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        for (var number = 0; number < 2; number++)
+        {
+            using var response = await GetSessionAsync(host, id, "req-11-open");
+            Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        }
     }
 
     [Fact]

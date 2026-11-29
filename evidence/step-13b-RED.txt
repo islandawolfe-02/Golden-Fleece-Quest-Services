@@ -1,0 +1,105 @@
+parent SHA: a187b8d  (main a187b8d); executed on work laptop (WSL Linux-disk copy, 2026-11-29)
+tested commit: a187b8d (dirty: the working tree has uncommitted changes)
+ok   probe NullableProbe: build failed with CS8600, as required
+ok   probe BraceProbe: build failed with IDE0011, as required
+ok   probe NamingProbe: build failed with IDE1006, as required
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/Boards/Boards.csproj (in 248 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/Rules/Rules.csproj (in 211 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/Hint/Hint.csproj (in 249 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/HttpRunner/HttpRunner.csproj (in 1 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/Shared/Shared.csproj (in 2 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/GameApi/GameApi.csproj (in 519 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/Rules.Tests/Rules.Tests.csproj (in 604 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/Boards.Tests/Boards.Tests.csproj (in 292 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/Hint.Tests/Hint.Tests.csproj (in 358 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/GameApi.Tests/GameApi.Tests.csproj (in 709 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 686 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/SessionStore/SessionStore.csproj (in 751 ms).
+  Rules -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/Rules/bin/Debug/net10.0/Rules.dll
+  HttpRunner -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/Boards/bin/Debug/net10.0/Boards.dll
+  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+  Hint -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/Hint/bin/Debug/net10.0/Hint.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:16.04
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    50, Skipped:     0, Total:    50, Duration: 90 ms - Rules.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 246 ms - Boards.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:05.16]     Academy.Api.Tests.StoreBreakerPerRequestTests.Unreachable_store_is_logged_at_Warning_with_the_exception_type [FAIL]
+[xUnit.net 00:00:05.21]     Academy.Api.Tests.StoreBreakerPerRequestTests.Backstop_timeout_is_longer_than_the_longest_pipeline_path [FAIL]
+  Failed Academy.Api.Tests.StoreBreakerPerRequestTests.Unreachable_store_is_logged_at_Warning_with_the_exception_type [229 ms]
+  Error Message:
+   Assert.Contains() Failure: Filter not matched in collection
+Collection: [Tuple (Information, "Release unknown; session-store http://session-stor"···), Tuple (Information, "Application started. Press Ctrl+C to shut down."), Tuple (Information, "Hosting environment: Development"), Tuple (Information, "Content root path: /home/bp-173lq/gfq-linux-copy.q"···), Tuple (Information, "Execution attempt. Source: 'ISessionStore-session-"···), ···]
+  Stack Trace:
+     at Academy.Api.Tests.StoreBreakerPerRequestTests.Unreachable_store_is_logged_at_Warning_with_the_exception_type() in /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/GameApi.Tests/StoreBreakerPerRequestTests.cs:line 139
+   at Academy.Api.Tests.StoreBreakerPerRequestTests.Unreachable_store_is_logged_at_Warning_with_the_exception_type() in /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/GameApi.Tests/StoreBreakerPerRequestTests.cs:line 139
+--- End of stack trace from previous location ---
+  Failed Academy.Api.Tests.StoreBreakerPerRequestTests.Backstop_timeout_is_longer_than_the_longest_pipeline_path [< 1 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at Academy.Api.Tests.StoreBreakerPerRequestTests.Backstop_timeout_is_longer_than_the_longest_pipeline_path() in /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/GameApi.Tests/StoreBreakerPerRequestTests.cs:line 151
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:05.31]     Academy.Api.Tests.StoreBreakerPerRequestTests.One_failed_read_leaves_the_breaker_closed_and_the_next_request_still_reaches_the_store [FAIL]
+  Failed Academy.Api.Tests.StoreBreakerPerRequestTests.One_failed_read_leaves_the_breaker_closed_and_the_next_request_still_reaches_the_store [158 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: OK
+Actual:   ServiceUnavailable
+  Stack Trace:
+     at Academy.Api.Tests.StoreBreakerPerRequestTests.One_failed_read_leaves_the_breaker_closed_and_the_next_request_still_reaches_the_store() in /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/GameApi.Tests/StoreBreakerPerRequestTests.cs:line 48
+   at Academy.Api.Tests.StoreBreakerPerRequestTests.One_failed_read_leaves_the_breaker_closed_and_the_next_request_still_reaches_the_store() in /home/bp-173lq/gfq-linux-copy.qLZH4Q/tests/GameApi.Tests/StoreBreakerPerRequestTests.cs:line 49
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     3, Passed:   113, Skipped:     0, Total:   116, Duration: 7 s - GameApi.Tests.dll (net10.0)
+EXIT=1

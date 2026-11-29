@@ -12,7 +12,7 @@ namespace Academy.Api;
 /// The game-api side of the storage contract: every call goes to the session-store over HTTP (plan 3.3, rows 1 to 3).
 /// It sends the caller's request id on every call, so one request can be followed through both services' logs.
 /// </summary>
-public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSettings resilience) : ISessionStore
+public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSettings resilience, ILogger<HttpSessionStoreClient> log) : ISessionStore
 {
     private const string requestIdHeader = "X-Request-Id";
     private const string sessionsPath = "/internal/sessions";
@@ -30,7 +30,7 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
         }
 
         using var request = BuildRequest(HttpMethod.Get, $"{sessionsPath}/{id}", requestId);
-        using var response = await SendToStoreAsync(request);
+        using var response = await SendToStoreAsync(request, requestId);
         if (response.StatusCode == HttpStatusCode.NotFound)
         {
             return null;
@@ -58,7 +58,7 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
         var body = new CreateSessionRequest(session.SessionId, session.BoardId, session.State, session.Board, FailAfterWrite: false, seed);
         using var request = BuildRequest(HttpMethod.Post, sessionsPath, requestId);
         request.Content = JsonContent.Create(body, options: JsonOptions.Web);
-        using var response = await SendToStoreAsync(request);
+        using var response = await SendToStoreAsync(request, requestId);
         await ThrowIfFailedAsync(response);
     }
 
@@ -68,7 +68,7 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
         var body = new SaveMoveRequest(session.State, failAfterWrite, expectedVersion, idempotency);
         using var request = BuildRequest(HttpMethod.Post, $"{sessionsPath}/{session.SessionId}/moves", requestId);
         request.Content = JsonContent.Create(body, options: JsonOptions.Web);
-        using var response = await SendToStoreAsync(request);
+        using var response = await SendToStoreAsync(request, requestId);
         await ThrowIfFailedAsync(response);
 
         // The store marks a replay with a header, and then sends the stored answer instead of the session.
@@ -102,7 +102,7 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
         }
 
         using var request = BuildRequest(HttpMethod.Get, $"{idempotencyPath}/{key}", requestId);
-        using var response = await SendToStoreAsync(request);
+        using var response = await SendToStoreAsync(request, requestId);
         if (response.StatusCode == HttpStatusCode.NotFound)
         {
             return null;
@@ -121,7 +121,7 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
     // The one place that sends to the store. A failed or slow call becomes a StoreUnavailableFailure (503 STORE_UNAVAILABLE); for a write the result is
     // "unknown" unless the connection itself failed. The pipeline of step 11 (StoreResilience) retries reads and
     // opens a circuit breaker; an open breaker means the store was not called, so nothing was changed.
-    private async Task<HttpResponseMessage> SendToStoreAsync(HttpRequestMessage request)
+    private async Task<HttpResponseMessage> SendToStoreAsync(HttpRequestMessage request, string requestId)
     {
         try
         {
@@ -129,6 +129,8 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
         }
         catch (HttpRequestException ex)
         {
+            // The exception type and kind say WHY the store counts as down (refused, reset, DNS), which the 503 does not.
+            log.LogWarning("Session-store unreachable for {RequestId}: {ExceptionType} {RequestError}: {Reason}", requestId, ex.GetType().Name, ex.HttpRequestError, ex.Message);
             throw new StoreUnavailableFailure($"The session-store could not be reached: {ex.Message}", resultUnknown: IsWrite(request) && !FailedBeforeSending(ex));
         }
         // HttpClient reports its own timeout as a TaskCanceledException wrapping a TimeoutException; any other
@@ -149,8 +151,9 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
         }
     }
 
-    // The whole break time, rounded up and at least one: the breaker tries the store again after at most this long
-    // (the exception does not say how much of the break is left; a Retry-After of 0 would mean "retry now").
+    // The whole break time, rounded up and at least one. This is an UPPER BOUND, not a countdown: the breaker tries the
+    // store again after at most this long (the exception does not say how much of the break is left, so a request that
+    // arrives late in the break is told a longer wait than needed). A Retry-After of 0 would mean "retry now".
     private int RetryAfterSeconds()
     {
         var seconds = (int)Math.Ceiling(resilience.BreakerBreakDuration.TotalSeconds);
