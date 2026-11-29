@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 using Academy.Rules;
 using Academy.Shared;
@@ -7,6 +8,11 @@ namespace Academy.Api;
 /// <summary>HTTP handlers. Routes parse bodies and choose responses; rules and storage are injected.</summary>
 public static class Routes
 {
+    // >>> P5 owned: O7, Idempotency-Key
+    private const string jsonContentType = "application/json";
+    private const int acceptedStatus = 200;
+    // <<< P5 owned
+
     public static void Map(WebApplication app)
     {
         app.MapGet("/api/boards/{id}", GetBoard);
@@ -74,11 +80,32 @@ public static class Routes
             return Error(context, 400, "INVALID_REQUEST", "If-Match must be * or one quoted version number such as \"3\".");
         // <<< P5 owned
 
+        // >>> P5 owned: O7, Idempotency-Key (ADR-0007). The key is checked and looked up BEFORE the session is loaded, the version
+        // is compared and the rules run, because a repeated request is answered with the answer it already got: a replay of an
+        // accepted move stays 200 although the version has moved on, and a replay of a winning move is not GAME_COMPLETE.
+        // Everything here only reads, so a rejection writes nothing.
+        if (!TryReadIdempotencyKey(context, out var key))
+            return Error(context, 400, "INVALID_REQUEST", "Idempotency-Key must be 1 to 64 letters, digits, dots, underscores or dashes.");
+        var bodyHash = IdempotencyRules.HashBody(IdempotencyRules.CanonicalBody(type, direction));
+        if (key is not null)
+        {
+            var known = await store.FindKeyAsync(key, context.TraceIdentifier);
+            if (known is not null)
+            {
+                if (known.SessionId != id || known.BodyHash != bodyHash)
+                    return Error(context, 422, ErrorCodes.IdempotencyKeyReused, "This Idempotency-Key was already used for a different request; nothing was changed.");
+                return Replay(context, known);
+            }
+        }
+        // <<< P5 owned
+
         // Supplied load of the authoritative session.
         var session = await store.LoadAsync(id, context.TraceIdentifier);
         if (session is null) return Error(context, 404, "NOT_FOUND", "Session not found");
 
-        // >>> P5 owned: O7, a version that is not the stored one is stale: refused before the rules run, nothing is written
+        // >>> P5 owned: O7, a version that is not the stored one is stale: refused before the rules run, nothing is written.
+        // The order of the checks is: body shape 400, If-Match format 400, session 404, version 412, rules 409, save.
+        // So a stale If-Match on a finished game is 412, not GAME_COMPLETE (tested in MoveCheckOrderTests).
         if (ifMatch.Kind == IfMatchKind.Version && ifMatch.Version != session.Version)
             return Error(context, 412, ErrorCodes.StaleVersion, "The session changed since you loaded it; reload it and try again. Nothing was changed.");
         // <<< P5 owned
@@ -92,13 +119,48 @@ public static class Routes
         if (!result.Accepted) return Error(context, 409, result.Reason!, "Move rejected; confirmed state is unchanged.");
 
         var updated = session with { State = result.State };
-        // >>> P5 owned: O7, the store checks the same version again inside its write transaction (a lost race gives 412 too) and returns the new one
-        long? expectedVersion = ifMatch.Kind == IfMatchKind.Version ? ifMatch.Version : null;
-        var newVersion = await store.SaveAsync(updated, context.TraceIdentifier, failAfterWrite, expectedVersion);
-        context.Response.Headers.ETag = VersionTag.Format(newVersion);
+        // >>> P5 owned: O7, the save always names the version THIS request loaded, even when the client sent no If-Match
+        // (or "*"; those only skip the comparison with the client's tag). So a second writer that loaded the same
+        // version gets 412 instead of silently overwriting the first (a lost update). The store returns the new version.
+        // With a key, the answer is turned into text first: the same text is stored with the key and sent now, so a replay is
+        // byte for byte the same.
+        string? answerText = null;
+        IdempotencyRecord? record = null;
+        if (key is not null)
+        {
+            answerText = JsonSerializer.Serialize(updated, JsonOptions.Web);
+            record = new IdempotencyRecord(key, bodyHash, acceptedStatus, answerText);
+        }
+
+        var saved = await store.SaveAsync(updated, context.TraceIdentifier, failAfterWrite, session.Version, record);
+        if (saved.Replay is not null)
+            return Replay(context, saved.Replay); // a second request with this key won the race to the store
+        context.Response.Headers.ETag = VersionTag.Format(saved.Version);
         // <<< P5 owned
-        return Results.Ok(updated);
+        if (answerText is not null) return Results.Text(answerText, jsonContentType, Encoding.UTF8, acceptedStatus);
+        return Results.Ok(updated with { Version = saved.Version });
     }
+
+    // >>> P5 owned: O7, Idempotency-Key helpers
+    // False when the header is there but is not 1 to 64 safe characters. A missing header is fine: the key is then null.
+    private static bool TryReadIdempotencyKey(HttpContext context, out string? key)
+    {
+        key = null;
+        if (!context.Request.Headers.TryGetValue(IdempotencyRules.KeyHeader, out var values)) return true;
+        var value = values.ToString();
+        if (!IdempotencyRules.IsValidKey(value)) return false;
+        key = value;
+        return true;
+    }
+
+    // The stored answer of a request that already ran: same status, same bytes, the ETag of that answer, and a marker header.
+    private static IResult Replay(HttpContext context, StoredIdempotency known)
+    {
+        context.Response.Headers[IdempotencyRules.ReplayedHeader] = "true";
+        context.Response.Headers.ETag = VersionTag.Format(known.ResultVersion);
+        return Results.Text(known.ResponseBody, jsonContentType, Encoding.UTF8, known.ResponseStatus);
+    }
+    // <<< P5 owned
 
     /// <summary>
     /// POST /api/sessions/{id}/hint: loads the authoritative session and forwards only that board and

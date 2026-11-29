@@ -14,6 +14,7 @@ public static class ErrorMapping
     // ADR-0007 idempotency keys (steps 9 and 10) make a retry safe.
     private const string storeTimeoutMessage = "The session store did not answer in time; the result is unknown. Reload the session before trying again.";
     private const string staleVersionMessage = "The session changed since you loaded it; reload it and try again. Nothing was changed.";
+    private const string keyReusedMessage = "This Idempotency-Key was already used for a different request; nothing was changed.";
     private const string notFoundMessage = "Session not found";
     private const string unexpectedMessage = "Unexpected server error.";
 
@@ -45,6 +46,11 @@ public static class ErrorMapping
             {
                 context.Response.Clear();
                 await ErrorResponse.Create(context, 412, ErrorCodes.StaleVersion, staleVersionMessage).ExecuteAsync(context);
+            }
+            catch (IdempotencyKeyReusedFailure) when (!context.Response.HasStarted)
+            {
+                context.Response.Clear();
+                await ErrorResponse.Create(context, 422, ErrorCodes.IdempotencyKeyReused, keyReusedMessage).ExecuteAsync(context);
             }
             catch (NotFoundFailure) when (!context.Response.HasStarted)
             {

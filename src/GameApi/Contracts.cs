@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using Academy.Rules;
+using Academy.Shared;
 
 namespace Academy.Api;
 
@@ -57,7 +58,18 @@ public interface ISessionStore
     /// <summary>Stores a new session. The seed of a generated board is stored with it (never returned); null for the reference board.</summary>
     Task CreateAsync(Session session, string requestId, int? seed = null);
 
-    /// <summary>Stores the new state of an existing session after an accepted move and returns the new version. A given expectedVersion that is not the stored one throws StaleVersionFailure and writes nothing.</summary>
-    Task<long> SaveAsync(Session session, string requestId, bool failAfterWrite = false, long? expectedVersion = null);
+    /// <summary>
+    /// Stores the new state of an existing session after an accepted move. A given expectedVersion that is not the stored one
+    /// throws StaleVersionFailure and writes nothing. With an idempotency record the key is remembered in the same write; a key
+    /// already used for another request throws IdempotencyKeyReusedFailure; a key already used for this request is a replay
+    /// (nothing is written) and the result carries the stored answer.
+    /// </summary>
+    Task<SavedMove> SaveAsync(Session session, string requestId, bool failAfterWrite = false, long? expectedVersion = null, IdempotencyRecord? idempotency = null);
+
+    /// <summary>The remembered Idempotency-Key, or null when it is unknown or older than 24 hours.</summary>
+    Task<StoredIdempotency?> FindKeyAsync(string key, string requestId);
 }
+
+/// <summary>The result of a save: the version after the move, or (Replay set) the stored answer of the request that already ran.</summary>
+public sealed record SavedMove(long Version, StoredIdempotency? Replay = null);
 // <<< P5 owned

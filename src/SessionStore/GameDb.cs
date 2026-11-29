@@ -33,6 +33,25 @@ public sealed class SessionRow
     // <<< P5 owned
 }
 
+// >>> P5 owned: O6, M4 adds this table. Old images do not know it and ignore it (a new table, expand only).
+/// <summary>One remembered Idempotency-Key: the move it belongs to and the answer to replay. Written in the same transaction as the move.</summary>
+public sealed class IdempotencyKeyRow
+{
+    // Named IdempotencyKey, not Key, because KEY is an SQL keyword.
+    public string IdempotencyKey { get; set; } = "";
+    public string SessionId { get; set; } = "";
+    public string BodyHash { get; set; } = "";
+    public int ResponseStatus { get; set; }
+    public string ResponseBody { get; set; } = "";
+
+    /// <summary>The version the session had after this move; a replay returns it as the ETag.</summary>
+    public long ResultVersion { get; set; }
+
+    /// <summary>UTC; a DateTime (not a DateTimeOffset) because the SQLite provider cannot compare a DateTimeOffset in a query.</summary>
+    public DateTime CreatedAtUtc { get; set; }
+}
+// <<< P5 owned
+
 /// <summary>
 /// Supplied EF Core context (scoped: one per request). The schema decisions below are fixed and
 /// match the InitialSessions migration; do not change them in the sessions.
@@ -40,6 +59,8 @@ public sealed class SessionRow
 public sealed class GameDb(DbContextOptions<GameDb> options) : DbContext(options)
 {
     public DbSet<SessionRow> Sessions => Set<SessionRow>();
+
+    public DbSet<IdempotencyKeyRow> IdempotencyKeys => Set<IdempotencyKeyRow>();
 
     protected override void OnModelCreating(ModelBuilder model)
     {
@@ -51,6 +72,16 @@ public sealed class GameDb(DbContextOptions<GameDb> options) : DbContext(options
             row.Property(s => s.StateJson).IsRequired();
             // M3: the write only succeeds if the row still has the version that was read (compare and swap).
             row.Property(s => s.Version).IsConcurrencyToken();
+        });
+
+        // M4: one row per remembered key. No index beyond the key: the table holds one row per click for 24 hours.
+        model.Entity<IdempotencyKeyRow>(row =>
+        {
+            row.ToTable("IdempotencyKeys");
+            row.HasKey(k => k.IdempotencyKey);
+            row.Property(k => k.SessionId).IsRequired();
+            row.Property(k => k.BodyHash).IsRequired();
+            row.Property(k => k.ResponseBody).IsRequired();
         });
     }
 }

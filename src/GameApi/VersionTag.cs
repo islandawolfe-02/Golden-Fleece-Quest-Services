@@ -44,6 +44,8 @@ public static class VersionTag
             return new IfMatch(IfMatchKind.Absent);
         }
 
+        // Spaces and tabs around the value are not part of it (HTTP allows them around a header value).
+        header = header.Trim();
         if (header == anyVersion)
         {
             return new IfMatch(IfMatchKind.Any);

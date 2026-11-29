@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Data.Sqlite;
 using Xunit;
 
@@ -12,15 +14,17 @@ internal sealed class StoreHost : IAsyncDisposable
     private readonly string folder;
     private readonly string? trainingFailuresSetting;
     private readonly string? releaseLabelSetting;
+    private readonly TimeProvider? clock;
     private WebApplicationFactory<Program> factory;
 
-    private StoreHost(string folder, string databasePath, string? trainingFailuresSetting, string? releaseLabelSetting)
+    private StoreHost(string folder, string databasePath, string? trainingFailuresSetting, string? releaseLabelSetting, TimeProvider? clock)
     {
+        this.clock = clock;
         this.folder = folder;
         this.trainingFailuresSetting = trainingFailuresSetting;
         this.releaseLabelSetting = releaseLabelSetting;
         DatabasePath = databasePath;
-        factory = BuildFactory(databasePath, trainingFailuresSetting, releaseLabelSetting);
+        factory = BuildFactory(databasePath, trainingFailuresSetting, releaseLabelSetting, clock);
         Client = factory.CreateClient();
     }
 
@@ -31,9 +35,9 @@ internal sealed class StoreHost : IAsyncDisposable
     internal IServiceProvider Services => factory.Services;
 
     /// <summary>Starts a host. trainingFailures turns on the store's own TRAINING_FAILURES switch.</summary>
-    internal static StoreHost Start(bool trainingFailures)
+    internal static StoreHost Start(bool trainingFailures, TimeProvider? clock = null)
     {
-        return StartWithSetting(trainingFailures ? "1" : "0");
+        return StartWithSetting(trainingFailures ? "1" : "0", clock: clock);
     }
 
     /// <summary>Starts a migrated host that never sets TRAINING_FAILURES (the default of a real deployment).</summary>
@@ -51,28 +55,33 @@ internal sealed class StoreHost : IAsyncDisposable
         return StartWithSetting("0", releaseLabel);
     }
 
-    private static StoreHost StartWithSetting(string? trainingFailuresSetting, string? releaseLabelSetting = null)
+    private static StoreHost StartWithSetting(string? trainingFailuresSetting, string? releaseLabelSetting = null, TimeProvider? clock = null)
     {
         var folder = Path.Combine(Path.GetTempPath(), "gfq-store-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
         var databasePath = Path.Combine(folder, "game.db");
-        return new StoreHost(folder, databasePath, trainingFailuresSetting, releaseLabelSetting);
+        return new StoreHost(folder, databasePath, trainingFailuresSetting, releaseLabelSetting, clock);
     }
 
-    private static WebApplicationFactory<Program> BuildFactory(string databasePath, string? trainingFailuresSetting, string? releaseLabelSetting)
+    private static WebApplicationFactory<Program> BuildFactory(string databasePath, string? trainingFailuresSetting, string? releaseLabelSetting, TimeProvider? clock)
     {
         return new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
             builder.UseSetting("GAME_DB", databasePath);
             builder.UseSetting("TRAINING_FAILURES", trainingFailuresSetting);
             builder.UseSetting("RELEASE_LABEL", releaseLabelSetting);
+            if (clock is not null)
+            {
+                // The test clock replaces the real one, so key expiry is decided by the test.
+                builder.ConfigureTestServices(services => services.AddSingleton(clock));
+            }
         });
     }
 
-    /// <summary>Starts a host and applies the migrations, the way the init container does before the service runs.</summary>
-    internal static async Task<StoreHost> StartMigratedAsync(bool trainingFailures)
+    /// <summary>Starts a host and applies the migrations, the way the init container does before the service runs. A clock replaces the real time.</summary>
+    internal static async Task<StoreHost> StartMigratedAsync(bool trainingFailures, TimeProvider? clock = null)
     {
-        var host = Start(trainingFailures);
+        var host = Start(trainingFailures, clock);
         var exitCode = await MigrateCommand.RunAsync(host.Services, TextWriter.Null, TextWriter.Null);
         Assert.Equal(0, exitCode);
         return host;
@@ -84,7 +93,7 @@ internal sealed class StoreHost : IAsyncDisposable
         Client.Dispose();
         await factory.DisposeAsync();
         SqliteConnection.ClearAllPools();
-        factory = BuildFactory(DatabasePath, trainingFailuresSetting, releaseLabelSetting);
+        factory = BuildFactory(DatabasePath, trainingFailuresSetting, releaseLabelSetting, clock);
         Client = factory.CreateClient();
     }
 

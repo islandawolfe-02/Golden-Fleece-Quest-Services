@@ -88,7 +88,7 @@ public class SessionStoreStep3bTests
             .AddInterceptors(new FailingWriteInterceptor(inner))
             .Options;
         await using var db = new GameDb(options);
-        var store = new SqliteStore(db);
+        var store = new SqliteStore(db, TimeProvider.System);
         var session = new StoredSession("s-001", "reference", JsonNode.Parse(startStateJson)!.Deserialize<Academy.Rules.GameState>(JsonOptions.Web)!, Academy.Shared.ReferenceBoard.Value);
 
         // Act and Assert: the error reaches the caller, so the error mapping can answer 500.
