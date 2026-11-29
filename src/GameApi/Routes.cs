@@ -21,19 +21,18 @@ public static class Routes
             ? Results.Json(ReferenceBoard.Value, JsonOptions.Web)
             : Error(context, 404, "NOT_FOUND", "Board not found");
 
-    /// <summary>POST /api/sessions { "boardId": "reference" } -> 201 + Location + envelope.</summary>
-    public static async Task<IResult> Create(HttpContext context, IGameRules rules, ISessionStore store)
+    /// <summary>POST /api/sessions { "boardId": "reference" | "random-7x7" } -> 201 + Location + envelope.</summary>
+    public static async Task<IResult> Create(HttpContext context, StartGameService games, ISessionStore store)
     {
         // Supplied board validation.
         var body = await RequestParser.ReadObjectAsync(context);
         if (body is null) return Error(context, 400, "INVALID_REQUEST", "Body must be a JSON object.");
         if (!RequestParser.TryGetString(body.Value, "boardId", out var boardId))
             return Error(context, 400, "INVALID_REQUEST", "boardId must be a string.");
-        if (boardId != ReferenceBoard.Id) return Error(context, 404, "NOT_FOUND", "Board not found");
 
-        // >>> P5 owned: O7, a reference session stores the reference board with it
-        var session = new Session(Guid.NewGuid().ToString("N"), boardId,
-            rules.Start(ReferenceBoard.Value), ReferenceBoard.Value);
+        // >>> P5 owned: O7, the use case makes the session for either board; an unknown id stores nothing
+        var session = games.Start(boardId, context.TraceIdentifier);
+        if (session is null) return Error(context, 404, "NOT_FOUND", "Board not found");
         // <<< P5 owned
 
         await store.CreateAsync(session, context.TraceIdentifier);
@@ -70,7 +69,8 @@ public static class Routes
         // Supplied training-failure flag (TRAINING_FAILURES=1 and X-Training-Failure: after-write).
         var failAfterWrite = failures.Requested(context);
 
-        var result = rules.Apply(ReferenceBoard.Value, session.State, new MoveAction(type, direction));
+        // P5 owned: O7, the move is checked against the stored board, not the reference board
+        var result = rules.Apply(session.Board, session.State, new MoveAction(type, direction));
 
         if (!result.Accepted) return Error(context, 409, result.Reason!, "Move rejected; confirmed state is unchanged.");
 
@@ -89,8 +89,9 @@ public static class Routes
         var session = await store.LoadAsync(id, context.TraceIdentifier);
         if (session is null) return Error(context, 404, "NOT_FOUND", "Session not found");
 
-        var stateVersion = ReferenceBoard.Value.InitialMoves - session.State.MovesRemaining;
-        var reply = await hints.AskAsync(ReferenceBoard.Value, session.State, stateVersion, context.TraceIdentifier);
+        // P5 owned: O7, the stored board's budget
+        var stateVersion = session.Board.InitialMoves - session.State.MovesRemaining;
+        var reply = await hints.AskAsync(session.Board, session.State, stateVersion, context.TraceIdentifier);
         if (reply is null)
             return Error(context, 503, "HINT_UNAVAILABLE", "The hint service is unavailable; game state is unchanged.");
 

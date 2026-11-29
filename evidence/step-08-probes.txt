@@ -1,0 +1,6 @@
+Step 8 part 2, probes. Executed on work laptop (WSL, 2026-11-29). Parent SHA d92060a.
+Command: CI=true bash scripts/run-tests.sh probes
+ok   probe NullableProbe: build failed with CS8600, as required
+ok   probe BraceProbe: build failed with IDE0011, as required
+ok   probe NamingProbe: build failed with IDE1006, as required
+EXIT: 0

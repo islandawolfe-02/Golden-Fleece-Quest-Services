@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Academy.Api;
+using Academy.Api.Boards;
 using Academy.Shared;
 
 // Supplied startup for the integrated Week 5 release (API + rules + hint + telemetry).
@@ -25,6 +26,11 @@ var app = builder.Build();
 
 // >>> P5 owned: O5, fail fast: without the store's address every request would fail, so stop at start-up and name the setting
 SessionStoreSettings.ReadUrl(app.Configuration);
+// <<< P5 owned
+
+// >>> P5 owned: O7, fail fast: a missing or damaged fallback board file stops start-up (UNAVAILABLE_FILE or INVALID_FILE)
+app.Services.GetRequiredService<FallbackBoardHolder>().Board =
+    await FallbackBoardLoader.LoadAsync(FallbackBoardSettings.ReadPath(app.Configuration));
 // <<< P5 owned
 
 var environment = app.Configuration["LAB_ENV"] ?? "local";

@@ -1,3 +1,5 @@
+using Academy.Api.Boards;
+
 namespace Academy.Api;
 
 /// <summary>
@@ -24,6 +26,18 @@ public static class Registrations
         // <<< P5 owned
 
         services.AddSingleton<IGameRules, GameRules>();
+
+        // >>> P5 owned: O7, new games on the random board: a seed source, the generator and the use case
+        services.AddSingleton<FallbackBoardHolder>();
+        services.AddSingleton<ISeedSource, RandomSeedSource>();
+        services.AddSingleton(provider =>
+        {
+            var fallback = provider.GetRequiredService<FallbackBoardHolder>().Board
+                ?? throw new InvalidOperationException("The fallback board was not loaded at start-up.");
+            return new BoardGenerator(fallback, provider.GetRequiredService<ILogger<BoardGenerator>>(), seed => new SeededRandom(seed));
+        });
+        services.AddSingleton<StartGameService>();
+        // <<< P5 owned
 
         // >>> P5 owned: O5, the supplied STORE switch (memory, traced, sqlite) is replaced by the one real store:
         // the session-store service, reached over HTTP at SESSION_STORE_URL.
