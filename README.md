@@ -30,6 +30,10 @@ The game rules stay pure: `src/Rules` has no clock, randomness or I/O (the rule 
 | `RELEASE_LABEL` | `game-api`, `session-store` | The release the image reports in the `X-Lab-Release` response header and in the start-up log line. Leading and trailing spaces are removed. | `unknown`. An empty or blank value also gives `unknown` (Kubernetes writes `value: ""` for an unset label), so a build with no label never claims to be a known-good release. |
 | `SESSION_STORE_URL` | `game-api` | The address of the session-store service, for example `http://127.0.0.1:5057`. Every create, load and save goes there. | None. `game-api` refuses to start when it is missing, empty, or not an `http`/`https` URL, and the error names the setting. |
 
+## Logging and tracing a request id
+
+Every service writes one JSON object per line. A line written while a request runs carries two log scopes: our own `RequestId` (the client's `X-Request-Id`, or the one the service made) and the framework's own `RequestId` scope (a different value, such as `0HN...`), plus `TraceId` and `SpanId`. Because the framework scope has the same name, **search by a line filter on the client's id** (the Grafana dashboards search for the `requestId` text in the line, for example `{app="game-api"} |= "req-123"`), not by a label named `RequestId`. The id the client sent is the one to trace; the framework's value only identifies the server connection.
+
 ## Owned changes to the supplied programs that are not C#
 
 | Change | Where | Why | Tests |

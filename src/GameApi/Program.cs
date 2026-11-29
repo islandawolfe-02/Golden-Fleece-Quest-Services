@@ -11,7 +11,9 @@ using Academy.Shared;
 var builder = WebApplication.CreateBuilder(args); // P5 owned: O5 (was: without the --migrate argument)
 
 // Structured logs: one JSON object per line on stdout (named template fields stay queryable).
-builder.Logging.AddStructuredConsole(); // JSON lines with the RequestId and TraceId scopes (step 16)
+// >>> P5 owned: step 16, the supplied console logging is replaced by the shared structured console
+builder.Logging.AddStructuredConsole(); // JSON lines with the RequestId and TraceId scopes
+// <<< P5 owned
 
 builder.Services.AddGameServices(); // P5 owned: O5 (the configuration is read when first needed)
 builder.Services.AddHintAdapter(builder.Configuration);
@@ -37,8 +39,9 @@ var release = ReleaseLabel.FromSetting(app.Configuration["RELEASE_LABEL"]);
 // <<< P5 owned
 app.UseLabHeaders(release, environment);
 
+// >>> P5 owned: step 16 (action telemetry and the middleware order), step 16a (the completion line is always written)
 // Action telemetry wraps the limits and the error mapping, so a failed save is already a 500 when it is tagged, and a move refused by a limit is still logged.
-
+// shortcut: a flood of refused requests also writes one log line and one span each (the owner wants every 429 and 413 traceable); upgrade path: sampling.
 app.Use(async (context, next) =>
 {
     if (!Telemetry.IsAction(context))
@@ -49,22 +52,29 @@ app.Use(async (context, next) =>
 
     using var action = Telemetry.Actions.StartActivity("game.action");
     var timer = Stopwatch.StartNew();
-    await next(context);
-
-    // >>> W5.07 owned: action completion tags and structured log statement
-    var status = context.Response.StatusCode;
-    var outcome = status is >= 200 and < 300 ? "accepted" : "rejected";
-    var traceId = action?.TraceId.ToString();
-    action?.SetTag("requestId", context.TraceIdentifier);
-    action?.SetTag("status", status);
-    action?.SetTag("outcome", outcome);
-    action?.SetTag("traceId", traceId);
-    action?.SetTag("durationMs", timer.ElapsedMilliseconds);
-    if (status >= 500) action?.SetStatus(ActivityStatusCode.Error, "action failed");
-    app.Logger.LogInformation("Game action {RequestId} completed {Status} {Outcome} {TraceId}",
-        context.TraceIdentifier, status, outcome, traceId);
-    // <<< W5.07 owned
+    try
+    {
+        await next(context);
+    }
+    finally
+    {
+        // Also when something below threw: the line and the tags still say what was answered (or 500 if nothing was).
+        // >>> W5.07 owned: action completion tags and structured log statement
+        var status = context.Response.StatusCode;
+        var outcome = status is >= 200 and < 300 ? "accepted" : "rejected";
+        var traceId = action?.TraceId.ToString();
+        action?.SetTag("requestId", context.TraceIdentifier);
+        action?.SetTag("status", status);
+        action?.SetTag("outcome", outcome);
+        action?.SetTag("traceId", traceId);
+        action?.SetTag("durationMs", timer.ElapsedMilliseconds);
+        if (status >= 500) action?.SetStatus(ActivityStatusCode.Error, "action failed");
+        app.Logger.LogInformation("Game action {RequestId} completed {Status} {Outcome} {TraceId}",
+            context.TraceIdentifier, status, outcome, traceId);
+        // <<< W5.07 owned
+    }
 });
+// <<< P5 owned
 
 // >>> P5 owned: O8, the limits come right after the request id (so a 429 or 413 carries it) and before the gate (so a flood
 // cannot queue behind it): the rate limit first, then the body size. Step 16 moved them inside the action telemetry above,

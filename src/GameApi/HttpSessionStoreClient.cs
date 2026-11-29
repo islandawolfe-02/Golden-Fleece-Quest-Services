@@ -11,13 +11,15 @@ namespace Academy.Api;
 /// The game-api side of the storage contract: every call goes to the session-store over HTTP (plan 3.3, rows 1 to 3).
 /// It sends the caller's request id on every call, so one request can be followed through both services' logs.
 /// </summary>
-public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSettings resilience, ILogger<HttpSessionStoreClient> log) : ISessionStore
+public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSettings resilience, TimeProvider clock, ILogger<HttpSessionStoreClient> log) : ISessionStore
 {
     private const string requestIdHeader = "X-Request-Id";
     private const string sessionsPath = "/internal/sessions";
     private const string idempotencyPath = "/internal/idempotency";
     private const string badResponsePrefix = "Bad store response:";
     private const int minimumRetryAfterSeconds = 1;
+    // Why: a store or a proxy that asks for minutes (or a day) must not make a player wait that long; after this the player may try again anyway.
+    private const int maximumRetryAfterSeconds = 60;
 
     /// <summary>Returns the stored session, or null when the id is unknown (or cannot be an id at all).</summary>
     public async Task<Session?> LoadAsync(string id, string requestId)
@@ -35,7 +37,7 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
             return null;
         }
 
-        await ThrowIfFailedAsync(response);
+        await ThrowIfFailedAsync(response, requestId);
         var stored = await response.Content.ReadFromJsonAsync<StoredSession>(JsonOptions.Web);
         if (stored is null)
         {
@@ -58,7 +60,7 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
         using var request = BuildRequest(HttpMethod.Post, sessionsPath, requestId);
         request.Content = JsonContent.Create(body, options: JsonOptions.Web);
         using var response = await SendToStoreAsync(request, requestId);
-        await ThrowIfFailedAsync(response);
+        await ThrowIfFailedAsync(response, requestId);
     }
 
     /// <summary>Stores the new state after an accepted move and returns the new version, or the stored answer of a replay. A stale expectedVersion throws StaleVersionFailure.</summary>
@@ -68,7 +70,7 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
         using var request = BuildRequest(HttpMethod.Post, $"{sessionsPath}/{session.SessionId}/moves", requestId);
         request.Content = JsonContent.Create(body, options: JsonOptions.Web);
         using var response = await SendToStoreAsync(request, requestId);
-        await ThrowIfFailedAsync(response);
+        await ThrowIfFailedAsync(response, requestId);
 
         // The store marks a replay with a header, and then sends the stored answer instead of the session.
         if (response.Headers.Contains(IdempotencyRules.ReplayedHeader))
@@ -107,7 +109,7 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
             return null;
         }
 
-        await ThrowIfFailedAsync(response);
+        await ThrowIfFailedAsync(response, requestId);
         var known = await response.Content.ReadFromJsonAsync<StoredIdempotency>(JsonOptions.Web);
         if (known is null || known.SessionId is null || known.BodyHash is null || known.ResponseBody is null)
         {
@@ -138,6 +140,13 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
         {
             throw new StoreUnavailableFailure("The session-store did not answer in time.", resultUnknown: IsWrite(request));
         }
+        // An answer body over the size limit was started and given up (by the breaker's reader or the client's own buffer), so
+        // the stream cannot be read again: the answer is lost, and for a write nobody knows what the store did.
+        catch (InvalidOperationException ex)
+        {
+            log.LogWarning("Session-store answer could not be read for {RequestId}: {ExceptionType}: {Reason}", requestId, ex.GetType().Name, ex.Message);
+            throw new StoreUnavailableFailure("The session-store answer could not be read.", resultUnknown: IsWrite(request));
+        }
         // The pipeline's own timeout (an attempt or all the tries took too long).
         catch (TimeoutRejectedException)
         {
@@ -159,17 +168,25 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
         return Math.Max(seconds, minimumRetryAfterSeconds);
     }
 
-    // The wait the store asked for in its Retry-After header, rounded up and at least one second (a Retry-After of 0 would mean
-    // "retry now"); one second when the store sent none.
-    private static int RetryAfterSecondsFrom(HttpResponseMessage response)
+    // The wait the store asked for in its Retry-After header (seconds, or an HTTP date counted from the injected clock), rounded up
+    // and kept between one second (a Retry-After of 0 would mean "retry now") and the maximum; one second when the store sent none.
+    private int RetryAfterSecondsFrom(HttpResponseMessage response)
     {
-        var asked = response.Headers.RetryAfter?.Delta;
+        var header = response.Headers.RetryAfter;
+        TimeSpan? asked = header?.Delta;
+        if (asked is null && header?.Date is not null)
+        {
+            asked = header.Date.Value - clock.GetUtcNow();
+        }
+
         if (asked is null)
         {
             return minimumRetryAfterSeconds;
         }
 
-        return Math.Max((int)Math.Ceiling(asked.Value.TotalSeconds), minimumRetryAfterSeconds);
+        // Clamped as a double first, so a huge value can never overflow the int.
+        var clamped = Math.Clamp(Math.Ceiling(asked.Value.TotalSeconds), minimumRetryAfterSeconds, maximumRetryAfterSeconds);
+        return (int)clamped;
     }
 
     // A read cannot change anything, so only a write can leave an unknown result.
@@ -196,7 +213,7 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
     // A 2xx is success. A 404 is a session that is gone (game-api's own 404 NOT_FOUND). The store's SAVE_FAILED
     // becomes the SaveFailure the error middleware already maps to 500 SAVE_FAILED; anything else is a defect or an
     // defect and ends as 500 INTERNAL_ERROR. An unreachable or slow store never gets here (see SendToStoreAsync).
-    private static async Task ThrowIfFailedAsync(HttpResponseMessage response)
+    private async Task ThrowIfFailedAsync(HttpResponseMessage response, string requestId)
     {
         if (response.IsSuccessStatusCode)
         {
@@ -209,8 +226,9 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
         }
 
         // The store's own limits (step 14a). A 429 is "busy, nothing was changed": the request was refused before it ran, so the
-        // caller waits as long as the store asked. A 413 is a body over the store's limit; it is a clean 413 (the error mapping
-        // answers PAYLOAD_TOO_LARGE), not a 500, and nothing was changed.
+        // caller waits as long as the store asked. A 413 is a body over the store's limit: the player's own body was already
+        // inside game-api's limit, so the oversized body is game-api's own call (step 16a). It is OUR mismatch, not the player's
+        // fault, so it is a 500 INTERNAL_ERROR through the unhandled path, logged here with the request id; nothing was changed.
         if (response.StatusCode == HttpStatusCode.TooManyRequests)
         {
             throw new StoreUnavailableFailure("The session-store is over its own rate limit (429).", resultUnknown: false, RetryAfterSecondsFrom(response));
@@ -218,7 +236,8 @@ public sealed class HttpSessionStoreClient(HttpClient http, StoreResilienceSetti
 
         if (response.StatusCode == HttpStatusCode.RequestEntityTooLarge)
         {
-            throw new BadHttpRequestException("The session-store refused the request body as too large (413).", StatusCodes.Status413PayloadTooLarge);
+            log.LogError("Server-side limit mismatch for {RequestId}: the session-store refused game-api's own request body as too large (413); nothing was changed", requestId);
+            throw new InvalidOperationException("The session-store refused the request body as too large (413): a limit mismatch between game-api and the store.");
         }
 
         var error = await StoreErrors.ReadAsync(response);

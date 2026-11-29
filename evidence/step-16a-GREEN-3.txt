@@ -1,0 +1,23 @@
+parent SHA: 2362425; executed on work laptop (WSL, 2026-11-29), Linux-disk copy; GREEN run 3
+=== GameApi.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.Rw5yJL/src/Shared/Shared.csproj (in 250 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Rw5yJL/src/Rules/Rules.csproj (in 248 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Rw5yJL/src/Boards/Boards.csproj (in 248 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Rw5yJL/src/GameApi/GameApi.csproj (in 489 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Rw5yJL/tests/GameApi.Tests/GameApi.Tests.csproj (in 528 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Rw5yJL/src/SessionStore/SessionStore.csproj (in 552 ms).
+  Rules -> /home/bp-173lq/gfq-linux-copy.Rw5yJL/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.Rw5yJL/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.Rw5yJL/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.Rw5yJL/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.Rw5yJL/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.Rw5yJL/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.Rw5yJL/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   157, Skipped:     0, Total:   157, Duration: 9 s - GameApi.Tests.dll (net10.0)
+EXIT(GameApi)=0

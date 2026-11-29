@@ -43,7 +43,7 @@ public class StoreClientErrorTests
     private static HttpSessionStoreClient ClientThatAnswers(HttpResponseMessage answer)
     {
         var http = new HttpClient(new StubHandler(_ => answer)) { BaseAddress = new Uri(storeAddress) };
-        return new HttpSessionStoreClient(http, StoreResilienceSettings.Default, Microsoft.Extensions.Logging.Abstractions.NullLogger<HttpSessionStoreClient>.Instance);
+        return new HttpSessionStoreClient(http, StoreResilienceSettings.Default, TimeProvider.System, Microsoft.Extensions.Logging.Abstractions.NullLogger<HttpSessionStoreClient>.Instance);
     }
 
     private static Session ReferenceSession()

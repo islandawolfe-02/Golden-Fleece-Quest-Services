@@ -33,37 +33,58 @@ public class RepositoryHygieneTests
     {
         // Arrange
         var root = TestPaths.FindRepositoryRoot();
-        if (!Directory.Exists(Path.Combine(root, ".git")))
+        // .git is a folder in a normal clone and a file in a worktree or a submodule.
+        var gitPath = Path.Combine(root, ".git");
+        if (!Directory.Exists(gitPath) && !File.Exists(gitPath))
         {
             return;
         }
 
         // Act
         var tracked = RunGit(root, "ls-files");
+        if (tracked is null)
+        {
+            return;
+        }
 
         // Assert
         var byteCode = tracked.Where(path => path.EndsWith(".pyc", StringComparison.Ordinal)).ToList();
         Assert.True(byteCode.Count == 0, "tracked byte-code files: " + string.Join(", ", byteCode));
     }
 
-    // The lines git prints for one command (a plain list of tracked paths).
-    private static List<string> RunGit(string folder, string arguments)
+    // The lines git prints for one command (a plain list of tracked paths), or null when git is not installed (the check is skipped).
+    private static List<string>? RunGit(string folder, string arguments)
     {
         var start = new ProcessStartInfo("git", arguments)
         {
             WorkingDirectory = folder,
             RedirectStandardOutput = true,
+            RedirectStandardError = true,
             UseShellExecute = false,
         };
-        using var process = Process.Start(start)!;
-        var lines = new List<string>();
-        while (process.StandardOutput.ReadLine() is { } line)
+        Process process;
+        try
         {
-            lines.Add(line);
+            process = Process.Start(start)!;
+        }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            return null;
         }
 
-        process.WaitForExit();
-        Assert.Equal(0, process.ExitCode);
-        return lines;
+        using (process)
+        {
+            // Both streams are read, so a chatty git cannot fill the pipe and hang.
+            var errorText = process.StandardError.ReadToEndAsync();
+            var lines = new List<string>();
+            while (process.StandardOutput.ReadLine() is { } line)
+            {
+                lines.Add(line);
+            }
+
+            process.WaitForExit();
+            Assert.True(process.ExitCode == 0, "git " + arguments + " failed: " + errorText.Result);
+            return lines;
+        }
     }
 }

@@ -1,0 +1,109 @@
+parent SHA: 2362425 (RED commit on this branch; main 16a40c0); executed on work laptop (WSL, 2026-11-29), Linux-disk copy; GREEN run of GameApi, Hint, Rules, Boards, Contract, SessionStore tests
+=== GameApi.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Shared/Shared.csproj (in 248 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Rules/Rules.csproj (in 216 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Boards/Boards.csproj (in 248 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/GameApi/GameApi.csproj (in 502 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/GameApi.Tests/GameApi.Tests.csproj (in 548 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/SessionStore/SessionStore.csproj (in 553 ms).
+  Rules -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+/home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/GameApi.Tests/StoreClientErrorTests.cs(46,20): error CS7036: There is no argument given that corresponds to the required parameter 'log' of 'HttpSessionStoreClient.HttpSessionStoreClient(HttpClient, StoreResilienceSettings, TimeProvider, ILogger<HttpSessionStoreClient>)' [/home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/GameApi.Tests/GameApi.Tests.csproj]
+EXIT(GameApi)=1
+=== Hint.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Hint/Hint.csproj (in 497 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/Hint.Tests/Hint.Tests.csproj (in 506 ms).
+  3 of 5 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Hint/bin/Debug/net10.0/Hint.dll
+  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:02.74]     Academy.Hint.Tests.HintRequestRuleTests.Full_size_board_with_ten_walls_and_three_treasures_is_accepted [FAIL]
+  Failed Academy.Hint.Tests.HintRequestRuleTests.Full_size_board_with_ten_walls_and_three_treasures_is_accepted [35 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: OK
+Actual:   BadRequest
+  Stack Trace:
+     at Academy.Hint.Tests.HintRequestRuleTests.Full_size_board_with_ten_walls_and_three_treasures_is_accepted() in /home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/Hint.Tests/HintRequestRuleTests.cs:line 118
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:    88, Skipped:     0, Total:    89, Duration: 2 s - Hint.Tests.dll (net10.0)
+EXIT(Hint)=1
+=== Rules.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/Rules.Tests/Rules.Tests.csproj (in 418 ms).
+  1 of 2 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 204 ms - Rules.Tests.dll (net10.0)
+EXIT(Rules)=0
+=== Contract.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/Contract.Tests/Contract.Tests.csproj (in 624 ms).
+  6 of 7 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  Hint -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Hint/bin/Debug/net10.0/Hint.dll
+  Contract.Tests -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    16, Skipped:     0, Total:    16, Duration: 2 s - Contract.Tests.dll (net10.0)
+EXIT(Contract)=0
+=== SessionStore.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 716 ms).
+  4 of 5 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   138, Skipped:     0, Total:   138, Duration: 6 s - SessionStore.Tests.dll (net10.0)
+EXIT(SessionStore)=0
+=== Boards.Tests
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/Boards.Tests/Boards.Tests.csproj (in 431 ms).
+  3 of 4 projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.GVZV6Z/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 155 ms - Boards.Tests.dll (net10.0)
+EXIT(Boards)=0

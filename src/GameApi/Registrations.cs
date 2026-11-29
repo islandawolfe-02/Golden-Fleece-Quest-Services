@@ -61,6 +61,8 @@ public static class Registrations
             client.BaseAddress = SessionStoreSettings.ReadUrl(config);
             // The last backstop, derived from the pipeline numbers (see StoreResilienceSettings.BackstopTimeout).
             client.Timeout = provider.GetRequiredService<StoreResilienceSettings>().BackstopTimeout;
+            // Step 16a: no answer body of the store is buffered beyond the same limit the error reader uses.
+            client.MaxResponseContentBufferSize = StoreErrors.MaximumBodyBytes;
         }).AddStoreResilience();
         // <<< P5 owned
 
