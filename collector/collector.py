@@ -12,7 +12,10 @@ That mock answer is NOT Grafana/Loki evidence and run.py labels it so.
     python collector.py --port 4319 --out action-spans.jsonl [--loki http://127.0.0.1:3100]
 """
 import argparse
+import ipaddress  # P5 owned: O19
 import json
+import os  # P5 owned: O19
+import sys  # P5 owned: O19
 import threading
 import time
 import urllib.parse
@@ -84,15 +87,47 @@ def push(loki, records):
         print(f"collector: Loki push failed: {err}", flush=True)
 
 
+# >>> P5 owned: O19, the optional LISTEN_HOST setting.
+# Why: a pod that listens on 127.0.0.1 cannot be reached by its Service, so the pod's environment (and only that) sets
+# LISTEN_HOST=0.0.0.0, inside the pod's private network. Everywhere else, for example on a laptop, the default stays 127.0.0.1.
+DEFAULT_LISTEN_HOST = "127.0.0.1"
+
+
+def read_listen_host(env):
+    """The address to listen on: LISTEN_HOST from env, or 127.0.0.1 when it is unset or blank.
+
+    Only an IPv4 address is accepted; anything else raises ValueError naming LISTEN_HOST and the bad value.
+    shortcut: IPv6 addresses are refused; allow them if the cluster is ever IPv6-only.
+    """
+    raw = env.get("LISTEN_HOST")
+    if raw is None or raw.strip() == "":
+        return DEFAULT_LISTEN_HOST
+    host = raw.strip()
+    try:
+        ipaddress.IPv4Address(host)
+    except ValueError:
+        raise ValueError(f"Invalid LISTEN_HOST '{raw}'. Use an IPv4 address such as 127.0.0.1 (the default) "
+                         "or 0.0.0.0 (inside a container only).") from None
+    return host
+# <<< P5 owned
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=4319)
     parser.add_argument("--out", default="action-spans.jsonl")
     parser.add_argument("--loki", default="")
     args = parser.parse_args()
+    # >>> P5 owned: O19 (the address was the fixed 127.0.0.1); a bad value stops the start-up with exit code 2
+    try:
+        host = read_listen_host(os.environ)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        sys.exit(2)
+    # <<< P5 owned
     open(args.out, "a", encoding="utf-8").close()
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(args.out, args.loki))
-    print(f"collector bridge on http://127.0.0.1:{args.port}/v1/action-spans -> "
+    server = ThreadingHTTPServer((host, args.port), make_handler(args.out, args.loki))
+    print(f"collector bridge on http://{host}:{args.port}/v1/action-spans -> "
           f"{args.loki or 'LOCAL MOCK (no Loki)'}; file {args.out}", flush=True)
     server.serve_forever()
 

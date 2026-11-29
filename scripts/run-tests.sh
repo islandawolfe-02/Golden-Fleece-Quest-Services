@@ -38,6 +38,9 @@ case "${1:-all}" in
     dotnet test tests/GameApi.Tests/GameApi.Tests.csproj || exit 1
     dotnet test tests/SessionStore.Tests/SessionStore.Tests.csproj || exit 1
     dotnet test tests/Hint.Tests/Hint.Tests.csproj || exit 1
+    # Step 11b: the owned LISTEN_HOST setting of the two supplied programs, with the built-in test tools only.
+    node --test tests/Programs/*.test.mjs || exit 1
+    python3 -m unittest discover -s tests/Programs -p "test_*.py" || exit 1
     bash "$(dirname "$0")/run-local.sh" ;;
   *) echo "usage: run-tests.sh [probes|all]"; exit 2 ;;
 esac
