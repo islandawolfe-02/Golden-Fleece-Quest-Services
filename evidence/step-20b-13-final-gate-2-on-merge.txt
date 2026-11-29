@@ -1,0 +1,100 @@
+34a24654ea3af624907dce0dd69731dc73ede20e
+executed on work laptop (WSL, 2026-11-29): CI=true bash scripts/run-tests.sh all on /mnt/c, on the merge commit above
+ok   probe NullableProbe: build failed with CS8600, as required
+ok   probe BraceProbe: build failed with IDE0011, as required
+ok   probe NamingProbe: build failed with IDE1006, as required
+  Restored <base>/Golden-Fleece-Quest-Services/tests/HttpRunner/HttpRunner.csproj (in 292 ms).
+  HttpRunner -> <base>/Golden-Fleece-Quest-Services/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
+Passed!  - Failed:     0, Passed:    67, Skipped:     0, Total:    67, Duration: 10 s - Rules.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:   106, Skipped:     0, Total:   106, Duration: 386 ms - Boards.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    16, Skipped:     0, Total:    16, Duration: 8 s - Contract.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:   184, Skipped:     0, Total:   184, Duration: 1 m 16 s - GameApi.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:   140, Skipped:     0, Total:   140, Duration: 57 s - SessionStore.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    95, Skipped:     0, Total:    95, Duration: 9 s - Hint.Tests.dll (net10.0)
+ok 1 - a_containerfile_with_digests_a_numeric_user_and_the_right_healthcheck_passes
+ok 2 - placeholder_digests_are_pending_not_passing
+ok 3 - tag_only_fails_with_rule_base_not_pinned_by_digest
+ok 4 - bad_digest_fails_with_rule_base_digest_invalid
+ok 5 - no_user_fails_with_rule_user_missing
+ok 6 - root_user_fails_with_rule_user_is_root
+ok 7 - name_user_fails_with_rule_user_not_numeric
+ok 8 - no_healthcheck_fails_with_rule_healthcheck_missing
+ok 9 - wrong_health_path_fails_with_rule_healthcheck_path
+ok 10 - game_api_keeps_store_fails_with_rule_game_api_has_supplied_store_settings
+ok 11 - lower_from_fails_with_rule_base_not_pinned_by_digest
+ok 12 - lower_user_root_fails_with_rule_user_is_root
+ok 13 - a_missing_file_fails_it_is_never_skipped
+ok 14 - the_five_real_containerfiles_break_no_rule
+ok 15 - the_smoke_script_refuses_to_run_without_the_explicit_allow_flag_and_has_valid_syntax
+ok 16 - lower_case_from_as_user_and_healthcheck_are_read_and_a_good_file_still_passes
+ok 17 - the_smoke_script_never_ends_in_smoke_pass_when_a_check_was_skipped_in_ci
+ok 18 - a_model_image_whose_default_hint_mode_is_not_success_fails
+ok 19 - an_action_pinned_to_a_40_character_sha_or_a_local_path_passes
+ok 20 - an_action_pinned_by_tag_pinned_fails
+ok 21 - an_action_pinned_by_branch_pinned_fails
+ok 22 - an_action_pinned_by_short_sha_fails
+ok 23 - a_placeholder_pin_is_pending_not_passing
+ok 24 - one_tag_among_good_pins_still_fails
+ok 25 - a_missing_workflow_file_fails_it_is_never_skipped
+ok 26 - the_real_workflows_break_no_pin_rule
+ok 27 - a_scan_with_no_vulnerable_packages_passes
+ok 28 - a_scan_with_a_high_row_fails
+ok 29 - a_scan_with_a_critical_row_fails
+ok 30 - a_scan_with_a_transitive_high_row_fails
+ok 31 - a_moderate_only_scan_passes_with_a_warning
+ok 32 - a_scan_that_could_not_reach_the_sources_is_pending_never_passed
+ok 33 - clean_commit_messages_pass
+ok 34 - a_commit_with_a_coauthor_trailer_fails
+ok 35 - a_commit_with_a_lowercase_coauthor_trailer_fails
+ok 36 - a_commit_with_a_generated_line_fails
+ok 37 - every_workflow_starts_with_read_only_permissions_and_never_deploys
+ok 38 - the_three_workflows_exist_and_publish_only_after_the_gate
+ok 39 - dependabot_covers_nuget_actions_and_docker_and_has_no_npm
+ok 40 - the_pull_request_template_asks_for_the_evidence
+ok 41 - release_tag_move_checks_all_five_images_before_it_retags_any
+ok 42 - publish_refuses_a_version_tag_that_already_exists_and_runs_one_at_a_time
+ok 43 - rollback_and_release_tag_move_wait_for_the_release_environment_and_share_one_queue
+ok 44 - the_commit_message_check_also_runs_on_push
+ok 45 - a_sentence_that_only_contains_generated_with_is_not_an_attribution_line
+ok 46 - a_generated_with_line_that_starts_with_a_symbol_or_markdown_still_fails
+ok 47 - the_readme_tells_the_owner_to_create_the_release_environment_with_himself_as_reviewer
+ok 48 - a_yaml_file_that_parses_passes_the_yaml_check
+ok 49 - a_step_name_with_a_colon_and_a_space_fails_the_yaml_check
+ok 50 - a_missing_yaml_file_fails_it_is_never_skipped
+ok 51 - without_pyyaml_the_yaml_check_is_pending_never_passed
+ok 52 - every_file_under_dot_github_is_valid_yaml
+ok 53 - a_digest_placeholder_inside_a_run_line_is_pending
+ok 54 - the_release_tag_move_and_the_rollback_first_check_the_release_environment_is_ready
+ok 55 - the_readme_tells_the_owner_to_set_release_environment_ready_after_creating_the_environment
+ok 56 - the_commit_message_check_has_a_range_for_the_release_event_and_never_prints_pending
+ok 57 - model_listen_host_defaults_to_127_0_0_1
+ok 58 - model_uses_LISTEN_HOST_when_set
+ok 59 - model_refuses_an_invalid_listen_host_in_the_function
+ok 60 - model_refuses_an_invalid_listen_host_at_startup
+ok 61 - model_without_LISTEN_HOST_listens_on_127_0_0_1
+ok 62 - model_with_LISTEN_HOST_127_0_0_1_listens_there
+ok 63 - validation_mode_returns_the_impossible_direction_with_source_model
+ok 64 - success_mode_is_unchanged
+ok 65 - timeout_mode_still_answers_with_its_own_fallback_after_the_deadline
+ok 66 - a_body_that_is_board_is_a_number_gets_400_and_the_server_keeps_running
+ok 67 - a_body_that_is_board_has_no_treasures_gets_400_and_the_server_keeps_running
+ok 68 - a_body_that_is_state_has_no_collected_list_gets_400_and_the_server_keeps_running
+ok 69 - a_body_that_is_walls_is_a_string_gets_400_and_the_server_keeps_running
+ok 70 - a_body_over_16_kilobytes_gets_413_and_the_server_keeps_running
+ok 71 - a_body_just_under_the_cap_is_still_answered
+ok 72 - stryker_is_a_local_tool_pinned_to_one_exact_version
+ok 73 - the_break_threshold_is_70_and_the_colours_are_90_and_80
+ok 74 - no_project_package_or_containerfile_mentions_stryker
+ok 75 - the_mutation_workflow_filters_paths_keeps_reports_on_failure_and_checks_the_published_folders
+ok 76 - the_script_refuses_an_unknown_target_with_exit_2_and_never_lowers_the_threshold_by_itself
+# tests 76
+# pass 76
+# fail 0
+Ran 12 tests in 5.680s
+OK
+PASS: every YAML file parses
+PASS HTTP integration tests (session 8af101d7404c4a01b5ebec1d0b817e06)
+run-tests exit 0
+--- NuGet vulnerable scan
+PASS: no High or Critical vulnerable package
+vulnerability scan exit 0
