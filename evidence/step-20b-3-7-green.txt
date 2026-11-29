@@ -1,0 +1,7 @@
+5c8e93ba6b8584bcb2f1c58176504b48e624fac3
+executed on work laptop (WSL, 2026-11-29): items 3 and 7 GREEN (uncommitted)
+Ran 12 tests in 3.707s
+OK
+# tests 76
+# pass 76
+# fail 0

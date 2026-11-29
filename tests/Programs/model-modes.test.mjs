@@ -107,3 +107,64 @@ test('timeout_mode_still_answers_with_its_own_fallback_after_the_deadline', asyn
     child.kill();
   }
 });
+
+// ---- Step 20b (owned change O13b): a bad body is answered, never a crash; the body has a size cap.
+
+function postRaw(port, text) {
+  return new Promise((resolve, reject) => {
+    const request = http.request({ host: '127.0.0.1', port, path: '/api/hint', method: 'POST', headers: { 'Content-Type': 'application/json' } }, (res) => {
+      let received = '';
+      res.on('data', (chunk) => { received += chunk; });
+      res.on('end', () => resolve({ status: res.statusCode, body: JSON.parse(received) }));
+    });
+    request.on('error', reject);
+    request.end(text);
+  });
+}
+
+const stillHealthy = (port) => new Promise((resolve, reject) => {
+  http.get({ host: '127.0.0.1', port, path: '/healthz' }, (res) => { res.resume(); resolve(res.statusCode); }).on('error', reject);
+});
+
+const badShapes = [
+  ['board_is_a_number', { board: 5, state: referenceRequest.state }],
+  ['board_has_no_treasures', { board: { ...referenceRequest.board, treasures: undefined }, state: referenceRequest.state }],
+  ['state_has_no_collected_list', { board: referenceRequest.board, state: { ...referenceRequest.state, collected: undefined } }],
+  ['walls_is_a_string', { board: { ...referenceRequest.board, walls: 'x' }, state: referenceRequest.state }],
+];
+
+for (const [name, body] of badShapes) {
+  test(`a_body_that_is_${name}_gets_400_and_the_server_keeps_running`, async () => {
+    const { child, port } = await startModel('success');
+    try {
+      const answer = await postHint(port, body);
+      assert.equal(answer.status, 400);
+      assert.equal(answer.body.code, 'INVALID_REQUEST');
+      assert.equal(await stillHealthy(port), 200);
+    } finally {
+      child.kill();
+    }
+  });
+}
+
+test('a_body_over_16_kilobytes_gets_413_and_the_server_keeps_running', async () => {
+  const { child, port } = await startModel('success');
+  try {
+    const answer = await postRaw(port, JSON.stringify({ ...referenceRequest, padding: 'x'.repeat(16 * 1024) }));
+    assert.equal(answer.status, 413);
+    assert.equal(answer.body.code, 'PAYLOAD_TOO_LARGE');
+    assert.equal(await stillHealthy(port), 200);
+  } finally {
+    child.kill();
+  }
+});
+
+test('a_body_just_under_the_cap_is_still_answered', async () => {
+  const { child, port } = await startModel('success');
+  try {
+    const answer = await postRaw(port, JSON.stringify({ ...referenceRequest, padding: 'x'.repeat(8 * 1024) }));
+    assert.equal(answer.status, 200);
+  } finally {
+    child.kill();
+  }
+});

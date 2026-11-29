@@ -24,8 +24,16 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 LOCK = threading.Lock()
 
+# >>> P5 owned: O19b, limits on what a caller can make the collector read and store.
+# Why: the handler used to read whatever Content-Length said and append without end, so one bad caller could use all memory
+# or fill the disk of the pod. 1 MB is far above a batch of span records; the file cap is what a demo day needs, and a full
+# file is reported in every reply and in the log, never silent. shortcut: no rotation; restart the pod to start a new file.
+MAX_BODY_BYTES = 1_000_000
+MAX_FILE_BYTES = 50_000_000
+# <<< P5 owned
 
-def make_handler(out_path, loki):
+
+def make_handler(out_path, loki, max_body=MAX_BODY_BYTES, max_file=MAX_FILE_BYTES):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
             pass
@@ -53,19 +61,34 @@ def make_handler(out_path, loki):
         def do_POST(self):
             if self.path != "/v1/action-spans":
                 return self.reply(404, {"code": "NOT_FOUND"})
-            length = int(self.headers.get("Content-Length") or 0)
+            # >>> P5 owned: O19b (the length was read as int(... or 0) with no limit; records of any type were written)
+            text = self.headers.get("Content-Length")
+            if text is None or not text.isascii() or not text.isdigit():
+                return self.reply(400, {"code": "INVALID_REQUEST", "message": "A numeric Content-Length is required."})
+            length = int(text)
+            if length > max_body:
+                return self.reply(413, {"code": "PAYLOAD_TOO_LARGE"})
             try:
                 records = json.loads(self.rfile.read(length) or b"[]")
             except json.JSONDecodeError:
                 return self.reply(400, {"code": "INVALID_REQUEST"})
             if isinstance(records, dict):
                 records = [records]
-            with LOCK, open(out_path, "a", encoding="utf-8") as fh:
-                for r in records:
-                    fh.write(json.dumps(r) + "\n")
+            if not isinstance(records, list):
+                return self.reply(400, {"code": "INVALID_REQUEST", "message": "Expected a JSON object or a list of objects."})
+            records = [r for r in records if isinstance(r, dict)]
+            with LOCK:
+                file_full = os.path.getsize(out_path) >= max_file
+                if file_full:
+                    print(f"collector: the span file reached {max_file} bytes; new records are not written to it", flush=True)
+                else:
+                    with open(out_path, "a", encoding="utf-8") as fh:
+                        for r in records:
+                            fh.write(json.dumps(r) + "\n")
+            # <<< P5 owned
             if loki and records:
                 push(loki, records)
-            self.reply(202, {"accepted": len(records)})
+            self.reply(202, {"accepted": len(records), "fileFull": file_full})
 
     return Handler
 

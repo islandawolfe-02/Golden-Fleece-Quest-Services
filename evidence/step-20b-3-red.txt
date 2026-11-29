@@ -1,0 +1,28 @@
+5c8e93ba6b8584bcb2f1c58176504b48e624fac3
+executed on work laptop (WSL, 2026-11-29): item 3 collector RED
+Traceback (most recent call last):
+  File "/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/test_collector_limits.py", line 47, in setUp
+    handler = collector.make_handler(self.out_path, "", SMALL_BODY_LIMIT, SMALL_FILE_LIMIT)
+TypeError: make_handler() takes 2 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_records_that_are_not_json_objects_are_skipped_and_the_objects_are_stored (test_collector_limits.CollectorLimitTests.test_records_that_are_not_json_objects_are_skipped_and_the_objects_are_stored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/test_collector_limits.py", line 47, in setUp
+    handler = collector.make_handler(self.out_path, "", SMALL_BODY_LIMIT, SMALL_FILE_LIMIT)
+TypeError: make_handler() takes 2 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_the_span_file_stops_growing_at_its_limit_and_the_reply_says_so (test_collector_limits.CollectorLimitTests.test_the_span_file_stops_growing_at_its_limit_and_the_reply_says_so)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/Programs/test_collector_limits.py", line 47, in setUp
+    handler = collector.make_handler(self.out_path, "", SMALL_BODY_LIMIT, SMALL_FILE_LIMIT)
+TypeError: make_handler() takes 2 positional arguments but 4 were given
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.089s
+
+FAILED (errors=6)
+exit 1
