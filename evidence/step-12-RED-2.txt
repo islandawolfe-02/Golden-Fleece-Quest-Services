@@ -1,0 +1,127 @@
+parent SHA: 2db9069 (main 2db9069 after step 13b); lock files regenerated for Hint and Hint.Tests; executed on work laptop (WSL Linux-disk copy, 2026-11-29)
+tested commit: 2db9069 (dirty: the working tree has uncommitted changes)
+ok   probe NullableProbe: build failed with CS8600, as required
+ok   probe BraceProbe: build failed with IDE0011, as required
+ok   probe NamingProbe: build failed with IDE1006, as required
+  Determining projects to restore...
+  Restored /home/bp-173lq/gfq-linux-copy.REaJhc/tests/HttpRunner/HttpRunner.csproj (in 204 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.REaJhc/src/Shared/Shared.csproj (in 241 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.REaJhc/src/Boards/Boards.csproj (in 241 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.REaJhc/src/Rules/Rules.csproj (in 201 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.REaJhc/src/GameApi/GameApi.csproj (in 505 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.REaJhc/src/Hint/Hint.csproj (in 181 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.REaJhc/tests/Rules.Tests/Rules.Tests.csproj (in 194 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.REaJhc/tests/Boards.Tests/Boards.Tests.csproj (in 193 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.REaJhc/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 547 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.REaJhc/tests/Hint.Tests/Hint.Tests.csproj (in 221 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.REaJhc/tests/GameApi.Tests/GameApi.Tests.csproj (in 553 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.REaJhc/src/SessionStore/SessionStore.csproj (in 584 ms).
+  Rules -> /home/bp-173lq/gfq-linux-copy.REaJhc/src/Rules/bin/Debug/net10.0/Rules.dll
+  HttpRunner -> /home/bp-173lq/gfq-linux-copy.REaJhc/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.REaJhc/src/Boards/bin/Debug/net10.0/Boards.dll
+  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.REaJhc/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.REaJhc/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.REaJhc/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+/home/bp-173lq/gfq-linux-copy.REaJhc/src/Hint/HttpHintModelClient.cs(6,52): warning CS9113: Parameter 'http' is unread. [/home/bp-173lq/gfq-linux-copy.REaJhc/src/Hint/Hint.csproj]
+/home/bp-173lq/gfq-linux-copy.REaJhc/src/Hint/HttpHintModelClient.cs(6,82): warning CS9113: Parameter 'settings' is unread. [/home/bp-173lq/gfq-linux-copy.REaJhc/src/Hint/Hint.csproj]
+/home/bp-173lq/gfq-linux-copy.REaJhc/src/Hint/HttpHintModelClient.cs(6,121): warning CS9113: Parameter 'log' is unread. [/home/bp-173lq/gfq-linux-copy.REaJhc/src/Hint/Hint.csproj]
+  GameApi -> /home/bp-173lq/gfq-linux-copy.REaJhc/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  Hint -> /home/bp-173lq/gfq-linux-copy.REaJhc/src/Hint/bin/Debug/net10.0/Hint.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.REaJhc/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.REaJhc/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.REaJhc/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.REaJhc/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+
+Build succeeded.
+
+/home/bp-173lq/gfq-linux-copy.REaJhc/src/Hint/HttpHintModelClient.cs(6,52): warning CS9113: Parameter 'http' is unread. [/home/bp-173lq/gfq-linux-copy.REaJhc/src/Hint/Hint.csproj]
+/home/bp-173lq/gfq-linux-copy.REaJhc/src/Hint/HttpHintModelClient.cs(6,82): warning CS9113: Parameter 'settings' is unread. [/home/bp-173lq/gfq-linux-copy.REaJhc/src/Hint/Hint.csproj]
+/home/bp-173lq/gfq-linux-copy.REaJhc/src/Hint/HttpHintModelClient.cs(6,121): warning CS9113: Parameter 'log' is unread. [/home/bp-173lq/gfq-linux-copy.REaJhc/src/Hint/Hint.csproj]
+    3 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:22.21
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.REaJhc/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.REaJhc/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.REaJhc/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    50, Skipped:     0, Total:    50, Duration: 112 ms - Rules.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.REaJhc/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.REaJhc/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.REaJhc/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.REaJhc/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.REaJhc/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 104 ms - Boards.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/bp-173lq/gfq-linux-copy.REaJhc/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/bp-173lq/gfq-linux-copy.REaJhc/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/bp-173lq/gfq-linux-copy.REaJhc/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/bp-173lq/gfq-linux-copy.REaJhc/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi -> /home/bp-173lq/gfq-linux-copy.REaJhc/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.REaJhc/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/bp-173lq/gfq-linux-copy.REaJhc/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:06.07]     Academy.Api.Tests.HintCallTests.Public_hint_answer_has_hint_source_and_request_id_but_not_the_internal_fallback_reason [FAIL]
+  Failed Academy.Api.Tests.HintCallTests.Public_hint_answer_has_hint_source_and_request_id_but_not_the_internal_fallback_reason [345 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+           ↓ (pos 0)
+Expected: ["hint", "requestId", "source"]
+Actual:   ["fallbackReason", "hint", "requestId", "source"]
+           ↑ (pos 0)
+  Stack Trace:
+     at Academy.Api.Tests.HintCallTests.Public_hint_answer_has_hint_source_and_request_id_but_not_the_internal_fallback_reason() in /home/bp-173lq/gfq-linux-copy.REaJhc/tests/GameApi.Tests/HintCallTests.cs:line 93
+   at Academy.Api.Tests.HintCallTests.Public_hint_answer_has_hint_source_and_request_id_but_not_the_internal_fallback_reason() in /home/bp-173lq/gfq-linux-copy.REaJhc/tests/GameApi.Tests/HintCallTests.cs:line 96
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:06.64]     Academy.Api.Tests.HintCallTests.Hint_call_that_times_out_in_the_pipeline_gives_503_HINT_UNAVAILABLE [FAIL]
+  Failed Academy.Api.Tests.HintCallTests.Hint_call_that_times_out_in_the_pipeline_gives_503_HINT_UNAVAILABLE [143 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.HintCallTests.Hint_call_that_times_out_in_the_pipeline_gives_503_HINT_UNAVAILABLE() in /home/bp-173lq/gfq-linux-copy.REaJhc/tests/GameApi.Tests/HintCallTests.cs:line 132
+   at Academy.Api.Tests.HintCallTests.Hint_call_that_times_out_in_the_pipeline_gives_503_HINT_UNAVAILABLE() in /home/bp-173lq/gfq-linux-copy.REaJhc/tests/GameApi.Tests/HintCallTests.cs:line 133
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:06.73]     Academy.Api.Tests.HintCallTests.Hint_request_uses_the_stored_state_not_the_browser_body [FAIL]
+[xUnit.net 00:00:06.84]     Academy.Api.Tests.HintCallTests.Hint_breaker_opens_after_repeated_failures_and_the_hint_service_is_not_called [FAIL]
+  Failed Academy.Api.Tests.HintCallTests.Hint_request_uses_the_stored_state_not_the_browser_body [81 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "/internal/hint"
+Actual:   "/api/hint"
+            ↑ (pos 1)
+  Stack Trace:
+     at Academy.Api.Tests.HintCallTests.Hint_request_uses_the_stored_state_not_the_browser_body() in /home/bp-173lq/gfq-linux-copy.REaJhc/tests/GameApi.Tests/HintCallTests.cs:line 48
+   at Academy.Api.Tests.HintCallTests.Hint_request_uses_the_stored_state_not_the_browser_body() in /home/bp-173lq/gfq-linux-copy.REaJhc/tests/GameApi.Tests/HintCallTests.cs:line 56
+--- End of stack trace from previous location ---
+  Failed Academy.Api.Tests.HintCallTests.Hint_breaker_opens_after_repeated_failures_and_the_hint_service_is_not_called [103 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 3
+Actual:   4
+  Stack Trace:
+     at Academy.Api.Tests.HintCallTests.Hint_breaker_opens_after_repeated_failures_and_the_hint_service_is_not_called() in /home/bp-173lq/gfq-linux-copy.REaJhc/tests/GameApi.Tests/HintCallTests.cs:line 155
+   at Academy.Api.Tests.HintCallTests.Hint_breaker_opens_after_repeated_failures_and_the_hint_service_is_not_called() in /home/bp-173lq/gfq-linux-copy.REaJhc/tests/GameApi.Tests/HintCallTests.cs:line 155
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     4, Passed:   118, Skipped:     0, Total:   122, Duration: 6 s - GameApi.Tests.dll (net10.0)
+EXIT=1

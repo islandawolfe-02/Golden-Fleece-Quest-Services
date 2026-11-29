@@ -1,0 +1,30 @@
+parent SHA: 2db9069 (main 2db9069 after step 13b); executed on work laptop (WSL Linux-disk copy, 2026-11-29)
+tested commit: 2db9069 (dirty: the working tree has uncommitted changes)
+ok   probe NullableProbe: build failed with CS8600, as required
+ok   probe BraceProbe: build failed with IDE0011, as required
+ok   probe NamingProbe: build failed with IDE1006, as required
+  Determining projects to restore...
+/home/bp-173lq/gfq-linux-copy.Jh4bQR/src/Hint/Hint.csproj : error NU1004: The package references have changed for net10.0. Lock file's package references: None, project's package references: Microsoft.Extensions.Http.Resilience >= 10.11.1.The packages lock file is inconsistent with the project dependencies so restore can't be run in locked mode. Disable the RestoreLockedMode MSBuild property or pass an explicit --force-evaluate option to run restore to update the lock file. [/home/bp-173lq/gfq-linux-copy.Jh4bQR/GoldenFleece.slnx]
+  Restored /home/bp-173lq/gfq-linux-copy.Jh4bQR/src/Rules/Rules.csproj (in 259 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Jh4bQR/src/Shared/Shared.csproj (in 342 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Jh4bQR/tests/HttpRunner/HttpRunner.csproj (in 1 ms).
+/home/bp-173lq/gfq-linux-copy.Jh4bQR/tests/Hint.Tests/Hint.Tests.csproj : error NU1004: The project references hint whose dependencies has changed.The packages lock file is inconsistent with the project dependencies so restore can't be run in locked mode. Disable the RestoreLockedMode MSBuild property or pass an explicit --force-evaluate option to run restore to update the lock file. [/home/bp-173lq/gfq-linux-copy.Jh4bQR/GoldenFleece.slnx]
+  Failed to restore /home/bp-173lq/gfq-linux-copy.Jh4bQR/tests/Hint.Tests/Hint.Tests.csproj (in 25 ms).
+  Failed to restore /home/bp-173lq/gfq-linux-copy.Jh4bQR/src/Hint/Hint.csproj (in 253 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Jh4bQR/src/Boards/Boards.csproj (in 1 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Jh4bQR/src/GameApi/GameApi.csproj (in 952 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Jh4bQR/tests/Boards.Tests/Boards.Tests.csproj (in 996 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Jh4bQR/tests/Rules.Tests/Rules.Tests.csproj (in 583 ms).
+  Restored /home/bp-173lq/gfq-linux-copy.Jh4bQR/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 1.24 sec).
+  Restored /home/bp-173lq/gfq-linux-copy.Jh4bQR/src/SessionStore/SessionStore.csproj (in 1.23 sec).
+  Restored /home/bp-173lq/gfq-linux-copy.Jh4bQR/tests/GameApi.Tests/GameApi.Tests.csproj (in 1.24 sec).
+
+Build FAILED.
+
+/home/bp-173lq/gfq-linux-copy.Jh4bQR/src/Hint/Hint.csproj : error NU1004: The package references have changed for net10.0. Lock file's package references: None, project's package references: Microsoft.Extensions.Http.Resilience >= 10.11.1.The packages lock file is inconsistent with the project dependencies so restore can't be run in locked mode. Disable the RestoreLockedMode MSBuild property or pass an explicit --force-evaluate option to run restore to update the lock file. [/home/bp-173lq/gfq-linux-copy.Jh4bQR/GoldenFleece.slnx]
+/home/bp-173lq/gfq-linux-copy.Jh4bQR/tests/Hint.Tests/Hint.Tests.csproj : error NU1004: The project references hint whose dependencies has changed.The packages lock file is inconsistent with the project dependencies so restore can't be run in locked mode. Disable the RestoreLockedMode MSBuild property or pass an explicit --force-evaluate option to run restore to update the lock file. [/home/bp-173lq/gfq-linux-copy.Jh4bQR/GoldenFleece.slnx]
+    0 Warning(s)
+    2 Error(s)
+
+Time Elapsed 00:00:04.23
+EXIT=1
