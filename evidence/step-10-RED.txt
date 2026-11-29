@@ -1,0 +1,38 @@
+parent SHA 4bdcf92 (step-10 pre-fix); step-10 RED; executed on work laptop (WSL, 2026-11-29)
+== GameApi.Tests IdempotencyTests
+  Failed Academy.Api.Tests.IdempotencyTests.Double_click_with_the_same_key_gives_one_move_and_a_byte_identical_response [1 s]
+  Failed Academy.Api.Tests.IdempotencyTests.Replay_of_a_winning_move_is_a_replay_not_GAME_COMPLETE [392 ms]
+  Failed Academy.Api.Tests.IdempotencyTests.Same_key_with_another_direction_returns_422_IDEMPOTENCY_KEY_REUSED_and_GET_is_unchanged [645 ms]
+  Failed Academy.Api.Tests.IdempotencyTests.Key_with_unsafe_characters_returns_400_and_GET_is_unchanged(key: "a,b") [770 ms]
+  Failed Academy.Api.Tests.IdempotencyTests.Key_with_unsafe_characters_returns_400_and_GET_is_unchanged(key: "") [345 ms]
+  Failed Academy.Api.Tests.IdempotencyTests.Key_with_unsafe_characters_returns_400_and_GET_is_unchanged(key: "bad key") [393 ms]
+  Failed Academy.Api.Tests.IdempotencyTests.Key_with_unsafe_characters_returns_400_and_GET_is_unchanged(key: "key!") [337 ms]
+  Failed Academy.Api.Tests.IdempotencyTests.Replay_of_an_accepted_move_returns_the_original_200_even_though_the_version_moved_on [338 ms]
+  Failed Academy.Api.Tests.IdempotencyTests.Same_key_on_another_session_returns_422 [386 ms]
+  Failed Academy.Api.Tests.IdempotencyTests.Key_of_65_characters_returns_400 [342 ms]
+  Failed Academy.Api.Tests.IdempotencyTests.Replay_carries_Idempotent_Replayed_header_and_the_first_etag [350 ms]
+Failed!  - Failed:    11, Passed:     2, Skipped:     0, Total:    13, Duration: 7 s - GameApi.Tests.dll (net10.0)
+exit 1
+== SessionStore.Tests IdempotencyStorageTests (rules tests file set aside so the project compiles)
+  Failed Academy.SessionStore.Tests.IdempotencyStorageTests.Unsafe_key_or_bad_fingerprint_returns_400_and_writes_nothing(key: "bad key", hash: "94889f4f28d11ccc9288277c2d3b09d657421e81393d142e38"···) [295 ms]
+  Failed Academy.SessionStore.Tests.IdempotencyStorageTests.Unsafe_key_or_bad_fingerprint_returns_400_and_writes_nothing(key: "", hash: "94889f4f28d11ccc9288277c2d3b09d657421e81393d142e38"···) [310 ms]
+  Failed Academy.SessionStore.Tests.IdempotencyStorageTests.Unsafe_key_or_bad_fingerprint_returns_400_and_writes_nothing(key: "click-8", hash: "not-a-hash") [274 ms]
+  Failed Academy.SessionStore.Tests.IdempotencyStorageTests.Same_key_and_same_fingerprint_replays_the_stored_answer_and_writes_nothing [311 ms]
+  Failed Academy.SessionStore.Tests.IdempotencyStorageTests.Same_key_on_another_session_returns_422_and_writes_nothing [363 ms]
+  Failed Academy.SessionStore.Tests.IdempotencyStorageTests.Idempotency_table_is_ignored_by_the_old_schema_model [349 ms]
+  Failed Academy.SessionStore.Tests.IdempotencyStorageTests.Key_older_than_24_hours_is_treated_as_new_and_its_row_is_deleted_on_the_next_write [302 ms]
+  Failed Academy.SessionStore.Tests.IdempotencyStorageTests.Same_key_with_another_fingerprint_returns_422_and_writes_nothing [295 ms]
+  Failed Academy.SessionStore.Tests.IdempotencyStorageTests.Save_with_a_key_stores_the_key_row_and_GET_returns_it [323 ms]
+  Failed Academy.SessionStore.Tests.IdempotencyStorageTests.Unknown_key_returns_404_and_an_unsafe_key_in_the_path_returns_400 [326 ms]
+Failed!  - Failed:    10, Passed:     2, Skipped:     0, Total:    12, Duration: 5 s - SessionStore.Tests.dll (net10.0)
+exit 1
+== SessionStore.Tests with IdempotencyRulesTests (the pure class does not exist yet: compile error)
+/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/IdempotencyRulesTests.cs(28,32): error CS0103: The name 'IdempotencyRules' does not exist in the current context [/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj]
+/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/IdempotencyRulesTests.cs(34,21): error CS0103: The name 'IdempotencyRules' does not exist in the current context [/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj]
+/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/IdempotencyRulesTests.cs(35,22): error CS0103: The name 'IdempotencyRules' does not exist in the current context [/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj]
+/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/IdempotencyRulesTests.cs(41,22): error CS0103: The name 'IdempotencyRules' does not exist in the current context [/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj]
+/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/IdempotencyRulesTests.cs(47,35): error CS0103: The name 'IdempotencyRules' does not exist in the current context [/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj]
+/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/IdempotencyRulesTests.cs(53,36): error CS0103: The name 'IdempotencyRules' does not exist in the current context [/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj]
+/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/IdempotencyRulesTests.cs(63,32): error CS0103: The name 'IdempotencyRules' does not exist in the current context [/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj]
+/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/IdempotencyRulesTests.cs(69,22): error CS0103: The name 'IdempotencyRules' does not exist in the current context [/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/tests/SessionStore.Tests/SessionStore.Tests.csproj]
+exit 1
