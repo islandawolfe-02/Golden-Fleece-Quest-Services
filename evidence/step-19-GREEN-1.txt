@@ -1,0 +1,8 @@
+parent SHA: 925cd57 (RED commit on this branch; main e8f6f37); executed on work laptop (WSL, 2026-11-29); node --test tests/Programs/ci-checks.test.mjs; the workflow action SHAs are TBD (blocked: network), so check-actions-pinned.sh reports PENDING
+# tests 22
+# pass 22
+# fail 0
+EXIT=0
+PENDING .github/workflows/rollback.yml:25: rule=action-pin-placeholder: docker/login-action@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING: no rule is broken, 18 placeholder(s) wait for the network (exit 3 is not a pass)
+PINNED_EXIT=3

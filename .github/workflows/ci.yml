@@ -1,0 +1,81 @@
+# CI for the services repo (plan section 8). It builds, tests and scans; it NEVER deploys and holds no deploy credential (ADR 0001).
+# Every action is pinned to a 40-character commit SHA with the version in a comment. The real SHAs need the network, so they are
+# TBD (blocked: network) placeholders for now: scripts/check-actions-pinned.sh reports them as PENDING and fails this workflow
+# until they are filled in, which is the point of the gate.
+name: ci
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          fetch-depth: 0 # the commit-message check needs the history
+      - uses: actions/setup-dotnet@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          node-version: 22.23.2
+      - name: Style probes, build, every test project, node and python tests, composed run
+        run: CI=true bash scripts/run-tests.sh all
+      - name: Commit messages carry no attribution line
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha }}
+          HEAD_REF: ${{ github.event.pull_request.head.sha }}
+        run: bash scripts/check-commit-messages.sh "$BASE_REF..$HEAD_REF"
+      - name: Test logs and evidence files (kept even when a step failed)
+        if: always()
+        uses: actions/upload-artifact@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          name: test-evidence
+          path: evidence/
+          if-no-files-found: ignore
+
+  vulnerability-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/setup-dotnet@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          global-json-file: global.json
+      # The model has no npm dependencies (model/package.json), so npm audit has nothing to check; this line says it was considered.
+      - name: NuGet vulnerabilities (fails on High or Critical)
+        run: bash scripts/check-vulnerabilities.sh
+
+  pinned-actions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+      - name: Every action is pinned to a commit SHA, and every Containerfile rule holds (exit 3 fails here: a placeholder is left)
+        run: |
+          bash scripts/check-actions-pinned.sh
+          bash scripts/check-containerfiles.sh
+
+  image-smoke:
+    needs: [build-test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/setup-dotnet@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          global-json-file: global.json
+      # Tests the BUILT artifact, not the source: the five images are built, run and scanned (facilitator standard).
+      - name: Smoke test of the five images
+        env:
+          GFQ_SMOKE_ALLOWED: "yes" # only CI and the Mac may build and run images, never the work laptop
+        run: bash scripts/smoke-containers.sh
+      # The scanner runs from a container pinned by digest; its version and digest are TBD (blocked: network).
+      - name: Image scan (fails on HIGH or CRITICAL)
+        run: |
+          for component in game-api session-store hint model collector; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock docker.io/aquasec/trivy@sha256:TBD-blocked-network image --severity HIGH,CRITICAL --exit-code 1 "gfq-smoke/$component:test"
+          done
