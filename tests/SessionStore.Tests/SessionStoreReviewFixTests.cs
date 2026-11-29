@@ -143,7 +143,7 @@ public class SessionStoreReviewFixTests
         var session = new StoredSession(sessionId, "reference", JsonNode.Parse(startStateJson)!.Deserialize<Academy.Rules.GameState>(JsonOptions.Web)!, Academy.Shared.ReferenceBoard.Value);
 
         // Act
-        var created = await store.CreateAsync(session, failAfterWrite: false);
+        var created = await store.CreateAsync(session, seed: null, failAfterWrite: false);
         using var later = await host.Client.GetAsync($"{sessionsUrl}/{sessionId}");
 
         // Assert

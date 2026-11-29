@@ -34,7 +34,7 @@ public sealed class SqliteStore(GameDb db)
     }
 
     /// <summary>Stores a new session. Returns false, and writes nothing, when the id already exists.</summary>
-    public async Task<bool> CreateAsync(StoredSession session, bool failAfterWrite)
+    public async Task<bool> CreateAsync(StoredSession session, long? seed, bool failAfterWrite)
     {
         await using var transaction = await db.Database.BeginTransactionAsync();
         var exists = await db.Sessions.AnyAsync(s => s.SessionId == session.SessionId);
@@ -43,7 +43,7 @@ public sealed class SqliteStore(GameDb db)
             return false;
         }
 
-        db.Sessions.Add(SessionMapping.ToRow(session));
+        db.Sessions.Add(SessionMapping.ToRow(session, seed));
         try
         {
             await db.SaveChangesAsync();

@@ -17,7 +17,7 @@ public sealed class SessionRow
     /// <summary>The whole stored board as JSON. Null only on rows written before M2: those are the reference board.</summary>
     public string? BoardJson { get; set; }
 
-    /// <summary>The seed the board was generated from (written from step 8). Never returned by any API.</summary>
+    /// <summary>The seed the board was generated from (written from step 8a). Never returned by any API.</summary>
     public long? Seed { get; set; }
     // <<< P5 owned
 }

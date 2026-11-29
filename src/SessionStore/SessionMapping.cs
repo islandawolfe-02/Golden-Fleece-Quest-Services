@@ -8,7 +8,7 @@ namespace Academy.SessionStore;
 /// <summary>Converts between the wire record and the stored row.</summary>
 public static class SessionMapping
 {
-    public static SessionRow ToRow(StoredSession session)
+    public static SessionRow ToRow(StoredSession session, long? seed)
     {
         return new SessionRow
         {
@@ -16,6 +16,7 @@ public static class SessionMapping
             BoardId = session.BoardId,
             StateJson = StateToJson(session.State),
             BoardJson = JsonSerializer.Serialize(session.Board, JsonOptions.Web),
+            Seed = seed,
         };
     }
 

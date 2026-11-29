@@ -48,7 +48,7 @@ public static class SessionRoutes
         }
 
         var session = new StoredSession(request.SessionId, request.BoardId, request.State, request.Board);
-        var created = await store.CreateAsync(session, request.FailAfterWrite && failures.Enabled);
+        var created = await store.CreateAsync(session, request.Seed, request.FailAfterWrite && failures.Enabled);
         if (!created)
         {
             return ErrorResponse.Create(context, 409, ErrorCodes.SessionExists, "A session with this id already exists.");

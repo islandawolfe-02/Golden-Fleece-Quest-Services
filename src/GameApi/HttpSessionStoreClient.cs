@@ -49,9 +49,9 @@ public sealed class HttpSessionStoreClient(HttpClient http) : ISessionStore
     }
 
     /// <summary>Stores a new session.</summary>
-    public async Task CreateAsync(Session session, string requestId)
+    public async Task CreateAsync(Session session, string requestId, int? seed = null)
     {
-        var body = new CreateSessionRequest(session.SessionId, session.BoardId, session.State, session.Board, FailAfterWrite: false);
+        var body = new CreateSessionRequest(session.SessionId, session.BoardId, session.State, session.Board, FailAfterWrite: false, seed);
         using var request = BuildRequest(HttpMethod.Post, sessionsPath, requestId);
         request.Content = JsonContent.Create(body, options: JsonOptions.Web);
         using var response = await SendToStoreAsync(request);
