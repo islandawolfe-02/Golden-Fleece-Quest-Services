@@ -1,0 +1,15 @@
+parent SHA: 4c96e50c213498a6de75306cdc5044c694a0afcd (executed on work laptop, WSL, 2026-11-30)
+  Failed Academy.Boards.Tests.RouteCalculatorTests.Budget_of_a_board_with_a_short_route_is_exactly_the_minimum_of_30 [74 ms]
+Failed!  - Failed:     1, Passed:   107, Skipped:     0, Total:   108, Duration: 2 s - Boards.Tests.dll (net10.0)
+exit-Boards=1
+  Failed Academy.Api.Tests.VoyageCrashTests.Rock_move_on_the_known_board_wrecks_the_voyage_with_200_and_the_GET_agrees [29 s]
+  Failed Academy.Api.Tests.BoardGeneratorTests.Property_every_board_for_1000_seeds_is_winnable_inside_the_budget [14 ms]
+  Failed Academy.Api.Tests.VoyageCrashTests.Edge_move_on_generated_board_wrecks_the_voyage_with_200_and_the_GET_agrees [2 s]
+  Failed Academy.Api.Tests.NewGameOnRandomBoardTests.Start_random_board_returns_walls_treasures_and_budget_but_no_seed [4 s]
+  Failed Academy.Api.Tests.NewGameOnRandomBoardTests.Restart_returns_the_same_board_and_state [3 s]
+  Failed Academy.Api.Tests.KnownBoardTests.Winning_moves_win_with_score_30_and_16_moves_left [2 ms]
+  Failed Academy.Api.Tests.KnownBoardTests.Seed_42_board_has_the_wall_cell_and_free_cells_above_it [1 ms]
+  Failed Academy.Api.Tests.KnownBoardTests.Moves_next_to_the_wall_end_at_0_2_and_the_next_move_south_is_rejected_as_a_wall [< 1 ms]
+Failed!  - Failed:     8, Passed:   199, Skipped:     0, Total:   207, Duration: 1 m 39 s - GameApi.Tests.dll (net10.0)
+exit-GameApi=1
+note: boards/fallback-7x7.json was edited to 30 while this run was building, so FallbackBoardLoaderTests passed here; Stryker boards score 98.03% (break 70), exit 0, 2026-11-30

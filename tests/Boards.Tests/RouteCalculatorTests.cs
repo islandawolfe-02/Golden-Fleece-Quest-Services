@@ -54,11 +54,29 @@ public class RouteCalculatorTests
     }
 
     [Fact]
-    public void Budget_is_the_shortest_route_plus_the_extra_moves_allowed()
+    public void Budget_of_a_board_with_a_short_route_is_exactly_the_minimum_of_30()
     {
+        // Shortest route 11 + 10 extra = 21, below the floor.
         var budget = RouteCalculator.MoveBudget(BoardTestData.Known(0));
 
-        Assert.Equal(11 + 10, budget);
+        Assert.Equal(30, budget);
+    }
+
+    [Fact]
+    public void Budget_of_a_board_with_a_long_route_is_the_shortest_route_plus_10()
+    {
+        // Worked by hand: treasures at (6,0) and (0,6) are 12 apart, start to the first is 6 and the exit from the
+        // second is 6, so the shortest route is 24 (the third treasure at (6,3) lies on the way); 24 + 10 = 34, above the floor.
+        var board = new Board("long", "Long", 7, 7, new Position(0, 0), [],
+            [new Treasure("t1", 6, 0, 10), new Treasure("t2", 0, 6, 10), new Treasure("t3", 6, 3, 10)], new Position(6, 6), InitialMoves: 1);
+
+        Assert.Equal(34, RouteCalculator.MoveBudget(board));
+    }
+
+    [Fact]
+    public void Reference_board_keeps_its_supplied_budget_of_6()
+    {
+        Assert.Equal(6, ReferenceBoard.Value.InitialMoves);
     }
 
     [Fact]
@@ -161,6 +179,7 @@ public class RouteCalculatorTests
         Assert.Equal(3, BoardConstants.TreasureCount);
         Assert.Equal(10, BoardConstants.WallCount);
         Assert.Equal(10, BoardConstants.ExtraMovesAllowed);
+        Assert.Equal(30, BoardConstants.MinimumMoveBudget);
         Assert.Equal(new Position(0, 0), BoardConstants.Start);
         Assert.Equal(new Position(6, 6), BoardConstants.Exit);
     }

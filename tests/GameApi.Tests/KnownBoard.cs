@@ -24,7 +24,7 @@ internal static class KnownBoard
     internal const int Seed = 42;
 
     /// <summary>Shortest route 14 plus the 10 extra moves.</summary>
-    internal const int InitialMoves = 24;
+    internal const int InitialMoves = 30;
 
     /// <summary>A wall with two free cells above it, so it is easy to walk up to.</summary>
     internal static readonly Position WallCell = new(0, 3);
@@ -35,7 +35,7 @@ internal static class KnownBoard
     /// <summary>From (0,2), this move goes into <see cref="WallCell"/> and must be rejected.</summary>
     internal const string DirectionIntoWall = "south";
 
-    /// <summary>A shortest winning route (14 moves): all three treasures, then the exit. Ends with score 30 and 10 moves left.</summary>
+    /// <summary>A shortest winning route (14 moves): all three treasures, then the exit. Ends with score 30 and 16 moves left.</summary>
     internal static readonly string[] WinningMoves =
     [
         "east", "east", "south", "west", "east", "south", "south",

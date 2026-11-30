@@ -38,7 +38,7 @@ public class VoyageCrashTests
     [Fact]
     public async Task Edge_move_on_generated_board_wrecks_the_voyage_with_200_and_the_GET_agrees()
     {
-        // Arrange: a new known-board game; the ship is at (0,0), version 0, 24 moves.
+        // Arrange: a new known-board game; the ship is at (0,0), version 0, 30 moves.
         var (host, id) = await StartKnownGameAsync();
         await using var _ = host;
 
@@ -52,7 +52,7 @@ public class VoyageCrashTests
         Assert.Equal("lost", body["state"]!["status"]!.GetValue<string>());
         Assert.Equal(0, body["state"]!["position"]!["x"]!.GetValue<int>());
         Assert.Equal(0, body["state"]!["position"]!["y"]!.GetValue<int>());
-        Assert.Equal(24, body["state"]!["movesRemaining"]!.GetValue<int>());
+        Assert.Equal(30, body["state"]!["movesRemaining"]!.GetValue<int>());
         Assert.Equal("\"1\"", response.Headers.ETag!.Tag);
         Assert.True(JsonNode.DeepEquals(body, after));
     }
@@ -60,7 +60,7 @@ public class VoyageCrashTests
     [Fact]
     public async Task Rock_move_on_the_known_board_wrecks_the_voyage_with_200_and_the_GET_agrees()
     {
-        // Arrange: stand at (0,2), directly above the rock at (0,3); version 2, 22 moves left.
+        // Arrange: stand at (0,2), directly above the rock at (0,3); version 2, 28 moves left.
         var (host, id) = await StartKnownGameAsync();
         await using var _ = host;
         await GameCalls.PlayAcceptedMovesAsync(host, id, KnownBoard.MovesNextToWall);
@@ -75,7 +75,7 @@ public class VoyageCrashTests
         Assert.Equal("lost", body["state"]!["status"]!.GetValue<string>());
         Assert.Equal(0, body["state"]!["position"]!["x"]!.GetValue<int>());
         Assert.Equal(2, body["state"]!["position"]!["y"]!.GetValue<int>());
-        Assert.Equal(22, body["state"]!["movesRemaining"]!.GetValue<int>());
+        Assert.Equal(28, body["state"]!["movesRemaining"]!.GetValue<int>());
         Assert.Equal("\"3\"", response.Headers.ETag!.Tag);
         Assert.True(JsonNode.DeepEquals(body, after));
     }

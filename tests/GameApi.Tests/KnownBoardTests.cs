@@ -32,7 +32,7 @@ public class KnownBoardTests
 
         // Assert
         Assert.Contains(KnownBoard.WallCell, board.Walls);
-        Assert.Equal(24, board.InitialMoves);
+        Assert.Equal(30, board.InitialMoves);
         Assert.Equal(KnownBoard.InitialMoves, board.InitialMoves);
         foreach (var cell in new[] { new Position(0, 1), new Position(0, 2) })
         {
@@ -57,12 +57,12 @@ public class KnownBoardTests
         Assert.False(intoWall.Accepted);
         Assert.Equal("ILLEGAL_ACTION", intoWall.Reason);
         Assert.Equal(beside.Position, intoWall.State.Position);
-        Assert.Equal(22, intoWall.State.MovesRemaining);
+        Assert.Equal(28, intoWall.State.MovesRemaining);
         Assert.Equal(0, intoWall.State.Score);
     }
 
     [Fact]
-    public void Winning_moves_win_with_score_30_and_10_moves_left()
+    public void Winning_moves_win_with_score_30_and_16_moves_left()
     {
         // Arrange
         var board = KnownBoard.Generate();
@@ -73,7 +73,7 @@ public class KnownBoardTests
         // Assert
         Assert.Equal("won", finalState.Status);
         Assert.Equal(30, finalState.Score);
-        Assert.Equal(10, finalState.MovesRemaining);
+        Assert.Equal(16, finalState.MovesRemaining);
         Assert.Equal(new Position(6, 6), finalState.Position);
     }
 }

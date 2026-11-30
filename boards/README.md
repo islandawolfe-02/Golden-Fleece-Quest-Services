@@ -23,4 +23,4 @@ Budget, worked out on paper (not taken from program output):
 - A 12-move route that uses only East and South moves and passes the treasures in order exists:
   East, East (T1 at 2,0), East, East, South, South (T2 at 4,2), East, East, South, South (T3 at 6,4), South, South (exit).
   None of those cells is a wall.
-- So the shortest route is 12 and the budget is 12 + `ExtraMovesAllowed` (10) = **22**, the `initialMoves` in the file.
+- So the shortest route is 12 and the budget is the larger of 12 + `ExtraMovesAllowed` (10) = 22 and `MinimumMoveBudget` (30), so **30**, the `initialMoves` in the file.

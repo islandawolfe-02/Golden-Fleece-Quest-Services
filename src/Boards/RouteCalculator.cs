@@ -44,7 +44,7 @@ public static class RouteCalculator
         return best;
     }
 
-    /// <summary>The shortest route plus ExtraMovesAllowed, or null when the board has no route.</summary>
+    /// <summary>The larger of (shortest route + ExtraMovesAllowed) and MinimumMoveBudget, or null when the board has no route.</summary>
     public static int? MoveBudget(Board board)
     {
         var route = ShortestRoute(board);
@@ -53,7 +53,7 @@ public static class RouteCalculator
             return null;
         }
 
-        return route.Value + BoardConstants.ExtraMovesAllowed;
+        return Math.Max(route.Value + BoardConstants.ExtraMovesAllowed, BoardConstants.MinimumMoveBudget);
     }
 
     // True when the start, the exit and every treasure are inside the grid and the orders table covers the treasure count.

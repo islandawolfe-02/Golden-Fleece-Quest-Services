@@ -21,8 +21,12 @@ public static class BoardConstants
     // and 100 searches of a 49-cell grid still cost almost nothing (ADR 0010). After that the fallback board is used.
     public const int MaximumGenerationAttempts = 100;
 
-    // Slack added to the shortest route, so a good player has room for a few wrong turns (budget = shortest route + this).
+    // Slack added to the shortest route, so a good player has room for a few wrong turns (budget = the larger of shortest route + this and MinimumMoveBudget).
     public const int ExtraMovesAllowed = 10;
+
+    // The least number of moves a generated 7x7 board ever gives (owner decision 2026-11-30): a short route would otherwise leave
+    // too little room to explore. The budget is the larger of this and (shortest route + ExtraMovesAllowed).
+    public const int MinimumMoveBudget = 30;
 
     // The start and the exit are fixed in opposite corners, so the generator never has to place or avoid them.
     public static readonly Position Start = new(0, 0);

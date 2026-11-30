@@ -44,6 +44,13 @@ GitHub creates a missing environment with no reviewers, so both jobs also start 
 
 `dotnet tool restore` installs the pinned local tool Stryker.NET (5.1.0, `.config/dotnet-tools.json`). `bash scripts/run-mutation.sh all` copies the repo to the WSL disk and, for each pure-logic target (the rules, the board code, the board generator and loader, the move-safety checks, the hint advisor), breaks the code on purpose and re-runs the tests. A change no test notices is a survivor. The score must stay at or above 70 (`stryker-config.json`); the first scores, the tests added for each survivor and the survivors that remain (with a written reason) are in `evidence/mutation-survivors.md`. The tool is a dev and CI tool: it is never in a project, a package or an image, and its security scan is `pending scan (needs network: Mac or CI)`.
 
+## Move budget on generated boards (step 22)
+
+A new 7x7 board gets the larger of two numbers: the shortest winning route plus 10 spare moves (`ExtraMovesAllowed`), and 30
+(`MinimumMoveBudget`). Why: on a board where the best route is short, 10 spare moves leave too little room to explore, so 30 is
+the floor (owner decision, 2026-11-30). The 3x3 `reference` board keeps its supplied budget of 6. A session that already exists
+keeps the budget stored with it; only new boards change. The fallback board's budget is 30 (shortest 12 plus 10 is 22, below the floor).
+
 ## Crash rule on generated boards (step 21)
 
 On a generated `random-7x7` board a move into a rock or off the edge ends the voyage: the answer is 200, the status becomes `lost`, and position, score and moves stay as they were (the voyage ran into trouble, it did not run out of moves). The supplied rules still refuse such a move; `VoyageRules` (game-api, pure, owned) turns that refusal into the wreck, so `src/Rules` is untouched. The `reference` board keeps the supplied rule (409 `ILLEGAL_ACTION`, state unchanged) on purpose: criterion 2 needs a rejected wall move with unchanged storage, and the supplied checks rely on it. A wreck is told from running out of moves by `movesRemaining` (above 0 for a wreck), so no new stored field or migration was needed. The wreck rule is a mutation-test target (`voyage-rules`).
