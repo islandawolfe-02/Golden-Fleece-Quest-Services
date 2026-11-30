@@ -1,4 +1,4 @@
-// Agent-assisted test for criterion 2: the facilitator approved an agent-written test (owner-reported, 2026-11-29); reviewed by the owner 2026-11-29; changed 2026-11-29 for the owner's crash rule (D6): owner re-review pending.
+// Agent-assisted test for criterion 2: the facilitator approved an agent-written test (owner-reported, 2026-11-29); reviewed by the owner 2026-11-29; changed 2026-11-29 for the owner's crash rule (D6), moved to the reference board; re-reviewed and approved by the owner 2026-11-30.
 using System.Net;
 using System.Text.Json.Nodes;
 using Xunit;
