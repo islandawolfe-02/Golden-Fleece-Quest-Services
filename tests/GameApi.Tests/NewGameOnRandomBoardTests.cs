@@ -45,8 +45,8 @@ public class NewGameOnRandomBoardTests
         Assert.Equal(10, createdBody["board"]!["walls"]!.AsArray().Count);
         Assert.Equal(3, createdBody["board"]!["treasures"]!.AsArray().Count);
         Assert.True(HasWall(createdBody["board"]!, 0, 3));
-        Assert.Equal(24, createdBody["board"]!["initialMoves"]!.GetValue<int>());
-        Assert.Equal(24, createdBody["state"]!["movesRemaining"]!.GetValue<int>());
+        Assert.Equal(30, createdBody["board"]!["initialMoves"]!.GetValue<int>());
+        Assert.Equal(30, createdBody["state"]!["movesRemaining"]!.GetValue<int>());
         Assert.True(JsonNode.DeepEquals(createdBody, later));
         foreach (var body in new[] { createdBody, later, stored })
         {
@@ -168,7 +168,7 @@ public class NewGameOnRandomBoardTests
         // Assert
         Assert.True(JsonNode.DeepEquals(before, after));
         Assert.True(HasWall(after["board"]!, 0, 3));
-        Assert.Equal(22, after["state"]!["movesRemaining"]!.GetValue<int>());
+        Assert.Equal(28, after["state"]!["movesRemaining"]!.GetValue<int>());
     }
 
     [Fact]

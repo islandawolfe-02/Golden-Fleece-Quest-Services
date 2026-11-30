@@ -117,10 +117,11 @@ public class BoardGeneratorTests
             // Assert
             Assert.Empty(BoardValidator.Check(board));
             Assert.NotNull(shortest);
-            Assert.Equal(shortest.Value + 10, board.InitialMoves); // ExtraMovesAllowed = 10 (ADR 0010)
+            Assert.True(board.InitialMoves >= 30); // MinimumMoveBudget
+            Assert.True(board.InitialMoves >= shortest.Value + 10); // ExtraMovesAllowed = 10 (ADR 0010)
             Assert.Equal(wonStatus, finalState.Status);
             Assert.Equal(winningScore, finalState.Score);
-            Assert.Equal(10, finalState.MovesRemaining); // the best route spent exactly the shortest route
+            Assert.Equal(board.InitialMoves - shortest.Value, finalState.MovesRemaining); // the best route spent exactly the shortest route
         }
     }
 

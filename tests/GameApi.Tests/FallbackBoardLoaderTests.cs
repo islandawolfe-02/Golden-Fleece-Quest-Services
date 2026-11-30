@@ -15,8 +15,8 @@ public class FallbackBoardLoaderTests
     private const string fallbackFileRelativePath = "boards/fallback-7x7.json";
 
     // Worked out by hand in boards/README.md: a monotone route (only east and south) through the three treasures
-    // exists, so the shortest route is the Manhattan distance 6 + 6 = 12, and the budget is 12 + 10 extra moves.
-    private const int handCheckedBudget = 22;
+    // exists, so the shortest route is the Manhattan distance 6 + 6 = 12, and the budget is the larger of 12 + 10 extra moves and the minimum of 30.
+    private const int handCheckedBudget = 30;
 
     private static string RealFallbackFile()
     {

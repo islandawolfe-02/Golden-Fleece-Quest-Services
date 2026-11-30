@@ -22,5 +22,5 @@
     { "id": "t3", "x": 6, "y": 4, "value": 10 }
   ],
   "exit": { "x": 6, "y": 6 },
-  "initialMoves": 22
+  "initialMoves": 30
 }
