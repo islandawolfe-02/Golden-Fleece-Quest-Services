@@ -4,32 +4,32 @@ ok   probe NullableProbe: build failed with CS8600, as required
 ok   probe BraceProbe: build failed with IDE0011, as required
 ok   probe NamingProbe: build failed with IDE1006, as required
   Determining projects to restore...
-  Restored /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Rules/Rules.csproj (in 340 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Shared/Shared.csproj (in 397 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/HttpRunner/HttpRunner.csproj (in 373 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/Boards.Tests/Boards.Tests.csproj (in 286 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.CYBLVn/src/GameApi/GameApi.csproj (in 796 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Hint/Hint.csproj (in 797 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/Rules.Tests/Rules.Tests.csproj (in 800 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Boards/Boards.csproj (in 2 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.CYBLVn/src/SessionStore/SessionStore.csproj (in 1.03 sec).
-  Restored /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 535 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/Hint.Tests/Hint.Tests.csproj (in 227 ms).
-  Restored /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/Contract.Tests/Contract.Tests.csproj (in 1.05 sec).
-  Restored /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/GameApi.Tests/GameApi.Tests.csproj (in 527 ms).
-  Rules -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Rules/bin/Debug/net10.0/Rules.dll
-  HttpRunner -> /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Shared/bin/Debug/net10.0/Shared.dll
-  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  Hint -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Hint/bin/Debug/net10.0/Hint.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
-  Contract.Tests -> /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll
-  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+  Restored /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Rules/Rules.csproj (in 340 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Shared/Shared.csproj (in 397 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/HttpRunner/HttpRunner.csproj (in 373 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/Boards.Tests/Boards.Tests.csproj (in 286 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/GameApi/GameApi.csproj (in 796 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Hint/Hint.csproj (in 797 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/Rules.Tests/Rules.Tests.csproj (in 800 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Boards/Boards.csproj (in 2 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/SessionStore/SessionStore.csproj (in 1.03 sec).
+  Restored /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 535 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/Hint.Tests/Hint.Tests.csproj (in 227 ms).
+  Restored /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/Contract.Tests/Contract.Tests.csproj (in 1.05 sec).
+  Restored /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/GameApi.Tests/GameApi.Tests.csproj (in 527 ms).
+  Rules -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Rules/bin/Debug/net10.0/Rules.dll
+  HttpRunner -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Shared/bin/Debug/net10.0/Shared.dll
+  Rules.Tests -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+  Boards.Tests -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  Hint -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Hint/bin/Debug/net10.0/Hint.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  Hint.Tests -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+  Contract.Tests -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll
+  GameApi.Tests -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+  SessionStore.Tests -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
 
 Build succeeded.
     0 Warning(s)
@@ -38,9 +38,9 @@ Build succeeded.
 Time Elapsed 00:00:20.32
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Rules/bin/Debug/net10.0/Rules.dll
-  Rules.Tests -> /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -49,11 +49,11 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:    67, Skipped:     0, Total:    67, Duration: 207 ms - Rules.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Shared/bin/Debug/net10.0/Shared.dll
-  Boards.Tests -> /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -62,14 +62,14 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:   108, Skipped:     0, Total:   108, Duration: 144 ms - Boards.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Shared/bin/Debug/net10.0/Shared.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  Hint -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Hint/bin/Debug/net10.0/Hint.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  Contract.Tests -> /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  Hint -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Hint/bin/Debug/net10.0/Hint.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  Contract.Tests -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -78,13 +78,13 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:    16, Skipped:     0, Total:    16, Duration: 3 s - Contract.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Shared/bin/Debug/net10.0/Shared.dll
-  GameApi -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/GameApi/bin/Debug/net10.0/GameApi.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  GameApi.Tests -> /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi.Tests -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -93,12 +93,12 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:   207, Skipped:     0, Total:   207, Duration: 9 s - GameApi.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Rules/bin/Debug/net10.0/Rules.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Shared/bin/Debug/net10.0/Shared.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Boards/bin/Debug/net10.0/Boards.dll
-  SessionStore -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
-  SessionStore.Tests -> /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Boards/bin/Debug/net10.0/Boards.dll
+  SessionStore -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
@@ -107,12 +107,12 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:   140, Skipped:     0, Total:   140, Duration: 6 s - SessionStore.Tests.dll (net10.0)
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Rules/bin/Debug/net10.0/Rules.dll
-  Boards -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Boards/bin/Debug/net10.0/Boards.dll
-  Shared -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Shared/bin/Debug/net10.0/Shared.dll
-  Hint -> /home/bp-173lq/gfq-linux-copy.CYBLVn/src/Hint/bin/Debug/net10.0/Hint.dll
-  Hint.Tests -> /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
-Test run for /home/bp-173lq/gfq-linux-copy.CYBLVn/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/src/Hint/bin/Debug/net10.0/Hint.dll
+  Hint.Tests -> /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+Test run for /home/<wsl-user>/gfq-linux-copy.CYBLVn/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
 VSTest version 18.0.2 (x64)
 
 Starting test execution, please wait...
