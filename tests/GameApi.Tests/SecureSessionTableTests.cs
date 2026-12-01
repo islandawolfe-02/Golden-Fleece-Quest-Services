@@ -60,4 +60,51 @@ public class SecureSessionTableTests
     {
         Assert.Equal(1000, SecureSessionTable.DefaultCapacity);
     }
+
+    [Fact]
+    public void When_full_expired_sessions_are_dropped_before_any_active_one()
+    {
+        var clock = new ManualClock();
+        var table = new SecureSessionTable(clock, capacity: 3);
+        table.Add("active", someKeys);
+        table.Add("old1", someKeys);
+        table.Add("old2", someKeys);
+        clock.Advance(TimeSpan.FromMinutes(20));
+        Assert.True(table.TryUse("active", out _)); // "active" is fresh at minute 20
+        clock.Advance(TimeSpan.FromMinutes(11)); // minute 31: the two others are expired, "active" is 11 idle
+
+        table.Add("new", someKeys);
+
+        Assert.Equal(2, table.Count);
+        Assert.True(table.TryUse("active", out _));
+        Assert.True(table.TryUse("new", out _));
+    }
+
+    [Fact]
+    public void Looking_a_session_up_without_Touch_does_not_restart_its_idle_time()
+    {
+        var clock = new ManualClock();
+        var table = new SecureSessionTable(clock);
+        table.Add("a", someKeys);
+
+        clock.Advance(TimeSpan.FromMinutes(20));
+        Assert.True(table.TryPeek("a", out _)); // a failed request would stop here
+        clock.Advance(TimeSpan.FromMinutes(11));
+
+        Assert.False(table.TryPeek("a", out _)); // 31 minutes since the last real use
+    }
+
+    [Fact]
+    public void Touch_restarts_the_idle_time()
+    {
+        var clock = new ManualClock();
+        var table = new SecureSessionTable(clock);
+        table.Add("a", someKeys);
+
+        clock.Advance(TimeSpan.FromMinutes(20));
+        table.Touch("a");
+        clock.Advance(TimeSpan.FromMinutes(20));
+
+        Assert.True(table.TryPeek("a", out _));
+    }
 }

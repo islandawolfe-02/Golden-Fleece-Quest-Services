@@ -55,9 +55,9 @@ public static class SecureChannelCrypto
             secret = own.DeriveRawSecretAgreement(other.PublicKey);
             return true;
         }
-        catch (CryptographicException)
+        catch (Exception ex) when (ex is CryptographicException or ArgumentException)
         {
-            return false; // the point is not on the curve
+            return false; // the point is not on the curve (the macOS backend may throw ArgumentException instead)
         }
     }
 

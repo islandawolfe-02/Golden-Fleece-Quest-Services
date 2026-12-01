@@ -5,6 +5,7 @@ using System.Text;
 using System.Text.Json.Nodes;
 using Academy.Api.SecureChannel;
 using Academy.Shared;
+using Microsoft.AspNetCore.Http;
 using Xunit;
 using static Academy.Api.Tests.GameCalls;
 
@@ -347,5 +348,50 @@ public class SecureChannelTests
 
         Assert.NotEqual(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.NotEqual(SecureChannelMiddleware.MediaType, response.Content.Headers.ContentType?.MediaType);
+    }
+
+    [Fact]
+    public async Task A_chunked_body_the_real_server_counts_past_its_limit_is_read_as_too_large_not_thrown()
+    {
+        // The in-memory host never counts chunked bytes, so a stream that throws what Kestrel throws stands in for it.
+        await using var stream = new ThrowingStream(new BadHttpRequestException("Request body too large.", StatusCodes.Status413PayloadTooLarge));
+
+        var read = await SecureChannelMiddleware.ReadBounded(stream, 2048);
+
+        Assert.Null(read);
+    }
+
+    [Fact]
+    public async Task A_decrypt_failure_does_not_keep_a_session_alive_past_its_idle_timeout()
+    {
+        var clock = new ManualClock();
+        await using var host = await SplitHost.StartAsync(clock: clock);
+        var id = await StartedSessionAsync(host);
+        var path = $"/api/sessions/{id}/actions";
+        using var good = await RawEncryptedAsync(host, HttpMethod.Post, path, moveEast);
+        Assert.True(good.IsSuccessStatusCode);
+
+        clock.Advance(TimeSpan.FromMinutes(20));
+        using var garbage = await RawAsync(host, HttpMethod.Post, path, "{\"v\":1,\"iv\":\"AAAA\",\"ct\":\"AAAA\"}", SecureChannelMiddleware.MediaType, host.Secure.SecureSessionId);
+        Assert.Equal(HttpStatusCode.BadRequest, garbage.StatusCode);
+        clock.Advance(TimeSpan.FromMinutes(11));
+
+        using var late = await RawEncryptedAsync(host, HttpMethod.Post, path, moveEast);
+        Assert.Equal(HttpStatusCode.Unauthorized, late.StatusCode);
+    }
+
+    private sealed class ThrowingStream(Exception toThrow) : Stream
+    {
+        public override bool CanRead => true;
+        public override bool CanSeek => false;
+        public override bool CanWrite => false;
+        public override long Length => throw new NotSupportedException();
+        public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+        public override void Flush() { }
+        public override int Read(byte[] buffer, int offset, int count) => throw toThrow;
+        public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default) => throw toThrow;
+        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+        public override void SetLength(long value) => throw new NotSupportedException();
+        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
     }
 }

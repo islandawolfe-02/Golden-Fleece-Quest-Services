@@ -80,7 +80,7 @@ public static class SecureChannelMiddleware
 
         var sessionId = headerValues.ToString();
         var table = context.RequestServices.GetRequiredService<SecureSessionTable>();
-        if (!sessionIdPattern.IsMatch(sessionId) || !table.TryUse(sessionId, out var keys))
+        if (!sessionIdPattern.IsMatch(sessionId) || !table.TryPeek(sessionId, out var keys))
         {
             await Refuse(context, StatusCodes.Status401Unauthorized, SecureErrorCodes.SecureSessionUnknown, unknownSessionMessage);
             return;
@@ -104,6 +104,8 @@ public static class SecureChannelMiddleware
                 await Refuse(context, StatusCodes.Status400BadRequest, SecureErrorCodes.DecryptionFailed, decryptionFailedMessage);
                 return;
             }
+
+            table.Touch(sessionId); // the request is genuine: only now does the idle time start again
         }
 
         // The route reads the plain body as if no encryption existed.
@@ -123,6 +125,11 @@ public static class SecureChannelMiddleware
             else
             {
                 await next(context);
+            }
+
+            if (!hasBody)
+            {
+                table.Touch(sessionId); // a GET has nothing to decrypt; it counts once the route has answered
             }
         }
         finally
@@ -187,13 +194,20 @@ public static class SecureChannelMiddleware
         using var memory = new MemoryStream();
         var chunk = new byte[1024];
         int read;
-        while ((read = await body.ReadAsync(chunk)) > 0)
+        try
         {
-            memory.Write(chunk, 0, read);
-            if (memory.Length > limit)
+            while ((read = await body.ReadAsync(chunk)) > 0)
             {
-                return null;
+                memory.Write(chunk, 0, read);
+                if (memory.Length > limit)
+                {
+                    return null;
+                }
             }
+        }
+        catch (BadHttpRequestException ex) when (ex.StatusCode == StatusCodes.Status413PayloadTooLarge)
+        {
+            return null; // the real server counted a chunked body past its limit while we read; same answer as ours
         }
 
         return memory.ToArray();
