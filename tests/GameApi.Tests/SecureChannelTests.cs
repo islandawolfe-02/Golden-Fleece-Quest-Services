@@ -301,7 +301,7 @@ public class SecureChannelTests
 
         async Task<(string Wire, string Plain, bool Replayed)> SendKeyedMoveAsync()
         {
-            var envelope = host.Secure.EnvelopeText(Encoding.UTF8.GetBytes(moveEast), "POST", path);
+            var envelope = host.Secure.EnvelopeText(Encoding.UTF8.GetBytes(moveEast), "POST", path, "", "enc-replay-1");
             using var request = new HttpRequestMessage(HttpMethod.Post, path) { Content = new StringContent(envelope, Encoding.UTF8, SecureChannelMiddleware.MediaType) };
             request.Headers.Add(sessionHeader, host.Secure.SecureSessionId);
             request.Headers.Add("Idempotency-Key", "enc-replay-1");
@@ -378,6 +378,108 @@ public class SecureChannelTests
 
         using var late = await RawEncryptedAsync(host, HttpMethod.Post, path, moveEast);
         Assert.Equal(HttpStatusCode.Unauthorized, late.StatusCode);
+    }
+
+    // Sends a ready envelope to the move route with exactly the given plain headers (null = header absent).
+    private static async Task<HttpResponseMessage> SendEnvelopeAsync(SplitHost host, string path, string envelope, string? ifMatch, string? idempotencyKey)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Post, path) { Content = new StringContent(envelope, Encoding.UTF8, SecureChannelMiddleware.MediaType) };
+        request.Headers.Add(sessionHeader, host.Secure.SecureSessionId);
+        if (ifMatch is not null)
+        {
+            request.Headers.TryAddWithoutValidation("If-Match", ifMatch);
+        }
+
+        if (idempotencyKey is not null)
+        {
+            request.Headers.Add("Idempotency-Key", idempotencyKey);
+        }
+
+        return await host.GameRaw.SendAsync(request);
+    }
+
+    [Fact]
+    public async Task A_captured_move_replayed_with_a_different_Idempotency_Key_is_400_DECRYPTION_FAILED_and_nothing_changes()
+    {
+        await using var host = await SplitHost.StartAsync();
+        var id = await StartedSessionAsync(host);
+        var path = $"/api/sessions/{id}/actions";
+        var captured = host.Secure.EnvelopeText(Encoding.UTF8.GetBytes(moveEast), "POST", path, "", "key-one");
+        using var original = await SendEnvelopeAsync(host, path, captured, null, "key-one");
+        Assert.Equal(HttpStatusCode.OK, original.StatusCode);
+        var before = (await GetSessionAsync(host, id)).ToJsonString();
+
+        using var replay = await SendEnvelopeAsync(host, path, captured, null, "key-two");
+
+        Assert.Equal(HttpStatusCode.BadRequest, replay.StatusCode);
+        Assert.Equal("DECRYPTION_FAILED", (await ErrorOf(replay))["code"]!.GetValue<string>());
+        Assert.Equal(before, (await GetSessionAsync(host, id)).ToJsonString());
+    }
+
+    [Fact]
+    public async Task The_same_ciphertext_with_a_changed_If_Match_is_400_DECRYPTION_FAILED_and_nothing_changes()
+    {
+        await using var host = await SplitHost.StartAsync();
+        var id = await StartedSessionAsync(host);
+        var path = $"/api/sessions/{id}/actions";
+        var before = (await GetSessionAsync(host, id)).ToJsonString();
+        var captured = host.Secure.EnvelopeText(Encoding.UTF8.GetBytes(moveEast), "POST", path, "\"1\"", "");
+
+        using var tampered = await SendEnvelopeAsync(host, path, captured, "\"2\"", null);
+
+        Assert.Equal(HttpStatusCode.BadRequest, tampered.StatusCode);
+        Assert.Equal("DECRYPTION_FAILED", (await ErrorOf(tampered))["code"]!.GetValue<string>());
+        Assert.Equal(before, (await GetSessionAsync(host, id)).ToJsonString());
+    }
+
+    [Fact]
+    public async Task The_same_ciphertext_with_the_same_headers_is_an_idempotent_replay_that_applies_no_second_move()
+    {
+        await using var host = await SplitHost.StartAsync();
+        var id = await StartedSessionAsync(host);
+        var path = $"/api/sessions/{id}/actions";
+        var captured = host.Secure.EnvelopeText(Encoding.UTF8.GetBytes(moveEast), "POST", path, "", "key-one");
+        using var original = await SendEnvelopeAsync(host, path, captured, null, "key-one");
+        var afterFirst = (await GetSessionAsync(host, id)).ToJsonString();
+
+        using var replay = await SendEnvelopeAsync(host, path, captured, null, "key-one");
+
+        Assert.Equal(HttpStatusCode.OK, replay.StatusCode);
+        Assert.True(replay.Headers.Contains("Idempotent-Replayed"));
+        Assert.Equal(afterFirst, (await GetSessionAsync(host, id)).ToJsonString()); // one move only: position and version unchanged
+    }
+
+    [Fact]
+    public async Task A_GET_does_not_extend_the_idle_time_of_a_secure_session()
+    {
+        var clock = new ManualClock();
+        await using var host = await SplitHost.StartAsync(clock: clock);
+        var id = await StartedSessionAsync(host);
+        var path = $"/api/sessions/{id}";
+
+        clock.Advance(TimeSpan.FromMinutes(20));
+        using var firstGet = await RawAsync(host, HttpMethod.Get, path, null, "", host.Secure.SecureSessionId);
+        Assert.Equal(HttpStatusCode.OK, firstGet.StatusCode);
+        clock.Advance(TimeSpan.FromMinutes(11)); // 31 minutes after the last POST, only 11 after the GET
+        using var secondGet = await RawAsync(host, HttpMethod.Get, path, null, "", host.Secure.SecureSessionId);
+
+        Assert.Equal(HttpStatusCode.Unauthorized, secondGet.StatusCode);
+    }
+
+    [Theory]
+    [InlineData("\"1\"")]
+    [InlineData("true")]
+    [InlineData("null")]
+    [InlineData("[1]")]
+    public async Task Handshake_with_a_version_that_is_not_a_number_is_400_INVALID_REQUEST(string versionJson)
+    {
+        await using var host = await SplitHost.StartAsync();
+        var body = "{\"v\":" + versionJson + ",\"clientPublicKey\":\"" + Base64Url.EncodeToString(FreshPublicKey()) + "\"}";
+
+        using var response = await RawAsync(host, HttpMethod.Post, handshakeUrl, body, "application/json", null);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal("INVALID_REQUEST", (await ReadJsonAsync(response))["code"]!.GetValue<string>());
     }
 
     private sealed class ThrowingStream(Exception toThrow) : Stream

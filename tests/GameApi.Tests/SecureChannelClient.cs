@@ -51,7 +51,7 @@ internal sealed partial class SecureChannelClient : DelegatingHandler
         if (request.Method == HttpMethod.Post)
         {
             var body = plain.Length == 0 ? Encoding.UTF8.GetBytes("{}") : plain;
-            request.Content = new StringContent(EnvelopeText(body, request.Method.Method, unescapedPath), Encoding.UTF8, SecureChannelMiddleware.MediaType);
+            request.Content = new StringContent(EnvelopeText(body, request.Method.Method, unescapedPath, HeaderOrEmpty(request, "If-Match"), HeaderOrEmpty(request, "Idempotency-Key")), Encoding.UTF8, SecureChannelMiddleware.MediaType);
         }
 
         request.Headers.Remove(SecureChannelMiddleware.SessionHeader);
@@ -93,10 +93,16 @@ internal sealed partial class SecureChannelClient : DelegatingHandler
         }
     }
 
-    internal string EnvelopeText(byte[] plain, string method, string path)
+    // The exact header text the request carries (absent = empty), the same way the server reads it.
+    private static string HeaderOrEmpty(HttpRequestMessage request, string name)
+    {
+        return request.Headers.TryGetValues(name, out var values) ? string.Join(",", values) : "";
+    }
+
+    internal string EnvelopeText(byte[] plain, string method, string path, string ifMatch = "", string idempotencyKey = "")
     {
         var iv = RandomNumberGenerator.GetBytes(SecureChannelCrypto.IvBytes);
-        var ciphertext = SecureChannelCrypto.Encrypt(requestKey, iv, SecureChannelCrypto.Aad(method, path), plain);
+        var ciphertext = SecureChannelCrypto.Encrypt(requestKey, iv, SecureChannelCrypto.RequestAad(method, path, ifMatch, idempotencyKey), plain);
         return new JsonObject { ["v"] = 1, ["iv"] = Base64Url.EncodeToString(iv), ["ct"] = Base64Url.EncodeToString(ciphertext) }.ToJsonString();
     }
 

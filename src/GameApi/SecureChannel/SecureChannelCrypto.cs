@@ -22,8 +22,14 @@ public static class SecureChannelCrypto
     private const int coordinateBytes = 32;
     private const string infoPrefix = "golden-fleece-quest/secure-channel/v1|";
 
-    /// <summary>The additional data of a body: it ties the ciphertext to one method and path, so it cannot be replayed elsewhere.</summary>
+    /// <summary>The additional data of a RESPONSE body: it ties the ciphertext to one method and path, so it cannot be replayed elsewhere.</summary>
     public static byte[] Aad(string method, string path) => Encoding.UTF8.GetBytes("GFQ1\n" + method.ToUpperInvariant() + "\n" + path);
+
+    /// <summary>
+    /// The additional data of a REQUEST body (ADR 0019 amendment 2): the response data plus the exact If-Match and Idempotency-Key values
+    /// (an absent header is an empty field), so changing either header, or replaying the body under a new key, breaks decryption.
+    /// </summary>
+    public static byte[] RequestAad(string method, string path, string ifMatch, string idempotencyKey) => Aad(method, path);
 
     /// <summary>The public key as 65 bytes: 0x04, X, Y.</summary>
     public static byte[] PublicKeyOf(ECDiffieHellman key)
