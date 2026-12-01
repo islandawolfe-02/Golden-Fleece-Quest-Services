@@ -48,7 +48,7 @@ public static class SecureHttpClient
             {
                 var plain = request.Content is null ? [] : await request.Content.ReadAsByteArrayAsync(cancellationToken);
                 var iv = RandomNumberGenerator.GetBytes(12);
-                var ct = Seal(requestKey, iv, Aad(request.Method.Method, path), plain.Length == 0 ? Encoding.UTF8.GetBytes("{}") : plain);
+                var ct = Seal(requestKey, iv, RequestAad(request, path), plain.Length == 0 ? Encoding.UTF8.GetBytes("{}") : plain);
                 var envelope = new JsonObject { ["v"] = 1, ["iv"] = Base64Url.EncodeToString(iv), ["ct"] = Base64Url.EncodeToString(ct) };
                 request.Content = new StringContent(envelope.ToJsonString(), Encoding.UTF8, mediaType);
             }
@@ -96,6 +96,13 @@ public static class SecureHttpClient
         }
 
         private static byte[] Aad(string method, string path) => Encoding.UTF8.GetBytes("GFQ1\n" + method + "\n" + path);
+
+        // The request also binds the exact If-Match and Idempotency-Key values (absent = empty), ADR 0019 amendment 2.
+        private static byte[] RequestAad(HttpRequestMessage request, string path)
+        {
+            string Header(string name) => request.Headers.TryGetValues(name, out var values) ? string.Join(",", values) : "";
+            return Encoding.UTF8.GetBytes("GFQ1\n" + request.Method.Method + "\n" + path + "\n" + Header("If-Match") + "\n" + Header("Idempotency-Key"));
+        }
 
         private static byte[] Seal(byte[] key, byte[] iv, byte[] aad, byte[] plain)
         {

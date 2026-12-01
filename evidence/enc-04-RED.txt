@@ -1,0 +1,104 @@
+parent 48b0bd5 - executed on work laptop (WSL, 2026-12-01)
+  Determining projects to restore...
+  Restored <base>/Golden-Fleece-Quest-Services/src/Rules/Rules.csproj (in 275 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/Shared/Shared.csproj (in 292 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/Boards/Boards.csproj (in 293 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/GameApi/GameApi.csproj (in 506 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/src/SessionStore/SessionStore.csproj (in 587 ms).
+  Restored <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/GameApi.Tests.csproj (in 558 ms).
+  Rules -> <base>/Golden-Fleece-Quest-Services/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> <base>/Golden-Fleece-Quest-Services/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> <base>/Golden-Fleece-Quest-Services/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> <base>/Golden-Fleece-Quest-Services/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi -> <base>/Golden-Fleece-Quest-Services/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  GameApi.Tests -> <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.74]     Academy.Api.Tests.SecureChannelCryptoTests.Encrypting_the_vector_plaintext_gives_the_vector_ciphertext_and_decrypts_back [FAIL]
+  Failed Academy.Api.Tests.SecureChannelCryptoTests.Encrypting_the_vector_plaintext_gives_the_vector_ciphertext_and_decrypts_back [87 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+                                  ↓ (pos 45)
+Expected: ···"lwQ-6rqWAc2Y0XL-sXm_tDlplbeG0_VleFkvhPlY9"···
+Actual:   ···"lwQ-6rqWAc2Y0XL-sXm_jGzEKAggfogzE5maMwdvy"···
+                                  ↑ (pos 45)
+  Stack Trace:
+     at Academy.Api.Tests.SecureChannelCryptoTests.Encrypting_the_vector_plaintext_gives_the_vector_ciphertext_and_decrypts_back() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/SecureChannelCryptoTests.cs:line 74
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:05.40]     Academy.Api.Tests.SecureChannelTests.A_GET_does_not_extend_the_idle_time_of_a_secure_session [FAIL]
+  Failed Academy.Api.Tests.SecureChannelTests.A_GET_does_not_extend_the_idle_time_of_a_secure_session [1 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: Unauthorized
+Actual:   OK
+  Stack Trace:
+     at Academy.Api.Tests.SecureChannelTests.A_GET_does_not_extend_the_idle_time_of_a_secure_session() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/SecureChannelTests.cs:line 466
+   at Academy.Api.Tests.SecureChannelTests.A_GET_does_not_extend_the_idle_time_of_a_secure_session() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/SecureChannelTests.cs:line 466
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:14.69]     Academy.Api.Tests.SecureChannelTests.A_captured_move_replayed_with_a_different_Idempotency_Key_is_400_DECRYPTION_FAILED_and_nothing_changes [FAIL]
+  Failed Academy.Api.Tests.SecureChannelTests.A_captured_move_replayed_with_a_different_Idempotency_Key_is_400_DECRYPTION_FAILED_and_nothing_changes [986 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: BadRequest
+Actual:   OK
+  Stack Trace:
+     at Academy.Api.Tests.SecureChannelTests.A_captured_move_replayed_with_a_different_Idempotency_Key_is_400_DECRYPTION_FAILED_and_nothing_changes() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/SecureChannelTests.cs:line 414
+   at Academy.Api.Tests.SecureChannelTests.A_captured_move_replayed_with_a_different_Idempotency_Key_is_400_DECRYPTION_FAILED_and_nothing_changes() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/SecureChannelTests.cs:line 416
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:19.75]     Academy.Api.Tests.SecureChannelTests.Handshake_with_a_version_that_is_not_a_number_is_400_INVALID_REQUEST(versionJson: "null") [FAIL]
+  Failed Academy.Api.Tests.SecureChannelTests.Handshake_with_a_version_that_is_not_a_number_is_400_INVALID_REQUEST(versionJson: "null") [1 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: BadRequest
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.SecureChannelTests.Handshake_with_a_version_that_is_not_a_number_is_400_INVALID_REQUEST(String versionJson) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/SecureChannelTests.cs:line 481
+   at Academy.Api.Tests.SecureChannelTests.Handshake_with_a_version_that_is_not_a_number_is_400_INVALID_REQUEST(String versionJson) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/SecureChannelTests.cs:line 482
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:20.59]     Academy.Api.Tests.SecureChannelTests.Handshake_with_a_version_that_is_not_a_number_is_400_INVALID_REQUEST(versionJson: "true") [FAIL]
+[xUnit.net 00:00:21.43]     Academy.Api.Tests.SecureChannelTests.Handshake_with_a_version_that_is_not_a_number_is_400_INVALID_REQUEST(versionJson: "\"1\"") [FAIL]
+  Failed Academy.Api.Tests.SecureChannelTests.Handshake_with_a_version_that_is_not_a_number_is_400_INVALID_REQUEST(versionJson: "true") [832 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: BadRequest
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.SecureChannelTests.Handshake_with_a_version_that_is_not_a_number_is_400_INVALID_REQUEST(String versionJson) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/SecureChannelTests.cs:line 481
+   at Academy.Api.Tests.SecureChannelTests.Handshake_with_a_version_that_is_not_a_number_is_400_INVALID_REQUEST(String versionJson) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/SecureChannelTests.cs:line 482
+--- End of stack trace from previous location ---
+  Failed Academy.Api.Tests.SecureChannelTests.Handshake_with_a_version_that_is_not_a_number_is_400_INVALID_REQUEST(versionJson: "\"1\"") [841 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: BadRequest
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.SecureChannelTests.Handshake_with_a_version_that_is_not_a_number_is_400_INVALID_REQUEST(String versionJson) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/SecureChannelTests.cs:line 481
+   at Academy.Api.Tests.SecureChannelTests.Handshake_with_a_version_that_is_not_a_number_is_400_INVALID_REQUEST(String versionJson) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/SecureChannelTests.cs:line 482
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:22.25]     Academy.Api.Tests.SecureChannelTests.Handshake_with_a_version_that_is_not_a_number_is_400_INVALID_REQUEST(versionJson: "[1]") [FAIL]
+  Failed Academy.Api.Tests.SecureChannelTests.Handshake_with_a_version_that_is_not_a_number_is_400_INVALID_REQUEST(versionJson: "[1]") [818 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: BadRequest
+Actual:   InternalServerError
+  Stack Trace:
+     at Academy.Api.Tests.SecureChannelTests.Handshake_with_a_version_that_is_not_a_number_is_400_INVALID_REQUEST(String versionJson) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/SecureChannelTests.cs:line 481
+   at Academy.Api.Tests.SecureChannelTests.Handshake_with_a_version_that_is_not_a_number_is_400_INVALID_REQUEST(String versionJson) in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/SecureChannelTests.cs:line 482
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:34.53]     Academy.Api.Tests.SecureChannelTests.The_same_ciphertext_with_a_changed_If_Match_is_400_DECRYPTION_FAILED_and_nothing_changes [FAIL]
+  Failed Academy.Api.Tests.SecureChannelTests.The_same_ciphertext_with_a_changed_If_Match_is_400_DECRYPTION_FAILED_and_nothing_changes [1 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: BadRequest
+Actual:   PreconditionFailed
+  Stack Trace:
+     at Academy.Api.Tests.SecureChannelTests.The_same_ciphertext_with_a_changed_If_Match_is_400_DECRYPTION_FAILED_and_nothing_changes() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/SecureChannelTests.cs:line 430
+   at Academy.Api.Tests.SecureChannelTests.The_same_ciphertext_with_a_changed_If_Match_is_400_DECRYPTION_FAILED_and_nothing_changes() in <base>/Golden-Fleece-Quest-Services/tests/GameApi.Tests/SecureChannelTests.cs:line 432
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     8, Passed:    39, Skipped:     0, Total:    47, Duration: 34 s - GameApi.Tests.dll (net10.0)
+exit=1

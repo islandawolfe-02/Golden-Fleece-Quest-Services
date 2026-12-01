@@ -17,7 +17,9 @@ public class SecureChannelCryptoTests
     private const string expectedSharedSecret = "zPwmH1gZPJjKStSlO7rG8O4pvE1IQ4CQRGkIYiynmvY";
     private const string expectedRequestKey = "1VcXVSOLJy_ONc_q8-fzA6WbRRn4uaEcW9KQMuRxqQs";
     private const string expectedResponseKey = "IvTpL8JM3blum5DpWhLutkGxg9E1AMuLoSg3Ygwoeio";
-    private const string expectedCiphertext = "a3kIbys7DJfk7Y9O2ydr4gucYlwQ-6rqWAc2Y0XL-sXm_jGzEKAggfogzE5maMwdvy8";
+    private const string expectedCiphertext = "a3kIbys7DJfk7Y9O2ydr4gucYlwQ-6rqWAc2Y0XL-sXm_tDlplbeG0_VleFkvhPlY9I";
+    private const string vectorIfMatch = "\"7\"";
+    private const string vectorIdempotencyKey = "11111111-1111-4111-8111-111111111111";
     private const string secureSessionId = "00112233445566778899aabbccddeeff";
     private const string plaintext = "{\"type\":\"move\",\"direction\":\"east\"}";
 
@@ -65,7 +67,7 @@ public class SecureChannelCryptoTests
     public void Encrypting_the_vector_plaintext_gives_the_vector_ciphertext_and_decrypts_back()
     {
         var requestKey = Base64Url.DecodeFromChars(expectedRequestKey);
-        var aad = SecureChannelCrypto.Aad("POST", "/api/sessions/s1/actions");
+        var aad = SecureChannelCrypto.RequestAad("POST", "/api/sessions/s1/actions", vectorIfMatch, vectorIdempotencyKey);
 
         var ciphertext = SecureChannelCrypto.Encrypt(requestKey, iv, aad, Encoding.UTF8.GetBytes(plaintext));
 
@@ -82,9 +84,9 @@ public class SecureChannelCryptoTests
         var flipped = (byte[])ciphertext.Clone();
         flipped[0] ^= 1;
 
-        Assert.False(SecureChannelCrypto.TryDecrypt(requestKey, iv, ciphertext, SecureChannelCrypto.Aad("POST", "/api/sessions/s2/actions"), out _));
-        Assert.False(SecureChannelCrypto.TryDecrypt(requestKey, iv, flipped, SecureChannelCrypto.Aad("POST", "/api/sessions/s1/actions"), out _));
-        Assert.False(SecureChannelCrypto.TryDecrypt(requestKey, iv, new byte[15], SecureChannelCrypto.Aad("POST", "/api/sessions/s1/actions"), out _));
+        Assert.False(SecureChannelCrypto.TryDecrypt(requestKey, iv, ciphertext, SecureChannelCrypto.RequestAad("POST", "/api/sessions/s2/actions", vectorIfMatch, vectorIdempotencyKey), out _));
+        Assert.False(SecureChannelCrypto.TryDecrypt(requestKey, iv, flipped, SecureChannelCrypto.RequestAad("POST", "/api/sessions/s1/actions", vectorIfMatch, vectorIdempotencyKey), out _));
+        Assert.False(SecureChannelCrypto.TryDecrypt(requestKey, iv, new byte[15], SecureChannelCrypto.RequestAad("POST", "/api/sessions/s1/actions", vectorIfMatch, vectorIdempotencyKey), out _));
     }
 
     [Fact]
