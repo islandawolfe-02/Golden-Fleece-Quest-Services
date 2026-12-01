@@ -86,7 +86,10 @@ public static class SecureChannelMiddleware
             return;
         }
 
-        var aad = SecureChannelCrypto.Aad(context.Request.Method, context.Request.Path.Value ?? "");
+        var path = context.Request.Path.Value ?? "";
+        // The answer is tied to method and path only; the request is also tied to the two plain headers that steer the move (ADR 0019 amendment 2).
+        var responseAad = SecureChannelCrypto.Aad(context.Request.Method, path);
+        var requestAad = SecureChannelCrypto.RequestAad(context.Request.Method, path, HeaderOrEmpty(context, HeaderNames.IfMatch), HeaderOrEmpty(context, IdempotencyRules.KeyHeader));
         byte[] plainRequest = [];
         if (hasBody)
         {
@@ -97,7 +100,7 @@ public static class SecureChannelMiddleware
                 return;
             }
 
-            if (!TryOpenEnvelope(encrypted, keys.Request, aad, out plainRequest))
+            if (!TryOpenEnvelope(encrypted, keys.Request, requestAad, out plainRequest))
             {
                 context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("Academy.Api.SecureChannel").LogWarning(
                     "Decryption failed for {RequestId}: {Code}, secure session {SecureSessionId}", context.TraceIdentifier, SecureErrorCodes.DecryptionFailed, sessionId);
@@ -126,18 +129,20 @@ public static class SecureChannelMiddleware
             {
                 await next(context);
             }
-
-            if (!hasBody)
-            {
-                table.Touch(sessionId); // a GET has nothing to decrypt; it counts once the route has answered
-            }
+            // A GET never restarts the idle time: the session id travels in plain, so it is no proof of holding the key (ADR 0019 amendment 2).
         }
         finally
         {
             context.Response.Body = realBody;
         }
 
-        await WriteEncrypted(context, buffer.ToArray(), keys.Response, aad, sessionId);
+        await WriteEncrypted(context, buffer.ToArray(), keys.Response, responseAad, sessionId);
+    }
+
+    // The exact header text as received; an absent header is an empty field (the browser builds the same AAD).
+    private static string HeaderOrEmpty(HttpContext context, string name)
+    {
+        return context.Request.Headers.TryGetValue(name, out var values) ? values.ToString() : "";
     }
 
     private static async Task WriteEncrypted(HttpContext context, byte[] plainResponse, byte[] responseKey, byte[] aad, string sessionId)

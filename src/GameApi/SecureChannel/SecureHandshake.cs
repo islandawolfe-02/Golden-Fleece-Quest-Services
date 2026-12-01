@@ -58,7 +58,7 @@ public static class SecureHandshake
             using var document = JsonDocument.Parse(raw);
             var root = document.RootElement;
             if (root.ValueKind != JsonValueKind.Object
-                || !root.TryGetProperty("v", out var version) || !version.TryGetInt32(out var versionNumber) || versionNumber != SecureChannelMiddleware.WireVersion
+                || !root.TryGetProperty("v", out var version) || version.ValueKind != JsonValueKind.Number || !version.TryGetInt32(out var versionNumber) || versionNumber != SecureChannelMiddleware.WireVersion
                 || !root.TryGetProperty("clientPublicKey", out var key) || key.ValueKind != JsonValueKind.String)
             {
                 return false;
@@ -67,9 +67,9 @@ public static class SecureHandshake
             clientKey = Base64Url.DecodeFromChars(key.GetString()!);
             return clientKey.Length == SecureChannelCrypto.PublicKeyBytes;
         }
-        catch (Exception ex) when (ex is JsonException or FormatException)
+        catch (Exception ex) when (ex is JsonException or FormatException or InvalidOperationException)
         {
-            return false;
+            return false; // InvalidOperationException: a field of the wrong JSON type, such as "v": "1"
         }
     }
 

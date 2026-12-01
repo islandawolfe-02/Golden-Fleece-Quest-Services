@@ -29,7 +29,8 @@ public static class SecureChannelCrypto
     /// The additional data of a REQUEST body (ADR 0019 amendment 2): the response data plus the exact If-Match and Idempotency-Key values
     /// (an absent header is an empty field), so changing either header, or replaying the body under a new key, breaks decryption.
     /// </summary>
-    public static byte[] RequestAad(string method, string path, string ifMatch, string idempotencyKey) => Aad(method, path);
+    public static byte[] RequestAad(string method, string path, string ifMatch, string idempotencyKey)
+        => Encoding.UTF8.GetBytes("GFQ1\n" + method.ToUpperInvariant() + "\n" + path + "\n" + ifMatch + "\n" + idempotencyKey);
 
     /// <summary>The public key as 65 bytes: 0x04, X, Y.</summary>
     public static byte[] PublicKeyOf(ECDiffieHellman key)

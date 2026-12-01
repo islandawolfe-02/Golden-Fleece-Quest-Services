@@ -36,11 +36,20 @@ public sealed class SecureSessionTable(TimeProvider clock, int capacity = Secure
         {
             if (entries.Count >= capacity)
             {
-                // Expired keys go first, so a flood of handshakes cannot push out players who are still active.
+                // Expired keys go first; once they are gone a flood can still push out the longest-idle live session (a nuisance, not a key leak).
                 var now = clock.GetUtcNow();
-                foreach (var expired in entries.Where(pair => now - pair.Value.LastUsed > IdleTimeout).Select(pair => pair.Key).ToList())
+                var expiredIds = new List<string>();
+                foreach (var pair in entries)
                 {
-                    entries.Remove(expired);
+                    if (now - pair.Value.LastUsed > IdleTimeout)
+                    {
+                        expiredIds.Add(pair.Key);
+                    }
+                }
+
+                foreach (var expiredId in expiredIds)
+                {
+                    entries.Remove(expiredId);
                 }
             }
 
