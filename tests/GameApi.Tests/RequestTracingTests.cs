@@ -106,7 +106,7 @@ public class RequestTracingTests
             builder.UseSetting("FALLBACK_BOARD_FILE", TestFiles.RealFallbackBoardFile());
             builder.ConfigureTestServices(services => services.AddLogging(logging => logging.AddProvider(gameLogs)));
         });
-        using var client = factory.CreateClient();
+        using var client = factory.CreateDefaultClient(new SecureChannelClient());
         using var request = new HttpRequestMessage(HttpMethod.Post, "/api/sessions/s-trace/hint") { Content = Json("{}") };
         request.Headers.Add(requestIdHeader, "req-16-trace");
 

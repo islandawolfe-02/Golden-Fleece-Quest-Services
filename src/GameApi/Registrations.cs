@@ -1,4 +1,5 @@
 using Academy.Api.Boards;
+using Academy.Api.SecureChannel;
 using Academy.Shared;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -48,7 +49,12 @@ public static class Registrations
             options.AddFixedPolicy(RatePolicies.Hints, limits.Hints);
             options.AddFixedPolicy(RatePolicies.Reads, limits.Reads);
             options.AddFixedPolicy(RatePolicies.Starts, limits.Starts);
+            options.AddFixedPolicy(RatePolicies.Handshakes, limits.Handshakes);
         });
+        // <<< P5 owned
+
+        // >>> P5 owned: ADR 0019, the keys of the secure sessions live in this table, in memory only
+        services.AddSingleton(provider => new SecureSessionTable(provider.GetRequiredService<TimeProvider>()));
         // <<< P5 owned
 
         // >>> P5 owned: O5, the supplied STORE switch (memory, traced, sqlite) is replaced by the one real store:
