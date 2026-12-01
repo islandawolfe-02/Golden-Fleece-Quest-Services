@@ -2,7 +2,7 @@ namespace Academy.Api.SecureChannel;
 
 /// <summary>
 /// The derived keys of every live secure session, in memory only (ADR 0019). A session expires 30 minutes after its last use, and at
-/// most 1000 are kept: when full, the one used longest ago is dropped. A restart forgets all of them (the browser re-handshakes).
+/// most 1000 are kept: when full, expired ones are dropped first, then the one used longest ago. A restart forgets all of them (the browser re-handshakes).
 /// shortcut: one replica only; with more replicas this would need a shared store or sticky routing.
 /// </summary>
 public sealed class SecureSessionTable(TimeProvider clock, int capacity = SecureSessionTable.DefaultCapacity)
@@ -36,6 +36,16 @@ public sealed class SecureSessionTable(TimeProvider clock, int capacity = Secure
         {
             if (entries.Count >= capacity)
             {
+                // Expired keys go first, so a flood of handshakes cannot push out players who are still active.
+                var now = clock.GetUtcNow();
+                foreach (var expired in entries.Where(pair => now - pair.Value.LastUsed > IdleTimeout).Select(pair => pair.Key).ToList())
+                {
+                    entries.Remove(expired);
+                }
+            }
+
+            if (entries.Count >= capacity)
+            {
                 var oldest = entries.MinBy(pair => pair.Value.Order).Key;
                 entries.Remove(oldest);
             }
@@ -44,18 +54,15 @@ public sealed class SecureSessionTable(TimeProvider clock, int capacity = Secure
         }
     }
 
-    /// <summary>The keys of a live session (its idle time starts again), or false when it is unknown or expired.</summary>
-    public bool TryUse(string secureSessionId, out SecureKeys keys)
+    /// <summary>The keys of a live session, or false when it is unknown or expired. It does NOT restart the idle time: call Touch once the request is proven genuine.</summary>
+    public bool TryPeek(string secureSessionId, out SecureKeys keys)
     {
         lock (gate)
         {
             if (entries.TryGetValue(secureSessionId, out var entry))
             {
-                var now = clock.GetUtcNow();
-                if (now - entry.LastUsed <= IdleTimeout)
+                if (clock.GetUtcNow() - entry.LastUsed <= IdleTimeout)
                 {
-                    entry.LastUsed = now;
-                    entry.Order = ++useCounter;
                     keys = entry.Keys;
                     return true;
                 }
@@ -66,5 +73,30 @@ public sealed class SecureSessionTable(TimeProvider clock, int capacity = Secure
 
         keys = null!;
         return false;
+    }
+
+    /// <summary>Starts the idle time again (only after a successful decrypt, so failed requests cannot keep a session alive).</summary>
+    public void Touch(string secureSessionId)
+    {
+        lock (gate)
+        {
+            if (entries.TryGetValue(secureSessionId, out var entry))
+            {
+                entry.LastUsed = clock.GetUtcNow();
+                entry.Order = ++useCounter;
+            }
+        }
+    }
+
+    /// <summary>Peek then Touch in one step.</summary>
+    public bool TryUse(string secureSessionId, out SecureKeys keys)
+    {
+        if (!TryPeek(secureSessionId, out keys))
+        {
+            return false;
+        }
+
+        Touch(secureSessionId);
+        return true;
     }
 }

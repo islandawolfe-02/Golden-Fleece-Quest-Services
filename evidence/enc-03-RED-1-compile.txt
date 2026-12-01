@@ -1,0 +1,6 @@
+parent e181c41
+executed on work laptop (WSL, 2026-12-01): dotnet test tests/GameApi.Tests --filter SecureSessionTable|SecureChannelTests (compile RED: TryPeek/Touch not written yet)
+error CS0103: The name 'StatusCodes' does not exist in the current context 
+error CS0246: The type or namespace name 'BadHttpRequestException' could not be found (are you missing a using directive or an assembly reference?) 
+error CS1061: 'SecureSessionTable' does not contain a definition for 'Touch' and no accessible extension method 'Touch' accepting a first argument of type 'SecureSessionTable' could be found (are you missing a using directive or an assembly reference?) 
+error CS1061: 'SecureSessionTable' does not contain a definition for 'TryPeek' and no accessible extension method 'TryPeek' accepting a first argument of type 'SecureSessionTable' could be found (are you missing a using directive or an assembly reference?) 

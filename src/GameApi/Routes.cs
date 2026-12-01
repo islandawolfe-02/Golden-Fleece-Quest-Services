@@ -20,15 +20,15 @@ public static class Routes
         // P5 owned: O8, each route asks for its rate limit policy; step 14a, the move endpoint also carries the ActionEndpointMarker
         // P5 owned: step 15, each route also describes itself to the OpenAPI document (name, bodies, answers); behaviour is unchanged
         app.MapGet("/api/boards/{id}", GetBoard).RequireRateLimiting(RatePolicies.Reads)
-            .WithName("GetBoard").RequireSecureChannel().Produces<Board>(200).ProducesErrors(404, 429);
+            .WithName("GetBoard").RequireSecureChannel().Produces<Board>(200).ProducesErrors(400, 401, 404, 429);
         app.MapPost("/api/sessions", Create).RequireRateLimiting(RatePolicies.Starts)
-            .WithName("StartGame").RequireSecureChannel().AcceptsBody<StartGameBody>().Produces<Session>(201).ProducesErrors(400, 404, 413, 429, 500, 503);
+            .WithName("StartGame").RequireSecureChannel().AcceptsBody<StartGameBody>().Produces<Session>(201).ProducesErrors(400, 401, 404, 413, 429, 500, 503);
         app.MapGet("/api/sessions/{id}", Get).RequireRateLimiting(RatePolicies.Reads)
-            .WithName("GetSession").RequireSecureChannel().Produces<Session>(200).ProducesErrors(404, 429, 500, 503);
+            .WithName("GetSession").RequireSecureChannel().Produces<Session>(200).ProducesErrors(400, 401, 404, 429, 500, 503);
         app.MapPost("/api/sessions/{id}/actions", Act).RequireRateLimiting(RatePolicies.Moves).WithMetadata(ActionEndpointMarker.Instance)
-            .WithName("MakeMove").RequireSecureChannel().AcceptsBody<MoveBody>().Produces<Session>(200).ProducesErrors(400, 404, 409, 412, 413, 422, 429, 500, 503);
+            .WithName("MakeMove").RequireSecureChannel().AcceptsBody<MoveBody>().Produces<Session>(200).ProducesErrors(400, 401, 404, 409, 412, 413, 422, 429, 500, 503);
         app.MapPost("/api/sessions/{id}/hint", Hint).RequireRateLimiting(RatePolicies.Hints)
-            .WithName("GetHint").RequireSecureChannel().Produces<JsonObject>(200).ProducesErrors(404, 413, 429, 500, 503);
+            .WithName("GetHint").RequireSecureChannel().Produces<JsonObject>(200).ProducesErrors(400, 401, 404, 413, 429, 500, 503);
         // P5 owned: ADR 0019, the one plain route of the secure channel; the five routes above require it
         app.MapPost("/api/secure/handshake", SecureHandshake.Handle).RequireRateLimiting(RatePolicies.Handshakes)
             .WithName("SecureHandshake").AcceptsBody<HandshakeBody>().Produces<HandshakeReply>(200).ProducesErrors(400, 413, 429);

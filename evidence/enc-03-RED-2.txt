@@ -1,0 +1,6 @@
+parent e181c41
+executed on work laptop (WSL, 2026-12-01): dotnet test tests/GameApi.Tests --filter SecureSessionTable|SecureChannelTests (behavioural RED; table API present, middleware unchanged; the table test had a wrong clock step, fixed before GREEN)
+  Failed Academy.Api.Tests.SecureSessionTableTests.When_full_expired_sessions_are_dropped_before_any_active_one [3 ms]
+  Failed Academy.Api.Tests.SecureChannelTests.A_decrypt_failure_does_not_keep_a_session_alive_past_its_idle_timeout [31 s]
+  Failed Academy.Api.Tests.SecureChannelTests.A_chunked_body_the_real_server_counts_past_its_limit_is_read_as_too_large_not_thrown [1 ms]
+Failed!  - Failed:     3, Passed:    31, Skipped:     0, Total:    34, Duration: 7 m 47 s - GameApi.Tests.dll (net10.0)
