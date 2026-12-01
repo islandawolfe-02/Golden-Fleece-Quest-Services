@@ -9,7 +9,7 @@ Rules for the tables (the contract test depends on them):
 
 JSON is camelCase. Every error body is `{ "code": string, "message": string, "requestId": string }`, never a stack trace. Every response carries `X-Request-Id`, `X-Lab-Release` and `X-Lab-Environment`.
 
-## S1. game-api (the public API, port 8080) - 7 endpoints
+## S1. game-api (the public API, port 8080) - 8 endpoints
 
 All paths are the supplied ones, unchanged. `GET /` is not served: the browser page ships in the web repository.
 
@@ -22,6 +22,9 @@ All paths are the supplied ones, unchanged. `GET /` is not served: the browser p
 | 5 | `POST /api/sessions/{id}/hint` | advice on the next move, from the server's own stored state | body ignored; any client state is ignored | 200 `{ "hint": { "action": { "type": "move", "direction": "east" }, "explanation": "<up to 160 characters>" } or null, "source": "model" or "fallback", "requestId": "<id>", "stateVersion": <int> }`. `stateVersion` is the budget minus the moves left (the moves made so far). Nothing else from the hint service is passed on | 404 `NOT_FOUND`; 413 `PAYLOAD_TOO_LARGE`; 429 `TOO_MANY_REQUESTS` (the `hints` policy); 503 `HINT_UNAVAILABLE` (hint service unreachable, a non-2xx answer, a 200 that is not JSON, an answer over 16 KB, the breaker open, or the 3 s attempt timeout); 503 `STORE_UNAVAILABLE`; 500 `INTERNAL_ERROR` | no (a hint never changes the game) |
 | 6 | `GET /health` | readiness: the process only, no database check | none | 200, text `Healthy` | none | no |
 | 7 | `GET /healthz` | same text as `/health` | none | same | none | no |
+| 8 | `POST /api/secure/handshake` | agree a secret key with the browser before any game call (ADR 0019) | plain JSON `{ "v": 1, "clientPublicKey": "<65-byte uncompressed P-256 point, base64url>" }` | 200 `{ "v": 1, "secureSessionId": "<32 lower-case hex>", "serverPublicKey": "<65 bytes, base64url>", "salt": "<32 bytes, base64url>", "expiresInSeconds": 1800 }` | 400 `INVALID_REQUEST` (not JSON, `v` not 1, key not 65 bytes, first byte not `0x04`, point not on the curve); 413 `PAYLOAD_TOO_LARGE` (over 1 KB); 429 `TOO_MANY_REQUESTS` (the `handshakes` policy, 20 per 10 s) | adds an in-memory key record (no database write) |
+
+**Secure channel (ADR 0019).** Rows 1 to 5 above require it: header `X-Secure-Session: <secureSessionId>`, a POST body `{ "v": 1, "iv": "<12 bytes>", "ct": "<ciphertext then tag>" }` with `Content-Type: application/vnd.gfq.secure+json`, and every answer from these routes (errors from the rules and storage included) in the same envelope. The bodies in the rows above are the PLAIN bodies inside the encryption. Extra answers, in plain bodies: 400 `ENCRYPTION_REQUIRED` (no header, or a POST that is not the secure type); 401 `SECURE_SESSION_UNKNOWN` (malformed, unknown, expired after 30 minutes idle, or evicted; the browser shakes hands again and resends once); 400 `DECRYPTION_FAILED` (one message for every envelope or tag failure); 413 `PAYLOAD_TOO_LARGE` (an encrypted body over 2 KB). `/health`, `/healthz` and `/openapi/v1.json` stay plain.
 
 **Session envelope** (success body of rows 2, 3 and 4): `{ "sessionId": "<32 hex>", "boardId": "reference", "state": { "position": { "x": 0, "y": 0 }, "movesRemaining": 6, "score": 0, "collected": [], "status": "playing" }, "board": { ... }, "id": "<same as sessionId>" }`. `status` is `playing`, `won` or `lost`. The `board` is the session's own board; there is never a `seed`.
 

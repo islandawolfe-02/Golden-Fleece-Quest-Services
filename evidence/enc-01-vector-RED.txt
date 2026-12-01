@@ -1,0 +1,4 @@
+parent b6659d7
+executed on work laptop (WSL, 2026-12-01): dotnet test tests/GameApi.Tests --filter SecureChannelCryptoTests
+error CS0234: The type or namespace name 'SecureChannel' does not exist in the namespace 'Academy.Api' (SecureChannelCrypto not written yet)
+exit 1

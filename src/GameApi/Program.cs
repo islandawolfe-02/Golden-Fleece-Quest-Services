@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Academy.Api;
 using Academy.Api.Boards;
+using Academy.Api.SecureChannel;
 using Academy.Shared;
 
 // Supplied startup for the integrated Week 5 release (API + rules + hint + telemetry).
@@ -24,6 +25,9 @@ var app = builder.Build();
 
 // >>> P5 owned: O5, fail fast: without the store's address every request would fail, so stop at start-up and name the setting
 SessionStoreSettings.ReadUrl(app.Configuration);
+// ADR 0019: the secure channel needs AES-GCM from the operating system's crypto library, so stop at start-up when it is missing
+if (!System.Security.Cryptography.AesGcm.IsSupported)
+    throw new InvalidOperationException("AES-GCM is not supported on this platform; the secure channel (ADR 0019) cannot run.");
 HintSettings.ReadUrl(app.Configuration); // step 20b: a bad HINT_URL stops start-up too (a missing one means the local default)
 // <<< P5 owned
 
@@ -91,7 +95,10 @@ app.Use(async (context, next) =>
 // cannot queue behind it): the rate limit first, then the body size. Step 16 moved them inside the action telemetry above,
 // so a move refused by a limit is still logged as a game action with its request id (criterion 5 follows it).
 app.UseRateLimiter();
-app.UseRequestSizeLimit(RequestLimits.GameApiMaximumBodyBytes);
+// ADR 0019: every body on a required route arrives encrypted, so this limit is the 2 KB encrypted size; the 1 KB plain limit
+// (RequestLimits.GameApiMaximumBodyBytes) is applied again by the secure channel after decryption.
+app.UseRequestSizeLimit(SecureChannelMiddleware.MaximumEncryptedBodyBytes);
+app.UseSecureChannel();
 // <<< P5 owned
 
 app.UseErrorMapping();

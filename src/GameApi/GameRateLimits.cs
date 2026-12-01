@@ -26,6 +26,9 @@ public sealed record GameRateLimits
     // Why 20 per 10 s: starting a game writes a row, and a player starts one at a time.
     public RateLimitRule Starts { get; init; } = new(20, window);
 
+    // Why 20 per 10 s: a page makes one handshake when it loads (and one more if the server forgot its key); each costs one key agreement.
+    public RateLimitRule Handshakes { get; init; } = new(20, window);
+
     /// <summary>The production values.</summary>
     public static GameRateLimits Default { get; } = new();
 }
@@ -37,5 +40,6 @@ public static class RatePolicies
     public const string Hints = "hints";
     public const string Reads = "reads";
     public const string Starts = "starts";
+    public const string Handshakes = "handshakes";
 }
 // <<< P5 owned

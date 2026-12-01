@@ -6,7 +6,7 @@ using static FixtureSupport;
 // HTTP integration tests: routing, JSON parsing, dependency injection, the real rule library and the
 // SQLite store, through a real local Kestrel process. Run with run.py (it supplies BASE_URL).
 
-var client = CreateClient();
+var client = SecureHttpClient.Create(); // P5 owned: ADR 0019 (was: CreateClient()), the secure channel is in front of the client
 
 // --- Supplied accepted flow ---------------------------------------------------------------------
 var created = await client.PostAsJsonAsync("/api/sessions", new { boardId = "reference" });

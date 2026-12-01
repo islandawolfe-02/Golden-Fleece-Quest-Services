@@ -67,7 +67,7 @@ public class StoreClientErrorTests
                 services.AddHttpClient<ISessionStore, HttpSessionStoreClient>().ConfigurePrimaryHttpMessageHandler(() => stub);
             });
         });
-        using var game = factory.CreateClient();
+        using var game = factory.CreateDefaultClient(new SecureChannelClient());
         using var body = new StringContent("{\"type\":\"move\",\"direction\":\"east\"}", Encoding.UTF8, "application/json");
 
         // Act

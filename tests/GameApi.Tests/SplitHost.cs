@@ -25,7 +25,7 @@ internal sealed class SplitHost : IAsyncDisposable
 
     // So many requests per window that no test reaches the limit unless it passes its own numbers.
     private static readonly RateLimitRule tooHighToReach = new(1_000_000, TimeSpan.FromSeconds(10));
-    private static readonly GameRateLimits unlimited = new() { Moves = tooHighToReach, Hints = tooHighToReach, Reads = tooHighToReach, Starts = tooHighToReach };
+    private static readonly GameRateLimits unlimited = new() { Moves = tooHighToReach, Hints = tooHighToReach, Reads = tooHighToReach, Starts = tooHighToReach, Handshakes = tooHighToReach };
 
     private readonly string folder;
     private readonly WebApplicationFactory<StoreProgram> storeFactory;
@@ -51,12 +51,18 @@ internal sealed class SplitHost : IAsyncDisposable
         this.seedSource = seedSource;
         Recorder = recorder;
         gameFactory = BuildGameFactory();
-        Game = gameFactory.CreateClient();
+        CreateGameClients();
         Store = storeFactory.CreateClient();
     }
 
-    /// <summary>The public side: what the browser would call. Replaced by <see cref="RestartGameApi"/>.</summary>
-    internal HttpClient Game { get; private set; }
+    /// <summary>The public side as the browser sees it: plain JSON in and out; the secure channel (ADR 0019) is handled by <see cref="SecureChannelClient"/>. Replaced by <see cref="RestartGameApi"/>.</summary>
+    internal HttpClient Game { get; private set; } = null!;
+
+    /// <summary>The same server with no encryption layer, for tests of the secure channel itself (plain bodies, wrong headers, ciphertext).</summary>
+    internal HttpClient GameRaw { get; private set; } = null!;
+
+    /// <summary>The browser side of the secure channel behind <see cref="Game"/> (its keys and session id).</summary>
+    internal SecureChannelClient Secure { get; private set; } = null!;
 
     /// <summary>Straight to the session-store, for the independent check of what is stored.</summary>
     internal HttpClient Store { get; }
@@ -104,9 +110,17 @@ internal sealed class SplitHost : IAsyncDisposable
     internal void RestartGameApi()
     {
         Game.Dispose();
+        GameRaw.Dispose();
         gameFactory.Dispose();
         gameFactory = BuildGameFactory();
-        Game = gameFactory.CreateClient();
+        CreateGameClients();
+    }
+
+    private void CreateGameClients()
+    {
+        Secure = new SecureChannelClient();
+        Game = gameFactory.CreateDefaultClient(Secure);
+        GameRaw = gameFactory.CreateClient();
     }
 
     private WebApplicationFactory<Program> BuildGameFactory()
@@ -161,6 +175,7 @@ internal sealed class SplitHost : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         Game.Dispose();
+        GameRaw.Dispose();
         Store.Dispose();
         await gameFactory.DisposeAsync();
         await storeFactory.DisposeAsync();
