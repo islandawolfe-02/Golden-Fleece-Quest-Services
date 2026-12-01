@@ -1,0 +1,690 @@
+parent 48b0bd5 - executed on work laptop (WSL, 2026-12-01)
+tested commit: e3d73ed
+ok   probe NullableProbe: build failed with CS8600, as required
+ok   probe BraceProbe: build failed with IDE0011, as required
+ok   probe NamingProbe: build failed with IDE1006, as required
+  Determining projects to restore...
+  Restored /home/<user>/gfq-linux-copy.6pFLD0/src/Boards/Boards.csproj (in 263 ms).
+  Restored /home/<user>/gfq-linux-copy.6pFLD0/tests/HttpRunner/HttpRunner.csproj (in 217 ms).
+  Restored /home/<user>/gfq-linux-copy.6pFLD0/src/Shared/Shared.csproj (in 266 ms).
+  Restored /home/<user>/gfq-linux-copy.6pFLD0/src/Rules/Rules.csproj (in 217 ms).
+  Restored /home/<user>/gfq-linux-copy.6pFLD0/tests/Rules.Tests/Rules.Tests.csproj (in 1.46 sec).
+  Restored /home/<user>/gfq-linux-copy.6pFLD0/src/Hint/Hint.csproj (in 1.83 sec).
+  Restored /home/<user>/gfq-linux-copy.6pFLD0/tests/Boards.Tests/Boards.Tests.csproj (in 1.46 sec).
+  Restored /home/<user>/gfq-linux-copy.6pFLD0/src/GameApi/GameApi.csproj (in 22 ms).
+  Restored /home/<user>/gfq-linux-copy.6pFLD0/tests/Hint.Tests/Hint.Tests.csproj (in 1.92 sec).
+  Restored /home/<user>/gfq-linux-copy.6pFLD0/tests/SessionStore.Tests/SessionStore.Tests.csproj (in 1.58 sec).
+  Restored /home/<user>/gfq-linux-copy.6pFLD0/tests/GameApi.Tests/GameApi.Tests.csproj (in 1.59 sec).
+  Restored /home/<user>/gfq-linux-copy.6pFLD0/tests/Contract.Tests/Contract.Tests.csproj (in 1.95 sec).
+  Restored /home/<user>/gfq-linux-copy.6pFLD0/src/SessionStore/SessionStore.csproj (in 1.98 sec).
+  Rules -> /home/<user>/gfq-linux-copy.6pFLD0/src/Rules/bin/Debug/net10.0/Rules.dll
+  HttpRunner -> /home/<user>/gfq-linux-copy.6pFLD0/tests/HttpRunner/bin/Debug/net10.0/HttpRunner.dll
+  Boards -> /home/<user>/gfq-linux-copy.6pFLD0/src/Boards/bin/Debug/net10.0/Boards.dll
+  Rules.Tests -> /home/<user>/gfq-linux-copy.6pFLD0/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+  Shared -> /home/<user>/gfq-linux-copy.6pFLD0/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/<user>/gfq-linux-copy.6pFLD0/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+  Hint -> /home/<user>/gfq-linux-copy.6pFLD0/src/Hint/bin/Debug/net10.0/Hint.dll
+  GameApi -> /home/<user>/gfq-linux-copy.6pFLD0/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<user>/gfq-linux-copy.6pFLD0/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  Hint.Tests -> /home/<user>/gfq-linux-copy.6pFLD0/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+  SessionStore.Tests -> /home/<user>/gfq-linux-copy.6pFLD0/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+  GameApi.Tests -> /home/<user>/gfq-linux-copy.6pFLD0/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+  Contract.Tests -> /home/<user>/gfq-linux-copy.6pFLD0/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:15.49
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/<user>/gfq-linux-copy.6pFLD0/src/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /home/<user>/gfq-linux-copy.6pFLD0/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /home/<user>/gfq-linux-copy.6pFLD0/tests/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    67, Skipped:     0, Total:    67, Duration: 121 ms - Rules.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/<user>/gfq-linux-copy.6pFLD0/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<user>/gfq-linux-copy.6pFLD0/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<user>/gfq-linux-copy.6pFLD0/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards.Tests -> /home/<user>/gfq-linux-copy.6pFLD0/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll
+Test run for /home/<user>/gfq-linux-copy.6pFLD0/tests/Boards.Tests/bin/Debug/net10.0/Boards.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   108, Skipped:     0, Total:   108, Duration: 115 ms - Boards.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/<user>/gfq-linux-copy.6pFLD0/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<user>/gfq-linux-copy.6pFLD0/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<user>/gfq-linux-copy.6pFLD0/src/Shared/bin/Debug/net10.0/Shared.dll
+  GameApi -> /home/<user>/gfq-linux-copy.6pFLD0/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  SessionStore -> /home/<user>/gfq-linux-copy.6pFLD0/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  Hint -> /home/<user>/gfq-linux-copy.6pFLD0/src/Hint/bin/Debug/net10.0/Hint.dll
+  Contract.Tests -> /home/<user>/gfq-linux-copy.6pFLD0/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll
+Test run for /home/<user>/gfq-linux-copy.6pFLD0/tests/Contract.Tests/bin/Debug/net10.0/Contract.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    16, Skipped:     0, Total:    16, Duration: 2 s - Contract.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/<user>/gfq-linux-copy.6pFLD0/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<user>/gfq-linux-copy.6pFLD0/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<user>/gfq-linux-copy.6pFLD0/src/Shared/bin/Debug/net10.0/Shared.dll
+  SessionStore -> /home/<user>/gfq-linux-copy.6pFLD0/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  GameApi -> /home/<user>/gfq-linux-copy.6pFLD0/src/GameApi/bin/Debug/net10.0/GameApi.dll
+  GameApi.Tests -> /home/<user>/gfq-linux-copy.6pFLD0/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll
+Test run for /home/<user>/gfq-linux-copy.6pFLD0/tests/GameApi.Tests/bin/Debug/net10.0/GameApi.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   254, Skipped:     0, Total:   254, Duration: 10 s - GameApi.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/<user>/gfq-linux-copy.6pFLD0/src/Rules/bin/Debug/net10.0/Rules.dll
+  Shared -> /home/<user>/gfq-linux-copy.6pFLD0/src/Shared/bin/Debug/net10.0/Shared.dll
+  Boards -> /home/<user>/gfq-linux-copy.6pFLD0/src/Boards/bin/Debug/net10.0/Boards.dll
+  SessionStore -> /home/<user>/gfq-linux-copy.6pFLD0/src/SessionStore/bin/Debug/net10.0/SessionStore.dll
+  SessionStore.Tests -> /home/<user>/gfq-linux-copy.6pFLD0/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll
+Test run for /home/<user>/gfq-linux-copy.6pFLD0/tests/SessionStore.Tests/bin/Debug/net10.0/SessionStore.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   140, Skipped:     0, Total:   140, Duration: 5 s - SessionStore.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/<user>/gfq-linux-copy.6pFLD0/src/Rules/bin/Debug/net10.0/Rules.dll
+  Boards -> /home/<user>/gfq-linux-copy.6pFLD0/src/Boards/bin/Debug/net10.0/Boards.dll
+  Shared -> /home/<user>/gfq-linux-copy.6pFLD0/src/Shared/bin/Debug/net10.0/Shared.dll
+  Hint -> /home/<user>/gfq-linux-copy.6pFLD0/src/Hint/bin/Debug/net10.0/Hint.dll
+  Hint.Tests -> /home/<user>/gfq-linux-copy.6pFLD0/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll
+Test run for /home/<user>/gfq-linux-copy.6pFLD0/tests/Hint.Tests/bin/Debug/net10.0/Hint.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    95, Skipped:     0, Total:    95, Duration: 1 s - Hint.Tests.dll (net10.0)
+TAP version 13
+# Subtest: a_containerfile_with_digests_a_numeric_user_and_the_right_healthcheck_passes
+ok 1 - a_containerfile_with_digests_a_numeric_user_and_the_right_healthcheck_passes
+  ---
+  duration_ms: 74.420231
+  type: 'test'
+  ...
+# Subtest: placeholder_digests_are_pending_not_passing
+ok 2 - placeholder_digests_are_pending_not_passing
+  ---
+  duration_ms: 34.58033
+  type: 'test'
+  ...
+# Subtest: tag_only_fails_with_rule_base_not_pinned_by_digest
+ok 3 - tag_only_fails_with_rule_base_not_pinned_by_digest
+  ---
+  duration_ms: 30.282051
+  type: 'test'
+  ...
+# Subtest: bad_digest_fails_with_rule_base_digest_invalid
+ok 4 - bad_digest_fails_with_rule_base_digest_invalid
+  ---
+  duration_ms: 30.542117
+  type: 'test'
+  ...
+# Subtest: no_user_fails_with_rule_user_missing
+ok 5 - no_user_fails_with_rule_user_missing
+  ---
+  duration_ms: 33.36308
+  type: 'test'
+  ...
+# Subtest: root_user_fails_with_rule_user_is_root
+ok 6 - root_user_fails_with_rule_user_is_root
+  ---
+  duration_ms: 31.580863
+  type: 'test'
+  ...
+# Subtest: name_user_fails_with_rule_user_not_numeric
+ok 7 - name_user_fails_with_rule_user_not_numeric
+  ---
+  duration_ms: 29.22296
+  type: 'test'
+  ...
+# Subtest: no_healthcheck_fails_with_rule_healthcheck_missing
+ok 8 - no_healthcheck_fails_with_rule_healthcheck_missing
+  ---
+  duration_ms: 32.347955
+  type: 'test'
+  ...
+# Subtest: wrong_health_path_fails_with_rule_healthcheck_path
+ok 9 - wrong_health_path_fails_with_rule_healthcheck_path
+  ---
+  duration_ms: 28.627112
+  type: 'test'
+  ...
+# Subtest: game_api_keeps_store_fails_with_rule_game_api_has_supplied_store_settings
+ok 10 - game_api_keeps_store_fails_with_rule_game_api_has_supplied_store_settings
+  ---
+  duration_ms: 32.357648
+  type: 'test'
+  ...
+# Subtest: lower_from_fails_with_rule_base_not_pinned_by_digest
+ok 11 - lower_from_fails_with_rule_base_not_pinned_by_digest
+  ---
+  duration_ms: 33.377344
+  type: 'test'
+  ...
+# Subtest: lower_user_root_fails_with_rule_user_is_root
+ok 12 - lower_user_root_fails_with_rule_user_is_root
+  ---
+  duration_ms: 33.669975
+  type: 'test'
+  ...
+# Subtest: a_missing_file_fails_it_is_never_skipped
+ok 13 - a_missing_file_fails_it_is_never_skipped
+  ---
+  duration_ms: 12.427611
+  type: 'test'
+  ...
+# Subtest: the_five_real_containerfiles_break_no_rule
+ok 14 - the_five_real_containerfiles_break_no_rule
+  ---
+  duration_ms: 122.571576
+  type: 'test'
+  ...
+# Subtest: the_smoke_script_refuses_to_run_without_the_explicit_allow_flag_and_has_valid_syntax
+ok 15 - the_smoke_script_refuses_to_run_without_the_explicit_allow_flag_and_has_valid_syntax
+  ---
+  duration_ms: 10.513145
+  type: 'test'
+  ...
+# Subtest: lower_case_from_as_user_and_healthcheck_are_read_and_a_good_file_still_passes
+ok 16 - lower_case_from_as_user_and_healthcheck_are_read_and_a_good_file_still_passes
+  ---
+  duration_ms: 33.003688
+  type: 'test'
+  ...
+# Subtest: the_smoke_script_never_ends_in_smoke_pass_when_a_check_was_skipped_in_ci
+ok 17 - the_smoke_script_never_ends_in_smoke_pass_when_a_check_was_skipped_in_ci
+  ---
+  duration_ms: 0.647216
+  type: 'test'
+  ...
+# Subtest: a_model_image_whose_default_hint_mode_is_not_success_fails
+ok 18 - a_model_image_whose_default_hint_mode_is_not_success_fails
+  ---
+  duration_ms: 31.567857
+  type: 'test'
+  ...
+# Subtest: an_action_pinned_to_a_40_character_sha_or_a_local_path_passes
+ok 19 - an_action_pinned_to_a_40_character_sha_or_a_local_path_passes
+  ---
+  duration_ms: 13.363837
+  type: 'test'
+  ...
+# Subtest: an_action_pinned_by_tag_pinned_fails
+ok 20 - an_action_pinned_by_tag_pinned_fails
+  ---
+  duration_ms: 8.103136
+  type: 'test'
+  ...
+# Subtest: an_action_pinned_by_branch_pinned_fails
+ok 21 - an_action_pinned_by_branch_pinned_fails
+  ---
+  duration_ms: 8.840692
+  type: 'test'
+  ...
+# Subtest: an_action_pinned_by_short_sha_fails
+ok 22 - an_action_pinned_by_short_sha_fails
+  ---
+  duration_ms: 10.434321
+  type: 'test'
+  ...
+# Subtest: a_placeholder_pin_is_pending_not_passing
+ok 23 - a_placeholder_pin_is_pending_not_passing
+  ---
+  duration_ms: 11.394113
+  type: 'test'
+  ...
+# Subtest: one_tag_among_good_pins_still_fails
+ok 24 - one_tag_among_good_pins_still_fails
+  ---
+  duration_ms: 9.294815
+  type: 'test'
+  ...
+# Subtest: a_missing_workflow_file_fails_it_is_never_skipped
+ok 25 - a_missing_workflow_file_fails_it_is_never_skipped
+  ---
+  duration_ms: 6.70376
+  type: 'test'
+  ...
+# Subtest: the_real_workflows_break_no_pin_rule
+ok 26 - the_real_workflows_break_no_pin_rule
+  ---
+  duration_ms: 25.801368
+  type: 'test'
+  ...
+# Subtest: a_scan_with_no_vulnerable_packages_passes
+ok 27 - a_scan_with_no_vulnerable_packages_passes
+  ---
+  duration_ms: 19.538929
+  type: 'test'
+  ...
+# Subtest: a_scan_with_a_high_row_fails
+ok 28 - a_scan_with_a_high_row_fails
+  ---
+  duration_ms: 15.266348
+  type: 'test'
+  ...
+# Subtest: a_scan_with_a_critical_row_fails
+ok 29 - a_scan_with_a_critical_row_fails
+  ---
+  duration_ms: 15.643757
+  type: 'test'
+  ...
+# Subtest: a_scan_with_a_transitive_high_row_fails
+ok 30 - a_scan_with_a_transitive_high_row_fails
+  ---
+  duration_ms: 12.025478
+  type: 'test'
+  ...
+# Subtest: a_moderate_only_scan_passes_with_a_warning
+ok 31 - a_moderate_only_scan_passes_with_a_warning
+  ---
+  duration_ms: 18.201597
+  type: 'test'
+  ...
+# Subtest: a_scan_that_could_not_reach_the_sources_is_pending_never_passed
+ok 32 - a_scan_that_could_not_reach_the_sources_is_pending_never_passed
+  ---
+  duration_ms: 18.087254
+  type: 'test'
+  ...
+# Subtest: clean_commit_messages_pass
+ok 33 - clean_commit_messages_pass
+  ---
+  duration_ms: 45.272589
+  type: 'test'
+  ...
+# Subtest: a_commit_with_a_coauthor_trailer_fails
+ok 34 - a_commit_with_a_coauthor_trailer_fails
+  ---
+  duration_ms: 33.374867
+  type: 'test'
+  ...
+# Subtest: a_commit_with_a_lowercase_coauthor_trailer_fails
+ok 35 - a_commit_with_a_lowercase_coauthor_trailer_fails
+  ---
+  duration_ms: 25.574786
+  type: 'test'
+  ...
+# Subtest: a_commit_with_a_generated_line_fails
+ok 36 - a_commit_with_a_generated_line_fails
+  ---
+  duration_ms: 31.43004
+  type: 'test'
+  ...
+# Subtest: every_workflow_starts_with_read_only_permissions_and_never_deploys
+ok 37 - every_workflow_starts_with_read_only_permissions_and_never_deploys
+  ---
+  duration_ms: 1.447828
+  type: 'test'
+  ...
+# Subtest: the_three_workflows_exist_and_publish_only_after_the_gate
+ok 38 - the_three_workflows_exist_and_publish_only_after_the_gate
+  ---
+  duration_ms: 0.603379
+  type: 'test'
+  ...
+# Subtest: dependabot_covers_nuget_actions_and_docker_and_has_no_npm
+ok 39 - dependabot_covers_nuget_actions_and_docker_and_has_no_npm
+  ---
+  duration_ms: 0.634428
+  type: 'test'
+  ...
+# Subtest: the_pull_request_template_asks_for_the_evidence
+ok 40 - the_pull_request_template_asks_for_the_evidence
+  ---
+  duration_ms: 0.641229
+  type: 'test'
+  ...
+# Subtest: release_tag_move_checks_all_five_images_before_it_retags_any
+ok 41 - release_tag_move_checks_all_five_images_before_it_retags_any
+  ---
+  duration_ms: 0.496467
+  type: 'test'
+  ...
+# Subtest: publish_refuses_a_version_tag_that_already_exists_and_runs_one_at_a_time
+ok 42 - publish_refuses_a_version_tag_that_already_exists_and_runs_one_at_a_time
+  ---
+  duration_ms: 0.222568
+  type: 'test'
+  ...
+# Subtest: rollback_and_release_tag_move_wait_for_the_release_environment_and_share_one_queue
+ok 43 - rollback_and_release_tag_move_wait_for_the_release_environment_and_share_one_queue
+  ---
+  duration_ms: 0.416859
+  type: 'test'
+  ...
+# Subtest: the_commit_message_check_also_runs_on_push
+ok 44 - the_commit_message_check_also_runs_on_push
+  ---
+  duration_ms: 0.231172
+  type: 'test'
+  ...
+# Subtest: a_sentence_that_only_contains_generated_with_is_not_an_attribution_line
+ok 45 - a_sentence_that_only_contains_generated_with_is_not_an_attribution_line
+  ---
+  duration_ms: 31.207629
+  type: 'test'
+  ...
+# Subtest: a_generated_with_line_that_starts_with_a_symbol_or_markdown_still_fails
+ok 46 - a_generated_with_line_that_starts_with_a_symbol_or_markdown_still_fails
+  ---
+  duration_ms: 30.132349
+  type: 'test'
+  ...
+# Subtest: the_readme_tells_the_owner_to_create_the_release_environment_with_himself_as_reviewer
+ok 47 - the_readme_tells_the_owner_to_create_the_release_environment_with_himself_as_reviewer
+  ---
+  duration_ms: 0.397219
+  type: 'test'
+  ...
+# Subtest: a_yaml_file_that_parses_passes_the_yaml_check
+ok 48 - a_yaml_file_that_parses_passes_the_yaml_check
+  ---
+  duration_ms: 62.299394
+  type: 'test'
+  ...
+# Subtest: a_step_name_with_a_colon_and_a_space_fails_the_yaml_check
+ok 49 - a_step_name_with_a_colon_and_a_space_fails_the_yaml_check
+  ---
+  duration_ms: 49.379207
+  type: 'test'
+  ...
+# Subtest: a_missing_yaml_file_fails_it_is_never_skipped
+ok 50 - a_missing_yaml_file_fails_it_is_never_skipped
+  ---
+  duration_ms: 46.570721
+  type: 'test'
+  ...
+# Subtest: without_pyyaml_the_yaml_check_is_pending_never_passed
+ok 51 - without_pyyaml_the_yaml_check_is_pending_never_passed
+  ---
+  duration_ms: 26.421633
+  type: 'test'
+  ...
+# Subtest: every_file_under_dot_github_is_valid_yaml
+ok 52 - every_file_under_dot_github_is_valid_yaml
+  ---
+  duration_ms: 82.912602
+  type: 'test'
+  ...
+# Subtest: a_digest_placeholder_inside_a_run_line_is_pending
+ok 53 - a_digest_placeholder_inside_a_run_line_is_pending
+  ---
+  duration_ms: 7.725075
+  type: 'test'
+  ...
+# Subtest: the_release_tag_move_and_the_rollback_first_check_the_release_environment_is_ready
+ok 54 - the_release_tag_move_and_the_rollback_first_check_the_release_environment_is_ready
+  ---
+  duration_ms: 0.600943
+  type: 'test'
+  ...
+# Subtest: the_readme_tells_the_owner_to_set_release_environment_ready_after_creating_the_environment
+ok 55 - the_readme_tells_the_owner_to_set_release_environment_ready_after_creating_the_environment
+  ---
+  duration_ms: 0.163584
+  type: 'test'
+  ...
+# Subtest: the_commit_message_check_has_a_range_for_the_release_event_and_never_prints_pending
+ok 56 - the_commit_message_check_has_a_range_for_the_release_event_and_never_prints_pending
+  ---
+  duration_ms: 0.226812
+  type: 'test'
+  ...
+# Subtest: model_listen_host_defaults_to_127_0_0_1
+ok 57 - model_listen_host_defaults_to_127_0_0_1
+  ---
+  duration_ms: 3.599905
+  type: 'test'
+  ...
+# Subtest: model_uses_LISTEN_HOST_when_set
+ok 58 - model_uses_LISTEN_HOST_when_set
+  ---
+  duration_ms: 0.84823
+  type: 'test'
+  ...
+# Subtest: model_refuses_an_invalid_listen_host_in_the_function
+ok 59 - model_refuses_an_invalid_listen_host_in_the_function
+  ---
+  duration_ms: 1.728211
+  type: 'test'
+  ...
+# Subtest: model_refuses_an_invalid_listen_host_at_startup
+ok 60 - model_refuses_an_invalid_listen_host_at_startup
+  ---
+  duration_ms: 265.202965
+  type: 'test'
+  ...
+# Subtest: model_without_LISTEN_HOST_listens_on_127_0_0_1
+ok 61 - model_without_LISTEN_HOST_listens_on_127_0_0_1
+  ---
+  duration_ms: 275.922102
+  type: 'test'
+  ...
+# Subtest: model_with_LISTEN_HOST_127_0_0_1_listens_there
+ok 62 - model_with_LISTEN_HOST_127_0_0_1_listens_there
+  ---
+  duration_ms: 265.661002
+  type: 'test'
+  ...
+# Subtest: validation_mode_returns_the_impossible_direction_with_source_model
+ok 63 - validation_mode_returns_the_impossible_direction_with_source_model
+  ---
+  duration_ms: 350.144945
+  type: 'test'
+  ...
+# Subtest: success_mode_is_unchanged
+ok 64 - success_mode_is_unchanged
+  ---
+  duration_ms: 272.910505
+  type: 'test'
+  ...
+# Subtest: timeout_mode_still_answers_with_its_own_fallback_after_the_deadline
+ok 65 - timeout_mode_still_answers_with_its_own_fallback_after_the_deadline
+  ---
+  duration_ms: 318.258736
+  type: 'test'
+  ...
+# Subtest: a_body_that_is_board_is_a_number_gets_400_and_the_server_keeps_running
+ok 66 - a_body_that_is_board_is_a_number_gets_400_and_the_server_keeps_running
+  ---
+  duration_ms: 214.150445
+  type: 'test'
+  ...
+# Subtest: a_body_that_is_board_has_no_treasures_gets_400_and_the_server_keeps_running
+ok 67 - a_body_that_is_board_has_no_treasures_gets_400_and_the_server_keeps_running
+  ---
+  duration_ms: 219.236136
+  type: 'test'
+  ...
+# Subtest: a_body_that_is_state_has_no_collected_list_gets_400_and_the_server_keeps_running
+ok 68 - a_body_that_is_state_has_no_collected_list_gets_400_and_the_server_keeps_running
+  ---
+  duration_ms: 273.733674
+  type: 'test'
+  ...
+# Subtest: a_body_that_is_walls_is_a_string_gets_400_and_the_server_keeps_running
+ok 69 - a_body_that_is_walls_is_a_string_gets_400_and_the_server_keeps_running
+  ---
+  duration_ms: 266.297512
+  type: 'test'
+  ...
+# Subtest: a_body_over_16_kilobytes_gets_413_and_the_server_keeps_running
+ok 70 - a_body_over_16_kilobytes_gets_413_and_the_server_keeps_running
+  ---
+  duration_ms: 217.001505
+  type: 'test'
+  ...
+# Subtest: a_body_just_under_the_cap_is_still_answered
+ok 71 - a_body_just_under_the_cap_is_still_answered
+  ---
+  duration_ms: 273.635472
+  type: 'test'
+  ...
+# Subtest: stryker_is_a_local_tool_pinned_to_one_exact_version
+ok 72 - stryker_is_a_local_tool_pinned_to_one_exact_version
+  ---
+  duration_ms: 2.853463
+  type: 'test'
+  ...
+# Subtest: the_break_threshold_is_70_and_the_colours_are_90_and_80
+ok 73 - the_break_threshold_is_70_and_the_colours_are_90_and_80
+  ---
+  duration_ms: 0.718207
+  type: 'test'
+  ...
+# Subtest: no_project_package_or_containerfile_mentions_stryker
+ok 74 - no_project_package_or_containerfile_mentions_stryker
+  ---
+  duration_ms: 1.865905
+  type: 'test'
+  ...
+# Subtest: the_mutation_workflow_filters_paths_keeps_reports_on_failure_and_checks_the_published_folders
+ok 75 - the_mutation_workflow_filters_paths_keeps_reports_on_failure_and_checks_the_published_folders
+  ---
+  duration_ms: 0.367082
+  type: 'test'
+  ...
+# Subtest: the_script_refuses_an_unknown_target_with_exit_2_and_never_lowers_the_threshold_by_itself
+ok 76 - the_script_refuses_an_unknown_target_with_exit_2_and_never_lowers_the_threshold_by_itself
+  ---
+  duration_ms: 9.107663
+  type: 'test'
+  ...
+1..76
+# tests 76
+# suites 0
+# pass 76
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2771.177143
+.....collector: the span file reached 300 bytes; new records are not written to it
+collector: the span file reached 300 bytes; new records are not written to it
+collector: the span file reached 300 bytes; new records are not written to it
+..../usr/lib/python3.14/unittest/case.py:704: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='UTF-8'>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/unittest/case.py:704: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='UTF-8'>
+  function, args, kwargs = self._cleanups.pop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.14/subprocess.py:1139: ResourceWarning: subprocess 662291 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.14/subprocess.py:1139: ResourceWarning: subprocess 662293 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 12 tests in 3.266s
+
+OK
+<sys>:0: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='UTF-8'>
+<sys>:0: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='UTF-8'>
+PASS: every YAML file parses
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:12.63
+{"Timestamp":"2026-12-01T08:24:04.331Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (19ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nPRAGMA journal_mode = \u0027wal\u0027;","State":{"elapsed":"19","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"PRAGMA journal_mode = \u0027wal\u0027;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.357Z","EventId":20411,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Migrations","Message":"Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.","State":{"{OriginalFormat}":"Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long."},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.375Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (11ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nSELECT COUNT(*) FROM \u0022sqlite_master\u0022 WHERE \u0022name\u0022 = \u0027__EFMigrationsLock\u0027 AND \u0022type\u0022 = \u0027table\u0027;","State":{"elapsed":"11","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"SELECT COUNT(*) FROM \u0022sqlite_master\u0022 WHERE \u0022name\u0022 = \u0027__EFMigrationsLock\u0027 AND \u0022type\u0022 = \u0027table\u0027;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.383Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (2ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nCREATE TABLE IF NOT EXISTS \u0022__EFMigrationsLock\u0022 (\r\n    \u0022Id\u0022 INTEGER NOT NULL CONSTRAINT \u0022PK___EFMigrationsLock\u0022 PRIMARY KEY,\r\n    \u0022Timestamp\u0022 TEXT NOT NULL\r\n);","State":{"elapsed":"2","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"CREATE TABLE IF NOT EXISTS \u0022__EFMigrationsLock\u0022 (\r\n    \u0022Id\u0022 INTEGER NOT NULL CONSTRAINT \u0022PK___EFMigrationsLock\u0022 PRIMARY KEY,\r\n    \u0022Timestamp\u0022 TEXT NOT NULL\r\n);","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.386Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (1ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nINSERT OR IGNORE INTO \u0022__EFMigrationsLock\u0022(\u0022Id\u0022, \u0022Timestamp\u0022) VALUES(1, \u00272026-12-01 08:24:04.3850013\u002B00:00\u0027);\r\nSELECT changes();","State":{"elapsed":"1","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"INSERT OR IGNORE INTO \u0022__EFMigrationsLock\u0022(\u0022Id\u0022, \u0022Timestamp\u0022) VALUES(1, \u00272026-12-01 08:24:04.3850013\u002B00:00\u0027);\r\nSELECT changes();","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.493Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nCREATE TABLE IF NOT EXISTS \u0022__EFMigrationsHistory\u0022 (\n    \u0022MigrationId\u0022 TEXT NOT NULL CONSTRAINT \u0022PK___EFMigrationsHistory\u0022 PRIMARY KEY,\n    \u0022ProductVersion\u0022 TEXT NOT NULL\n);","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"CREATE TABLE IF NOT EXISTS \u0022__EFMigrationsHistory\u0022 (\n    \u0022MigrationId\u0022 TEXT NOT NULL CONSTRAINT \u0022PK___EFMigrationsHistory\u0022 PRIMARY KEY,\n    \u0022ProductVersion\u0022 TEXT NOT NULL\n);","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.512Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nSELECT COUNT(*) FROM \u0022sqlite_master\u0022 WHERE \u0022name\u0022 = \u0027__EFMigrationsHistory\u0027 AND \u0022type\u0022 = \u0027table\u0027;","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"SELECT COUNT(*) FROM \u0022sqlite_master\u0022 WHERE \u0022name\u0022 = \u0027__EFMigrationsHistory\u0027 AND \u0022type\u0022 = \u0027table\u0027;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.520Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (3ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nSELECT \u0022MigrationId\u0022, \u0022ProductVersion\u0022\nFROM \u0022__EFMigrationsHistory\u0022\nORDER BY \u0022MigrationId\u0022;","State":{"elapsed":"3","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"SELECT \u0022MigrationId\u0022, \u0022ProductVersion\u0022\nFROM \u0022__EFMigrationsHistory\u0022\nORDER BY \u0022MigrationId\u0022;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.540Z","EventId":20402,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Migrations","Message":"Applying migration \u002720261010222958_InitialSessions\u0027.","State":{"migration":"20261010222958_InitialSessions","{OriginalFormat}":"Applying migration \u0027{migration}\u0027."},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.554Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nCREATE TABLE \u0022Sessions\u0022 (\n    \u0022SessionId\u0022 TEXT NOT NULL CONSTRAINT \u0022PK_Sessions\u0022 PRIMARY KEY,\n    \u0022BoardId\u0022 TEXT NOT NULL,\n    \u0022StateJson\u0022 TEXT NOT NULL\n);","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"CREATE TABLE \u0022Sessions\u0022 (\n    \u0022SessionId\u0022 TEXT NOT NULL CONSTRAINT \u0022PK_Sessions\u0022 PRIMARY KEY,\n    \u0022BoardId\u0022 TEXT NOT NULL,\n    \u0022StateJson\u0022 TEXT NOT NULL\n);","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.554Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nINSERT INTO \u0022__EFMigrationsHistory\u0022 (\u0022MigrationId\u0022, \u0022ProductVersion\u0022)\nVALUES (\u002720261010222958_InitialSessions\u0027, \u002710.0.12\u0027);","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"INSERT INTO \u0022__EFMigrationsHistory\u0022 (\u0022MigrationId\u0022, \u0022ProductVersion\u0022)\nVALUES (\u002720261010222958_InitialSessions\u0027, \u002710.0.12\u0027);","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.555Z","EventId":20402,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Migrations","Message":"Applying migration \u002720261128181449_AddBoardJsonAndSeed\u0027.","State":{"migration":"20261128181449_AddBoardJsonAndSeed","{OriginalFormat}":"Applying migration \u0027{migration}\u0027."},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.559Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nALTER TABLE \u0022Sessions\u0022 ADD \u0022BoardJson\u0022 TEXT NULL;","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"ALTER TABLE \u0022Sessions\u0022 ADD \u0022BoardJson\u0022 TEXT NULL;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.560Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nALTER TABLE \u0022Sessions\u0022 ADD \u0022Seed\u0022 INTEGER NULL;","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"ALTER TABLE \u0022Sessions\u0022 ADD \u0022Seed\u0022 INTEGER NULL;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.560Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nINSERT INTO \u0022__EFMigrationsHistory\u0022 (\u0022MigrationId\u0022, \u0022ProductVersion\u0022)\nVALUES (\u002720261128181449_AddBoardJsonAndSeed\u0027, \u002710.0.12\u0027);","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"INSERT INTO \u0022__EFMigrationsHistory\u0022 (\u0022MigrationId\u0022, \u0022ProductVersion\u0022)\nVALUES (\u002720261128181449_AddBoardJsonAndSeed\u0027, \u002710.0.12\u0027);","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.561Z","EventId":20402,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Migrations","Message":"Applying migration \u002720261129050627_AddVersion\u0027.","State":{"migration":"20261129050627_AddVersion","{OriginalFormat}":"Applying migration \u0027{migration}\u0027."},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.563Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nALTER TABLE \u0022Sessions\u0022 ADD \u0022Version\u0022 INTEGER NOT NULL DEFAULT 0;","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"ALTER TABLE \u0022Sessions\u0022 ADD \u0022Version\u0022 INTEGER NOT NULL DEFAULT 0;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.563Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nINSERT INTO \u0022__EFMigrationsHistory\u0022 (\u0022MigrationId\u0022, \u0022ProductVersion\u0022)\nVALUES (\u002720261129050627_AddVersion\u0027, \u002710.0.12\u0027);","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"INSERT INTO \u0022__EFMigrationsHistory\u0022 (\u0022MigrationId\u0022, \u0022ProductVersion\u0022)\nVALUES (\u002720261129050627_AddVersion\u0027, \u002710.0.12\u0027);","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.563Z","EventId":20402,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Migrations","Message":"Applying migration \u002720261129053331_AddIdempotencyKeys\u0027.","State":{"migration":"20261129053331_AddIdempotencyKeys","{OriginalFormat}":"Applying migration \u0027{migration}\u0027."},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.568Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nCREATE TABLE \u0022IdempotencyKeys\u0022 (\n    \u0022IdempotencyKey\u0022 TEXT NOT NULL CONSTRAINT \u0022PK_IdempotencyKeys\u0022 PRIMARY KEY,\n    \u0022SessionId\u0022 TEXT NOT NULL,\n    \u0022BodyHash\u0022 TEXT NOT NULL,\n    \u0022ResponseStatus\u0022 INTEGER NOT NULL,\n    \u0022ResponseBody\u0022 TEXT NOT NULL,\n    \u0022ResultVersion\u0022 INTEGER NOT NULL,\n    \u0022CreatedAtUtc\u0022 TEXT NOT NULL\n);","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"CREATE TABLE \u0022IdempotencyKeys\u0022 (\n    \u0022IdempotencyKey\u0022 TEXT NOT NULL CONSTRAINT \u0022PK_IdempotencyKeys\u0022 PRIMARY KEY,\n    \u0022SessionId\u0022 TEXT NOT NULL,\n    \u0022BodyHash\u0022 TEXT NOT NULL,\n    \u0022ResponseStatus\u0022 INTEGER NOT NULL,\n    \u0022ResponseBody\u0022 TEXT NOT NULL,\n    \u0022ResultVersion\u0022 INTEGER NOT NULL,\n    \u0022CreatedAtUtc\u0022 TEXT NOT NULL\n);","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.569Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nINSERT INTO \u0022__EFMigrationsHistory\u0022 (\u0022MigrationId\u0022, \u0022ProductVersion\u0022)\nVALUES (\u002720261129053331_AddIdempotencyKeys\u0027, \u002710.0.12\u0027);","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"INSERT INTO \u0022__EFMigrationsHistory\u0022 (\u0022MigrationId\u0022, \u0022ProductVersion\u0022)\nVALUES (\u002720261129053331_AddIdempotencyKeys\u0027, \u002710.0.12\u0027);","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.571Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nDELETE FROM \u0022__EFMigrationsLock\u0022;","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"DELETE FROM \u0022__EFMigrationsLock\u0022;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.573Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nSELECT COUNT(*) FROM \u0022sqlite_master\u0022 WHERE \u0022name\u0022 = \u0027__EFMigrationsHistory\u0027 AND \u0022type\u0022 = \u0027table\u0027;","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"SELECT COUNT(*) FROM \u0022sqlite_master\u0022 WHERE \u0022name\u0022 = \u0027__EFMigrationsHistory\u0027 AND \u0022type\u0022 = \u0027table\u0027;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+{"Timestamp":"2026-12-01T08:24:04.574Z","EventId":20101,"LogLevel":"Information","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Executed DbCommand (0ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u00271\u0027]\nSELECT \u0022MigrationId\u0022, \u0022ProductVersion\u0022\nFROM \u0022__EFMigrationsHistory\u0022\nORDER BY \u0022MigrationId\u0022;","State":{"elapsed":"0","parameters":"","commandType":"Text","commandTimeout":1,"newLine":"\n","commandText":"SELECT \u0022MigrationId\u0022, \u0022ProductVersion\u0022\nFROM \u0022__EFMigrationsHistory\u0022\nORDER BY \u0022MigrationId\u0022;","{OriginalFormat}":"Executed DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"},"Scopes":[]}
+Applied migrations: 20261010222958_InitialSessions, 20261128181449_AddBoardJsonAndSeed, 20261129050627_AddVersion, 20261129053331_AddIdempotencyKeys
+Database: /tmp/tmp.y1kH6jRPj1/game.db
+Testing http://127.0.0.1:5055
+  ok   create returns 201
+  ok   created state equals F01
+  ok   legal East returns 200
+  ok   East moves to x=1
+  ok   East leaves five moves
+  ok   GET /api/sessions/9ff602861ec54f2f88489a24f150cb6e returns 200
+  ok   subsequent GET equals the confirmed envelope
+  ok   South into the wall returns 409
+  ok   South into the wall: code ILLEGAL_ACTION
+  ok   South into the wall: non-empty requestId
+  ok   GET /api/sessions/9ff602861ec54f2f88489a24f150cb6e returns 200
+  ok   GET after the wall equals the confirmed envelope
+  ok   malformed JSON returns 400
+  ok   malformed JSON: code INVALID_REQUEST
+  ok   malformed JSON: non-empty requestId
+  ok   GET /api/sessions/9ff602861ec54f2f88489a24f150cb6e returns 200
+  ok   GET after malformed JSON equals the confirmed envelope
+  ok   unknown direction 'up' returns 400
+  ok   unknown direction: code INVALID_REQUEST
+  ok   unknown direction: non-empty requestId
+  ok   GET /api/sessions/9ff602861ec54f2f88489a24f150cb6e returns 200
+  ok   GET after the unknown direction is unchanged
+  ok   after-write failure returns 500
+  ok   after-write failure: code SAVE_FAILED
+  ok   after-write failure: non-empty requestId
+  ok   GET /api/sessions/9ff602861ec54f2f88489a24f150cb6e returns 200
+  ok   GET after SAVE_FAILED keeps every confirmed field
+  ok   create random-7x7 returns 201
+  ok   random board has 10 walls
+  ok   random board has 3 treasures
+  ok   the created session does not show the seed
+  ok   GET /api/sessions/8c403b4316604ef58f23b1fdeeefce6b returns 200
+  ok   GET equals the created random session
+  ok   unknown board id returns 404
+  ok   unknown board id: code NOT_FOUND
+  ok   unknown board id: non-empty requestId
+  ok   keyed East returns 200
+  ok   the first keyed answer is not marked as a replay
+  ok   the same key again returns 200
+  ok   the second answer carries Idempotent-Replayed: true
+  ok   the replay is the original answer, byte for byte
+  ok   GET /api/sessions/fae95e4f95494647a8bebacff5bfb5bb returns 200
+  ok   after the double click the position is x=1
+  ok   after the double click exactly one move is applied
+  ok   the replayed answer equals an independent GET
+PASS HTTP integration tests (session 9ff602861ec54f2f88489a24f150cb6e)
+exit=0
