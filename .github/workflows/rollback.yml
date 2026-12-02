@@ -1,6 +1,6 @@
 # Manual rollback (plan section 8, ADR 0001 addendum M3): moves the `release` tag of every image back to an earlier release.
 # It does not touch Git, a cluster or the database (every migration is expand-only, so the schema stays newer than the image).
-# Actions are pinned by SHA; the real SHAs are TBD (blocked: network).
+# Actions are pinned to verified release commits with versions in comments.
 name: rollback
 
 on:
@@ -35,8 +35,8 @@ jobs:
             echo "refusing: create the release environment with the owner as required reviewer, then set the repository variable RELEASE_ENVIRONMENT_READY to true"
             exit 1
           fi
-      - uses: docker/setup-buildx-action@TBD-blocked-network # version TBD (blocked: network)
-      - uses: docker/login-action@TBD-blocked-network # version TBD (blocked: network)
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}

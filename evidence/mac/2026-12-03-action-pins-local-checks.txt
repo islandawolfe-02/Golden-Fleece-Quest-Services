@@ -1,0 +1,72 @@
+executed on Mac (2026-12-03), isolated checkout
+source commit: 0e149019610a9ef31690f7b559b741549790617d
+scope: Mac instructions F.3, Action release commits only
+The instructions list 18 references; the restored workflows contain 24 references to eight Actions.
+Upstream release tags and resolved commits were read from the publishers' GitHub API.
+Each pinned action.yml was read; all existing workflow input names are supported.
+Workflow structure, permissions, inputs, triggers and commands are preserved.
+The local verifier replayed the verified API responses because shell DNS is restricted.
+A fresh online owner-Mac verification and hosted workflow execution remain pending.
+
+Release sources:
+actions/checkout v7.0.1 3d3c42e5aac5ba805825da76410c181273ba90b1 https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/setup-dotnet v6.1.0 0f4a354dd5547a28c70b7853dbd95d5b67886e73 https://github.com/actions/setup-dotnet/releases/tag/v6.1.0
+actions/setup-node v7.2.0 8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce https://github.com/actions/setup-node/releases/tag/v7.2.0
+actions/upload-artifact v7.0.2 cf430e030ddbb5b0abf93d22962f4752f3646cd9 https://github.com/actions/upload-artifact/releases/tag/v7.0.2
+docker/setup-qemu-action v4.4.0 99012661954931238ded8c8b007157a8430204e1 https://github.com/docker/setup-qemu-action/releases/tag/v4.4.0
+docker/setup-buildx-action v4.4.1 f87e5991a6d7451dcb8d9637bfbc97413f497069 https://github.com/docker/setup-buildx-action/releases/tag/v4.4.1
+docker/login-action v4.8.0 8aa5831fb8d48d8f76594c7ddde61ae58019f550 https://github.com/docker/login-action/releases/tag/v4.8.0
+docker/build-push-action v7.4.0 c3c9e263c25d99ce0380d002d59b67737d91b0dc https://github.com/docker/build-push-action/releases/tag/v7.4.0
+
+Before change: bash scripts/check-actions-pinned.sh
+expected and observed exit: 3; 24 Action placeholders plus one scanner digest
+PENDING .github/workflows/ci.yml:18: rule=action-pin-placeholder: actions/checkout@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/ci.yml:21: rule=action-pin-placeholder: actions/setup-dotnet@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/ci.yml:24: rule=action-pin-placeholder: actions/setup-node@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/ci.yml:49: rule=action-pin-placeholder: actions/upload-artifact@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/ci.yml:58: rule=action-pin-placeholder: actions/checkout@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/ci.yml:59: rule=action-pin-placeholder: actions/setup-dotnet@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/ci.yml:69: rule=action-pin-placeholder: actions/checkout@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/ci.yml:80: rule=action-pin-placeholder: actions/checkout@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/ci.yml:81: rule=action-pin-placeholder: actions/setup-dotnet@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/ci.yml:94: rule=digest-pin-placeholder: an image digest is still a placeholder (network)
+PENDING .github/workflows/mutation.yml:33: rule=action-pin-placeholder: actions/checkout@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/mutation.yml:34: rule=action-pin-placeholder: actions/setup-dotnet@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/mutation.yml:50: rule=action-pin-placeholder: actions/upload-artifact@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/publish.yml:44: rule=action-pin-placeholder: actions/checkout@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/publish.yml:65: rule=action-pin-placeholder: docker/setup-qemu-action@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/publish.yml:66: rule=action-pin-placeholder: docker/setup-buildx-action@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/publish.yml:67: rule=action-pin-placeholder: docker/login-action@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/publish.yml:85: rule=action-pin-placeholder: docker/build-push-action@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/publish.yml:109: rule=action-pin-placeholder: actions/checkout@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/publish.yml:110: rule=action-pin-placeholder: docker/setup-buildx-action@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/publish.yml:111: rule=action-pin-placeholder: docker/login-action@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/publish.yml:147: rule=action-pin-placeholder: docker/setup-buildx-action@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/publish.yml:148: rule=action-pin-placeholder: docker/login-action@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/rollback.yml:38: rule=action-pin-placeholder: docker/setup-buildx-action@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING .github/workflows/rollback.yml:39: rule=action-pin-placeholder: docker/login-action@TBD-blocked-network needs its real 40-character SHA (network)
+PENDING: no rule is broken, 25 placeholder(s) wait for the network (exit 3 is not a pass)
+
+After change: release response replay, pin checks, YAML parse and CI-check tests
+expected and observed verifier exit: 0
+Release commits verified through the upstream GitHub API; local verification below replays those responses.
+PASS upstream actions/checkout v7.0.1: 3d3c42e5aac5ba805825da76410c181273ba90b1
+PASS upstream actions/setup-dotnet v6.1.0: 0f4a354dd5547a28c70b7853dbd95d5b67886e73
+PASS upstream actions/setup-node v7.2.0: 8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+PASS upstream actions/upload-artifact v7.0.2: cf430e030ddbb5b0abf93d22962f4752f3646cd9
+PASS upstream docker/setup-qemu-action v4.4.0: 99012661954931238ded8c8b007157a8430204e1
+PASS upstream docker/setup-buildx-action v4.4.1: f87e5991a6d7451dcb8d9637bfbc97413f497069
+PASS upstream docker/login-action v4.8.0: 8aa5831fb8d48d8f76594c7ddde61ae58019f550
+PASS upstream docker/build-push-action v7.4.0: c3c9e263c25d99ce0380d002d59b67737d91b0dc
+PASS all 24 workflow Action references match eight upstream release commits
+PENDING .github/workflows/ci.yml:93: rule=digest-pin-placeholder: an image digest is still a placeholder (network)
+PENDING: no rule is broken, 1 placeholder(s) wait for the network (exit 3 is not a pass)
+PASS F.3 Action pins; the Trivy digest remains PENDING for F.6
+# tests 43
+# pass 43
+# fail 0
+PASS workflow YAML and CI-check regression suite
+PASS eight release response snapshots checked; run the verifier on the owner Mac for a fresh online check
+
+The pin gate itself remains exit 3: only the Trivy digest is pending (F.6).
+No images built, credentials changed, release tags moved or remote writes performed.

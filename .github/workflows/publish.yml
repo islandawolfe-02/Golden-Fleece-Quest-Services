@@ -1,5 +1,5 @@
 # Publishes the five images to GHCR after the gates pass (plan section 8). It never touches a cluster: Argo CD Image Updater
-# in the cluster watches GHCR (ADR 0001). Actions are pinned by SHA; the real SHAs are TBD (blocked: network).
+# in the cluster watches GHCR (ADR 0001). Actions are pinned to verified release commits with versions in comments.
 name: publish
 
 on:
@@ -41,7 +41,7 @@ jobs:
           - component: collector
             containerfile: collector/Containerfile
     steps:
-      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Work out the image name and the tags
         id: names
         env:
@@ -62,9 +62,9 @@ jobs:
           fi
           echo "image=${image}" >> "$GITHUB_OUTPUT"
           echo "tags=${tags}" >> "$GITHUB_OUTPUT"
-      - uses: docker/setup-qemu-action@TBD-blocked-network # version TBD (blocked: network)
-      - uses: docker/setup-buildx-action@TBD-blocked-network # version TBD (blocked: network)
-      - uses: docker/login-action@TBD-blocked-network # version TBD (blocked: network)
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -82,7 +82,7 @@ jobs:
           fi
       - name: Build and push both platforms
         id: build
-        uses: docker/build-push-action@TBD-blocked-network # version TBD (blocked: network)
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           file: ${{ matrix.containerfile }}
@@ -106,9 +106,9 @@ jobs:
       contents: read
       packages: read
     steps:
-      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
-      - uses: docker/setup-buildx-action@TBD-blocked-network # version TBD (blocked: network)
-      - uses: docker/login-action@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -144,8 +144,8 @@ jobs:
             echo "refusing: create the release environment with the owner as required reviewer, then set the repository variable RELEASE_ENVIRONMENT_READY to true"
             exit 1
           fi
-      - uses: docker/setup-buildx-action@TBD-blocked-network # version TBD (blocked: network)
-      - uses: docker/login-action@TBD-blocked-network # version TBD (blocked: network)
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}

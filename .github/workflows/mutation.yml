@@ -1,6 +1,6 @@
 # Mutation testing with Stryker.NET (ADR 0015, plan step 20 and section 8). It deliberately breaks the pure-logic code and checks that
 # a test notices. It fails under the `break` score in stryker-config.json (70) and uploads the reports even when it fails.
-# It never pushes and never touches an image or a cluster. Actions are pinned by SHA; the real SHAs are TBD (blocked: network).
+# It never pushes and never touches an image or a cluster. Actions are pinned to verified release commits with versions in comments.
 # If the first full run on CI takes more than 10 minutes, the pull_request trigger moves to a nightly `schedule` (ADR 0015).
 name: mutation
 
@@ -30,8 +30,8 @@ jobs:
   mutation:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
-      - uses: actions/setup-dotnet@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
       - name: Mutation run on the pure-logic targets (fails under the break score)
@@ -47,7 +47,7 @@ jobs:
           done
       - name: Mutation reports (kept even when the run failed)
         if: always()
-        uses: actions/upload-artifact@TBD-blocked-network # version TBD (blocked: network)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mutation-reports
           path: evidence/mutation/

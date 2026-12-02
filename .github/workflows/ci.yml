@@ -1,7 +1,6 @@
 # CI for the services repo (plan section 8). It builds, tests and scans; it NEVER deploys and holds no deploy credential (ADR 0001).
-# Every action is pinned to a 40-character commit SHA with the version in a comment. The real SHAs need the network, so they are
-# TBD (blocked: network) placeholders for now: scripts/check-actions-pinned.sh reports them as PENDING and fails this workflow
-# until they are filled in, which is the point of the gate.
+# Every action is pinned to a verified release commit with the version in a comment.
+# The pin gate remains PENDING until the scanner image digest is verified (Mac instructions F.6).
 name: ci
 
 on:
@@ -15,13 +14,13 @@ jobs:
   build-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # the commit-message check needs the history
-      - uses: actions/setup-dotnet@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
-      - uses: actions/setup-node@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.23.2
       - name: Style probes, build, every test project, node and python tests, composed run
@@ -46,7 +45,7 @@ jobs:
           bash scripts/check-commit-messages.sh "$range"
       - name: Test logs and evidence files (kept even when a step failed)
         if: always()
-        uses: actions/upload-artifact@TBD-blocked-network # version TBD (blocked: network)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: test-evidence
           path: evidence/
@@ -55,8 +54,8 @@ jobs:
   vulnerability-gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
-      - uses: actions/setup-dotnet@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
       # The model has no npm dependencies (model/package.json), so npm audit has nothing to check; this line says it was considered.
@@ -66,7 +65,7 @@ jobs:
   pinned-actions:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: "Every YAML file parses, every action is pinned to a commit SHA, and every Containerfile rule holds (exit 3 fails here: a placeholder is left)"
         run: |
           bash scripts/check-yaml.sh
@@ -77,8 +76,8 @@ jobs:
     needs: [build-test]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
-      - uses: actions/setup-dotnet@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
       # Tests the BUILT artifact, not the source: the five images are built, run and scanned (facilitator standard).
