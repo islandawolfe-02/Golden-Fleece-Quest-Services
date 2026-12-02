@@ -1,14 +1,14 @@
 # GameApi image (plan section 7). Build context is the repo root:
 #   docker buildx build --platform linux/amd64,linux/arm64 -f src/GameApi/Containerfile .
-# Both base images are TBD (blocked: network): the real tag and the manifest-list digest (one pin covers both platforms) are
-# chosen when the network is available, and scripts/check-containerfiles.sh reports them as PENDING until then. Never guess one.
+# Base tags and multi-platform index digests were verified from registry metadata on 2026-12-03.
+# Ubuntu Noble keeps bash for the health probe and glibc for the SQLite native library.
 # The build stage runs on the build machine's own architecture and publishes framework-dependent IL, so the whole SDK never
 # runs under emulation; only the small run stage differs per platform.
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:TBD-blocked-network@sha256:TBD-blocked-network AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db AS build
 COPY . /src
 RUN dotnet publish /src/src/GameApi/GameApi.csproj -c Release -o /out -p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:TBD-blocked-network@sha256:TBD-blocked-network
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-noble@sha256:8f53668f73aeeaa7a97b2306c11c982889bbb9e2f30f2054e791ebc42658aa1c
 WORKDIR /app
 COPY --from=build /out/ ./
 # 0.0.0.0 is allowed here (inside the container's own network), and only here: on the work laptop nothing binds it.
