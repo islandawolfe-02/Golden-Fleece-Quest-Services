@@ -1,0 +1,51 @@
+executed on Mac (2026-12-03), isolated checkout
+source commit: 87306ab8c068dc9c67c857907bc78baf547c74dc
+scope: Mac instructions F.4, five Containerfiles and their README status
+Registry metadata captured on the owner Mac using:
+  docker buildx imagetools inspect <tag>
+  docker buildx imagetools inspect --raw <repository>@<index-digest>
+Every saved raw index hashes exactly to the digest reported by the registry.
+These are multi-platform index pins; the per-platform children below are evidence, not FROM pins.
+
+mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db
+PASS manifest bytes match the registry index digest
+PASS linux/amd64: sha256:63fe09fc2ee086697f6dcce56f02e025fc5230fecddb71b35ae8a472dece3f94
+PASS linux/arm64: sha256:eb36b9629d03ed5a6fa7d5e52239aa58cdbcf174b998f343fc1212ae690a9c8e
+mcr.microsoft.com/dotnet/aspnet:10.0.15-noble@sha256:8f53668f73aeeaa7a97b2306c11c982889bbb9e2f30f2054e791ebc42658aa1c
+PASS manifest bytes match the registry index digest
+PASS linux/amd64: sha256:4813baf73233e93b02b7c1c03968495afcbedff898caa422bdd5163ac479259c
+PASS linux/arm64: sha256:e439ccdf5d589c019ef786162229667f8ee88105939b77e4e0e547afbed9c739
+docker.io/library/node:22.23.2-alpine@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85
+PASS manifest bytes match the registry index digest
+PASS linux/amd64: sha256:b64da1de5a51067ab8e75f0bc8dbd0905d8894baa22261f439a4572f41291e50
+PASS linux/arm64: sha256:451d2ebc48dd4484ae9c3b865e2ed1a5ce2dd7be03d4344b506e41ed948e105d
+docker.io/library/python:3.14.10-slim-trixie@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+PASS manifest bytes match the registry index digest
+PASS linux/amd64: sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49
+PASS linux/arm64: sha256:4106fd2b23bc61f5822ee27318c96fd6f1c0696c79ef0f5e2bcc9034bf159e59
+
+RED / before pinning: /bin/bash scripts/check-containerfiles.sh
+expected and observed exit: 3; eight base placeholders
+PENDING src/GameApi/Containerfile: rule=base-placeholder: mcr.microsoft.com/dotnet/sdk:TBD-blocked-network@sha256:TBD-blocked-network has a placeholder; the real tag and digest need the network
+PENDING src/GameApi/Containerfile: rule=base-placeholder: mcr.microsoft.com/dotnet/aspnet:TBD-blocked-network@sha256:TBD-blocked-network has a placeholder; the real tag and digest need the network
+PENDING src/SessionStore/Containerfile: rule=base-placeholder: mcr.microsoft.com/dotnet/sdk:TBD-blocked-network@sha256:TBD-blocked-network has a placeholder; the real tag and digest need the network
+PENDING src/SessionStore/Containerfile: rule=base-placeholder: mcr.microsoft.com/dotnet/aspnet:TBD-blocked-network@sha256:TBD-blocked-network has a placeholder; the real tag and digest need the network
+PENDING src/Hint/Containerfile: rule=base-placeholder: mcr.microsoft.com/dotnet/sdk:TBD-blocked-network@sha256:TBD-blocked-network has a placeholder; the real tag and digest need the network
+PENDING src/Hint/Containerfile: rule=base-placeholder: mcr.microsoft.com/dotnet/aspnet:TBD-blocked-network@sha256:TBD-blocked-network has a placeholder; the real tag and digest need the network
+PENDING model/Containerfile: rule=base-placeholder: docker.io/library/node:22.23.2-alpine@sha256:TBD-blocked-network has a placeholder; the real tag and digest need the network
+PENDING collector/Containerfile: rule=base-placeholder: docker.io/library/python:TBD-blocked-network@sha256:TBD-blocked-network has a placeholder; the real tag and digest need the network
+PENDING: no rule is broken, 8 placeholder(s) wait for the network (exit 3 is not a pass)
+
+GREEN / after pinning: /bin/bash scripts/check-containerfiles.sh
+expected and observed exit: 0
+PASS: every Containerfile rule holds
+
+Regression suites: node --test --test-reporter=tap tests/Programs/ci-checks.test.mjs tests/Programs/check-containerfiles.test.mjs
+expected and observed exit: 0
+# tests 61
+# pass 61
+# fail 0
+
+PASS all other Containerfile instructions preserved, including users, health checks and build commands.
+No change to global.json. No images built, run, scanned or pushed.
+Runtime smoke testing is next (F.5); vulnerability and release checks remain pending.

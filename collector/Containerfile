@@ -1,7 +1,7 @@
 # collector image: the supplied collector bridge (Python standard library only). The supplied package has no recipe for it.
 # Build context is the repo root:  docker buildx build --platform linux/amd64,linux/arm64 -f collector/Containerfile .
-# The tag and the digest are TBD (blocked: network): a pinned slim Python image is chosen when online. Never guess one.
-FROM docker.io/library/python:TBD-blocked-network@sha256:TBD-blocked-network
+# Python 3.14.10 slim on Debian Trixie, pinned to its verified multi-platform index.
+FROM docker.io/library/python:3.14.10-slim-trixie@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
 WORKDIR /collector
 COPY collector/collector.py ./
 # 0.0.0.0 is allowed here (inside the container's own network), and only here: on the work laptop nothing binds it.
