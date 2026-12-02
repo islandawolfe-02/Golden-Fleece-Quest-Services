@@ -1,0 +1,502 @@
+executed on Mac (2026-12-03)
+repo commit: f3fa26c1057c4faf3c801388745c2efbb0e49dec
+command: GFQ_SMOKE_ALLOWED=yes DOCKER_DEFAULT_PLATFORM=linux/arm64 BUILDKIT_PROGRESS=plain bash scripts/smoke-containers.sh
+exit: 0 (recorded in the owner terminal output)
+raw log SHA-256: ad8a5cc4d59f0b5215bac3a0c4e59b983ca37864b72859754e0cb38cc7460886
+status: local container smoke passed; published-image platform check pending
+Full transcript follows; trailing whitespace removed from 0 line(s).
+Raw transcript retained privately in .git/local-docs/.
+This run does not establish image vulnerability scan results or the full backend test gate.
+--- output ---
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Containerfile
+#1 transferring dockerfile: 1.54kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0.15-noble@sha256:8f53668f73aeeaa7a97b2306c11c982889bbb9e2f30f2054e791ebc42658aa1c
+#2 DONE 0.7s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db
+#3 DONE 0.8s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 127B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.35MB 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-noble@sha256:8f53668f73aeeaa7a97b2306c11c982889bbb9e2f30f2054e791ebc42658aa1c
+#6 resolve mcr.microsoft.com/dotnet/aspnet:10.0.15-noble@sha256:8f53668f73aeeaa7a97b2306c11c982889bbb9e2f30f2054e791ebc42658aa1c 0.0s done
+#6 sha256:19dc413a73e6e22bdeb9134a462cff210f1a243436914d1ebe3e4c44a25676ed 3.13kB / 3.13kB done
+#6 sha256:536c2b589e1a75a4e3827b2ccb336db5925a91033d62defc4dbd2af6c8e80ed6 0B / 3.61kB 0.1s
+#6 sha256:8f53668f73aeeaa7a97b2306c11c982889bbb9e2f30f2054e791ebc42658aa1c 1.08kB / 1.08kB done
+#6 sha256:23c0daaf261d5d4eb03a1a3c4d5a32d904514c50ac18bf163a347bb26881c1c6 0B / 19.39MB 0.1s
+#6 sha256:e439ccdf5d589c019ef786162229667f8ee88105939b77e4e0e547afbed9c739 1.58kB / 1.58kB done
+#6 sha256:536c2b589e1a75a4e3827b2ccb336db5925a91033d62defc4dbd2af6c8e80ed6 3.61kB / 3.61kB 0.2s done
+#6 sha256:23c0daaf261d5d4eb03a1a3c4d5a32d904514c50ac18bf163a347bb26881c1c6 1.05MB / 19.39MB 0.4s
+#6 sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc 2.10MB / 28.96MB 0.3s
+#6 sha256:c4f83a3dd4218ee2706905b6efe69b2fac3897cd64fe136ae685b2a4e67e9b8a 0B / 35.19MB 0.3s
+#6 sha256:23c0daaf261d5d4eb03a1a3c4d5a32d904514c50ac18bf163a347bb26881c1c6 5.24MB / 19.39MB 0.6s
+#6 sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc 4.19MB / 28.96MB 0.5s
+#6 sha256:23c0daaf261d5d4eb03a1a3c4d5a32d904514c50ac18bf163a347bb26881c1c6 7.34MB / 19.39MB 0.7s
+#6 sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc 6.29MB / 28.96MB 0.8s
+#6 sha256:23c0daaf261d5d4eb03a1a3c4d5a32d904514c50ac18bf163a347bb26881c1c6 12.58MB / 19.39MB 1.0s
+#6 sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc 8.39MB / 28.96MB 1.1s
+#6 sha256:c4f83a3dd4218ee2706905b6efe69b2fac3897cd64fe136ae685b2a4e67e9b8a 2.62MB / 35.19MB 1.1s
+#6 sha256:23c0daaf261d5d4eb03a1a3c4d5a32d904514c50ac18bf163a347bb26881c1c6 15.73MB / 19.39MB 1.2s
+#6 sha256:23c0daaf261d5d4eb03a1a3c4d5a32d904514c50ac18bf163a347bb26881c1c6 16.78MB / 19.39MB 1.3s
+#6 sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc 10.49MB / 28.96MB 1.4s
+#6 sha256:23c0daaf261d5d4eb03a1a3c4d5a32d904514c50ac18bf163a347bb26881c1c6 19.39MB / 19.39MB 1.5s done
+#6 sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc 13.63MB / 28.96MB 1.6s
+#6 sha256:c4f83a3dd4218ee2706905b6efe69b2fac3897cd64fe136ae685b2a4e67e9b8a 7.34MB / 35.19MB 1.6s
+#6 sha256:35b3269b8766c4b90cb88bd5d1bced727ed6fba52f482bbd8818d1e37841d534 0B / 155B 1.5s
+#6 sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc 16.72MB / 28.96MB 1.8s
+#6 sha256:c773e41596d32672f8df28ce688aff362a0e0bf125a555a441290d061704b1e9 1.05MB / 12.55MB 1.8s
+#6 sha256:c4f83a3dd4218ee2706905b6efe69b2fac3897cd64fe136ae685b2a4e67e9b8a 9.44MB / 35.19MB 1.9s
+#6 sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc 20.97MB / 28.96MB 2.2s
+#6 sha256:c4f83a3dd4218ee2706905b6efe69b2fac3897cd64fe136ae685b2a4e67e9b8a 11.53MB / 35.19MB 2.2s
+#6 sha256:c773e41596d32672f8df28ce688aff362a0e0bf125a555a441290d061704b1e9 4.19MB / 12.55MB 2.1s
+#6 sha256:c773e41596d32672f8df28ce688aff362a0e0bf125a555a441290d061704b1e9 6.29MB / 12.55MB 2.3s
+#6 sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc 23.07MB / 28.96MB 2.4s
+#6 sha256:c4f83a3dd4218ee2706905b6efe69b2fac3897cd64fe136ae685b2a4e67e9b8a 13.63MB / 35.19MB 2.4s
+#6 sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc 25.17MB / 28.96MB 2.6s
+#6 sha256:c773e41596d32672f8df28ce688aff362a0e0bf125a555a441290d061704b1e9 7.34MB / 12.55MB 2.5s
+#6 sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc 28.31MB / 28.96MB 2.8s
+#6 sha256:c4f83a3dd4218ee2706905b6efe69b2fac3897cd64fe136ae685b2a4e67e9b8a 16.78MB / 35.19MB 2.8s
+#6 sha256:c773e41596d32672f8df28ce688aff362a0e0bf125a555a441290d061704b1e9 9.44MB / 12.55MB 2.7s
+#6 sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc 28.96MB / 28.96MB 2.9s done
+#6 sha256:c773e41596d32672f8df28ce688aff362a0e0bf125a555a441290d061704b1e9 11.53MB / 12.55MB 2.9s
+#6 extracting sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc
+#6 sha256:c4f83a3dd4218ee2706905b6efe69b2fac3897cd64fe136ae685b2a4e67e9b8a 18.87MB / 35.19MB 3.0s
+#6 sha256:c773e41596d32672f8df28ce688aff362a0e0bf125a555a441290d061704b1e9 12.55MB / 12.55MB 2.9s done
+#6 sha256:c4f83a3dd4218ee2706905b6efe69b2fac3897cd64fe136ae685b2a4e67e9b8a 20.97MB / 35.19MB 3.2s
+#6 sha256:c4f83a3dd4218ee2706905b6efe69b2fac3897cd64fe136ae685b2a4e67e9b8a 23.07MB / 35.19MB 3.4s
+#6 sha256:c4f83a3dd4218ee2706905b6efe69b2fac3897cd64fe136ae685b2a4e67e9b8a 25.17MB / 35.19MB 3.6s
+#6 sha256:c4f83a3dd4218ee2706905b6efe69b2fac3897cd64fe136ae685b2a4e67e9b8a 27.26MB / 35.19MB 3.8s
+#6 extracting sha256:23c0daaf261d5d4eb03a1a3c4d5a32d904514c50ac18bf163a347bb26881c1c6 0.2s
+#6 sha256:c4f83a3dd4218ee2706905b6efe69b2fac3897cd64fe136ae685b2a4e67e9b8a 29.36MB / 35.19MB 4.0s
+#6 extracting sha256:536c2b589e1a75a4e3827b2ccb336db5925a91033d62defc4dbd2af6c8e80ed6 done
+#6 sha256:c4f83a3dd4218ee2706905b6efe69b2fac3897cd64fe136ae685b2a4e67e9b8a 35.19MB / 35.19MB 4.6s done
+#6 extracting sha256:c4f83a3dd4218ee2706905b6efe69b2fac3897cd64fe136ae685b2a4e67e9b8a 0.3s done
+#6 extracting sha256:35b3269b8766c4b90cb88bd5d1bced727ed6fba52f482bbd8818d1e37841d534 done
+#6 extracting sha256:c773e41596d32672f8df28ce688aff362a0e0bf125a555a441290d061704b1e9
+#6 extracting sha256:c773e41596d32672f8df28ce688aff362a0e0bf125a555a441290d061704b1e9 0.1s done
+#6 DONE 5.1s
+
+#7 [build 1/3] FROM mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db
+#7 resolve mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db 0.0s done
+#7 sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db 1.08kB / 1.08kB done
+#7 sha256:eb36b9629d03ed5a6fa7d5e52239aa58cdbcf174b998f343fc1212ae690a9c8e 2.64kB / 2.64kB done
+#7 sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc 28.96MB / 28.96MB 2.9s done
+#7 sha256:025ae3f3a25b53a7aa598110027ebfe2be8d1ce36df37a62d3a23b1becc88d13 5.74kB / 5.74kB done
+#7 sha256:23c0daaf261d5d4eb03a1a3c4d5a32d904514c50ac18bf163a347bb26881c1c6 19.39MB / 19.39MB 1.5s done
+#7 sha256:536c2b589e1a75a4e3827b2ccb336db5925a91033d62defc4dbd2af6c8e80ed6 3.61kB / 3.61kB 0.2s done
+#7 sha256:c4f83a3dd4218ee2706905b6efe69b2fac3897cd64fe136ae685b2a4e67e9b8a 35.19MB / 35.19MB 4.6s done
+#7 sha256:35b3269b8766c4b90cb88bd5d1bced727ed6fba52f482bbd8818d1e37841d534 155B / 155B 1.6s done
+#7 extracting sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc 0.6s done
+#7 sha256:d33c3af0d0c4db8637d2c2942b9c2009e68e15644a791a8db54d057117845bec 20.97MB / 24.43MB 5.2s
+#7 sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 22.02MB / 192.25MB 5.2s
+#7 extracting sha256:23c0daaf261d5d4eb03a1a3c4d5a32d904514c50ac18bf163a347bb26881c1c6 0.3s done
+#7 extracting sha256:536c2b589e1a75a4e3827b2ccb336db5925a91033d62defc4dbd2af6c8e80ed6 done
+#7 sha256:ac3ece96fdf1078ba594dc25ed717d0ef37806432efd1119c2dd2c2deea9b993 4.19MB / 18.59MB 5.2s
+#7 extracting sha256:35b3269b8766c4b90cb88bd5d1bced727ed6fba52f482bbd8818d1e37841d534 done
+#7 sha256:d33c3af0d0c4db8637d2c2942b9c2009e68e15644a791a8db54d057117845bec 23.07MB / 24.43MB 5.4s
+#7 sha256:ac3ece96fdf1078ba594dc25ed717d0ef37806432efd1119c2dd2c2deea9b993 6.29MB / 18.59MB 5.4s
+#7 ...
+
+#8 [stage-1 2/3] WORKDIR /app
+#8 DONE 0.4s
+
+#7 [build 1/3] FROM mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db
+#7 sha256:ac3ece96fdf1078ba594dc25ed717d0ef37806432efd1119c2dd2c2deea9b993 7.34MB / 18.59MB 5.5s
+#7 sha256:d33c3af0d0c4db8637d2c2942b9c2009e68e15644a791a8db54d057117845bec 24.43MB / 24.43MB 5.5s done
+#7 sha256:ac3ece96fdf1078ba594dc25ed717d0ef37806432efd1119c2dd2c2deea9b993 8.39MB / 18.59MB 5.6s
+#7 extracting sha256:d33c3af0d0c4db8637d2c2942b9c2009e68e15644a791a8db54d057117845bec 0.1s
+#7 sha256:093555520d1d1bbdf9baebe0738b07f5afa60d71cff5a0a551e377008db15c29 0B / 547B 5.6s
+#7 sha256:ac3ece96fdf1078ba594dc25ed717d0ef37806432efd1119c2dd2c2deea9b993 9.44MB / 18.59MB 5.7s
+#7 sha256:093555520d1d1bbdf9baebe0738b07f5afa60d71cff5a0a551e377008db15c29 547B / 547B 5.6s done
+#7 sha256:c28a67250b67ca6cf367342d41a581426350c4c32df12eca11de68261f1278d3 0B / 18.46MB 5.7s
+#7 sha256:ac3ece96fdf1078ba594dc25ed717d0ef37806432efd1119c2dd2c2deea9b993 10.49MB / 18.59MB 5.8s
+#7 sha256:ac3ece96fdf1078ba594dc25ed717d0ef37806432efd1119c2dd2c2deea9b993 12.58MB / 18.59MB 5.9s
+#7 sha256:c28a67250b67ca6cf367342d41a581426350c4c32df12eca11de68261f1278d3 1.05MB / 18.46MB 5.9s
+#7 extracting sha256:d33c3af0d0c4db8637d2c2942b9c2009e68e15644a791a8db54d057117845bec 0.5s done
+#7 sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 33.55MB / 192.25MB 6.2s
+#7 sha256:ac3ece96fdf1078ba594dc25ed717d0ef37806432efd1119c2dd2c2deea9b993 15.73MB / 18.59MB 6.2s
+#7 sha256:c28a67250b67ca6cf367342d41a581426350c4c32df12eca11de68261f1278d3 2.10MB / 18.46MB 6.2s
+#7 sha256:ac3ece96fdf1078ba594dc25ed717d0ef37806432efd1119c2dd2c2deea9b993 16.78MB / 18.59MB 6.4s
+#7 sha256:c28a67250b67ca6cf367342d41a581426350c4c32df12eca11de68261f1278d3 4.19MB / 18.46MB 6.4s
+#7 sha256:ac3ece96fdf1078ba594dc25ed717d0ef37806432efd1119c2dd2c2deea9b993 18.59MB / 18.59MB 6.5s
+#7 sha256:c28a67250b67ca6cf367342d41a581426350c4c32df12eca11de68261f1278d3 5.24MB / 18.46MB 6.5s
+#7 sha256:ac3ece96fdf1078ba594dc25ed717d0ef37806432efd1119c2dd2c2deea9b993 18.59MB / 18.59MB 6.5s done
+#7 sha256:c28a67250b67ca6cf367342d41a581426350c4c32df12eca11de68261f1278d3 6.29MB / 18.46MB 6.6s
+#7 sha256:c28a67250b67ca6cf367342d41a581426350c4c32df12eca11de68261f1278d3 8.39MB / 18.46MB 6.7s
+#7 sha256:c28a67250b67ca6cf367342d41a581426350c4c32df12eca11de68261f1278d3 11.53MB / 18.46MB 6.9s
+#7 sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 44.04MB / 192.25MB 7.1s
+#7 sha256:c28a67250b67ca6cf367342d41a581426350c4c32df12eca11de68261f1278d3 14.68MB / 18.46MB 7.1s
+#7 sha256:c28a67250b67ca6cf367342d41a581426350c4c32df12eca11de68261f1278d3 15.73MB / 18.46MB 7.2s
+#7 sha256:c28a67250b67ca6cf367342d41a581426350c4c32df12eca11de68261f1278d3 18.46MB / 18.46MB 7.4s done
+#7 sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 54.53MB / 192.25MB 7.6s
+#7 sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 68.16MB / 192.25MB 8.1s
+#7 sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 78.64MB / 192.25MB 8.5s
+#7 sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 90.18MB / 192.25MB 8.9s
+#7 sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 100.66MB / 192.25MB 9.3s
+#7 sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 115.34MB / 192.25MB 9.8s
+#7 sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 126.88MB / 192.25MB 10.2s
+#7 sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 138.41MB / 192.25MB 10.6s
+#7 sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 149.95MB / 192.25MB 11.0s
+#7 sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 161.48MB / 192.25MB 11.4s
+#7 sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 173.02MB / 192.25MB 11.8s
+#7 sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 184.55MB / 192.25MB 12.2s
+#7 sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 192.25MB / 192.25MB 12.6s done
+#7 extracting sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 0.1s
+#7 extracting sha256:8129869e305557940a2f6f09b41b8711d3c46798731e4581ce5c9bdd0e90af7d 2.3s done
+#7 extracting sha256:ac3ece96fdf1078ba594dc25ed717d0ef37806432efd1119c2dd2c2deea9b993
+#7 extracting sha256:ac3ece96fdf1078ba594dc25ed717d0ef37806432efd1119c2dd2c2deea9b993 0.0s done
+#7 extracting sha256:093555520d1d1bbdf9baebe0738b07f5afa60d71cff5a0a551e377008db15c29 done
+#7 extracting sha256:c28a67250b67ca6cf367342d41a581426350c4c32df12eca11de68261f1278d3 0.1s
+#7 extracting sha256:c28a67250b67ca6cf367342d41a581426350c4c32df12eca11de68261f1278d3 0.3s done
+#7 DONE 15.9s
+
+#9 [build 2/3] COPY . /src
+#9 DONE 0.1s
+
+#10 [build 3/3] RUN dotnet publish /src/src/GameApi/GameApi.csproj -c Release -o /out -p:UseAppHost=false
+#10 0.504   Determining projects to restore...
+#10 1.012   Restored /src/src/Rules/Rules.csproj (in 54 ms).
+#10 1.012   Restored /src/src/Boards/Boards.csproj (in 59 ms).
+#10 1.012   Restored /src/src/Shared/Shared.csproj (in 59 ms).
+#10 4.277   Restored /src/src/GameApi/GameApi.csproj (in 3.32 sec).
+#10 5.530   Rules -> /src/src/Rules/bin/Release/net10.0/Rules.dll
+#10 5.736   Boards -> /src/src/Boards/bin/Release/net10.0/Boards.dll
+#10 5.916   Shared -> /src/src/Shared/bin/Release/net10.0/Shared.dll
+#10 6.993   GameApi -> /src/src/GameApi/bin/Release/net10.0/GameApi.dll
+#10 7.016   GameApi -> /out/
+#10 DONE 7.1s
+
+#11 [stage-1 3/3] COPY --from=build /out/ ./
+#11 DONE 0.0s
+
+#12 exporting to image
+#12 exporting layers 0.0s done
+#12 writing image sha256:7541c6eb376bc7cae2544c2e53938c579245185b10db79b901b37f402f14294f done
+#12 naming to docker.io/gfq-smoke/game-api:test done
+#12 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/poftebv63dfz42ngjft33motc
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Containerfile
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Containerfile
+#1 transferring dockerfile: 2.11kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db
+#2 DONE 0.0s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0.15-noble@sha256:8f53668f73aeeaa7a97b2306c11c982889bbb9e2f30f2054e791ebc42658aa1c
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 127B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/4] FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-noble@sha256:8f53668f73aeeaa7a97b2306c11c982889bbb9e2f30f2054e791ebc42658aa1c
+#5 DONE 0.0s
+
+#6 [build 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 22.54kB done
+#7 DONE 0.0s
+
+#8 [build 2/4] COPY . /src
+#8 CACHED
+
+#9 [build 3/4] RUN dotnet publish /src/src/SessionStore/SessionStore.csproj -c Release -o /out -p:UseAppHost=false
+#9 0.493   Determining projects to restore...
+#9 1.031   Restored /src/src/Rules/Rules.csproj (in 49 ms).
+#9 1.031   Restored /src/src/Boards/Boards.csproj (in 54 ms).
+#9 1.031   Restored /src/src/Shared/Shared.csproj (in 54 ms).
+#9 6.533   Restored /src/src/SessionStore/SessionStore.csproj (in 5.53 sec).
+#9 7.932   Rules -> /src/src/Rules/bin/Release/net10.0/Rules.dll
+#9 8.153   Boards -> /src/src/Boards/bin/Release/net10.0/Boards.dll
+#9 8.350   Shared -> /src/src/Shared/bin/Release/net10.0/Shared.dll
+#9 9.221   SessionStore -> /src/src/SessionStore/bin/Release/net10.0/SessionStore.dll
+#9 9.276   SessionStore -> /out/
+#9 DONE 9.6s
+
+#10 [build 4/4] RUN find /out/runtimes/linux-arm64/native -name "*sqlite3*" | grep -q .
+#10 DONE 0.1s
+
+#11 [stage-1 2/4] WORKDIR /app
+#11 CACHED
+
+#12 [stage-1 3/4] COPY --from=build /out/ ./
+#12 DONE 0.1s
+
+#13 [stage-1 4/4] RUN mkdir -p /data && chown 1654:1654 /data
+#13 DONE 0.1s
+
+#14 exporting to image
+#14 exporting layers 0.1s done
+#14 writing image sha256:04f9d01f843c5d21c7a322460ac59549d023608ba62fee571f6be43dd563b97b done
+#14 naming to docker.io/gfq-smoke/session-store:test done
+#14 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/x3bzo9g1eqfcya4l6tf7vpnd0
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Containerfile
+#1 transferring dockerfile: 1.52kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db
+#2 DONE 0.0s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0.15-noble@sha256:8f53668f73aeeaa7a97b2306c11c982889bbb9e2f30f2054e791ebc42658aa1c
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 127B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-noble@sha256:8f53668f73aeeaa7a97b2306c11c982889bbb9e2f30f2054e791ebc42658aa1c
+#5 DONE 0.0s
+
+#6 [build 1/3] FROM mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 22.54kB 0.0s done
+#7 DONE 0.0s
+
+#8 [build 2/3] COPY . /src
+#8 CACHED
+
+#9 [build 3/3] RUN dotnet publish /src/src/Hint/Hint.csproj -c Release -o /out -p:UseAppHost=false
+#9 0.443   Determining projects to restore...
+#9 0.978   Restored /src/src/Boards/Boards.csproj (in 58 ms).
+#9 0.978   Restored /src/src/Rules/Rules.csproj (in 51 ms).
+#9 0.978   Restored /src/src/Shared/Shared.csproj (in 58 ms).
+#9 2.879   Restored /src/src/Hint/Hint.csproj (in 1.96 sec).
+#9 4.176   Rules -> /src/src/Rules/bin/Release/net10.0/Rules.dll
+#9 4.387   Boards -> /src/src/Boards/bin/Release/net10.0/Boards.dll
+#9 4.567   Shared -> /src/src/Shared/bin/Release/net10.0/Shared.dll
+#9 5.127   Hint -> /src/src/Hint/bin/Release/net10.0/Hint.dll
+#9 5.152   Hint -> /out/
+#9 DONE 5.2s
+
+#10 [stage-1 2/3] WORKDIR /app
+#10 CACHED
+
+#11 [stage-1 3/3] COPY --from=build /out/ ./
+#11 DONE 0.0s
+
+#12 exporting to image
+#12 exporting layers done
+#12 writing image sha256:b0f18f8b54a2c09996279c63ac54605173a723ee69d26e4cf2caf5f7de68d6f5 done
+#12 naming to docker.io/gfq-smoke/hint:test done
+#12 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/bhq5l7b3uto98g19jgi1pev93
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Containerfile
+#1 transferring dockerfile: 1.23kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22.23.2-alpine@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85
+#2 DONE 2.9s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 127B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 148B done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/node:22.23.2-alpine@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85
+#5 resolve docker.io/library/node:22.23.2-alpine@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85 done
+#5 sha256:b0bbcd0d28f0ad1d7456c3eeac7fd2c977392e50e7d4d1efe63c3d5bafb9a8bc 0B / 55.70MB 0.1s
+#5 sha256:8349681b9a2254c8eb5f81e5705e93707c98292f5d78cf472204a53f7cf1445e 0B / 1.26MB 0.1s
+#5 sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85 6.41kB / 6.41kB done
+#5 sha256:451d2ebc48dd4484ae9c3b865e2ed1a5ce2dd7be03d4344b506e41ed948e105d 1.72kB / 1.72kB done
+#5 sha256:2fa2d5d6df08a4ae01fc3d50132cc34a0c36a30ea233271de60594454cecdd51 6.58kB / 6.58kB done
+#5 sha256:a9986cd6f37dbddae7862a6d4be71683472e7c2ea708e87db14f8a6393c00f00 0B / 4.19MB 0.3s
+#5 sha256:a9986cd6f37dbddae7862a6d4be71683472e7c2ea708e87db14f8a6393c00f00 2.10MB / 4.19MB 0.5s
+#5 sha256:a9986cd6f37dbddae7862a6d4be71683472e7c2ea708e87db14f8a6393c00f00 4.19MB / 4.19MB 0.5s done
+#5 extracting sha256:a9986cd6f37dbddae7862a6d4be71683472e7c2ea708e87db14f8a6393c00f00 0.1s done
+#5 sha256:25b182954eb506482d316358772432967b9ff53dae3b0b4732dbfe8a17b0be77 0B / 443B 0.6s
+#5 sha256:b0bbcd0d28f0ad1d7456c3eeac7fd2c977392e50e7d4d1efe63c3d5bafb9a8bc 6.29MB / 55.70MB 0.8s
+#5 sha256:b0bbcd0d28f0ad1d7456c3eeac7fd2c977392e50e7d4d1efe63c3d5bafb9a8bc 9.44MB / 55.70MB 0.9s
+#5 sha256:b0bbcd0d28f0ad1d7456c3eeac7fd2c977392e50e7d4d1efe63c3d5bafb9a8bc 14.68MB / 55.70MB 1.1s
+#5 sha256:8349681b9a2254c8eb5f81e5705e93707c98292f5d78cf472204a53f7cf1445e 1.26MB / 1.26MB 1.1s done
+#5 sha256:25b182954eb506482d316358772432967b9ff53dae3b0b4732dbfe8a17b0be77 443B / 443B 1.1s done
+#5 sha256:b0bbcd0d28f0ad1d7456c3eeac7fd2c977392e50e7d4d1efe63c3d5bafb9a8bc 17.83MB / 55.70MB 1.2s
+#5 sha256:b0bbcd0d28f0ad1d7456c3eeac7fd2c977392e50e7d4d1efe63c3d5bafb9a8bc 23.07MB / 55.70MB 1.4s
+#5 sha256:b0bbcd0d28f0ad1d7456c3eeac7fd2c977392e50e7d4d1efe63c3d5bafb9a8bc 28.31MB / 55.70MB 1.6s
+#5 sha256:b0bbcd0d28f0ad1d7456c3eeac7fd2c977392e50e7d4d1efe63c3d5bafb9a8bc 33.55MB / 55.70MB 1.8s
+#5 sha256:b0bbcd0d28f0ad1d7456c3eeac7fd2c977392e50e7d4d1efe63c3d5bafb9a8bc 36.70MB / 55.70MB 1.9s
+#5 sha256:b0bbcd0d28f0ad1d7456c3eeac7fd2c977392e50e7d4d1efe63c3d5bafb9a8bc 39.85MB / 55.70MB 2.0s
+#5 sha256:b0bbcd0d28f0ad1d7456c3eeac7fd2c977392e50e7d4d1efe63c3d5bafb9a8bc 48.23MB / 55.70MB 2.3s
+#5 sha256:b0bbcd0d28f0ad1d7456c3eeac7fd2c977392e50e7d4d1efe63c3d5bafb9a8bc 55.70MB / 55.70MB 2.6s
+#5 sha256:b0bbcd0d28f0ad1d7456c3eeac7fd2c977392e50e7d4d1efe63c3d5bafb9a8bc 55.70MB / 55.70MB 2.6s done
+#5 extracting sha256:b0bbcd0d28f0ad1d7456c3eeac7fd2c977392e50e7d4d1efe63c3d5bafb9a8bc 0.1s
+#5 extracting sha256:b0bbcd0d28f0ad1d7456c3eeac7fd2c977392e50e7d4d1efe63c3d5bafb9a8bc 0.9s done
+#5 extracting sha256:8349681b9a2254c8eb5f81e5705e93707c98292f5d78cf472204a53f7cf1445e
+#5 extracting sha256:8349681b9a2254c8eb5f81e5705e93707c98292f5d78cf472204a53f7cf1445e 0.0s done
+#5 extracting sha256:25b182954eb506482d316358772432967b9ff53dae3b0b4732dbfe8a17b0be77 done
+#5 DONE 3.6s
+
+#6 [2/3] WORKDIR /model
+#6 DONE 0.2s
+
+#7 [3/3] COPY model/server.mjs model/listen-host.mjs model/treasure-rules.mjs ./
+#7 DONE 0.0s
+
+#8 exporting to image
+#8 exporting layers done
+#8 writing image sha256:1175ceb3ef86a6cafa4bf858928670215fef58bee5b2acb5d7f56ab3fe4910c8 done
+#8 naming to docker.io/gfq-smoke/model:test done
+#8 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/lchq59d9sttv3l8921zq8l95b
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Containerfile
+#1 transferring dockerfile: 1.29kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.14.10-slim-trixie@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#2 DONE 2.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 127B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 7.78kB done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/python:3.14.10-slim-trixie@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#5 resolve docker.io/library/python:3.14.10-slim-trixie@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 done
+#5 sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 10.37kB / 10.37kB done
+#5 sha256:4106fd2b23bc61f5822ee27318c96fd6f1c0696c79ef0f5e2bcc9034bf159e59 1.75kB / 1.75kB done
+#5 sha256:35e2c414c66196c31b7163dea4549dc4de8d8605517627bbd605eabc40bd7f60 5.11kB / 5.11kB done
+#5 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0B / 30.20MB 0.1s
+#5 sha256:17578a6f8b68fc5004e0f0131ad626f6efcb95ed0c8240a1edbd389b8d0aae26 0B / 1.27MB 0.1s
+#5 sha256:1fd18b97e74b2796460d7940b513bb8863f3ed61949762497eb430314f2ae420 0B / 12.32MB 0.1s
+#5 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 3.15MB / 30.20MB 0.4s
+#5 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 6.29MB / 30.20MB 0.5s
+#5 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 8.39MB / 30.20MB 0.6s
+#5 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 13.63MB / 30.20MB 0.8s
+#5 sha256:17578a6f8b68fc5004e0f0131ad626f6efcb95ed0c8240a1edbd389b8d0aae26 1.27MB / 1.27MB 0.8s done
+#5 sha256:12db2f21086e6c1441ae8e8d3fafc1d3582ebb89880237b7c42e3d7c998d0574 0B / 249B 0.8s
+#5 sha256:1fd18b97e74b2796460d7940b513bb8863f3ed61949762497eb430314f2ae420 1.05MB / 12.32MB 0.9s
+#5 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 16.78MB / 30.20MB 1.0s
+#5 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 20.97MB / 30.20MB 1.2s
+#5 sha256:1fd18b97e74b2796460d7940b513bb8863f3ed61949762497eb430314f2ae420 3.15MB / 12.32MB 1.2s
+#5 sha256:12db2f21086e6c1441ae8e8d3fafc1d3582ebb89880237b7c42e3d7c998d0574 249B / 249B 1.0s done
+#5 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 25.17MB / 30.20MB 1.4s
+#5 sha256:1fd18b97e74b2796460d7940b513bb8863f3ed61949762497eb430314f2ae420 4.19MB / 12.32MB 1.4s
+#5 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 27.26MB / 30.20MB 1.5s
+#5 sha256:1fd18b97e74b2796460d7940b513bb8863f3ed61949762497eb430314f2ae420 5.24MB / 12.32MB 1.5s
+#5 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 30.20MB / 30.20MB 1.6s
+#5 sha256:1fd18b97e74b2796460d7940b513bb8863f3ed61949762497eb430314f2ae420 6.29MB / 12.32MB 1.6s
+#5 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 30.20MB / 30.20MB 1.7s done
+#5 sha256:1fd18b97e74b2796460d7940b513bb8863f3ed61949762497eb430314f2ae420 7.34MB / 12.32MB 1.7s
+#5 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0.1s
+#5 sha256:1fd18b97e74b2796460d7940b513bb8863f3ed61949762497eb430314f2ae420 8.39MB / 12.32MB 1.8s
+#5 sha256:1fd18b97e74b2796460d7940b513bb8863f3ed61949762497eb430314f2ae420 9.44MB / 12.32MB 1.9s
+#5 sha256:1fd18b97e74b2796460d7940b513bb8863f3ed61949762497eb430314f2ae420 10.49MB / 12.32MB 2.0s
+#5 sha256:1fd18b97e74b2796460d7940b513bb8863f3ed61949762497eb430314f2ae420 12.32MB / 12.32MB 2.1s done
+#5 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0.7s done
+#5 extracting sha256:17578a6f8b68fc5004e0f0131ad626f6efcb95ed0c8240a1edbd389b8d0aae26 0.1s done
+#5 extracting sha256:1fd18b97e74b2796460d7940b513bb8863f3ed61949762497eb430314f2ae420 0.1s
+#5 extracting sha256:1fd18b97e74b2796460d7940b513bb8863f3ed61949762497eb430314f2ae420 0.4s done
+#5 extracting sha256:12db2f21086e6c1441ae8e8d3fafc1d3582ebb89880237b7c42e3d7c998d0574 done
+#5 DONE 2.9s
+
+#6 [2/3] WORKDIR /collector
+#6 DONE 0.5s
+
+#7 [3/3] COPY collector/collector.py ./
+#7 DONE 0.0s
+
+#8 exporting to image
+#8 exporting layers done
+#8 writing image sha256:579d77435f2570ef7230ff7a41ddd49de0500e5c5e850a3e24d3338d58173a11 done
+#8 naming to docker.io/gfq-smoke/collector:test done
+#8 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/cvhqftjh1wfxkk9it7nydmqia
+ok   game-api runs as a non-root user (uid=1654)
+ok   session-store runs as a non-root user (uid=1654)
+ok   hint runs as a non-root user (uid=1654)
+ok   model runs as a non-root user (uid=1000)
+ok   collector runs as a non-root user (uid=10001)
+ok   session-store can write /data on a mounted volume
+Applied migrations: 20261010222958_InitialSessions, 20261128181449_AddBoardJsonAndSeed, 20261129050627_AddVersion, 20261129053331_AddIdempotencyKeys
+Database: /data/game.db
+ok   game-api is healthy (last status: healthy)
+ok   session-store is healthy (last status: healthy)
+ok   hint is healthy (last status: healthy)
+ok   model is healthy (last status: healthy)
+ok   collector is healthy (last status: healthy)
+Testing http://127.0.0.1:18080
+  ok   create returns 201
+  ok   created state equals F01
+  ok   legal East returns 200
+  ok   East moves to x=1
+  ok   East leaves five moves
+  ok   GET /api/sessions/277c960ca35346c8a9aedfe0aaa6a4d1 returns 200
+  ok   subsequent GET equals the confirmed envelope
+  ok   South into the wall returns 409
+  ok   South into the wall: code ILLEGAL_ACTION
+  ok   South into the wall: non-empty requestId
+  ok   GET /api/sessions/277c960ca35346c8a9aedfe0aaa6a4d1 returns 200
+  ok   GET after the wall equals the confirmed envelope
+  ok   malformed JSON returns 400
+  ok   malformed JSON: code INVALID_REQUEST
+  ok   malformed JSON: non-empty requestId
+  ok   GET /api/sessions/277c960ca35346c8a9aedfe0aaa6a4d1 returns 200
+  ok   GET after malformed JSON equals the confirmed envelope
+  ok   unknown direction 'up' returns 400
+  ok   unknown direction: code INVALID_REQUEST
+  ok   unknown direction: non-empty requestId
+  ok   GET /api/sessions/277c960ca35346c8a9aedfe0aaa6a4d1 returns 200
+  ok   GET after the unknown direction is unchanged
+  ok   after-write failure returns 500
+  ok   after-write failure: code SAVE_FAILED
+  ok   after-write failure: non-empty requestId
+  ok   GET /api/sessions/277c960ca35346c8a9aedfe0aaa6a4d1 returns 200
+  ok   GET after SAVE_FAILED keeps every confirmed field
+  ok   create random-7x7 returns 201
+  ok   random board has 10 walls
+  ok   random board has 3 treasures
+  ok   the created session does not show the seed
+  ok   GET /api/sessions/3a7d374e9c874265a44429715031a654 returns 200
+  ok   GET equals the created random session
+  ok   unknown board id returns 404
+  ok   unknown board id: code NOT_FOUND
+  ok   unknown board id: non-empty requestId
+  ok   keyed East returns 200
+  ok   the first keyed answer is not marked as a replay
+  ok   the same key again returns 200
+  ok   the second answer carries Idempotent-Replayed: true
+  ok   the replay is the original answer, byte for byte
+  ok   GET /api/sessions/6be091c2fc5c421c9cedf10c730eb2b1 returns 200
+  ok   after the double click the position is x=1
+  ok   after the double click exactly one move is applied
+  ok   the replayed answer equals an independent GET
+PASS HTTP integration tests (session 277c960ca35346c8a9aedfe0aaa6a4d1)
+ok   the HttpRunner passes against game-api in containers
+PENDING platform check: GFQ_IMAGE_PREFIX is not set (the publish workflow runs it after the push with GFQ_PLATFORM_CHECK_ONLY=yes)
+SMOKE PASS
