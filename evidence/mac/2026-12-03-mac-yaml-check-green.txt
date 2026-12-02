@@ -1,0 +1,277 @@
+executed on Mac (2026-12-03), scratch checkout
+source base: 62e7319293415cb3c38533c8e01f1852874ef436
+node: v26.13.1
+command: node --test --test-reporter=tap tests/Programs/ci-checks.test.mjs
+exit: 0
+verification note: RED used new uncommitted regression tests; GREEN used the corresponding uncommitted fix.
+verification note: RED includes the existing non-executable PyYAML helper failure, also repaired in GREEN.
+redaction note: personal scratch-checkout path replaced with <scratch-repo>; original logs retained locally.
+--- output ---
+TAP version 13
+# Subtest: an_action_pinned_to_a_40_character_sha_or_a_local_path_passes
+ok 1 - an_action_pinned_to_a_40_character_sha_or_a_local_path_passes
+  ---
+  duration_ms: 18.868625
+  type: 'test'
+  ...
+# Subtest: an_action_pinned_by_tag_pinned_fails
+ok 2 - an_action_pinned_by_tag_pinned_fails
+  ---
+  duration_ms: 6.430042
+  type: 'test'
+  ...
+# Subtest: an_action_pinned_by_branch_pinned_fails
+ok 3 - an_action_pinned_by_branch_pinned_fails
+  ---
+  duration_ms: 5.940667
+  type: 'test'
+  ...
+# Subtest: an_action_pinned_by_short_sha_fails
+ok 4 - an_action_pinned_by_short_sha_fails
+  ---
+  duration_ms: 5.547583
+  type: 'test'
+  ...
+# Subtest: a_placeholder_pin_is_pending_not_passing
+ok 5 - a_placeholder_pin_is_pending_not_passing
+  ---
+  duration_ms: 5.654917
+  type: 'test'
+  ...
+# Subtest: one_tag_among_good_pins_still_fails
+ok 6 - one_tag_among_good_pins_still_fails
+  ---
+  duration_ms: 7.562334
+  type: 'test'
+  ...
+# Subtest: a_missing_workflow_file_fails_it_is_never_skipped
+ok 7 - a_missing_workflow_file_fails_it_is_never_skipped
+  ---
+  duration_ms: 4.743459
+  type: 'test'
+  ...
+# Subtest: the_real_workflows_break_no_pin_rule
+ok 8 - the_real_workflows_break_no_pin_rule
+  ---
+  duration_ms: 21.870417
+  type: 'test'
+  ...
+# Subtest: a_scan_with_no_vulnerable_packages_passes
+ok 9 - a_scan_with_no_vulnerable_packages_passes
+  ---
+  duration_ms: 21.164792
+  type: 'test'
+  ...
+# Subtest: a_scan_with_a_high_row_fails
+ok 10 - a_scan_with_a_high_row_fails
+  ---
+  duration_ms: 9.495458
+  type: 'test'
+  ...
+# Subtest: a_scan_with_a_critical_row_fails
+ok 11 - a_scan_with_a_critical_row_fails
+  ---
+  duration_ms: 8.959
+  type: 'test'
+  ...
+# Subtest: a_scan_with_a_transitive_high_row_fails
+ok 12 - a_scan_with_a_transitive_high_row_fails
+  ---
+  duration_ms: 11.773542
+  type: 'test'
+  ...
+# Subtest: a_moderate_only_scan_passes_with_a_warning
+ok 13 - a_moderate_only_scan_passes_with_a_warning
+  ---
+  duration_ms: 15.621541
+  type: 'test'
+  ...
+# Subtest: a_scan_that_could_not_reach_the_sources_is_pending_never_passed
+ok 14 - a_scan_that_could_not_reach_the_sources_is_pending_never_passed
+  ---
+  duration_ms: 15.023709
+  type: 'test'
+  ...
+# Subtest: clean_commit_messages_pass
+ok 15 - clean_commit_messages_pass
+  ---
+  duration_ms: 98.56475
+  type: 'test'
+  ...
+# Subtest: a_commit_with_a_coauthor_trailer_fails
+ok 16 - a_commit_with_a_coauthor_trailer_fails
+  ---
+  duration_ms: 83.804584
+  type: 'test'
+  ...
+# Subtest: a_commit_with_a_lowercase_coauthor_trailer_fails
+ok 17 - a_commit_with_a_lowercase_coauthor_trailer_fails
+  ---
+  duration_ms: 74.697708
+  type: 'test'
+  ...
+# Subtest: a_commit_with_a_generated_line_fails
+ok 18 - a_commit_with_a_generated_line_fails
+  ---
+  duration_ms: 79.433416
+  type: 'test'
+  ...
+# Subtest: every_workflow_starts_with_read_only_permissions_and_never_deploys
+ok 19 - every_workflow_starts_with_read_only_permissions_and_never_deploys
+  ---
+  duration_ms: 1.43025
+  type: 'test'
+  ...
+# Subtest: the_three_workflows_exist_and_publish_only_after_the_gate
+ok 20 - the_three_workflows_exist_and_publish_only_after_the_gate
+  ---
+  duration_ms: 0.227125
+  type: 'test'
+  ...
+# Subtest: dependabot_covers_nuget_actions_and_docker_and_has_no_npm
+ok 21 - dependabot_covers_nuget_actions_and_docker_and_has_no_npm
+  ---
+  duration_ms: 0.295166
+  type: 'test'
+  ...
+# Subtest: the_pull_request_template_asks_for_the_evidence
+ok 22 - the_pull_request_template_asks_for_the_evidence
+  ---
+  duration_ms: 0.2355
+  type: 'test'
+  ...
+# Subtest: release_tag_move_checks_all_five_images_before_it_retags_any
+ok 23 - release_tag_move_checks_all_five_images_before_it_retags_any
+  ---
+  duration_ms: 0.243833
+  type: 'test'
+  ...
+# Subtest: publish_refuses_a_version_tag_that_already_exists_and_runs_one_at_a_time
+ok 24 - publish_refuses_a_version_tag_that_already_exists_and_runs_one_at_a_time
+  ---
+  duration_ms: 0.134334
+  type: 'test'
+  ...
+# Subtest: rollback_and_release_tag_move_wait_for_the_release_environment_and_share_one_queue
+ok 25 - rollback_and_release_tag_move_wait_for_the_release_environment_and_share_one_queue
+  ---
+  duration_ms: 0.234166
+  type: 'test'
+  ...
+# Subtest: the_commit_message_check_also_runs_on_push
+ok 26 - the_commit_message_check_also_runs_on_push
+  ---
+  duration_ms: 0.117875
+  type: 'test'
+  ...
+# Subtest: a_sentence_that_only_contains_generated_with_is_not_an_attribution_line
+ok 27 - a_sentence_that_only_contains_generated_with_is_not_an_attribution_line
+  ---
+  duration_ms: 74.479708
+  type: 'test'
+  ...
+# Subtest: a_generated_with_line_that_starts_with_a_symbol_or_markdown_still_fails
+ok 28 - a_generated_with_line_that_starts_with_a_symbol_or_markdown_still_fails
+  ---
+  duration_ms: 93.480166
+  type: 'test'
+  ...
+# Subtest: the_readme_tells_the_owner_to_create_the_release_environment_with_himself_as_reviewer
+ok 29 - the_readme_tells_the_owner_to_create_the_release_environment_with_himself_as_reviewer
+  ---
+  duration_ms: 0.422625
+  type: 'test'
+  ...
+# Subtest: a_yaml_file_that_parses_passes_the_yaml_check
+ok 30 - a_yaml_file_that_parses_passes_the_yaml_check
+  ---
+  duration_ms: 46.685334
+  type: 'test'
+  ...
+# Subtest: a_step_name_with_a_colon_and_a_space_fails_the_yaml_check
+ok 31 - a_step_name_with_a_colon_and_a_space_fails_the_yaml_check
+  ---
+  duration_ms: 31.442333
+  type: 'test'
+  ...
+# Subtest: a_missing_yaml_file_fails_it_is_never_skipped
+ok 32 - a_missing_yaml_file_fails_it_is_never_skipped
+  ---
+  duration_ms: 30.81175
+  type: 'test'
+  ...
+# Subtest: without_pyyaml_the_yaml_check_is_pending_never_passed
+ok 33 - without_pyyaml_the_yaml_check_is_pending_never_passed
+  ---
+  duration_ms: 418.376125
+  type: 'test'
+  ...
+# Subtest: every_file_under_dot_github_is_valid_yaml
+ok 34 - every_file_under_dot_github_is_valid_yaml
+  ---
+  duration_ms: 82.284459
+  type: 'test'
+  ...
+# Subtest: default_yaml_discovery_handles_valid_input_on_the_system_bash
+ok 35 - default_yaml_discovery_handles_valid_input_on_the_system_bash
+  ---
+  duration_ms: 55.556375
+  type: 'test'
+  ...
+# Subtest: default_yaml_discovery_handles_invalid_input_on_the_system_bash
+ok 36 - default_yaml_discovery_handles_invalid_input_on_the_system_bash
+  ---
+  duration_ms: 41.369958
+  type: 'test'
+  ...
+# Subtest: default_yaml_discovery_handles_empty_input_on_the_system_bash
+ok 37 - default_yaml_discovery_handles_empty_input_on_the_system_bash
+  ---
+  duration_ms: 12.054833
+  type: 'test'
+  ...
+# Subtest: default_yaml_discovery_handles_missing_input_on_the_system_bash
+ok 38 - default_yaml_discovery_handles_missing_input_on_the_system_bash
+  ---
+  duration_ms: 11.117458
+  type: 'test'
+  ...
+# Subtest: the_python_yaml_checker_rejects_an_empty_file_list
+ok 39 - the_python_yaml_checker_rejects_an_empty_file_list
+  ---
+  duration_ms: 12.39325
+  type: 'test'
+  ...
+# Subtest: a_digest_placeholder_inside_a_run_line_is_pending
+ok 40 - a_digest_placeholder_inside_a_run_line_is_pending
+  ---
+  duration_ms: 5.424917
+  type: 'test'
+  ...
+# Subtest: the_release_tag_move_and_the_rollback_first_check_the_release_environment_is_ready
+ok 41 - the_release_tag_move_and_the_rollback_first_check_the_release_environment_is_ready
+  ---
+  duration_ms: 0.301833
+  type: 'test'
+  ...
+# Subtest: the_readme_tells_the_owner_to_set_release_environment_ready_after_creating_the_environment
+ok 42 - the_readme_tells_the_owner_to_set_release_environment_ready_after_creating_the_environment
+  ---
+  duration_ms: 0.072833
+  type: 'test'
+  ...
+# Subtest: the_commit_message_check_has_a_range_for_the_release_event_and_never_prints_pending
+ok 43 - the_commit_message_check_has_a_range_for_the_release_event_and_never_prints_pending
+  ---
+  duration_ms: 0.101791
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1559.713333

@@ -264,6 +264,42 @@ test('without_pyyaml_the_yaml_check_is_pending_never_passed', () => {
 test('every_file_under_dot_github_is_valid_yaml', () => {
   const result = runScript('check-yaml.sh', []);
   assert.equal(result.code, PASS, result.text);
+  assert.doesNotMatch(result.text, /command not found|unbound variable/);
+});
+
+for (const scenario of ['valid', 'invalid', 'empty', 'missing']) {
+  test(`default_yaml_discovery_handles_${scenario}_input_on_the_system_bash`, () => {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'yaml discovery '));
+    try {
+      const scripts = path.join(folder, 'scripts');
+      fs.mkdirSync(scripts);
+      for (const file of ['check-yaml.sh', 'check-yaml.py']) {
+        fs.copyFileSync(path.join(repoRoot, 'scripts', file), path.join(scripts, file));
+      }
+      if (scenario !== 'missing') {
+        const workflows = path.join(folder, '.github', 'workflows');
+        fs.mkdirSync(workflows, { recursive: true });
+        if (scenario === 'valid' || scenario === 'invalid') {
+          const fixture = yamlFixture(scenario === 'valid' ? 'good' : 'colon-in-name');
+          fs.copyFileSync(fixture, path.join(workflows, 'workflow with spaces.yml'));
+        }
+      }
+      // macOS ships Bash 3.2; a newer bash on PATH must not hide a portability regression.
+      const result = spawnSync('/bin/bash', [path.join(scripts, 'check-yaml.sh')], { cwd: folder, encoding: 'utf8' });
+      const text = `${result.stdout}${result.stderr}`;
+      assert.equal(result.status, scenario === 'valid' ? PASS : FAIL, text);
+      assert.doesNotMatch(text, /command not found|unbound variable/);
+      if (scenario === 'invalid') assert.match(text, /rule=yaml-parse-error/);
+    } finally {
+      fs.rmSync(folder, { recursive: true, force: true });
+    }
+  });
+}
+
+test('the_python_yaml_checker_rejects_an_empty_file_list', () => {
+  const result = spawnSync('python3', ['-I', path.join(repoRoot, 'scripts', 'check-yaml.py')], { encoding: 'utf8' });
+  assert.equal(result.status, FAIL, `${result.stdout}${result.stderr}`);
+  assert.match(result.stdout, /rule=yaml-input-missing/);
 });
 
 test('a_digest_placeholder_inside_a_run_line_is_pending', () => {

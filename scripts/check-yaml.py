@@ -4,6 +4,10 @@ Exit codes: 0 all parse; 1 a file is missing or does not parse; 3 PyYAML cannot 
 """
 import sys
 
+if len(sys.argv) < 2:
+    print("FAIL: rule=yaml-input-missing: provide at least one YAML file")
+    sys.exit(1)
+
 try:
     import yaml
 except ImportError:

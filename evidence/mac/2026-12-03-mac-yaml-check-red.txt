@@ -1,0 +1,227 @@
+executed on Mac (2026-12-03), scratch checkout
+source base: 62e7319293415cb3c38533c8e01f1852874ef436
+node: v26.13.1
+command: node --test tests/Programs/ci-checks.test.mjs
+exit: 1
+verification note: RED used new uncommitted regression tests; GREEN used the corresponding uncommitted fix.
+verification note: RED includes the existing non-executable PyYAML helper failure, also repaired in GREEN.
+redaction note: personal scratch-checkout path replaced with <scratch-repo>; original logs retained locally.
+whitespace note: trailing spaces removed from this transcript; original log retained locally.
+--- output ---
+✔ an_action_pinned_to_a_40_character_sha_or_a_local_path_passes (10.704916ms)
+✔ an_action_pinned_by_tag_pinned_fails (5.360792ms)
+✔ an_action_pinned_by_branch_pinned_fails (6.217959ms)
+✔ an_action_pinned_by_short_sha_fails (7.106708ms)
+✔ a_placeholder_pin_is_pending_not_passing (5.127667ms)
+✔ one_tag_among_good_pins_still_fails (5.340417ms)
+✔ a_missing_workflow_file_fails_it_is_never_skipped (5.671583ms)
+✔ the_real_workflows_break_no_pin_rule (19.985ms)
+✔ a_scan_with_no_vulnerable_packages_passes (22.831625ms)
+✔ a_scan_with_a_high_row_fails (12.021ms)
+✔ a_scan_with_a_critical_row_fails (10.741875ms)
+✔ a_scan_with_a_transitive_high_row_fails (11.126917ms)
+✔ a_moderate_only_scan_passes_with_a_warning (17.268125ms)
+✔ a_scan_that_could_not_reach_the_sources_is_pending_never_passed (17.351083ms)
+✔ clean_commit_messages_pass (81.24025ms)
+✔ a_commit_with_a_coauthor_trailer_fails (78.186291ms)
+✔ a_commit_with_a_lowercase_coauthor_trailer_fails (80.244375ms)
+✔ a_commit_with_a_generated_line_fails (79.633208ms)
+✔ every_workflow_starts_with_read_only_permissions_and_never_deploys (1.105958ms)
+✔ the_three_workflows_exist_and_publish_only_after_the_gate (0.210917ms)
+✔ dependabot_covers_nuget_actions_and_docker_and_has_no_npm (0.158917ms)
+✔ the_pull_request_template_asks_for_the_evidence (0.076625ms)
+✔ release_tag_move_checks_all_five_images_before_it_retags_any (0.167959ms)
+✔ publish_refuses_a_version_tag_that_already_exists_and_runs_one_at_a_time (0.103958ms)
+✔ rollback_and_release_tag_move_wait_for_the_release_environment_and_share_one_queue (0.211542ms)
+✔ the_commit_message_check_also_runs_on_push (0.108917ms)
+✔ a_sentence_that_only_contains_generated_with_is_not_an_attribution_line (78.16725ms)
+✔ a_generated_with_line_that_starts_with_a_symbol_or_markdown_still_fails (84.427959ms)
+✔ the_readme_tells_the_owner_to_create_the_release_environment_with_himself_as_reviewer (0.229333ms)
+✔ a_yaml_file_that_parses_passes_the_yaml_check (32.335792ms)
+✔ a_step_name_with_a_colon_and_a_space_fails_the_yaml_check (29.758208ms)
+✔ a_missing_yaml_file_fails_it_is_never_skipped (31.981708ms)
+✖ without_pyyaml_the_yaml_check_is_pending_never_passed (6.770833ms)
+✖ every_file_under_dot_github_is_valid_yaml (35.191291ms)
+✖ default_yaml_discovery_handles_valid_input_on_the_system_bash (34.678042ms)
+✖ default_yaml_discovery_handles_invalid_input_on_the_system_bash (33.746541ms)
+✖ default_yaml_discovery_handles_empty_input_on_the_system_bash (36.271833ms)
+✖ default_yaml_discovery_handles_missing_input_on_the_system_bash (33.189208ms)
+✖ the_python_yaml_checker_rejects_an_empty_file_list (27.390667ms)
+✔ a_digest_placeholder_inside_a_run_line_is_pending (5.501167ms)
+✔ the_release_tag_move_and_the_rollback_first_check_the_release_environment_is_ready (0.305291ms)
+✔ the_readme_tells_the_owner_to_set_release_environment_ready_after_creating_the_environment (0.08075ms)
+✔ the_commit_message_check_has_a_range_for_the_release_event_and_never_prints_pending (0.11ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 36
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1085.69025
+
+✖ failing tests:
+
+test at tests/Programs/ci-checks.test.mjs:256:1
+✖ without_pyyaml_the_yaml_check_is_pending_never_passed (6.770833ms)
+  AssertionError [ERR_ASSERTION]: <scratch-repo>/scripts/check-yaml.sh: line 19: <scratch-repo>/tests/Programs/yaml-fixtures/python-without-pyyaml.sh: Permission denied
+  <scratch-repo>/scripts/check-yaml.sh: line 19: exec: <scratch-repo>/tests/Programs/yaml-fixtures/python-without-pyyaml.sh: cannot execute: Undefined error: 0
+
+
+  126 !== 3
+
+      at TestContext.<anonymous> (file://<scratch-repo>/tests/Programs/ci-checks.test.mjs:260:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 126,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/Programs/ci-checks.test.mjs:264:1
+✖ every_file_under_dot_github_is_valid_yaml (35.191291ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /command not found|unbound variable/. Input:
+
+  'PASS: every YAML file parses\n' +
+    '<scratch-repo>/scripts/check-yaml.sh: line 11: mapfile: command not found\n' +
+    '<scratch-repo>/scripts/check-yaml.sh: line 12: files: unbound variable\n'
+
+      at TestContext.<anonymous> (file://<scratch-repo>/tests/Programs/ci-checks.test.mjs:267:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'PASS: every YAML file parses\n<scratch-repo>/scripts/check-yaml.sh: line 11: mapfile: command not found\n<scratch-repo>/scripts/check-yaml.sh: line 12: files: unbound variable\n',
+    expected: /command not found|unbound variable/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests/Programs/ci-checks.test.mjs:271:3
+✖ default_yaml_discovery_handles_valid_input_on_the_system_bash (34.678042ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /command not found|unbound variable/. Input:
+
+  'PASS: every YAML file parses\n' +
+    '/var/folders/1v/1d44639s07qdcttls71ptpzh0000gn/T/yaml discovery LFA4i3/scripts/check-yaml.sh: line 11: mapfile: command not found\n' +
+    '/var/folders/1v/1d44639s07qdcttls71ptpzh0000gn/T/yaml discovery LFA4i3/scripts/check-yaml.sh: line 12: files: unbound variable\n'
+
+      at TestContext.<anonymous> (file://<scratch-repo>/tests/Programs/ci-checks.test.mjs:291:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'PASS: every YAML file parses\n/var/folders/1v/1d44639s07qdcttls71ptpzh0000gn/T/yaml discovery LFA4i3/scripts/check-yaml.sh: line 11: mapfile: command not found\n/var/folders/1v/1d44639s07qdcttls71ptpzh0000gn/T/yaml discovery LFA4i3/scripts/check-yaml.sh: line 12: files: unbound variable\n',
+    expected: /command not found|unbound variable/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests/Programs/ci-checks.test.mjs:271:3
+✖ default_yaml_discovery_handles_invalid_input_on_the_system_bash (33.746541ms)
+  AssertionError [ERR_ASSERTION]: PASS: every YAML file parses
+  /var/folders/1v/1d44639s07qdcttls71ptpzh0000gn/T/yaml discovery c80yrA/scripts/check-yaml.sh: line 11: mapfile: command not found
+  /var/folders/1v/1d44639s07qdcttls71ptpzh0000gn/T/yaml discovery c80yrA/scripts/check-yaml.sh: line 12: files: unbound variable
+
+
+  0 !== 1
+
+      at TestContext.<anonymous> (file://<scratch-repo>/tests/Programs/ci-checks.test.mjs:290:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/Programs/ci-checks.test.mjs:271:3
+✖ default_yaml_discovery_handles_empty_input_on_the_system_bash (36.271833ms)
+  AssertionError [ERR_ASSERTION]: PASS: every YAML file parses
+  /var/folders/1v/1d44639s07qdcttls71ptpzh0000gn/T/yaml discovery 3rx4DU/scripts/check-yaml.sh: line 11: mapfile: command not found
+  /var/folders/1v/1d44639s07qdcttls71ptpzh0000gn/T/yaml discovery 3rx4DU/scripts/check-yaml.sh: line 12: files: unbound variable
+
+
+  0 !== 1
+
+      at TestContext.<anonymous> (file://<scratch-repo>/tests/Programs/ci-checks.test.mjs:290:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/Programs/ci-checks.test.mjs:271:3
+✖ default_yaml_discovery_handles_missing_input_on_the_system_bash (33.189208ms)
+  AssertionError [ERR_ASSERTION]: PASS: every YAML file parses
+  /var/folders/1v/1d44639s07qdcttls71ptpzh0000gn/T/yaml discovery Fh13we/scripts/check-yaml.sh: line 11: mapfile: command not found
+  /var/folders/1v/1d44639s07qdcttls71ptpzh0000gn/T/yaml discovery Fh13we/scripts/check-yaml.sh: line 12: files: unbound variable
+  find: .github: No such file or directory
+
+
+  0 !== 1
+
+      at TestContext.<anonymous> (file://<scratch-repo>/tests/Programs/ci-checks.test.mjs:290:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/Programs/ci-checks.test.mjs:299:1
+✖ the_python_yaml_checker_rejects_an_empty_file_list (27.390667ms)
+  AssertionError [ERR_ASSERTION]: PASS: every YAML file parses
+
+
+  0 !== 1
+
+      at TestContext.<anonymous> (file://<scratch-repo>/tests/Programs/ci-checks.test.mjs:301:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
