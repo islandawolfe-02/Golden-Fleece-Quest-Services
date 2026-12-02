@@ -20,8 +20,10 @@ const PENDING = 3;
 
 // Runs the script on these files (or on the five real Containerfiles when none are given).
 function check(...files) {
-  const run = spawnSync('bash', [script, ...files], { cwd: repoRoot, encoding: 'utf8' });
-  return { code: run.status, text: `${run.stdout}${run.stderr}` };
+  const run = spawnSync('/bin/bash', [script, ...files], { cwd: repoRoot, encoding: 'utf8' });
+  const text = `${run.stdout}${run.stderr}`;
+  assert.doesNotMatch(text, /bad substitution|unbound variable|command not found/, text);
+  return { code: run.status, text };
 }
 
 const gameApi = (name) => path.join(fixtures, name, 'GameApi', 'Containerfile');

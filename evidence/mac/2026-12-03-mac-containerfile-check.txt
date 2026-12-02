@@ -1,0 +1,61 @@
+executed on Mac (2026-12-03), isolated checkout
+source commit: d7f6e0428df69668c4df870fe6f02bd2f9ce6b50
+scope: make the Containerfile gate work with macOS /bin/bash 3.2
+The checker used Bash 4 lowercase expansion; an expansion error could end a check without failing the script.
+Fix: portable case matching for AS; stop on unexpected command errors.
+Regression checks invoke /bin/bash explicitly and reject shell runtime diagnostics.
+Transcript excerpts below retain test outcomes and totals; full raw logs remain in the local scratch checkout.
+No Containerfile base images changed. No images built, run or pushed.
+
+RED: strengthened regression suite before checker fix; expected and observed exit 1
+not ok 1 - a_containerfile_with_digests_a_numeric_user_and_the_right_healthcheck_passes
+not ok 2 - placeholder_digests_are_pending_not_passing
+not ok 3 - tag_only_fails_with_rule_base_not_pinned_by_digest
+not ok 4 - bad_digest_fails_with_rule_base_digest_invalid
+not ok 5 - no_user_fails_with_rule_user_missing
+not ok 6 - root_user_fails_with_rule_user_is_root
+not ok 7 - name_user_fails_with_rule_user_not_numeric
+not ok 8 - no_healthcheck_fails_with_rule_healthcheck_missing
+not ok 9 - wrong_health_path_fails_with_rule_healthcheck_path
+not ok 10 - game_api_keeps_store_fails_with_rule_game_api_has_supplied_store_settings
+not ok 11 - lower_from_fails_with_rule_base_not_pinned_by_digest
+not ok 12 - lower_user_root_fails_with_rule_user_is_root
+ok 13 - a_missing_file_fails_it_is_never_skipped
+not ok 14 - the_five_real_containerfiles_break_no_rule
+ok 15 - the_smoke_script_refuses_to_run_without_the_explicit_allow_flag_and_has_valid_syntax
+not ok 16 - lower_case_from_as_user_and_healthcheck_are_read_and_a_good_file_still_passes
+ok 17 - the_smoke_script_never_ends_in_smoke_pass_when_a_check_was_skipped_in_ci
+not ok 18 - a_model_image_whose_default_hint_mode_is_not_success_fails
+# tests 18
+# pass 3
+# fail 15
+
+GREEN: same suite after checker fix; expected and observed exit 0
+ok 1 - a_containerfile_with_digests_a_numeric_user_and_the_right_healthcheck_passes
+ok 2 - placeholder_digests_are_pending_not_passing
+ok 3 - tag_only_fails_with_rule_base_not_pinned_by_digest
+ok 4 - bad_digest_fails_with_rule_base_digest_invalid
+ok 5 - no_user_fails_with_rule_user_missing
+ok 6 - root_user_fails_with_rule_user_is_root
+ok 7 - name_user_fails_with_rule_user_not_numeric
+ok 8 - no_healthcheck_fails_with_rule_healthcheck_missing
+ok 9 - wrong_health_path_fails_with_rule_healthcheck_path
+ok 10 - game_api_keeps_store_fails_with_rule_game_api_has_supplied_store_settings
+ok 11 - lower_from_fails_with_rule_base_not_pinned_by_digest
+ok 12 - lower_user_root_fails_with_rule_user_is_root
+ok 13 - a_missing_file_fails_it_is_never_skipped
+ok 14 - the_five_real_containerfiles_break_no_rule
+ok 15 - the_smoke_script_refuses_to_run_without_the_explicit_allow_flag_and_has_valid_syntax
+ok 16 - lower_case_from_as_user_and_healthcheck_are_read_and_a_good_file_still_passes
+ok 17 - the_smoke_script_never_ends_in_smoke_pass_when_a_check_was_skipped_in_ci
+ok 18 - a_model_image_whose_default_hint_mode_is_not_success_fails
+# tests 18
+# pass 18
+# fail 0
+
+Combined CI-check and Containerfile suites; expected and observed exit 0
+# tests 61
+# pass 61
+# fail 0
+
+Real Containerfiles: expected and observed exit 3; eight base-image placeholders remain pending for F.4.
