@@ -17,7 +17,7 @@
 #   game-api-has-supplied-store-settings  game-api has no database any more, so STORE and GAME_DB must not be in its file
 # A placeholder (the word TBD in a base image) is not a failure and not a pass: it is PENDING until the network can give the
 # real tag and digest. Exit codes: 0 all rules hold; 1 a rule is broken; 3 nothing is broken but something is PENDING.
-set -u
+set -eu
 cd "$(dirname "$0")/.."
 
 fails=0
@@ -53,7 +53,7 @@ check_bases() {
     local next=$((index + 1))
     local stage_name=""
     next_word="${words[$next]:-}"
-    if [ "${next_word,,}" = "as" ]; then
+    if [[ "$next_word" == [aA][sS] ]]; then
       stage_name="${words[$((next + 1))]:-}"
     fi
     if [ "$image" != "scratch" ] && [[ "$stage_names" != *" $image "* ]]; then
