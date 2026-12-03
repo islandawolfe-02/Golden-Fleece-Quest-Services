@@ -75,6 +75,14 @@ for (const name of ['high', 'critical', 'transitive-high']) {
   });
 }
 
+test('a_real_nuget_advisory_report_is_rejected', () => {
+  const result = runScript('check-vulnerabilities.sh', [vulnerabilityFixture('real-high')]);
+  assert.equal(result.code, FAIL, result.text);
+  assert.match(result.text, /rule=high-or-critical-vulnerability/);
+  assert.match(result.text, /Newtonsoft\.Json\s+\[12\.0\.3\]\s+12\.0\.3\s+High/);
+  assert.match(result.text, /https:\/\/github\.com\/advisories\/GHSA-5crp-9r3c-p9vr/);
+});
+
 test('a_moderate_only_scan_passes_with_a_warning', () => {
   const result = runScript('check-vulnerabilities.sh', [vulnerabilityFixture('moderate-only')]);
   assert.equal(result.code, PASS, result.text);
