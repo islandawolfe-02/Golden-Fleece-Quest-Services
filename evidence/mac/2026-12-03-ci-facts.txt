@@ -1,0 +1,50 @@
+executed on Mac (2026-12-03)
+repo commit: ef16989ebb71f02a4ab6cdf1e20c0811dda31f9b
+scope: Mac instructions F.6, scanner index, digest format and upstream dependency-file support
+
+Owner-Mac registry verification:
+command: docker buildx imagetools inspect docker.io/aquasec/trivy:0.77.0
+index digest: sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+PASS saved raw index SHA-256 exactly matches the reported digest
+PASS OCI index contains linux/amd64 and linux/arm64
+command: docker run --rm --platform linux/arm64 <pinned-scanner> --version
+Version: 0.77.0
+PASS actual pinned scanner version is 0.77.0
+
+Owner-Mac format verification:
+github.com/docker/buildx v0.35.0-desktop.2 b554ce1decd8b509893b1e7c6227eabfb923d094
+command: docker buildx imagetools inspect <pinned-scanner> --format '{{.Manifest.Digest}}'
+observed: sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+PASS formatted digest equals the registry index digest
+The expression remains unchanged in publish.yml and rollback.yml. Hosted execution remains pending.
+
+Upstream Dependabot source verified online:
+commit: 30ff5a1c899074a7a9e139b2df1a9032fbc7bf22
+https://github.com/dependabot/dependabot-core/blob/30ff5a1c899074a7a9e139b2df1a9032fbc7bf22/docker/lib/dependabot/docker/file_fetcher.rb
+The filename matcher accepts Dockerfile and Containerfile without regard to case.
+https://github.com/dependabot/dependabot-core/blob/30ff5a1c899074a7a9e139b2df1a9032fbc7bf22/nuget/helpers/lib/NuGetUpdater/NuGetUpdater.Core/Discover/DotNetToolsJsonDiscovery.cs
+https://github.com/dependabot/dependabot-core/blob/30ff5a1c899074a7a9e139b2df1a9032fbc7bf22/nuget/helpers/lib/NuGetUpdater/NuGetUpdater.Core.Test/Discover/DiscoveryWorkerTests.DotNetToolsJson.cs
+https://github.com/dependabot/dependabot-core/blob/30ff5a1c899074a7a9e139b2df1a9032fbc7bf22/nuget/helpers/lib/NuGetUpdater/NuGetUpdater.Core/Updater/DotNetToolsJsonUpdater.cs
+Discovery, update implementation and discovery tests cover .config/dotnet-tools.json.
+PASS repository config already includes all five Containerfile directories and the root NuGet workspace.
+Only stale comments changed in Dependabot config; hosted updater jobs have not been verified.
+Separate local-tool vulnerability scans remain required; solution scans do not cover local tools.
+
+Before pinning: bash scripts/check-actions-pinned.sh; expected and observed exit 3
+PENDING .github/workflows/ci.yml:93: rule=digest-pin-placeholder: an image digest is still a placeholder (network)
+PENDING: no rule is broken, 1 placeholder(s) wait for the network (exit 3 is not a pass)
+
+After pinning: YAML, Action/digest and Containerfile gates; expected and observed exit 0
+PASS: every YAML file parses
+PASS: every action is pinned to a commit SHA
+PASS: every Containerfile rule holds
+
+Regression suites: node --test --test-reporter=tap tests/Programs/ci-checks.test.mjs tests/Programs/check-containerfiles.test.mjs
+expected and observed exit 0
+# tests 61
+# pass 61
+# fail 0
+
+HIGH,CRITICAL and exit-code 1 retained; no scan threshold or ignore option changed.
+No application image vulnerability scan ran in this step. A real vulnerable-package fixture remains pending for F.6.
+Full backend gate, tool scans, mutation, hosted CI and release/rollback execution also remain pending.
