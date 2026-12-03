@@ -1,0 +1,120 @@
+executed on Mac (2026-12-03)
+repo commit: 0a9e32d70d0a32196b6487856d46bf2d40da115b
+scope: Mac instructions F.7, separate local-tool NuGet vulnerability scans
+Tool restore: dotnet-ef 10.0.12 and dotnet-stryker 5.1.0, SDK 10.0.404
+Restore output reported that NuGet package signature verification was skipped; these are vulnerability results, not signature verification.
+Scanner: Trivy 0.77.0
+docker.io/aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+Docker scanner platform: linux/arm64
+Options: fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --ignorefile /dev/null --list-all-pkgs --format json
+Inputs: packages.config generated from the pinned installed tool identity plus every package-type library in its actual .deps.json files.
+No application project, central package version, lock file or solution entry was changed.
+Database metadata:
+{"Version":2,"NextUpdate":"2026-12-04T01:13:53.815589477Z","UpdatedAt":"2026-12-03T01:13:53.815589918Z","DownloadedAt":"2026-12-03T05:06:53.494741679Z"}
+
+Coverage: expected ID/version pairs must all appear in the Trivy package inventory.
+Project/reference assemblies use their parent tool identity; framework and native-binary audits are outside this NuGet scan.
+EF has no package-type libraries in its deps file, so its installed NuGet identity is explicitly included rather than accepting an empty scan.
+
+positive-control: BLOCKED
+packages: 1/1; HIGH=1; CRITICAL=0; exit=1
+report created: 2026-12-03T05:06:53.547350346Z
+report SHA-256: d45551d4b45b075d1fd787b3e5d1ceca5308c7b6e21e829fa48a30855049c56e
+PASS known Newtonsoft.Json 12.0.3 HIGH advisory detected; scanner exit 1 expected for the control.
+
+dotnet-ef: NO_HIGH_OR_CRITICAL
+packages: 1/1; HIGH=0; CRITICAL=0; exit=0
+report created: 2026-12-03T05:06:53.945978888Z
+report SHA-256: 73398e973db30f1aaf12ed22616acb66e2219cefe6b39a000324c48f8b311947
+deps source: tools/net8.0/any/dotnet-ef.deps.json; SHA-256 a83c8a7e532b8df51886d8bfa85c31743c7167c985e8a6bc99225f7e8eebcae0
+Scanned NuGet ID/version inventory:
+  dotnet-ef 10.0.12
+
+dotnet-stryker: NO_HIGH_OR_CRITICAL
+packages: 77/77; HIGH=0; CRITICAL=0; exit=0
+report created: 2026-12-03T05:06:54.206295929Z
+report SHA-256: 4be10db7d68645a570a576a04da12eabe30f38f4f9cf4982f2fbb432773cbb2b
+deps source: tools/net10.0/any/Stryker.CLI.deps.json; SHA-256 80ef419f18c1c2fd8cd56549695132dc7cf6f0ff4425f4c74d6c7196991a581e
+Scanned NuGet ID/version inventory:
+  awssdk.core 4.0.102.19
+  awssdk.s3 4.0.104.11
+  azure.core 1.60.0
+  azure.storage.common 12.29.0
+  azure.storage.files.shares 12.28.0
+  buildalyzer 9.0.0
+  buildalyzer.logger 9.0.0
+  cliwrap 3.10.5
+  dotnet-stryker 5.1.0
+  dotnet.glob 3.1.3
+  grynwald.markdowngenerator 3.0.106
+  libgit2sharp 0.32.0
+  libgit2sharp.nativebinaries 2.0.324
+  mcmaster.extensions.commandlineutils 5.1.0
+  microsoft.bcl.asyncinterfaces 10.0.9
+  microsoft.build 17.14.28
+  microsoft.build.framework 17.14.28
+  microsoft.build.tasks.core 17.14.28
+  microsoft.build.utilities.core 17.14.28
+  microsoft.codeanalysis.common 5.9.0
+  microsoft.codeanalysis.csharp 5.9.0
+  microsoft.codeanalysis.visualbasic 4.0.0
+  microsoft.extensions.configuration.abstractions 10.0.9
+  microsoft.extensions.configuration.binder 6.0.0
+  microsoft.extensions.dependencyinjection 10.0.14
+  microsoft.extensions.dependencyinjection.abstractions 10.0.14
+  microsoft.extensions.diagnostics.abstractions 10.0.9
+  microsoft.extensions.fileproviders.abstractions 10.0.9
+  microsoft.extensions.hosting.abstractions 10.0.9
+  microsoft.extensions.logging 10.0.14
+  microsoft.extensions.logging.abstractions 10.0.14
+  microsoft.extensions.options 10.0.14
+  microsoft.extensions.primitives 10.0.14
+  microsoft.identity.client 4.84.2
+  microsoft.identity.client.extensions.msal 4.84.2
+  microsoft.identitymodel.abstractions 8.14.0
+  microsoft.net.stringtools 17.14.28
+  microsoft.testplatform.objectmodel 18.11.0
+  microsoft.testplatform.translationlayer 18.11.0
+  microsoft.visualstudio.solutionpersistence 1.0.52
+  mono.cecil 0.11.6
+  msbuild.structuredlogger 2.2.158
+  msbuildpipelogger.server 1.1.6
+  newtonsoft.json 13.0.3
+  nuget.common 7.9.0
+  nuget.configuration 7.9.0
+  nuget.frameworks 7.9.0
+  nuget.packaging 7.9.0
+  nuget.protocol 7.9.0
+  nuget.versioning 7.9.0
+  resxresourcereader.netstandard 1.3.0
+  serilog 4.4.0
+  serilog.extensions.logging 10.0.0
+  serilog.extensions.logging.file 3.0.0
+  serilog.formatting.compact 1.1.0
+  serilog.sinks.async 1.5.0
+  serilog.sinks.console 6.1.1
+  serilog.sinks.file 3.2.0
+  serilog.sinks.rollingfile 3.3.0
+  shellprogressbar 5.2.0
+  spectre.console 0.57.2
+  spectre.console.ansi 0.57.2
+  stryker.regex.parser 1.0.0
+  system.clientmodel 1.14.0
+  system.codedom 9.0.0
+  system.configuration.configurationmanager 9.0.0
+  system.diagnostics.eventlog 9.0.0
+  system.formats.nrbf 9.0.0
+  system.io.hashing 10.0.9
+  system.memory.data 10.0.9
+  system.reflection.metadataloadcontext 9.0.0
+  system.resources.extensions 9.0.0
+  system.security.cryptography.pkcs 10.0.14
+  system.security.cryptography.protecteddata 9.0.0
+  testableio.system.io.abstractions.wrappers 22.3.0
+  testably.abstractions.filesystem.interface 10.4.0
+  yamldotnet 18.1.0
+
+Overall helper exit: 0; both tool inventories had zero HIGH/CRITICAL findings and complete expected coverage.
+Raw reports, inputs, restore metadata, scanner version and database metadata remain private under .git/local-docs/.
+This result is a dated NuGet advisory snapshot, not a code audit or framework/native-binary clearance.
+Actual tool invocation, mutation execution/timing, full backend gate, application NuGet/image scans and hosted CI remain pending.
