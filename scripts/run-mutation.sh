@@ -4,7 +4,7 @@
 # `break` threshold in stryker-config.json (70). Never lower it and never exclude code to pass: a survivor gets a new test, or a
 # written reason in evidence/mutation-survivors.md.
 #
-# The run happens on a temporary COPY of the repo on the WSL disk (the tests are much slower on /mnt/c), and the reports are copied
+# The run happens on a temporary COPY under the local home directory (macOS/Linux, or the WSL Linux disk), and reports are copied
 # back to evidence/mutation/<label>-<UTC time>/ (a new folder every time; evidence is never overwritten). A target that runs
 # longer than the time limit below is stopped, its output is kept, and the script reports it.
 # Usage: run-mutation.sh <target>... [--break-at N]
@@ -31,13 +31,13 @@ if [ "${#targets[@]}" -eq 0 ]; then
 fi
 
 # Refuse the Windows disk (a copy there would be slow and would leave files on the owner's disk).
-home_real="$(realpath -m "$HOME")"
+home_real="$(cd "$HOME" && pwd -P)" || exit 1
 case "$home_real" in
   /mnt/*) echo "refusing: HOME ($home_real) is on /mnt/, not the WSL disk"; exit 2 ;;
 esac
 
 label="${GFQ_MUTATION_LABEL:-run}-$(date -u +%Y%m%dT%H%M%SZ)"
-copy="$(mktemp -d -p "$home_real" gfq-mutation.XXXXXX)" || exit 1
+copy="$(mktemp -d "$home_real/gfq-mutation.XXXXXX")" || exit 1
 results="$repo/evidence/mutation/$label"
 
 # The reports are copied back and the copy is deleted, also when a run fails or is interrupted.
@@ -52,7 +52,7 @@ trap cleanup EXIT
 trap 'exit 130' INT TERM
 
 echo "tested commit: $(git -C "$repo" rev-parse --short HEAD 2>/dev/null || echo unknown) (the working tree is copied, uncommitted changes included)"
-tar -C "$repo" --anchored --wildcards-match-slash --exclude=./.git --exclude=./evidence --exclude='./src/*/bin' --exclude='./src/*/obj' --exclude='./tests/*/bin' --exclude='./tests/*/obj' -cf - . | tar -C "$copy" -xf - || exit 1
+tar -C "$repo" --exclude=./.git --exclude=./evidence --exclude='./src/*/bin' --exclude='./src/*/obj' --exclude='./tests/*/bin' --exclude='./tests/*/obj' -cf - . | tar -C "$copy" -xf - || exit 1
 cd "$copy" || exit 1
 dotnet tool restore || exit 1
 
