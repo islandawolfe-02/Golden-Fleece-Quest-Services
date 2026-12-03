@@ -3,6 +3,8 @@
 The C# backend of the Golden Fleece Quest game (a treasure hunt on a grid). Run every test with
 `bash scripts/run-tests.sh all`; `bash scripts/run-tests.sh probes` runs only the style-gate proofs. `bash scripts/run-tests-linux-disk.sh all` does the same on a temporary copy on the WSL disk (about twice as fast; it prints the tested commit and always deletes the copy; `--selftest` checks that). The real gate is still `run-tests.sh all` in the repo.
 
+Mac verification on 2026-12-03: the full gate passed 680 .NET tests, 87 Node tests, 12 Python tests, the style probes and local HTTP integration. See `evidence/mac/2026-12-03-full-backend-gate.txt`. Application vulnerability scans and hosted workflow verification remain pending.
+
 ## Build rules and why
 
 The build itself checks the code style, so a rule cannot be forgotten in a review.
