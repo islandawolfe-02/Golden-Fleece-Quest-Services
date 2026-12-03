@@ -1,0 +1,40 @@
+executed on Mac (2026-12-03), isolated checkout
+repo commit: 17dbf22c4f2f72c984047aef767eb8e2f7b0f3e8
+scope: macOS portability of scripts/run-mutation.sh
+Native interpreter: /bin/bash 3.2; archive implementation: bsdtar 3.5.3
+Original realpath -m failed with: illegal option -- m.
+Changes: resolve the existing home with cd/pwd -P; use the portable mktemp template argument; remove GNU-only tar options.
+All target definitions, Stryker arguments, score threshold 70, 45-minute timeout and failure handling remain unchanged.
+README describes the local-home copy on Mac/Linux/WSL.
+
+Regression harness:
+Uses isolated paths containing spaces, the native shell and tar, and controlled dotnet/timeout stand-ins.
+mktemp stand-in rejects GNU -p and confines test copies to the test fixture.
+Covers success, multiple targets, tool failure, timeout exit 124 and tool-restore failure.
+Checks archive exclusions, uncommitted-source inclusion, report retention and temporary-copy cleanup.
+Checks original global.json and existing evidence are unchanged.
+The harness does not run Stryker, install tools or wait 45 minutes. Actual tool invocation and mutation execution remain pending.
+
+RED: new integration regressions before changing the runner; observed exit 1
+not ok 6 - the_native_shell_runner_preserves_reports_and_cleans_its_copy_after_success
+not ok 7 - the_native_shell_runner_preserves_reports_and_cleans_its_copy_after_two_targets
+not ok 8 - the_native_shell_runner_preserves_reports_and_cleans_its_copy_after_tool_failure
+not ok 9 - the_native_shell_runner_preserves_reports_and_cleans_its_copy_after_timeout
+not ok 10 - the_native_shell_runner_preserves_reports_and_cleans_its_copy_after_restore_failure
+# tests 10
+# pass 5
+# fail 5
+
+GREEN: same regressions after the portability fix; observed exit 0
+# tests 10
+# pass 10
+# fail 0
+
+Combined checker, Containerfile and mutation-setup suites; observed exit 0
+# tests 72
+# pass 72
+# fail 0
+
+PASS bash -n scripts/run-mutation.sh
+No changes to global.json, stryker-config.json, mutation workflow, application source or package versions.
+Actual Linux/hosted execution, real mutation score and runtime measurement remain pending.
