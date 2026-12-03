@@ -55,3 +55,23 @@ The first attempt could not find the `Shared` project: Stryker only looks at the
 reached `Shared` only through `SessionStore`. `tests/SessionStore.Tests/SessionStore.Tests.csproj` now references `Shared` directly (a test-project change,
 no package). A first attempt that listed `GameApi.Tests` as well failed for the same reason, so that target uses `SessionStore.Tests` alone
 (`IdempotencyRulesTests` and the `IsSafeId` tests are there). The failed attempts are kept in `step-20-RED-3-other-targets.txt`.
+
+## Mac verification — 2026-12-03
+
+Executed from `1bd34b76a63a45c95772298e44884494ee1b504a` using Stryker.NET 5.1.0 and SDK 10.0.404. All seven targets exited 0 with the existing break threshold 70. No threshold was lowered and no new exclusion was added.
+
+| Target | Score | Killed | Timeout | Survived | Not covered | Compile errors | Ignored | Time |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `rules` | 100.00% | 61 | 0 | 0 | 0 | 9 | 0 | 19 s |
+| `boards` | 98.03% | 199 | 0 | 4 | 0 | 16 | 59 | 28 s |
+| `gameapi-boards` | 98.53% | 64 | 3 | 0 | 1 | 35 | 638 | 162 s |
+| `move-safety-shared` | 100.00% | 43 | 0 | 0 | 0 | 1 | 153 | 47 s |
+| `move-safety-api` | 100.00% | 9 | 0 | 0 | 0 | 25 | 614 | 61 s |
+| `voyage-rules` | 100.00% | 22 | 0 | 0 | 0 | 25 | 601 | 69 s |
+| `hint` | 95.08% | 58 | 0 | 3 | 0 | 19 | 147 | 29 s |
+
+The four Boards survivors, three Hint survivors and one uncovered `RandomSeedSource` mutant match the cases and written reasons already recorded in this ledger. No new survivor case appeared. Compile errors and ignored mutants are outside the score denominator; timeout mutants count as detected. Counts come from JSON rather than the CLI table.
+
+The Rules target took 19 seconds; the remaining invocation took 396 seconds. Combined execution time was approximately 6 minutes 55 seconds across separate runs. This is Mac timing, not hosted CI timing. Keep the current workflow trigger until the first full CI run establishes whether it exceeds 10 minutes.
+
+Full transcripts, status counts and raw report hashes: `evidence/mac/2026-12-03-mutation-scores.txt`. JSON/HTML reports remain intact in the local `evidence/mutation/mac-rules-20261203T052147Z/` and `evidence/mutation/mac-remaining-20261203T065234Z/` directories; their generated report-folder `.gitignore` files exclude them from normal staging.

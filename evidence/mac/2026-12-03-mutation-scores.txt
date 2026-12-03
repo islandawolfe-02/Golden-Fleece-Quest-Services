@@ -1,0 +1,579 @@
+executed on Mac (2026-12-03)
+repo commit: 1bd34b76a63a45c95772298e44884494ee1b504a
+Stryker.NET: 5.1.0; SDK: 10.0.404; configured break threshold: 70
+Commands: GFQ_MUTATION_LABEL=mac-rules bash scripts/run-mutation.sh rules
+          GFQ_MUTATION_LABEL=mac-remaining bash scripts/run-mutation.sh boards gameapi-boards move-safety-shared move-safety-api voyage-rules hint
+Both invocations exited 0; all seven targets met the threshold.
+Rules target: 19 s; remaining invocation: 396 s. Combined execution time approximately 415 s across separate runs.
+Not a hosted CI timing measurement; the CI schedule remains unchanged.
+No new exclusions, score-threshold changes or application-source changes were introduced.
+Every source entry that was not a mutate-filter placeholder matches the checkout.
+
+| Target | Score | Killed | Timeout | Survived | Not covered | Compile errors | Ignored | Time |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `rules` | 100.00% | 61 | 0 | 0 | 0 | 9 | 0 | 19 s |
+| `boards` | 98.03% | 199 | 0 | 4 | 0 | 16 | 59 | 28 s |
+| `gameapi-boards` | 98.53% | 64 | 3 | 0 | 1 | 35 | 638 | 162 s |
+| `move-safety-shared` | 100.00% | 43 | 0 | 0 | 0 | 1 | 153 | 47 s |
+| `move-safety-api` | 100.00% | 9 | 0 | 0 | 0 | 25 | 614 | 61 s |
+| `voyage-rules` | 100.00% | 22 | 0 | 0 | 0 | 25 | 601 | 69 s |
+| `hint` | 95.08% | 58 | 0 | 3 | 0 | 19 | 147 | 29 s |
+
+The remaining documented survivor cases are unchanged; see evidence/mutation-survivors.md.
+Hint cap mutants have equivalent validation answers, not equivalent cost. The original early caps remain in production.
+CompileError and Ignored mutants do not enter the tested-score denominator; Timeout counts as detected.
+
+Raw JSON reports remain local under their generated report-folder ignore files:
+evidence/mutation/mac-rules-20261203T052147Z/rules/reports/mutation-report.json
+SHA-256: 9d6f9f501f29c420bcb32d4282b27617c5365db4c094bbf8eccbdacba3bdaef8
+evidence/mutation/mac-remaining-20261203T065234Z/boards/reports/mutation-report.json
+SHA-256: 71e235ec6ab767ac4c955a31dcdb211466c9fbbb48d83a8be5384876ca9f154e
+evidence/mutation/mac-remaining-20261203T065234Z/gameapi-boards/reports/mutation-report.json
+SHA-256: 73cacd1ab6bd4121e718b75313b64050a862a368bc714b187775c04b8afca389
+evidence/mutation/mac-remaining-20261203T065234Z/move-safety-shared/reports/mutation-report.json
+SHA-256: 76209233c91d9d67ccc56cec111029c7a15ad8e7dff3a391992c39318094dd11
+evidence/mutation/mac-remaining-20261203T065234Z/move-safety-api/reports/mutation-report.json
+SHA-256: b9deb221107392c571d6783344b1c0da7f3f408d030be6c241e48667a67b0693
+evidence/mutation/mac-remaining-20261203T065234Z/voyage-rules/reports/mutation-report.json
+SHA-256: 3a76ddf76462d8d00bb50da4fb24e2741b9d0d62639e4237d822e2a15146a19a
+evidence/mutation/mac-remaining-20261203T065234Z/hint/reports/mutation-report.json
+SHA-256: 045d69e0b750e4396be0d02e11205d69fd94a49424f8c0bcf365d5095be5e7f6
+
+Transcripts below have temporary-copy home paths replaced with <mutation-copy>, ANSI sequences removed if present, and trailing whitespace removed. Original logs/reports remain intact.
+
+--- mutation-rules-20261203-105147.txt; raw SHA-256 703c566132c77a1fd98adbdfdcc329de331e6b3765f91c984134178a66ead3e6 ---
+tested commit: 1bd34b7 (the working tree is copied, uncommitted changes included)
+Tool 'dotnet-ef' (version '10.0.12') was restored. Available commands: dotnet-ef
+Tool 'dotnet-stryker' (version '5.1.0') was restored. Available commands: dotnet-stryker
+
+Restore was successful.
+=== mutation target: rules (05:21:47)
+
+   _____ _              _               _   _ ______ _______
+  / ____| |            | |             | \ | |  ____|__   __|
+ | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |
+  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |
+  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |
+ |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|
+                   __/ |
+                  |___/
+
+
+Version: 5.1.0
+
+[10:51:48 INF] Analysis starting.
+[10:51:48 INF] Analyzing 1 test project(s).
+[10:51:49 WRN] Project Rules.Tests.csproj simulated build failed. Trying again with a nuget restore.
+[10:51:51 WRN] Analysis of project Rules.Tests.csproj succeeded.
+[10:51:51 INF] Picking net10.0 for project <mutation-copy>/src/Rules/Rules.csproj.
+[10:51:51 INF] Found project <mutation-copy>/src/Rules/Rules.csproj to mutate.
+[10:51:51 INF] Analysis complete.
+[10:51:51 INF] Building test project <mutation-copy>/tests/Rules.Tests/Rules.Tests.csproj (1/1)
+[10:51:51 INF] Building project Rules.Tests.csproj using dotnet build Rules.Tests.csproj -c Debug --property:Platform=AnyCPU (directory <mutation-copy>/tests/Rules.Tests.)
+[10:51:55 INF] Number of tests found: 67 for project <mutation-copy>/src/Rules/Rules.csproj. Initial test run started.
+[10:51:57 INF] 70 mutants created
+[10:51:57 INF] Capture mutant coverage using 'CoverageBasedTest' mode.
+Hint: by passing "--open-report or -o" the report will open automatically and update the report in real-time.
+[10:51:57 INF] 9     mutants got status CompileError. Reason: Mutant caused compile errors
+[10:51:57 INF] 9     total mutants are skipped for the above mentioned reasons
+[10:51:57 INF] 61    total mutants will be tested
+
+
+All mutants have been tested, and your mutation score has been calculated
+╭─────────────────────────────────────────────┬─────────┬──────────┬───────────┬────────────┬──────────┬─────────╮
+│ File                                        │ % score │ # killed │ # timeout │ # survived │ # no cov │ # error │
+├─────────────────────────────────────────────┼─────────┼──────────┼───────────┼────────────┼──────────┼─────────┤
+│ <mutation-copy>/src │  100.00 │       61 │         0 │          9 │        0 │       9 │
+│ Models.cs                                   │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ Rules.cs                                    │  100.00 │       61 │         0 │          9 │        0 │       9 │
+╰─────────────────────────────────────────────┴─────────┴──────────┴───────────┴────────────┴──────────┴─────────╯
+
+Your json report has been generated at:
+file://<mutation-copy>/mutation-output/rules/reports/mutation-report.json
+
+Your html report has been generated at:
+file://<mutation-copy>/mutation-output/rules/reports/mutation-report.html
+You can open it in your browser of choice.
+[10:52:06 INF] Time Elapsed 00:00:18.6105905
+[10:52:06 INF] The final mutation score is 100.00 %
+=== rules finished with exit code 0 after 0 min 19 s
+reports kept in: evidence/mutation/mac-rules-20261203T052147Z
+
+--- mutation-remaining-20261203-122234.txt; raw SHA-256 b3866504245fdaf36bfb9ac00b53215fe898b53deee7e6a85b4dc5ae8dcf8424 ---
+tested commit: 1bd34b7 (the working tree is copied, uncommitted changes included)
+Tool 'dotnet-ef' (version '10.0.12') was restored. Available commands: dotnet-ef
+Tool 'dotnet-stryker' (version '5.1.0') was restored. Available commands: dotnet-stryker
+
+Restore was successful.
+=== mutation target: boards (06:52:34)
+
+   _____ _              _               _   _ ______ _______
+  / ____| |            | |             | \ | |  ____|__   __|
+ | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |
+  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |
+  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |
+ |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|
+                   __/ |
+                  |___/
+
+
+Version: 5.1.0
+
+[12:22:35 INF] Analysis starting.
+[12:22:35 INF] Analyzing 1 test project(s).
+[12:22:36 WRN] Failed to identify target frameworks for project <mutation-copy>/tests/Boards.Tests/Boards.Tests.csproj. Using analysis results: net10.0
+[12:22:36 WRN] Project Boards.Tests.csproj simulated build failed. Trying again with a nuget restore.
+[12:22:38 WRN] Failed to identify target frameworks for project <mutation-copy>/tests/Boards.Tests/Boards.Tests.csproj. Using analysis results: net10.0
+[12:22:38 WRN] Analysis of project Boards.Tests.csproj succeeded.
+[12:22:39 WRN] Failed to identify target frameworks for project <mutation-copy>/src/Boards/Boards.csproj. Using analysis results: net10.0
+[12:22:39 WRN] Failed to identify target frameworks for project <mutation-copy>/src/Shared/Shared.csproj. Using analysis results: net10.0
+[12:22:39 INF] Picking net10.0 for project <mutation-copy>/src/Boards/Boards.csproj.
+[12:22:39 INF] Found project <mutation-copy>/src/Boards/Boards.csproj to mutate.
+[12:22:39 INF] Analysis complete.
+[12:22:39 INF] Building test project <mutation-copy>/tests/Boards.Tests/Boards.Tests.csproj (1/1)
+[12:22:39 INF] Building project Boards.Tests.csproj using dotnet build Boards.Tests.csproj -c Debug --property:Platform=AnyCPU (directory <mutation-copy>/tests/Boards.Tests.)
+[12:22:43 INF] Number of tests found: 108 for project <mutation-copy>/src/Boards/Boards.csproj. Initial test run started.
+[12:22:45 INF] 278 mutants created
+[12:22:45 INF] Capture mutant coverage using 'CoverageBasedTest' mode.
+Hint: by passing "--open-report or -o" the report will open automatically and update the report in real-time.
+[12:22:46 INF] 16    mutants got status CompileError. Reason: Mutant caused compile errors
+[12:22:46 INF] 59    mutants got status Ignored.      Reason: Removed by block already covered filter
+[12:22:46 INF] 75    total mutants are skipped for the above mentioned reasons
+[12:22:46 INF] 203   total mutants will be tested
+
+
+All mutants have been tested, and your mutation score has been calculated
+╭─────────────────────────────────────────────┬─────────┬──────────┬───────────┬────────────┬──────────┬─────────╮
+│ File                                        │ % score │ # killed │ # timeout │ # survived │ # no cov │ # error │
+├─────────────────────────────────────────────┼─────────┼──────────┼───────────┼────────────┼──────────┼─────────┤
+│ <mutation-copy>/src │   98.03 │      199 │         0 │         79 │        0 │      16 │
+│ BoardChecks.cs                              │  100.00 │       66 │         0 │         16 │        0 │       0 │
+│ BoardConstants.cs                           │  100.00 │        2 │         0 │          0 │        0 │       0 │
+│ BoardGrid.cs                                │   93.55 │       29 │         0 │          9 │        0 │       2 │
+│ BoardValidator.cs                           │   98.44 │       63 │         0 │         37 │        0 │      11 │
+│ RouteCalculator.cs                          │   96.88 │       31 │         0 │         15 │        0 │       3 │
+│ TreasureOrders.cs                           │  100.00 │        8 │         0 │          2 │        0 │       0 │
+╰─────────────────────────────────────────────┴─────────┴──────────┴───────────┴────────────┴──────────┴─────────╯
+
+Your json report has been generated at:
+file://<mutation-copy>/mutation-output/boards/reports/mutation-report.json
+
+Your html report has been generated at:
+file://<mutation-copy>/mutation-output/boards/reports/mutation-report.html
+You can open it in your browser of choice.
+[12:23:02 INF] Time Elapsed 00:00:26.9259907
+[12:23:02 INF] The final mutation score is 98.03 %
+=== boards finished with exit code 0 after 0 min 28 s
+=== mutation target: gameapi-boards (06:53:02)
+
+   _____ _              _               _   _ ______ _______
+  / ____| |            | |             | \ | |  ____|__   __|
+ | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |
+  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |
+  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |
+ |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|
+                   __/ |
+                  |___/
+
+
+Version: 5.1.0
+
+[12:23:02 INF] Analysis starting.
+[12:23:02 INF] Analyzing 1 test project(s).
+[12:23:03 WRN] Failed to identify target frameworks for project <mutation-copy>/tests/GameApi.Tests/GameApi.Tests.csproj. Using analysis results: net10.0
+[12:23:03 WRN] Project GameApi.Tests.csproj simulated build failed. Trying again with a nuget restore.
+[12:23:04 WRN] Failed to identify target frameworks for project <mutation-copy>/tests/GameApi.Tests/GameApi.Tests.csproj. Using analysis results: net10.0
+[12:23:04 WRN] Analysis of project GameApi.Tests.csproj succeeded.
+[12:23:05 WRN] Failed to identify target frameworks for project <mutation-copy>/src/SessionStore/SessionStore.csproj. Using analysis results: net10.0
+[12:23:05 INF] Picking net10.0 for project <mutation-copy>/src/GameApi/GameApi.csproj.
+[12:23:05 INF] Found project <mutation-copy>/src/GameApi/GameApi.csproj to mutate.
+[12:23:05 INF] Analysis complete.
+[12:23:05 INF] Building test project <mutation-copy>/tests/GameApi.Tests/GameApi.Tests.csproj (1/1)
+[12:23:05 INF] Building project GameApi.Tests.csproj using dotnet build GameApi.Tests.csproj -c Debug --property:Platform=AnyCPU (directory <mutation-copy>/tests/GameApi.Tests.)
+[12:23:10 INF] Number of tests found: 254 for project <mutation-copy>/src/GameApi/GameApi.csproj. Initial test run started.
+[12:23:35 INF] 998 mutants created
+[12:23:35 INF] Capture mutant coverage using 'CoverageBasedTest' mode.
+Hint: by passing "--open-report or -o" the report will open automatically and update the report in real-time.
+[12:23:55 INF] 94    mutants got status CompileError. Reason: Mutant caused compile errors
+[12:23:55 INF] 1     mutants got status NoCoverage.   Reason: Not covered by any test.
+[12:23:55 INF] 15    mutants got status Ignored.      Reason: Removed by block already covered filter
+[12:23:55 INF] 821   mutants got status Ignored.      Reason: Removed by mutate filter
+[12:23:55 INF] 931   total mutants are skipped for the above mentioned reasons
+[12:23:55 INF] 67    total mutants will be tested
+
+
+All mutants have been tested, and your mutation score has been calculated
+╭─────────────────────────────────────────────┬──────────┬──────────┬───────────┬────────────┬──────────┬─────────╮
+│ File                                        │  % score │ # killed │ # timeout │ # survived │ # no cov │ # error │
+├─────────────────────────────────────────────┼──────────┼──────────┼───────────┼────────────┼──────────┼─────────┤
+│ <mutation-copy>/src │    98.53 │       64 │         3 │        931 │        1 │      94 │
+│ ActionEndpointMarker.cs                     │      N/A │        0 │         0 │          0 │        0 │       0 │
+│ Boards/BoardFileException.cs                │   100.00 │        1 │         0 │          0 │        0 │       0 │
+│ Boards/BoardGenerator.cs                    │   100.00 │       29 │         3 │         11 │        0 │       2 │
+│ Boards/FallbackBoardHolder.cs               │      N/A │        0 │         0 │          0 │        0 │       0 │
+│ Boards/FallbackBoardLoader.cs               │   100.00 │       25 │         0 │         13 │        0 │       8 │
+│ Boards/FallbackBoardSettings.cs             │   100.00 │        7 │         0 │          1 │        0 │       0 │
+│ Boards/IRandomSource.cs                     │      N/A │        0 │         0 │          0 │        0 │       0 │
+│ Boards/ISeedSource.cs                       │      N/A │        0 │         0 │          0 │        0 │       0 │
+│ Boards/RandomSeedSource.cs                  │     0.00 │        0 │         0 │          1 │        1 │       0 │
+│ Boards/SeededRandom.cs                      │   100.00 │        2 │         0 │          0 │        0 │       0 │
+│ Contracts.cs                                │      N/A │        0 │         0 │          8 │        0 │       1 │
+│ GameRateLimits.cs                           │      N/A │        0 │         0 │          0 │        0 │       0 │
+│ HealthEndpoint.cs                           │      N/A │        0 │         0 │          9 │        0 │       0 │
+│ HintClient.cs                               │      N/A │        0 │         0 │         37 │        0 │       2 │
+│ HintResilience.cs                           │      N/A │        0 │         0 │         16 │        0 │       0 │
+│ HintSettings.cs                             │      N/A │        0 │         0 │         15 │        0 │       0 │
+│ HttpSessionStoreClient.cs                   │      N/A │        0 │         0 │        163 │        0 │       1 │
+│ OpenApiBodies.cs                            │      N/A │        0 │         0 │          0 │        0 │       0 │
+│ Program.cs                                  │      N/A │        0 │         0 │         74 │        0 │       0 │
+│ Registrations.cs                            │      N/A │        0 │         0 │         29 │        0 │       0 │
+│ RequestGate.cs                              │      N/A │        0 │         0 │          6 │        0 │       0 │
+│ RequestGateMiddleware.cs                    │      N/A │        0 │         0 │          7 │        0 │       0 │
+│ Routes.cs                                   │      N/A │        0 │         0 │        128 │        0 │      12 │
+│ SecureChannel/SecureChannelCrypto.cs        │ Excluded │        0 │         0 │         56 │        0 │       7 │
+│ SecureChannel/SecureChannelMiddleware.cs    │ Excluded │        0 │         0 │        113 │        0 │      29 │
+│ SecureChannel/SecureHandshake.cs            │ Excluded │        0 │         0 │         36 │        0 │      14 │
+│ SecureChannel/SecureSessionTable.cs         │ Excluded │        0 │         0 │         52 │        0 │       9 │
+│ SessionStoreSettings.cs                     │      N/A │        0 │         0 │         17 │        0 │       0 │
+│ StartGameService.cs                         │      N/A │        0 │         0 │          9 │        0 │       0 │
+│ StoreErrors.cs                              │      N/A │        0 │         0 │          9 │        0 │       0 │
+│ StoreResilience.cs                          │      N/A │        0 │         0 │         36 │        0 │       0 │
+│ StoreResilienceSettings.cs                  │      N/A │        0 │         0 │          5 │        0 │       0 │
+│ Telemetry.cs                                │      N/A │        0 │         0 │         34 │        0 │       0 │
+│ TrainingFailures.cs                         │      N/A │        0 │         0 │          2 │        0 │       0 │
+│ VersionTag.cs                               │      N/A │        0 │         0 │         18 │        0 │       9 │
+│ VoyageRules.cs                              │      N/A │        0 │         0 │         26 │        0 │       0 │
+╰─────────────────────────────────────────────┴──────────┴──────────┴───────────┴────────────┴──────────┴─────────╯
+
+Your json report has been generated at:
+file://<mutation-copy>/mutation-output/gameapi-boards/reports/mutation-report.json
+
+Your html report has been generated at:
+file://<mutation-copy>/mutation-output/gameapi-boards/reports/mutation-report.html
+You can open it in your browser of choice.
+[12:25:44 INF] Time Elapsed 00:02:42.0448850
+[12:25:44 INF] The final mutation score is 98.53 %
+=== gameapi-boards finished with exit code 0 after 2 min 42 s
+=== mutation target: move-safety-shared (06:55:44)
+
+   _____ _              _               _   _ ______ _______
+  / ____| |            | |             | \ | |  ____|__   __|
+ | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |
+  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |
+  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |
+ |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|
+                   __/ |
+                  |___/
+
+
+Version: 5.1.0
+
+[12:25:45 INF] Analysis starting.
+[12:25:45 INF] Analyzing 1 test project(s).
+[12:25:45 WRN] Failed to identify target frameworks for project <mutation-copy>/tests/SessionStore.Tests/SessionStore.Tests.csproj. Using analysis results: net10.0
+[12:25:45 WRN] Project SessionStore.Tests.csproj simulated build failed. Trying again with a nuget restore.
+[12:25:47 WRN] Failed to identify target frameworks for project <mutation-copy>/tests/SessionStore.Tests/SessionStore.Tests.csproj. Using analysis results: net10.0
+[12:25:47 WRN] Analysis of project SessionStore.Tests.csproj succeeded.
+[12:25:48 WRN] Failed to identify target frameworks for project <mutation-copy>/src/Shared/Shared.csproj. Using analysis results: net10.0
+[12:25:48 WRN] Failed to identify target frameworks for project <mutation-copy>/src/SessionStore/SessionStore.csproj. Using analysis results: net10.0
+[12:25:48 INF] Picking net10.0 for project <mutation-copy>/src/Shared/Shared.csproj.
+[12:25:48 INF] Found project <mutation-copy>/src/Shared/Shared.csproj to mutate.
+[12:25:48 INF] Analysis complete.
+[12:25:48 INF] Building test project <mutation-copy>/tests/SessionStore.Tests/SessionStore.Tests.csproj (1/1)
+[12:25:48 INF] Building project SessionStore.Tests.csproj using dotnet build SessionStore.Tests.csproj -c Debug --property:Platform=AnyCPU (directory <mutation-copy>/tests/SessionStore.Tests.)
+[12:25:53 INF] Number of tests found: 139 for project <mutation-copy>/src/Shared/Shared.csproj. Initial test run started.
+[12:26:03 WRN] 1 tests are failing. Stryker will continue but outcome will be impacted.
+[12:26:04 INF] 197 mutants created
+[12:26:04 INF] Capture mutant coverage using 'CoverageBasedTest' mode.
+Hint: by passing "--open-report or -o" the report will open automatically and update the report in real-time.
+[12:26:13 INF] 1     mutants got status CompileError. Reason: Mutant caused compile errors
+[12:26:13 INF] 12    mutants got status Ignored.      Reason: Removed by block already covered filter
+[12:26:13 INF] 141   mutants got status Ignored.      Reason: Removed by mutate filter
+[12:26:13 INF] 154   total mutants are skipped for the above mentioned reasons
+[12:26:13 INF] 43    total mutants will be tested
+
+
+All mutants have been tested, and your mutation score has been calculated
+╭─────────────────────────────────────────────┬─────────┬──────────┬───────────┬────────────┬──────────┬─────────╮
+│ File                                        │ % score │ # killed │ # timeout │ # survived │ # no cov │ # error │
+├─────────────────────────────────────────────┼─────────┼──────────┼───────────┼────────────┼──────────┼─────────┤
+│ <mutation-copy>/src │  100.00 │       43 │         0 │        154 │        0 │       1 │
+│ CreateSessionRequest.cs                     │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ ErrorBody.cs                                │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ ErrorCodes.cs                               │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ ErrorMapping.cs                             │     N/A │        0 │         0 │         47 │        0 │       0 │
+│ ErrorResponse.cs                            │     N/A │        0 │         0 │          1 │        0 │       0 │
+│ HintAdvice.cs                               │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ HintReply.cs                                │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ HintRequest.cs                              │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ HintTimings.cs                              │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ IdempotencyKeyReusedFailure.cs              │     N/A │        0 │         0 │          1 │        0 │       0 │
+│ IdempotencyRecord.cs                        │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ IdempotencyRules.cs                         │  100.00 │       43 │         0 │         13 │        0 │       1 │
+│ JsonOptions.cs                              │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ LabHeaders.cs                               │     N/A │        0 │         0 │         17 │        0 │       0 │
+│ NotFoundFailure.cs                          │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ OpenApiMetadata.cs                          │     N/A │        0 │         0 │          4 │        0 │       0 │
+│ RateLimiting.cs                             │     N/A │        0 │         0 │         30 │        0 │       0 │
+│ RateLimitRule.cs                            │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ ReferenceBoard.cs                           │     N/A │        0 │         0 │          2 │        0 │       0 │
+│ ReleaseLabel.cs                             │     N/A │        0 │         0 │          6 │        0 │       0 │
+│ RequestLimits.cs                            │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ RequestSizeLimit.cs                         │     N/A │        0 │         0 │         16 │        0 │       0 │
+│ SaveFailure.cs                              │     N/A │        0 │         0 │          1 │        0 │       0 │
+│ SaveMoveRequest.cs                          │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ StaleVersionFailure.cs                      │     N/A │        0 │         0 │          1 │        0 │       0 │
+│ StoreBusyAnswer.cs                          │     N/A │        0 │         0 │          7 │        0 │       0 │
+│ StoredSession.cs                            │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ StoreTimings.cs                             │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ StoreUnavailableFailure.cs                  │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ StructuredLogging.cs                        │     N/A │        0 │         0 │          8 │        0 │       0 │
+╰─────────────────────────────────────────────┴─────────┴──────────┴───────────┴────────────┴──────────┴─────────╯
+
+Your json report has been generated at:
+file://<mutation-copy>/mutation-output/move-safety-shared/reports/mutation-report.json
+
+Your html report has been generated at:
+file://<mutation-copy>/mutation-output/move-safety-shared/reports/mutation-report.html
+You can open it in your browser of choice.
+[12:26:31 INF] Time Elapsed 00:00:46.9160287
+[12:26:31 INF] The final mutation score is 100.00 %
+=== move-safety-shared finished with exit code 0 after 0 min 47 s
+=== mutation target: move-safety-api (06:56:31)
+
+   _____ _              _               _   _ ______ _______
+  / ____| |            | |             | \ | |  ____|__   __|
+ | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |
+  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |
+  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |
+ |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|
+                   __/ |
+                  |___/
+
+
+Version: 5.1.0
+
+[12:26:32 INF] Analysis starting.
+[12:26:32 INF] Analyzing 1 test project(s).
+[12:26:33 WRN] Failed to identify target frameworks for project <mutation-copy>/tests/GameApi.Tests/GameApi.Tests.csproj. Using analysis results: net10.0
+[12:26:34 WRN] Failed to identify target frameworks for project <mutation-copy>/src/SessionStore/SessionStore.csproj. Using analysis results: net10.0
+[12:26:34 INF] Picking net10.0 for project <mutation-copy>/src/GameApi/GameApi.csproj.
+[12:26:34 INF] Found project <mutation-copy>/src/GameApi/GameApi.csproj to mutate.
+[12:26:34 INF] Analysis complete.
+[12:26:34 INF] Building test project <mutation-copy>/tests/GameApi.Tests/GameApi.Tests.csproj (1/1)
+[12:26:34 INF] Building project GameApi.Tests.csproj using dotnet build GameApi.Tests.csproj -c Debug --property:Platform=AnyCPU (directory <mutation-copy>/tests/GameApi.Tests.)
+[12:26:37 INF] Number of tests found: 254 for project <mutation-copy>/src/GameApi/GameApi.csproj. Initial test run started.
+[12:27:02 INF] 998 mutants created
+[12:27:02 INF] Capture mutant coverage using 'CoverageBasedTest' mode.
+Hint: by passing "--open-report or -o" the report will open automatically and update the report in real-time.
+[12:27:22 INF] 94    mutants got status CompileError. Reason: Mutant caused compile errors
+[12:27:22 INF] 895   mutants got status Ignored.      Reason: Removed by mutate filter
+[12:27:22 INF] 989   total mutants are skipped for the above mentioned reasons
+[12:27:22 INF] 9     total mutants will be tested
+
+
+All mutants have been tested, and your mutation score has been calculated
+╭─────────────────────────────────────────────┬──────────┬──────────┬───────────┬────────────┬──────────┬─────────╮
+│ File                                        │  % score │ # killed │ # timeout │ # survived │ # no cov │ # error │
+├─────────────────────────────────────────────┼──────────┼──────────┼───────────┼────────────┼──────────┼─────────┤
+│ <mutation-copy>/src │   100.00 │        9 │         0 │        989 │        0 │      94 │
+│ ActionEndpointMarker.cs                     │      N/A │        0 │         0 │          0 │        0 │       0 │
+│ Boards/BoardFileException.cs                │ Excluded │        0 │         0 │          1 │        0 │       0 │
+│ Boards/BoardGenerator.cs                    │ Excluded │        0 │         0 │         43 │        0 │       2 │
+│ Boards/FallbackBoardHolder.cs               │ Excluded │        0 │         0 │          0 │        0 │       0 │
+│ Boards/FallbackBoardLoader.cs               │ Excluded │        0 │         0 │         38 │        0 │       8 │
+│ Boards/FallbackBoardSettings.cs             │ Excluded │        0 │         0 │          8 │        0 │       0 │
+│ Boards/IRandomSource.cs                     │ Excluded │        0 │         0 │          0 │        0 │       0 │
+│ Boards/ISeedSource.cs                       │ Excluded │        0 │         0 │          0 │        0 │       0 │
+│ Boards/RandomSeedSource.cs                  │ Excluded │        0 │         0 │          1 │        0 │       0 │
+│ Boards/SeededRandom.cs                      │ Excluded │        0 │         0 │          2 │        0 │       0 │
+│ Contracts.cs                                │      N/A │        0 │         0 │          8 │        0 │       1 │
+│ GameRateLimits.cs                           │      N/A │        0 │         0 │          0 │        0 │       0 │
+│ HealthEndpoint.cs                           │      N/A │        0 │         0 │          9 │        0 │       0 │
+│ HintClient.cs                               │      N/A │        0 │         0 │         37 │        0 │       2 │
+│ HintResilience.cs                           │      N/A │        0 │         0 │         16 │        0 │       0 │
+│ HintSettings.cs                             │      N/A │        0 │         0 │         15 │        0 │       0 │
+│ HttpSessionStoreClient.cs                   │      N/A │        0 │         0 │        163 │        0 │       1 │
+│ OpenApiBodies.cs                            │      N/A │        0 │         0 │          0 │        0 │       0 │
+│ Program.cs                                  │      N/A │        0 │         0 │         74 │        0 │       0 │
+│ Registrations.cs                            │      N/A │        0 │         0 │         29 │        0 │       0 │
+│ RequestGate.cs                              │      N/A │        0 │         0 │          6 │        0 │       0 │
+│ RequestGateMiddleware.cs                    │      N/A │        0 │         0 │          7 │        0 │       0 │
+│ Routes.cs                                   │      N/A │        0 │         0 │        128 │        0 │      12 │
+│ SecureChannel/SecureChannelCrypto.cs        │ Excluded │        0 │         0 │         56 │        0 │       7 │
+│ SecureChannel/SecureChannelMiddleware.cs    │ Excluded │        0 │         0 │        113 │        0 │      29 │
+│ SecureChannel/SecureHandshake.cs            │ Excluded │        0 │         0 │         36 │        0 │      14 │
+│ SecureChannel/SecureSessionTable.cs         │ Excluded │        0 │         0 │         52 │        0 │       9 │
+│ SessionStoreSettings.cs                     │      N/A │        0 │         0 │         17 │        0 │       0 │
+│ StartGameService.cs                         │      N/A │        0 │         0 │          9 │        0 │       0 │
+│ StoreErrors.cs                              │      N/A │        0 │         0 │          9 │        0 │       0 │
+│ StoreResilience.cs                          │      N/A │        0 │         0 │         36 │        0 │       0 │
+│ StoreResilienceSettings.cs                  │      N/A │        0 │         0 │          5 │        0 │       0 │
+│ Telemetry.cs                                │      N/A │        0 │         0 │         34 │        0 │       0 │
+│ TrainingFailures.cs                         │      N/A │        0 │         0 │          2 │        0 │       0 │
+│ VersionTag.cs                               │   100.00 │        9 │         0 │          9 │        0 │       9 │
+│ VoyageRules.cs                              │      N/A │        0 │         0 │         26 │        0 │       0 │
+╰─────────────────────────────────────────────┴──────────┴──────────┴───────────┴────────────┴──────────┴─────────╯
+
+Your json report has been generated at:
+file://<mutation-copy>/mutation-output/move-safety-api/reports/mutation-report.json
+
+Your html report has been generated at:
+file://<mutation-copy>/mutation-output/move-safety-api/reports/mutation-report.html
+You can open it in your browser of choice.
+[12:27:32 INF] Time Elapsed 00:01:00.4190254
+[12:27:32 INF] The final mutation score is 100.00 %
+=== move-safety-api finished with exit code 0 after 1 min 1 s
+=== mutation target: voyage-rules (06:57:32)
+
+   _____ _              _               _   _ ______ _______
+  / ____| |            | |             | \ | |  ____|__   __|
+ | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |
+  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |
+  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |
+ |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|
+                   __/ |
+                  |___/
+
+
+Version: 5.1.0
+
+[12:27:33 INF] Analysis starting.
+[12:27:33 INF] Analyzing 1 test project(s).
+[12:27:34 WRN] Failed to identify target frameworks for project <mutation-copy>/tests/GameApi.Tests/GameApi.Tests.csproj. Using analysis results: net10.0
+[12:27:34 WRN] Failed to identify target frameworks for project <mutation-copy>/src/SessionStore/SessionStore.csproj. Using analysis results: net10.0
+[12:27:34 INF] Picking net10.0 for project <mutation-copy>/src/GameApi/GameApi.csproj.
+[12:27:35 INF] Found project <mutation-copy>/src/GameApi/GameApi.csproj to mutate.
+[12:27:35 INF] Analysis complete.
+[12:27:35 INF] Building test project <mutation-copy>/tests/GameApi.Tests/GameApi.Tests.csproj (1/1)
+[12:27:35 INF] Building project GameApi.Tests.csproj using dotnet build GameApi.Tests.csproj -c Debug --property:Platform=AnyCPU (directory <mutation-copy>/tests/GameApi.Tests.)
+[12:27:38 INF] Number of tests found: 254 for project <mutation-copy>/src/GameApi/GameApi.csproj. Initial test run started.
+[12:28:03 INF] 998 mutants created
+[12:28:03 INF] Capture mutant coverage using 'CoverageBasedTest' mode.
+Hint: by passing "--open-report or -o" the report will open automatically and update the report in real-time.
+[12:28:23 INF] 94    mutants got status CompileError. Reason: Mutant caused compile errors
+[12:28:23 INF] 4     mutants got status Ignored.      Reason: Removed by block already covered filter
+[12:28:23 INF] 878   mutants got status Ignored.      Reason: Removed by mutate filter
+[12:28:23 INF] 976   total mutants are skipped for the above mentioned reasons
+[12:28:23 INF] 22    total mutants will be tested
+
+
+All mutants have been tested, and your mutation score has been calculated
+╭─────────────────────────────────────────────┬──────────┬──────────┬───────────┬────────────┬──────────┬─────────╮
+│ File                                        │  % score │ # killed │ # timeout │ # survived │ # no cov │ # error │
+├─────────────────────────────────────────────┼──────────┼──────────┼───────────┼────────────┼──────────┼─────────┤
+│ <mutation-copy>/src │   100.00 │       22 │         0 │        976 │        0 │      94 │
+│ ActionEndpointMarker.cs                     │      N/A │        0 │         0 │          0 │        0 │       0 │
+│ Boards/BoardFileException.cs                │ Excluded │        0 │         0 │          1 │        0 │       0 │
+│ Boards/BoardGenerator.cs                    │ Excluded │        0 │         0 │         43 │        0 │       2 │
+│ Boards/FallbackBoardHolder.cs               │ Excluded │        0 │         0 │          0 │        0 │       0 │
+│ Boards/FallbackBoardLoader.cs               │ Excluded │        0 │         0 │         38 │        0 │       8 │
+│ Boards/FallbackBoardSettings.cs             │ Excluded │        0 │         0 │          8 │        0 │       0 │
+│ Boards/IRandomSource.cs                     │ Excluded │        0 │         0 │          0 │        0 │       0 │
+│ Boards/ISeedSource.cs                       │ Excluded │        0 │         0 │          0 │        0 │       0 │
+│ Boards/RandomSeedSource.cs                  │ Excluded │        0 │         0 │          1 │        0 │       0 │
+│ Boards/SeededRandom.cs                      │ Excluded │        0 │         0 │          2 │        0 │       0 │
+│ Contracts.cs                                │      N/A │        0 │         0 │          8 │        0 │       1 │
+│ GameRateLimits.cs                           │      N/A │        0 │         0 │          0 │        0 │       0 │
+│ HealthEndpoint.cs                           │      N/A │        0 │         0 │          9 │        0 │       0 │
+│ HintClient.cs                               │      N/A │        0 │         0 │         37 │        0 │       2 │
+│ HintResilience.cs                           │      N/A │        0 │         0 │         16 │        0 │       0 │
+│ HintSettings.cs                             │      N/A │        0 │         0 │         15 │        0 │       0 │
+│ HttpSessionStoreClient.cs                   │      N/A │        0 │         0 │        163 │        0 │       1 │
+│ OpenApiBodies.cs                            │      N/A │        0 │         0 │          0 │        0 │       0 │
+│ Program.cs                                  │      N/A │        0 │         0 │         74 │        0 │       0 │
+│ Registrations.cs                            │      N/A │        0 │         0 │         29 │        0 │       0 │
+│ RequestGate.cs                              │      N/A │        0 │         0 │          6 │        0 │       0 │
+│ RequestGateMiddleware.cs                    │      N/A │        0 │         0 │          7 │        0 │       0 │
+│ Routes.cs                                   │      N/A │        0 │         0 │        128 │        0 │      12 │
+│ SecureChannel/SecureChannelCrypto.cs        │ Excluded │        0 │         0 │         56 │        0 │       7 │
+│ SecureChannel/SecureChannelMiddleware.cs    │ Excluded │        0 │         0 │        113 │        0 │      29 │
+│ SecureChannel/SecureHandshake.cs            │ Excluded │        0 │         0 │         36 │        0 │      14 │
+│ SecureChannel/SecureSessionTable.cs         │ Excluded │        0 │         0 │         52 │        0 │       9 │
+│ SessionStoreSettings.cs                     │      N/A │        0 │         0 │         17 │        0 │       0 │
+│ StartGameService.cs                         │      N/A │        0 │         0 │          9 │        0 │       0 │
+│ StoreErrors.cs                              │      N/A │        0 │         0 │          9 │        0 │       0 │
+│ StoreResilience.cs                          │      N/A │        0 │         0 │         36 │        0 │       0 │
+│ StoreResilienceSettings.cs                  │      N/A │        0 │         0 │          5 │        0 │       0 │
+│ Telemetry.cs                                │      N/A │        0 │         0 │         34 │        0 │       0 │
+│ TrainingFailures.cs                         │      N/A │        0 │         0 │          2 │        0 │       0 │
+│ VersionTag.cs                               │      N/A │        0 │         0 │         18 │        0 │       9 │
+│ VoyageRules.cs                              │   100.00 │       22 │         0 │          4 │        0 │       0 │
+╰─────────────────────────────────────────────┴──────────┴──────────┴───────────┴────────────┴──────────┴─────────╯
+
+Your json report has been generated at:
+file://<mutation-copy>/mutation-output/voyage-rules/reports/mutation-report.json
+
+Your html report has been generated at:
+file://<mutation-copy>/mutation-output/voyage-rules/reports/mutation-report.html
+You can open it in your browser of choice.
+[12:28:41 INF] Time Elapsed 00:01:08.2276245
+[12:28:41 INF] The final mutation score is 100.00 %
+=== voyage-rules finished with exit code 0 after 1 min 9 s
+=== mutation target: hint (06:58:41)
+
+   _____ _              _               _   _ ______ _______
+  / ____| |            | |             | \ | |  ____|__   __|
+ | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |
+  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |
+  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |
+ |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|
+                   __/ |
+                  |___/
+
+
+Version: 5.1.0
+
+[12:28:41 INF] Analysis starting.
+[12:28:41 INF] Analyzing 1 test project(s).
+[12:28:42 WRN] Failed to identify target frameworks for project <mutation-copy>/tests/Hint.Tests/Hint.Tests.csproj. Using analysis results: net10.0
+[12:28:42 WRN] Project Hint.Tests.csproj simulated build failed. Trying again with a nuget restore.
+[12:28:43 WRN] Failed to identify target frameworks for project <mutation-copy>/tests/Hint.Tests/Hint.Tests.csproj. Using analysis results: net10.0
+[12:28:43 WRN] Analysis of project Hint.Tests.csproj succeeded.
+[12:28:44 WRN] Failed to identify target frameworks for project <mutation-copy>/src/Hint/Hint.csproj. Using analysis results: net10.0
+[12:28:44 INF] Picking net10.0 for project <mutation-copy>/src/Hint/Hint.csproj.
+[12:28:44 INF] Found project <mutation-copy>/src/Hint/Hint.csproj to mutate.
+[12:28:44 INF] Analysis complete.
+[12:28:44 INF] Building test project <mutation-copy>/tests/Hint.Tests/Hint.Tests.csproj (1/1)
+[12:28:44 INF] Building project Hint.Tests.csproj using dotnet build Hint.Tests.csproj -c Debug --property:Platform=AnyCPU (directory <mutation-copy>/tests/Hint.Tests.)
+[12:28:46 INF] Number of tests found: 95 for project <mutation-copy>/src/Hint/Hint.csproj. Initial test run started.
+[12:28:51 INF] 227 mutants created
+[12:28:51 INF] Capture mutant coverage using 'CoverageBasedTest' mode.
+Hint: by passing "--open-report or -o" the report will open automatically and update the report in real-time.
+[12:28:53 INF] 19    mutants got status CompileError. Reason: Mutant caused compile errors
+[12:28:53 INF] 17    mutants got status Ignored.      Reason: Removed by block already covered filter
+[12:28:53 INF] 130   mutants got status Ignored.      Reason: Removed by mutate filter
+[12:28:53 INF] 166   total mutants are skipped for the above mentioned reasons
+[12:28:53 INF] 61    total mutants will be tested
+
+
+All mutants have been tested, and your mutation score has been calculated
+╭─────────────────────────────────────────────┬─────────┬──────────┬───────────┬────────────┬──────────┬─────────╮
+│ File                                        │ % score │ # killed │ # timeout │ # survived │ # no cov │ # error │
+├─────────────────────────────────────────────┼─────────┼──────────┼───────────┼────────────┼──────────┼─────────┤
+│ <mutation-copy>/src │   95.08 │       58 │         0 │        169 │        0 │      19 │
+│ HealthEndpoint.cs                           │     N/A │        0 │         0 │          9 │        0 │       0 │
+│ HintAdvisor.cs                              │  100.00 │       20 │         0 │          3 │        0 │       0 │
+│ HintReasons.cs                              │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ HintRequestChecks.cs                        │   92.68 │       38 │         0 │         29 │        0 │      12 │
+│ HintRoutes.cs                               │     N/A │        0 │         0 │         16 │        0 │       0 │
+│ HttpHintModelClient.cs                      │     N/A │        0 │         0 │         51 │        0 │       7 │
+│ IHintModelClient.cs                         │     N/A │        0 │         0 │          0 │        0 │       0 │
+│ ModelResilience.cs                          │     N/A │        0 │         0 │         21 │        0 │       0 │
+│ ModelResilienceSettings.cs                  │     N/A │        0 │         0 │          1 │        0 │       0 │
+│ ModelSettings.cs                            │     N/A │        0 │         0 │         17 │        0 │       0 │
+│ Program.cs                                  │     N/A │        0 │         0 │         22 │        0 │       0 │
+╰─────────────────────────────────────────────┴─────────┴──────────┴───────────┴────────────┴──────────┴─────────╯
+
+Your json report has been generated at:
+file://<mutation-copy>/mutation-output/hint/reports/mutation-report.json
+
+Your html report has been generated at:
+file://<mutation-copy>/mutation-output/hint/reports/mutation-report.html
+You can open it in your browser of choice.
+[12:29:10 INF] Time Elapsed 00:00:28.7074994
+[12:29:10 INF] The final mutation score is 95.08 %
+=== hint finished with exit code 0 after 0 min 29 s
+reports kept in: evidence/mutation/mac-remaining-20261203T065234Z
+
+Hosted mutation execution/timing, full backend gate, application NuGet/image scans and release/deployment checks remain pending.
