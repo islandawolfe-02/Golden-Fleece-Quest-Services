@@ -155,7 +155,7 @@ jobs:
           OWNER: ${{ github.repository_owner }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          # The --format value of imagetools inspect is TBD (verify on the first online run).
+          # {{.Manifest.Digest}} was verified against the registry index on the Mac (Buildx v0.35.0-desktop.2).
           echo "| image | old digest | new digest |" >> "$GITHUB_STEP_SUMMARY"
           echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
           components="game-api session-store hint model collector"
