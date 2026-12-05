@@ -1,0 +1,108 @@
+executed on Mac (2026-12-05)
+parent commit: df2e22cf8bcfe535d3814279ff1e9e24cd7339af
+working-tree runtime patch sha256: ef42dc20ab01ba1648d34c164f04e7a44aa4bb4a514eb97b23aae637b7435b4d
+source file manifest sha256: f2aee569faf234be960b34135d5ca561899383ff62f67588d99d5c57fa6defb8
+source: the parent commit plus the three-file runtime patch; application program files unchanged
+
+Change:
+- model: Node 22.23.5 Alpine 3.25, pinned multi-platform index; npm/npx and npm vendored libraries removed.
+- collector: Python 3.14.10 Alpine 3.24, pinned multi-platform index; installed pip and ensurepip bootstrap copy removed.
+- collector BusyBox packages: busybox, busybox-binsh and ssl_client = 1.37.0-r32.
+- collector OpenSSL packages: libcrypto3 and libssl3 = 3.5.10-r0.
+- Runtime ports, command defaults, health checks and image user IDs preserved.
+
+Baseline (2026-12-05, same pinned scanner and database):
+- Selected Node publisher base: 30 HIGH, 1 CRITICAL on each architecture, in unused bundled npm.
+- Selected Python publisher base: 12 HIGH, 0 CRITICAL on each architecture, in OS packages and pip inventory.
+- These are publisher base assessments, not scans of the patched application images.
+
+Native arm64 integration:
+command: GFQ_SMOKE_ALLOWED=yes DOCKER_DEFAULT_PLATFORM=linux/arm64 bash scripts/smoke-containers.sh
+exit: 0
+smoke log sha256: a8785518f3d3f62c119c0bd2e222aec2acf36e9fb41718e864de050eb243b944
+ok   model excludes unused npm and its vendored libraries
+ok   collector excludes unused pip and its bootstrap copy
+ok   game-api runs as a non-root user (uid=1654)
+ok   session-store runs as a non-root user (uid=1654)
+ok   hint runs as a non-root user (uid=1654)
+ok   model runs as a non-root user (uid=1000)
+ok   collector runs as a non-root user (uid=10001)
+ok   session-store can write /data on a mounted volume
+ok   game-api is healthy (last status: healthy)
+ok   session-store is healthy (last status: healthy)
+ok   hint is healthy (last status: healthy)
+ok   model is healthy (last status: healthy)
+ok   collector is healthy (last status: healthy)
+ok   service DNS, collector span persistence and Loki forwarding pass with pod restrictions
+ok   the HttpRunner passes against game-api in containers
+PENDING platform check: GFQ_IMAGE_PREFIX is not set (the publish workflow runs it after the push with GFQ_PLATFORM_CHECK_ONLY=yes)
+SMOKE PASS
+
+The Loki endpoint used above is a local protocol control with the deployment DNS alias, not deployed Loki/Grafana evidence.
+The model and collector run with UID/GID 10001, a read-only root, dropped capabilities and no-new-privileges in the integration control.
+The collector receives a writable 32 MiB /tmp mount and the GitOps command/arguments.
+Image-default user checks remain 1000 for model and 10001 for collector.
+
+amd64 checks (under Docker emulation):
+- Both changed Containerfiles built successfully with --platform linux/amd64.
+- Build metadata config digests matched inspected image IDs.
+- Both target interpreters/tool-removal controls passed as UID/GID 10001, network none and read-only root.
+- Python standard-library HTTP/SSL imports and the default CA store passed.
+model control: v22.23.5
+collector control: Python runtime and CA control passed
+
+Image scan:
+scanner: docker.io/aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+version: 0.77.0
+mode: vuln,secret; severity HIGH,CRITICAL; exit-code 1; ignorefile /dev/null; list-all-pkgs; JSON
+scanner process: linux/arm64; target platform selected separately for every image
+DB UpdatedAt: 2026-12-05T07:03:35.145195347Z
+DB DownloadedAt: 2026-12-05T08:08:58.7685113Z
+DB NextUpdate: 2026-12-06T07:03:35.145194976Z
+One fresh database snapshot was used across all seven scans.
+
+component | platform | packages | library packages | HIGH | CRITICAL | secrets | exit | result
+game-api | linux/arm64 | 121 | 24 | 0 | 0 | 0 | 0 | NO_HIGH_OR_CRITICAL
+session-store | linux/arm64 | 115 | 18 | 0 | 0 | 0 | 0 | NO_HIGH_OR_CRITICAL
+hint | linux/arm64 | 117 | 20 | 0 | 0 | 0 | 0 | NO_HIGH_OR_CRITICAL
+model | linux/arm64 | 21 | 2 | 0 | 0 | 0 | 0 | NO_HIGH_OR_CRITICAL
+collector | linux/arm64 | 30 | 0 | 0 | 0 | 0 | 0 | NO_HIGH_OR_CRITICAL
+model | linux/amd64 | 21 | 2 | 0 | 0 | 0 | 0 | NO_HIGH_OR_CRITICAL
+collector | linux/amd64 | 30 | 0 | 0 | 0 | 0 | 0 | NO_HIGH_OR_CRITICAL
+
+Image identities and report content digests:
+game-api-arm64 image ID: sha256:7541c6eb376bc7cae2544c2e53938c579245185b10db79b901b37f402f14294f
+game-api-arm64 report sha256: b5c07391dd2d665a7041879bbdac46cad1e852a81205cf75519470731f93127b
+session-store-arm64 image ID: sha256:04f9d01f843c5d21c7a322460ac59549d023608ba62fee571f6be43dd563b97b
+session-store-arm64 report sha256: 91637a3469c4fbe485b6a3bd0f2f84f4ead76a81f69dbd796a3df02516d858b8
+hint-arm64 image ID: sha256:b0f18f8b54a2c09996279c63ac54605173a723ee69d26e4cf2caf5f7de68d6f5
+hint-arm64 report sha256: 75065f305ba17a8022e047a6f97798a08452c55c11b2d97f120994b1e2b0ff18
+model-arm64 image ID: sha256:423441a7f107e9b1f8d35303103108d3d88f4ee40611ef6e3e6b055c1faf25bb
+model-arm64 report sha256: a7773f1cd4accde8e44157a68e1c8b8848b6d08cc5320c82d298a3d169ade259
+collector-arm64 image ID: sha256:625cb7b4549933610a3c5ed6c0c782b0928388d76d0f46e8189be4def9aa0bcf
+collector-arm64 report sha256: c2df0e5f5d374ea014f40e49ad93bda5539e616430d30c8c989ea6da8b9fae8a
+model-amd64 image ID: sha256:5c8288efbd8fd55dc41133bd90275e1f09a34bd4101ebe67593d08bfaef6fad4
+model-amd64 report sha256: 44e26945f17fb80b3fefb8e173dd5b4d3509e3b16b67b01ad5c64b7a874348be
+collector-amd64 image ID: sha256:7b3a1d766a5f7cf323dcf2b900d8410ac8a38727539484a1638dfee4eb82800c
+collector-amd64 report sha256: 8bff633793e0b55eaebedaf8ea5b3e8af06f44c44b7d0d47c7305acd543bb8dc
+
+Coverage and limits:
+- All seven reports matched their recorded image ID and Linux architecture and contained non-empty OS package inventories.
+- The three .NET reports also contained application package inventories.
+- Model retains corepack 0.36.0 and yarn 1.22.22; they reported no HIGH/CRITICAL findings in these inventories.
+- Collector has no third-party Python runtime package inventory after pip/ensurepip removal; its application is standard-library only.
+- Zero HIGH/CRITICAL findings is the result of this scanner/database and coverage, not a claim that all code is vulnerability-free.
+- Source checksums were unchanged before and after the smoke/build/scan runs.
+- The severity gate and ignore policy were not weakened.
+
+Additional focused checks:
+- 18 Containerfile regression tests passed; shell syntax, embedded Python syntax and Containerfile policy passed.
+- 9 model-mode tests and 6 collector limit tests passed on the Mac host.
+- Scanner preflight covered clean inventory, HIGH/CRITICAL/secrets, wrong image/architecture, missing coverage and inconsistent exits.
+
+PASS seven image scans; model/collector covered on arm64 and amd64.
+PENDING full amd64 service integration in hosted CI and scans of rebuilt/published .NET amd64 images.
+PENDING hosted workflow verification, publication and published multi-platform index checks.
+PENDING actual cluster startup, retained-PVC restart and real Loki/Grafana evidence.
+GitOps third-party image findings remain a separate unresolved deployment blocker.
+Raw local build/scan reports are excluded from Git; the older failed scan evidence is preserved unchanged.
