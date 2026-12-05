@@ -1,0 +1,154 @@
+executed on Mac (2026-12-03); results recorded 2026-12-05
+repo commit at scan: eb4e11c474cb4adf6ca41cdfa4ebe990980d1eab
+smoke-tested image build source: f3fa26c1057c4faf3c801388745c2efbb0e49dec
+Scanner: docker.io/aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+Scanner version: Version: 0.77.0
+Vulnerability DB:
+  Version: 2
+  UpdatedAt: 2026-12-03 01:13:53.815589918 +0000 UTC
+  NextUpdate: 2026-12-04 01:13:53.815589477 +0000 UTC
+  DownloadedAt: 2026-12-03 05:06:53.494741679 +0000 UTC
+Platform: linux/arm64
+Policy: vuln,secret; HIGH,CRITICAL; exit-code 1; ignorefile /dev/null; list-all-pkgs
+Database metadata: {"Version":2,"NextUpdate":"2026-12-04T01:13:53.815589477Z","UpdatedAt":"2026-12-03T01:13:53.815589918Z","DownloadedAt":"2026-12-03T05:06:53.494741679Z"}
+The scanned ImageIDs match the successful smoke evidence; OS inventory and required .NET library inventory were checked.
+Counts are finding occurrences per reported package copy, not unique CVEs or proof of exploitability.
+Overall image gate: BLOCKED (model and collector). These results do not establish hosted amd64/deployed clearance.
+
+Component | OS | Packages | Library packages | HIGH | CRITICAL | Secrets | Result
+game-api | ubuntu 24.04 | 121 | 24 | 0 | 0 | 0 | NO_HIGH_OR_CRITICAL
+session-store | ubuntu 24.04 | 115 | 18 | 0 | 0 | 0 | NO_HIGH_OR_CRITICAL
+hint | ubuntu 24.04 | 117 | 20 | 0 | 0 | 0 | NO_HIGH_OR_CRITICAL
+model | alpine 3.24.2 | 216 | 198 | 37 | 2 | 0 | BLOCKED
+collector | debian 13.8 | 106 | 19 | 59 | 0 | 0 | BLOCKED
+
+Immutable identities and raw report hashes:
+game-api: sha256:7541c6eb376bc7cae2544c2e53938c579245185b10db79b901b37f402f14294f
+report SHA-256: 7b6268904ddef6a9c7503e60c8bdb3e241bd02f9825d1dedad0b0c1e96cd7d75
+report created: 2026-12-03T07:34:42.882732793Z
+session-store: sha256:04f9d01f843c5d21c7a322460ac59549d023608ba62fee571f6be43dd563b97b
+report SHA-256: 6908849fdbeecc888e419ff094cd8bdc68859391192de20c878d7159ccf8af89
+report created: 2026-12-03T07:34:46.059787795Z
+hint: sha256:b0f18f8b54a2c09996279c63ac54605173a723ee69d26e4cf2caf5f7de68d6f5
+report SHA-256: 759d5de5b33f48999fd5abfbe5fa24d1a6be942aae32a1a3747142d7e85a9870
+report created: 2026-12-03T07:34:48.812568588Z
+model: sha256:1175ceb3ef86a6cafa4bf858928670215fef58bee5b2acb5d7f56ab3fe4910c8
+report SHA-256: cf41451d12901bc169250443094f958756a1c587131d464dbe69fce2fa42c8b7
+report created: 2026-12-03T07:34:51.022062172Z
+collector: sha256:579d77435f2570ef7230ff7a41ddd49de0500e5c5e850a3e24d3338d58173a11
+report SHA-256: 9ef95f0e27720ad199b27482e58ab9a2ed6574ff312468121965d88c1939060c
+report created: 2026-12-03T07:34:52.957372506Z
+
+All HIGH/CRITICAL vulnerability records, as reported by the scanner:
+component	target type	alert ID	severity	package	installed	fixed (reported)	status	package path
+model	alpine	CVE-2026-140044	HIGH	busybox	1.37.0-r31	1.37.0-r32	fixed
+model	alpine	CVE-2026-140044	HIGH	busybox-binsh	1.37.0-r31	1.37.0-r32	fixed
+model	alpine	CVE-2026-107494	HIGH	libcrypto3	3.5.8-r0	3.5.10-r0	fixed
+model	alpine	CVE-2026-124709	HIGH	libcrypto3	3.5.8-r0	3.5.9-r2	fixed
+model	alpine	CVE-2026-107494	HIGH	libssl3	3.5.8-r0	3.5.10-r0	fixed
+model	alpine	CVE-2026-124709	HIGH	libssl3	3.5.8-r0	3.5.9-r2	fixed
+model	alpine	CVE-2026-107891	HIGH	musl	1.2.6-r2	1.2.6-r3	fixed
+model	alpine	CVE-2026-107891	HIGH	musl-utils	1.2.6-r2	1.2.6-r3	fixed
+model	alpine	CVE-2026-140044	HIGH	ssl_client	1.37.0-r31	1.37.0-r32	fixed
+model	alpine	CVE-2026-85091	HIGH	zlib	1.3.2-r0	1.3.2-r1	fixed
+model	node-pkg	CVE-2026-102276	HIGH	brace-expansion	2.0.2	5.0.10, 3.0.7, 2.1.5, 1.1.19	fixed	usr/local/lib/node_modules/npm/node_modules/brace-expansion/package.json
+model	node-pkg	CVE-2026-102278	HIGH	brace-expansion	2.0.2	5.0.11, 3.0.8, 2.1.6, 1.1.20	fixed	usr/local/lib/node_modules/npm/node_modules/brace-expansion/package.json
+model	node-pkg	CVE-2026-13149	HIGH	brace-expansion	2.0.2	5.0.7, 1.1.16, 2.1.2	fixed	usr/local/lib/node_modules/npm/node_modules/brace-expansion/package.json
+model	node-pkg	CVE-2026-14257	HIGH	brace-expansion	2.0.2	5.0.8, 3.0.3, 2.1.3, 1.1.17	fixed	usr/local/lib/node_modules/npm/node_modules/brace-expansion/package.json
+model	node-pkg	CVE-2026-69152	HIGH	brace-expansion	2.0.2	1.1.18, 2.1.4, 3.0.6, 5.0.9	fixed	usr/local/lib/node_modules/npm/node_modules/brace-expansion/package.json
+model	node-pkg	CVE-2026-137199	CRITICAL	cross-spawn	7.0.6	7.1.0, 6.0.7	fixed	usr/local/lib/node_modules/npm/node_modules/cross-spawn/package.json
+model	node-pkg	CVE-2026-69192	HIGH	ip-address	10.1.0	10.3.1	fixed	usr/local/lib/node_modules/npm/node_modules/ip-address/package.json
+model	node-pkg	CVE-2026-9496	HIGH	pacote	19.0.2	21.5.1	fixed	usr/local/lib/node_modules/npm/node_modules/pacote/package.json
+model	node-pkg	CVE-2026-9496	HIGH	pacote	20.0.1	21.5.1	fixed	usr/local/lib/node_modules/npm/node_modules/@npmcli/metavuln-calculator/node_modules/pacote/package.json
+model	node-pkg	CVE-2026-33671	HIGH	picomatch	4.0.3	4.0.4, 3.0.2, 2.3.2	fixed	usr/local/lib/node_modules/npm/node_modules/picomatch/package.json
+model	node-pkg	CVE-2026-48815	HIGH	sigstore	3.1.0	4.1.1	fixed	usr/local/lib/node_modules/npm/node_modules/sigstore/package.json
+model	node-pkg	CVE-2026-59873	CRITICAL	tar	7.5.11	7.5.19	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+model	node-pkg	CVE-2026-140230	HIGH	tar	7.5.11	8.0.0	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+model	node-pkg	CVE-2026-140231	HIGH	tar	7.5.11	8.0.0	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+model	node-pkg	CVE-2026-140234	HIGH	tar	7.5.11	8.0.0	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+model	node-pkg	CVE-2026-140235	HIGH	tar	7.5.11	8.0.0	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+model	node-pkg	CVE-2026-140236	HIGH	tar	7.5.11	8.0.0	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+model	node-pkg	CVE-2026-140238	HIGH	tar	7.5.11	8.0.0	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+model	node-pkg	CVE-2026-140239	HIGH	tar	7.5.11	8.0.0	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+model	node-pkg	CVE-2026-140240	HIGH	tar	7.5.11	8.0.2	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+model	node-pkg	CVE-2026-140242	HIGH	tar	7.5.11	7.5.24	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+model	node-pkg	CVE-2026-140244	HIGH	tar	7.5.11	8.0.0	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+model	node-pkg	CVE-2026-140245	HIGH	tar	7.5.11	8.0.0	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+model	node-pkg	CVE-2026-140246	HIGH	tar	7.5.11	8.0.0	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+model	node-pkg	CVE-2026-140247	HIGH	tar	7.5.11	8.0.0	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+model	node-pkg	CVE-2026-140249	HIGH	tar	7.5.11	8.0.0	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+model	node-pkg	CVE-2026-140250	HIGH	tar	7.5.11	8.0.0	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+model	node-pkg	CVE-2026-59874	HIGH	tar	7.5.11	7.5.18	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+model	node-pkg	CVE-2026-73566	HIGH	tar	7.5.11	7.5.21	fixed	usr/local/lib/node_modules/npm/node_modules/tar/package.json
+collector	debian	CVE-2026-76642	HIGH	bsdutils	1:2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78408	HIGH	bsdutils	1:2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78409	HIGH	bsdutils	1:2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78410	HIGH	bsdutils	1:2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-54369	HIGH	libacl1	2.3.2-2+b1		affected
+collector	debian	CVE-2026-76642	HIGH	libblkid1	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78408	HIGH	libblkid1	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78409	HIGH	libblkid1	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78410	HIGH	libblkid1	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-76642	HIGH	liblastlog2-2	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78408	HIGH	liblastlog2-2	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78409	HIGH	liblastlog2-2	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78410	HIGH	liblastlog2-2	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-76642	HIGH	libmount1	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78408	HIGH	libmount1	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78409	HIGH	libmount1	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78410	HIGH	libmount1	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2025-69720	HIGH	libncursesw6	6.5+20250216-2		affected
+collector	debian	CVE-2026-76642	HIGH	libsmartcols1	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78408	HIGH	libsmartcols1	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78409	HIGH	libsmartcols1	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78410	HIGH	libsmartcols1	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-119373	HIGH	libsqlite3-0	3.46.1-7+deb13u2		affected
+collector	debian	CVE-2026-119374	HIGH	libsqlite3-0	3.46.1-7+deb13u2		affected
+collector	debian	CVE-2026-119379	HIGH	libsqlite3-0	3.46.1-7+deb13u2		affected
+collector	debian	CVE-2026-107494	HIGH	libssl3t64	3.5.9-1~deb13u1		fix_deferred
+collector	debian	CVE-2026-124709	HIGH	libssl3t64	3.5.9-1~deb13u1		fix_deferred
+collector	debian	CVE-2026-16742	HIGH	libsystemd0	257.13-1~deb13u1		affected
+collector	debian	CVE-2025-69720	HIGH	libtinfo6	6.5+20250216-2		affected
+collector	debian	CVE-2026-16742	HIGH	libudev1	257.13-1~deb13u1		affected
+collector	debian	CVE-2026-76642	HIGH	libuuid1	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78408	HIGH	libuuid1	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78409	HIGH	libuuid1	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78410	HIGH	libuuid1	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-124851	HIGH	libzstd1	1.5.7+dfsg-1	1.5.7+dfsg-1+deb13u1	fixed
+collector	debian	CVE-2026-76642	HIGH	login	1:4.16.0-2+really2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78408	HIGH	login	1:4.16.0-2+really2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78409	HIGH	login	1:4.16.0-2+really2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78410	HIGH	login	1:4.16.0-2+really2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-76642	HIGH	mount	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78408	HIGH	mount	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78409	HIGH	mount	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78410	HIGH	mount	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2025-69720	HIGH	ncurses-base	6.5+20250216-2		affected
+collector	debian	CVE-2025-69720	HIGH	ncurses-bin	6.5+20250216-2		affected
+collector	debian	CVE-2026-107494	HIGH	openssl	3.5.9-1~deb13u1		fix_deferred
+collector	debian	CVE-2026-124709	HIGH	openssl	3.5.9-1~deb13u1		fix_deferred
+collector	debian	CVE-2026-107494	HIGH	openssl-provider-legacy	3.5.9-1~deb13u1		fix_deferred
+collector	debian	CVE-2026-124709	HIGH	openssl-provider-legacy	3.5.9-1~deb13u1		fix_deferred
+collector	debian	CVE-2026-9538	HIGH	perl-base	5.40.1-6+deb13u1		fix_deferred
+collector	debian	CVE-2026-76642	HIGH	util-linux	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78408	HIGH	util-linux	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78409	HIGH	util-linux	2.41.5-0+deb13u1		affected
+collector	debian	CVE-2026-78410	HIGH	util-linux	2.41.5-0+deb13u1		affected
+collector	python-pkg	CVE-2026-114613	HIGH	msgpack	1.1.2	1.2.3	fixed
+collector	python-pkg	GHSA-6v7p-g79w-8964	HIGH	msgpack	1.1.2	1.2.1	fixed
+collector	python-pkg	CVE-2025-47273	HIGH	setuptools	70.3.0	78.1.1	fixed
+collector	python-pkg	CVE-2026-97687	HIGH	urllib3	2.7.0	2.8.0	fixed
+collector	python-pkg	CVE-2026-97689	HIGH	urllib3	2.7.0	2.8.0	fixed
+
+Read-only source review (2026-12-05):
+The two model CRITICAL records identify npm-bundled copies, not dependencies declared in model/package.json.
+cross-spawn 7.0.6: usr/local/lib/node_modules/npm/node_modules/cross-spawn/package.json
+The maintainer limits the stated command-injection issue to Windows cmd.exe batch-file handling. Linux does not meet that stated platform precondition. The original scanner record and HIGH/CRITICAL policy are retained; no dismissal/ignore or risk acceptance was applied.
+https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m
+tar 7.5.11: usr/local/lib/node_modules/npm/node_modules/tar/package.json
+The maintainer describes decompression/parse resource exhaustion and lists 7.5.19 as the fix for this specific advisory. Other tar advisories in this report have other fixed ranges; satisfying one range does not clear all tar findings. Application-route reachability was not established.
+https://github.com/isaacs/node-tar/security/advisories/GHSA-23hp-3jrh-7fpw
+Collector Python findings (msgpack, setuptools, urllib3) were marked AnalyzedBy=sbom and share a reported layer. Their exact installed/vendored file ownership remains unverified; do not assume the application imports them or blindly run pip upgrades.
+Collector Debian records include affected/fix_deferred states without reported fixes. Lack of FixedVersion is not proof that all vendor/backport options are exhausted.
+No base-image upgrade, custom image rebuild, ignore, waiver, gate change or fresh scan was performed during this review.
+Current publisher images are candidates for assessment only; none has been accepted or shown clear by this record.
