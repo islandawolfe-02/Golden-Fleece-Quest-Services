@@ -4,7 +4,7 @@
 # Ubuntu Noble keeps bash for the health probe and glibc for the SQLite native library.
 # The build stage runs on the build machine's own architecture and publishes framework-dependent IL, so the whole SDK never
 # runs under emulation; only the small run stage differs per platform.
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff AS build
 COPY . /src
 RUN dotnet publish /src/src/SessionStore/SessionStore.csproj -c Release -o /out -p:UseAppHost=false
 # The SQLite native library comes from the package and is copied for every runtime; the arm64 one must really be in the image
