@@ -24,7 +24,9 @@ jobs:
         with:
           node-version: 22.23.2
       - name: Style probes, build, every test project, node and python tests, composed run
-        run: CI=true bash scripts/run-tests.sh all
+        run: |
+          set -o pipefail
+          CI=true bash scripts/run-tests.sh all 2>&1 | tee "$RUNNER_TEMP/backend-tests.log"
       - name: Commit messages carry no attribution line (pull request, and push through the publish workflow)
         env:
           EVENT: ${{ github.event_name }}
@@ -43,12 +45,13 @@ jobs:
             range="$PUSH_SHA^!" # a release (or any other event): the commit it was made from, so nothing is skipped
           fi
           bash scripts/check-commit-messages.sh "$range"
-      - name: Test logs and evidence files (kept even when a step failed)
-        if: always()
+      - name: Current-run test log on failure
+        if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: test-evidence
-          path: evidence/
+          path: ${{ runner.temp }}/backend-tests.log
+          retention-days: 1
           if-no-files-found: ignore
 
   vulnerability-gate:

@@ -35,6 +35,8 @@ jobs:
         with:
           global-json-file: global.json
       - name: Mutation run on the pure-logic targets (fails under the break score)
+        env:
+          GFQ_MUTATION_LABEL: ci-${{ github.run_id }}-${{ github.run_attempt }}
         run: bash scripts/run-mutation.sh all
       - name: The published folders hold no Stryker file
         run: |
@@ -50,5 +52,6 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mutation-reports
-          path: evidence/mutation/
+          path: evidence/mutation/ci-${{ github.run_id }}-${{ github.run_attempt }}-*/
+          retention-days: 1
           if-no-files-found: ignore
