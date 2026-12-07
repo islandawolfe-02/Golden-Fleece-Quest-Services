@@ -1,0 +1,39 @@
+executed on Mac (2026-12-07)
+repo baseline: 2178ff11699e6cd41f9648ae09d8060cc46cd008
+scope: backend Actions artifacts; future uploads only
+
+Current remote inventory, read without deletion:
+53 active archives; 14497995 bytes (about 13.83 MiB).
+15 test-evidence archives: 6728745 bytes.
+3 mutation-report archives: 5283921 bytes.
+35 Docker build records: 2485329 bytes.
+Existing archives show expiry on 2027-03-05. They are unchanged by this patch.
+
+Change:
+- Regular CI captures the actual test run into a runner-temporary log and uploads it only
+  on failure, for one day. It no longer uploads the historical evidence tree every run.
+- pipefail preserves test failure/PENDING exit codes despite tee capturing the log.
+- Mutation reports remain available on success and failure, for one day. The label and
+  artifact path select only the current workflow run and attempt, not old committed reports.
+- Docker build records get explicit one-day retention, with build/push/summary behavior intact.
+
+RED:
+AssertionError: current-run test log was not captured (exit 0)
+
+GREEN:
+PASS real CI test step preserves exit 0 and its current-run log
+PASS real CI test step preserves exit 1 and its current-run log
+PASS real CI test step preserves exit 3 and its current-run log
+PASS regular CI uploads only the new failure log, for one day
+PASS mutation reports retain success/failure evidence, scoped to this run and attempt
+PASS Docker build records expire after one day; publication gate and both architectures remain
+
+PASS all 54 CI-check and mutation-setup regression tests.
+PASS workflow YAML parsing, Action pin guard and diff whitespace check.
+Application code, image versions, package locks, global.json, test/scanning commands and
+thresholds, both publication architectures, release approval and deployment behavior are unchanged.
+
+No existing archive was deleted, no image was rebuilt, and no hosted workflow was started.
+PENDING: apply this patch and validate the new artifact behavior in hosted CI.
+Pinned Docker action documents the supported retention control here:
+https://github.com/docker/build-push-action/blob/c3c9e263c25d99ce0380d002d59b67737d91b0dc/README.md#environment-variables
