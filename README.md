@@ -108,13 +108,22 @@ CI validates and publishes images. Argo CD applies the reviewed desired state fr
 
 Image Updater watches approved `release` tags and writes the GitOps `image-updates` branch. The owner opens and reviews its PR; merging main lets Argo deploy by digest. Version tags are not overwritten. [Release and rollback runbook](docs/runbook.md#release-and-rollback).
 
-Dependabot proposes weekly NuGet, GitHub Actions and configured container-base updates. Updates still need CI and review. Native build artifacts, image inventories and local development tools have separate verification scopes.
+Dependabot proposes weekly NuGet, GitHub Actions and configured container-base updates. A successful Dependabot update job means the proposal was prepared; its PR still needs application CI and review. Base-image changes can also require updates to version-specific cleanup paths and smoke controls. See [dependency-update review](docs/runbook.md#dependency-update-review). Native build artifacts, image inventories and local development tools have separate verification scopes.
 
 ## Verification and progress
 
 The recorded [v0.1.0 release](https://github.com/islandawolfe-02/Golden-Fleece-Quest-Services/releases/tag/v0.1.0) and [main CI run 47828507604](https://github.com/islandawolfe-02/Golden-Fleece-Quest-Services/actions/runs/47828507604) passed at source revision `328f1f8` on 2026-12-07: **680 .NET tests, 87 Node checks, 12 Python checks and HTTP integration**. That is a dated baseline, not a permanent security clearance. The artifact-policy helper is now included as four additional Python regression tests; current verification is recorded in [the revamp evidence](evidence/mac/2026-12-10-backend-docs-and-artifact-tests.txt).
 
 All five release images were published for amd64 and arm64. The [2026-12-05 runtime evidence](evidence/mac/2026-12-05-runtime-images.txt) records the Mac container and scan scope; the [project status](https://github.com/islandawolfe-02/Golden-Fleece-Quest/blob/main/PROJECT-STATUS.md) links the later deployment and GitOps verification. Image scan results apply to their inventory, architecture and database at execution time.
+
+On 2026-12-10, [security PR #15](https://github.com/islandawolfe-02/Golden-Fleece-Quest-Services/pull/15) updated the three .NET runtime images' Ubuntu libc packages and Collector's Alpine SQLite library. PR CI and mutation checks passed. The [main publication run](https://github.com/islandawolfe-02/Golden-Fleece-Quest-Services/actions/runs/48408289042) then passed on its second attempt at source `1fa4a16`, publishing all five images for both platforms. The first attempt failed in an existing telemetry test; its cause remains unconfirmed. See [the current verification record](evidence/mac/2026-12-10-runtime-security-docs.txt).
+
+| Delivery point | Status recorded on 2026-12-10 |
+|---|---|
+| `v0.1.0` | Latest published version release; retained as the existing release baseline. |
+| `sha-1fa4a1620210` | Patched commit-tagged images published for amd64 and arm64. |
+| `v0.1.1` | Planned security release; its version tag and GitHub release have not been created. |
+| GitOps rollout | New backend release digests still need approval, scans and a reviewed GitOps merge. |
 
 ### Technical blockers resolved
 
@@ -123,6 +132,7 @@ All five release images were published for amd64 and arm64. The [2026-12-05 runt
 | Containerfile checks behaved differently on macOS | Portable matching and regression fixtures made real rule failures observable. | [Mac checks](evidence/mac/2026-12-03-mac-containerfile-check.txt) |
 | Mutation-tool invocation did not match the installed command | The runner uses the pinned local tool correctly and keeps separate target reports. All seven targets met the unchanged 70% threshold. | [Runner correction](evidence/mac/2026-12-03-mac-mutation-runner.txt), [scores](evidence/mutation-survivors.md) |
 | Unused npm/pip inventories caused runtime image findings | Minimal model/collector runtimes remove unused package managers; assessed OS fixes and fresh architecture-specific scans accompany the candidates. | [Runtime images](evidence/mac/2026-12-05-runtime-images.txt) |
+| Fresh OS advisories invalidated an earlier image-scan result | Exact libc and SQLite package updates passed the local image gate and hosted security-fix CI. Commit-tagged replacement images are published; version release and rollout are separate steps. | [Security update verification](evidence/mac/2026-12-10-runtime-security-docs.txt) |
 | Solution-level scans did not cover local .NET tools | dotnet-ef and Stryker received separate NuGet inventory scans rather than being treated as application packages. | [Tool inventories](evidence/mac/2026-12-03-local-tool-scans.txt) |
 | CI retained more diagnostic output than needed | Regular CI keeps only its new failure log; mutation reports are scoped to the current run/attempt. Retention is one day, with regression tests now tracked. | [Policy evidence](evidence/mac/2026-12-07-artifact-policy.txt), [tests](tests/Programs/test_artifact_policy.py) |
 

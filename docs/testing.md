@@ -78,3 +78,11 @@ The endpoint document is executable input to `Contract.Tests`. Keep its section 
 `bash scripts/check-vulnerabilities.sh` checks application NuGet findings at High/Critical severity. The model has no npm package dependency graph. Local dotnet-ef/Stryker inventories were scanned separately in the [2026-12-03 tool evidence](../evidence/mac/2026-12-03-local-tool-scans.txt); solution-level scans do not establish tool coverage. Native framework binaries and bundled runtime packages need image/inventory checks as well.
 
 Recorded image results apply to the exact build and scanner database. Runtime package removal is not an exemption: rebuild, re-scan and repeat the relevant smoke controls for a new image.
+
+The native smoke script verifies that model's unused npm and Collector's pip/ensurepip copies are absent. Interpreter minor-version updates must keep the cleanup paths and these controls aligned. Main publication's platform-index check proves architecture availability; GitOps separately scans the selected published digests on both architectures before adoption.
+
+## Reading CI failures
+
+Start with the first failed job rather than the workflow's overall red status. A failed `build-test` job prevents the dependent image smoke and publication jobs from running; it is not evidence of a Trivy failure. Dependabot's update workflow and its proposal's application CI are also separate runs.
+
+The initial main run at `1fa4a16` failed `Collector_url_receives_the_action_span_with_the_request_id`: the move returned HTTP 503 instead of 200. [Attempt 2](https://github.com/islandawolfe-02/Golden-Fleece-Quest-Services/actions/runs/48408289042/attempts/2) passed the test gate, image smoke/scan and publication. The cause of the initial failure has not been confirmed. The retry is recorded as recovery of that run, not as a fix to the test or a proof that telemetry cannot fail.

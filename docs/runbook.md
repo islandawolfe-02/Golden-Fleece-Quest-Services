@@ -57,7 +57,7 @@ GFQ_IMAGE_TAG=v0.1.0 \
 bash scripts/smoke-containers.sh
 ```
 
-A standalone native smoke run exits 3 when its final registry-platform check has no image prefix. Its native checks can pass while that separate phase is incomplete. Publication runs the platform-only phase after pushing; use the combined results rather than calling exit 3 a full pass. The published workflow also scans its native images; building an image locally is not a vulnerability assessment by itself.
+Without an image prefix, the script prints `PENDING platform check`. It returns 3 when `CI=true`; an ordinary local run can return 0 and print `SMOKE PASS` after its native checks while registry-platform verification remains incomplete. Publication runs the platform-only phase after pushing. CI also scans its native smoke images; building an image locally is not a vulnerability assessment by itself, and publication's platform check does not scan both published architectures.
 
 ## Database migrations
 
@@ -84,13 +84,23 @@ Review the migration, designer and snapshot together. Preserve the supplied firs
 
 ## Release and rollback
 
+As recorded on 2026-12-10, `v0.1.0` is the latest published version release. Security-fix commit `1fa4a16202107ff36426be03ebdf2ca97616ed60` has passed main publication and produced `sha-1fa4a1620210` images. `v0.1.1` is planned and has not been created. Commit-tag publication alone leaves the approved `release` tags and GitOps deployment pins unchanged.
+
 1. Verify the protected `release` environment has the owner as required reviewer; set `RELEASE_ENVIRONMENT_READY=true` only after configuring that review gate.
 2. Merge a reviewed backend change. The main workflow publishes `sha-` images after CI; its release-tag job is skipped for a normal push.
-3. Publish a new `vX.Y.Z` GitHub release when a versioned backend release is needed. Wait for CI, images and platform checks, then approve the release environment. Existing version tags are not overwritten.
+3. Select the reviewed source revision and wait for its main publication run to pass. Publish a new `vX.Y.Z` GitHub release targeting that exact revision when ready to release. The release event starts its own build and publication workflow. Wait for its CI, versioned images and platform checks, then approve the release environment. Existing version tags are not overwritten.
 4. The in-cluster updater notices the approved `release` digest and writes the GitOps `image-updates` branch. Open its PR, wait for checks, review and merge it. Argo then updates the workloads.
 5. Inspect Argo health, deployment images and the saved voyage before calling the release verified.
 
 For rollback, choose an existing compatible version and run `rollback.yml` from GitHub Actions with its `version` input. Approve its release step, then review the resulting GitOps proposal. The workflow changes registry tags; Argo changes running images only after the GitOps merge. Keep the PVC and schema. A single-node volume and additive migrations do not replace a tested restore/rollback procedure.
+
+## Dependency-update review
+
+A green **Dependabot Updates** run means the bot prepared or refreshed a PR. Check that PR's `ci` workflow and any scoped mutation checks before merging. A merged base-image update still needs main publication, a version release and GitOps adoption to reach the cluster.
+
+Review the whole runtime recipe when an interpreter version changes. Collector removes unused pip and ensurepip from `/usr/local/lib/python3.14/`, and its smoke control checks that those modules and launchers are absent. A Python 3.15 base uses different paths: changing only `FROM` leaves the old cleanup ineffective, because `rm -rf` accepts missing paths. Update the cleanup paths and matching smoke checks together, then rebuild, scan and verify the supported platforms.
+
+This is the failure recorded in [Collector base-update PR #10](https://github.com/islandawolfe-02/Golden-Fleece-Quest-Services/pull/10) on 2026-12-10: the update job succeeded, while application CI failed its package-manager removal control. The proposal remains separate from the merged OS security fix, whose Collector base is still Python 3.14.10 with the explicit SQLite package update.
 
 ## Minikube access and inspection
 
@@ -141,6 +151,9 @@ SQLite uses WAL files while active. A live copy of `game.db` alone is not a cons
 | 412 stale version | Reload the server state before deciding on another move. Do not force a stale write. |
 | Store is unavailable | Read session-store health/logs and its migrate init-container output; inspect the PVC. A timeout can leave the result unknown, so reconcile with a read/idempotent retry. |
 | Hint source is fallback | Inspect the reason and model/gateway path. Fallback is a supported outcome, not a failed move. |
+| Dependabot is green but its PR is red | Read the PR's application CI jobs. For an interpreter update, check version-specific cleanup and smoke paths as well as the new base digest. |
+| Image scan finds a new HIGH or CRITICAL advisory | Identify the affected image/package and fixed version; rebuild and scan the replacement, repeat runtime controls, then publish and adopt its digest through GitOps. Earlier green scans are dated evidence. |
+| Post-merge tests fail before images are published | Read the first failed job and assertion. Preserve the failure; a single diagnostic rerun can distinguish recurrence, but a green retry does not establish the original cause. |
 | Mutation command fails at startup | Restore the pinned tools and check timeout/gtimeout; use `dotnet dotnet-stryker` through the runner. |
 | Chart has no records | Check the time range, collector endpoint, sidecar delivery and request-id filter. An empty chart is not proof of no traffic. |
 
