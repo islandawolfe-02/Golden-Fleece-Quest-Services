@@ -1,7 +1,6 @@
 # Mutation survivors (step 20, ADR 0015)
 
-Executed on the work laptop (WSL, 2026-11-29), Stryker.NET 5.1.0 (version taken from nuget.org metadata with `dotnet tool search dotnet-stryker`
-on 2026-11-29: latest 5.1.0). `break` 70, `high` 90, `low` 80 (`stryker-config.json`). Reports: `evidence/mutation/<label>-<time>/<target>/reports/`.
+Stryker.NET is pinned to 5.1.0. Thresholds are `break` 70, `high` 90 and `low` 80 (`stryker-config.json`). The first table preserves historical strengthening results; the 2026-12-03 Mac verification below is the later recorded run. Reports are generated under `evidence/mutation/<label>-<time>/<target>/reports/`.
 No threshold was lowered and no code was excluded to reach a score. "Timeout" mutants count as detected (a test run that never ends was stopped).
 
 ## Scores: first run (RED baseline) and after the new tests (GREEN)
@@ -18,7 +17,7 @@ No threshold was lowered and no code was excluded to reach a score. "Timeout" mu
 The gate can fail: `boards` (98.02 %) run with `--break-at 100` exits non-zero ("The mutation score is lower than the configured break threshold of 100 %"):
 `step-20-RED-4b-gate-fails-at-break-100.txt` (the first attempt, `...-RED-4a-...`, was refused because Stryker needs `low` at least as high as `break`; the script now lifts `low` and `high` together with a stricter `--break-at`).
 
-Run time on the Linux-disk copy: about 55 s (rules), 1.5 min (boards), 5 min (gameapi-boards), 2 min (move-safety-shared), 2 min (move-safety-api), 1.5 min (hint); about 12 min for all six, one machine. ADR 0015 says a full run over 10 minutes moves the CI workflow to a nightly schedule, so `mutation.yml` carries a note to do that if the first CI run is over 10 minutes (decide on the first online run).
+Runtime depends on the host and selected target. The Mac timing and exact source revision are recorded below; CI uses its existing scoped trigger and manual dispatch.
 
 ## Survivors killed by a new test (the survivor was the RED, the test is the GREEN)
 
@@ -72,6 +71,8 @@ Executed from `1bd34b76a63a45c95772298e44884494ee1b504a` using Stryker.NET 5.1.0
 
 The four Boards survivors, three Hint survivors and one uncovered `RandomSeedSource` mutant match the cases and written reasons already recorded in this ledger. No new survivor case appeared. Compile errors and ignored mutants are outside the score denominator; timeout mutants count as detected. Counts come from JSON rather than the CLI table.
 
-The Rules target took 19 seconds; the remaining invocation took 396 seconds. Combined execution time was approximately 6 minutes 55 seconds across separate runs. This is Mac timing, not hosted CI timing. Keep the current workflow trigger until the first full CI run establishes whether it exceeds 10 minutes.
+The Rules target took 19 seconds; the remaining invocation took 396 seconds. Combined execution time was approximately 6 minutes 55 seconds across separate runs. This is Mac timing, not hosted CI timing. Hosted timing is a separate measurement; the workflow remains scoped to affected pure-logic paths and manual dispatch.
 
 Full transcripts, status counts and raw report hashes: `evidence/mac/2026-12-03-mutation-scores.txt`. JSON/HTML reports remain intact in the local `evidence/mutation/mac-rules-20261203T052147Z/` and `evidence/mutation/mac-remaining-20261203T065234Z/` directories; their generated report-folder `.gitignore` files exclude them from normal staging.
+
+[Testing guide](../docs/testing.md) · [Backend runbook](../docs/runbook.md). Raw transcripts retain their original outcomes; this ledger summarizes the recorded scores rather than rerunning them.

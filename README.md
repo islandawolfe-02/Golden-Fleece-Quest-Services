@@ -1,75 +1,145 @@
-# Golden-Fleece-Quest-Services
+<h1 align="center">Golden Fleece Quest · Services</h1>
 
-The C# backend of the Golden Fleece Quest game (a treasure hunt on a grid). Run every test with
-`bash scripts/run-tests.sh all`; `bash scripts/run-tests.sh probes` runs only the style-gate proofs. `bash scripts/run-tests-linux-disk.sh all` does the same on a temporary copy on the WSL disk (about twice as fast; it prints the tested commit and always deletes the copy; `--selftest` checks that). The real gate is still `run-tests.sh all` in the repo.
+<p align="center">
+  <strong>The server decides. One service owns the data.</strong><br>
+  Pure C# rules · Encrypted game requests · Safe move replay · Observable failure handling
+</p>
 
-Mac verification on 2026-12-03: the full gate passed 680 .NET tests, 87 Node tests, 12 Python tests, the style probes and local HTTP integration. See `evidence/mac/2026-12-03-full-backend-gate.txt`. The 2026-12-03 application NuGet/npm audits passed (see `evidence/mac/2026-12-03-application-audits.txt`). Runtime verification on 2026-12-05 passed the arm64 container integration smoke and seven HIGH/CRITICAL image scans: all five arm64 images plus model and collector on amd64. See `evidence/mac/2026-12-05-runtime-images.txt`; the earlier blocked scans remain in `evidence/mac/2026-12-03-image-scans.txt`. Hosted workflow and actual deployment verification remain pending.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/islandawolfe-02/Golden-Fleece-Quest/main/assets/quest-banner.svg" alt="Golden Fleece Quest: the Argo sailing a navy sea" width="1200">
+</p>
 
-## Build rules and why
+<p align="center">
+  <a href="https://github.com/islandawolfe-02/Golden-Fleece-Quest-Services/actions/workflows/publish.yml"><img src="https://img.shields.io/github/actions/workflow/status/islandawolfe-02/Golden-Fleece-Quest-Services/publish.yml?branch=main&amp;event=push&amp;label=Backend%20CI&amp;logo=githubactions&amp;logoColor=white&amp;labelColor=0B1B33" alt="Backend main CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-E6B530?labelColor=0B1B33" alt="License: Apache-2.0"></a>
+  <a href="global.json"><img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&amp;logoColor=white&amp;labelColor=0B1B33" alt=".NET 10"></a>
+  <a href="docs/architecture.md#persistence"><img src="https://img.shields.io/badge/Storage-SQLite-003B57?logo=sqlite&amp;logoColor=white&amp;labelColor=0B1B33" alt="Storage: SQLite"></a>
+  <a href=".github/dependabot.yml"><img src="https://img.shields.io/badge/Dependabot-weekly-025E8C?logo=dependabot&amp;logoColor=white&amp;labelColor=0B1B33" alt="Dependabot configured weekly"></a>
+</p>
 
-The build itself checks the code style, so a rule cannot be forgotten in a review.
+<p align="center">
+  <a href="#what-runs-here">Services</a> ·
+  <a href="#request-flow">Request flow</a> ·
+  <a href="#build-and-test">Build and test</a> ·
+  <a href="#ci-publish-and-rollback">Delivery</a> ·
+  <a href="#technical-blockers-resolved">Progress</a> ·
+  <a href="#documentation">Documentation</a>
+</p>
 
-| Rule | How it is enforced | Why |
+---
+
+This is the backend of [Golden Fleece Quest](https://github.com/islandawolfe-02/Golden-Fleece-Quest), an academy capstone built around a sea-chart puzzle. Three .NET services run the game, a Node.js program simulates the external hint provider, and a Python collector forwards action spans. The [frontend](https://github.com/islandawolfe-02/Golden-Fleece-Quest-Web) owns the browser and Harbour edge; [GitOps](https://github.com/islandawolfe-02/Golden-Fleece-GitOps) owns the Minikube deployment.
+
+| Game logic | Stored state | Advice | Verification |
+|:---:|:---:|:---:|:---:|
+| **Pure rules**, server-authoritative | **One SQLite owner**, versioned writes | **Validated model output**, deterministic fallback | **680 .NET tests**, plus program and integration checks |
+
+## What runs here
+
+| Component | Responsibility | Local integration port | Container port |
+|---|---|---:|---:|
+| **game-api** | Browser-facing API, encrypted channel, board generation, rules, move safety and action telemetry | 5055 | 8080 |
+| **session-store** | SQLite sessions, stored boards, versions, idempotency records and explicit migrations | 5057 | 8080 |
+| **hint** | Validates model advice and falls back when the model is slow, unavailable or wrong | 5058 | 8080 |
+| **model** | Controllable simulated provider: success, validation and timeout modes | 5056 | 5056 |
+| **collector** | Receives action spans and optionally forwards them to Loki; not game storage | 4319 when started separately | 4319 |
+
+The rules in `src/Rules` and board validation in `src/Boards` have no clock, randomness or I/O. Randomness enters through the board generator's injected source. The fixed `reference` board still wins with East, East, South, South and score 10; generated 7 × 7 boards collect three treasures and use a computed move budget with a floor of 30.
+
+## Request flow
+
+```mermaid
+flowchart LR
+    Browser["Browser"] -->|"HTTPS via Harbour"| API["game-api"]
+    API --> Store["session-store"]
+    Store --> DB[("SQLite · retained PVC")]
+    API --> Hint["hint"]
+    Hint --> Gateway["NGINX egress gateway"]
+    Gateway --> Model["Simulated model"]
+    API -. "Action spans" .-> Collector["collector"]
+    Collector -.-> Loki["Loki / Grafana"]
+```
+
+Harbour, the gateway, Loki and Grafana are deployment components in the GitOps repo. The simulated model is also inside Minikube, in its own namespace; the enforced gateway path represents the boundary to an outside provider.
+
+| Concern | How it is handled |
+|---|---|
+| **Move integrity** | Session versions, ETag / If-Match and Idempotency-Key replay; the state and replay record commit together. |
+| **Encryption** | ECDH P-256, HKDF-SHA256 and AES-256-GCM using built-in cryptography. Method, path and move-safety headers are bound into request authenticated data. |
+| **Resilience** | Timeouts and circuit breakers; store reads and selected transient model failures retry. Store writes and the game-api-to-hint call do not automatically retry. |
+| **Failure visibility** | Correlation ids in responses and stdout, plus action spans sent through the collector. Edge access records and exported spans reach Loki; general service stdout is inspected with kubectl logs. |
+| **Predictable recovery** | Session-store is the only runtime database owner. Additive migrations and reviewed image rollback retain the PVC; candidate compatibility still needs verification. |
+
+Encryption is not player authentication. The deployment is a local demo with loopback access; an application-layer handshake does not authenticate the internal HTTP hop against an active attacker. See [architecture and boundaries](docs/architecture.md).
+
+## Build and test
+
+Use the SDK selected by `global.json`, Node.js, Python with PyYAML, and Bash. The [runbook](docs/runbook.md#prerequisites) explains version checks and optional container/mutation tooling without changing global SDK or Git settings.
+
+```bash
+dotnet --version
+dotnet tool restore
+bash scripts/run-tests.sh all
+```
+
+The full gate runs style probes, all six .NET suites, Node/Python checks, workflow YAML validation and the local HTTP integration runner. The integration runner creates its own temporary SQLite database and stops its processes when finished; it is not a persistent game launcher.
+
+| Command | Scope |
+|---|---|
+| `bash scripts/run-tests.sh probes` | Deliberate style violations must fail with their expected diagnostic. |
+| `bash scripts/run-local.sh` | Real HTTP integration against the temporary local service stack. |
+| `bash scripts/run-mutation.sh all` | Seven pure-logic mutation targets; break threshold 70%. |
+| `GFQ_SMOKE_ALLOWED=yes bash scripts/smoke-containers.sh` | Build and exercise five local container images using disposable storage. |
+
+For a game already deployed in Minikube, run `bash scripts/play.sh` from the GitOps checkout. A plain curl request cannot call encrypted game routes as a player; health checks stay plain. [API contract](docs/api-endpoints.md) · [Testing and build rules](docs/testing.md).
+
+## CI, publish and rollback
+
+CI validates and publishes images. Argo CD applies the reviewed desired state from the separate GitOps repository.
+
+| Workflow | Trigger | Responsibility |
 |---|---|---|
-| Nullable warnings are errors | `Directory.Build.props` (`Nullable` enabled, `WarningsAsErrors` includes `nullable`) | A missing value is the most common crash. The compiler must stop it before the program runs. |
-| Braces on every `if`/`for`/`while` | `.editorconfig` (`IDE0011` is an error) and `EnforceCodeStyleInBuild` | A one-line `if` without braces hides bugs when someone adds a second line. |
-| Naming (PascalCase types and members, camelCase private fields, `I` for interfaces) | `.editorconfig` (`IDE1006` is an error) | Names are how a reader finds their way; one style everywhere. |
-| No clock, randomness, file, network or console in `src/Rules` | `RulesGuardTests` scans the rules code for the words `Random`, `DateTime`, `File`, `HttpClient`, `Console`, and the rules project may have no references | Pure rules give the same answer every time, so tests are exact and need no mocks. |
-| Probes, run in CI | `tests/Probes/*` are tiny projects with deliberate mistakes (a null assignment, a missing brace, a lower-case method name). `run-tests.sh probes` requires each to FAIL to build, with the expected error code | Proves the gate really works. A rule that was silently switched off would otherwise look the same as clean code. The probes are NOT in `GoldenFleece.slnx`, so a normal build never compiles them. |
-| Locked restore in CI | `Directory.Build.props` sets `RestoreLockedMode` when `CI` is set; each project has a `packages.lock.json` | CI installs exactly the package versions that were reviewed and scanned, and fails if they drift. Versions are pinned once in `Directory.Packages.props`. |
-| Exemption list for supplied files | `.editorconfig` lists each unchanged supplied C# file by exact path and switches off only the braces and naming rules for it. `ExemptionListTests` is an allowlist: any section header or key = value line it does not name fails, and a named path that does not exist fails | The course-supplied code is copied unchanged (not edited), so it cannot be made to comply. Naming each file means a new file is checked by default, and the list shrinks as steps rewrite files. |
-| Generated migrations | `.editorconfig` marks `src/SessionStore/Migrations/*.cs` as `generated_code = true`, so the braces and naming analyzers skip it. `ExemptionListTests` allows that one header and only the key `generated_code = true` in it | EF Core writes every new migration; it cannot be hand-edited to comply, and a hand edit would be lost on the next generation. Everything else stays checked. |
-| New migrations | `dotnet tool restore`, then `dotnet ef migrations add <Name> --project src/SessionStore --startup-project src/SessionStore --namespace Academy.Api.Migrations`. The tool is pinned in `.config/dotnet-tools.json` (10.0.12). Run it on a throwaway database only. M1 is never edited (`Supplied_migration_files_are_unchanged`); every change after it only adds nullable or defaulted columns or new tables, so the previous image still works (`Old_schema_model_can_read_and_write_new_database`). | A hand-written migration or snapshot is easy to get wrong; `Model_matches_snapshot` fails when the model changes without a migration. The one-line comment above the namespace in M2 ("Why Academy.Api.Migrations (not Academy.SessionStore): it matches the supplied M1; EF finds migrations by assembly") was written by hand, so regenerating a migration loses it; put it back.  |
+| [ci.yml](.github/workflows/ci.yml) | Pull request, or called by publish | Build/test, vulnerability gate, pinned actions, Containerfile checks and native container smoke/scans. |
+| [publish.yml](.github/workflows/publish.yml) | Push to main or published release | Run CI, publish five amd64/arm64 images, verify platform indexes and move `release` only for an approved version release. |
+| [mutation.yml](.github/workflows/mutation.yml) | Changes to scoped logic/tests, or manual dispatch | Stryker checks and current-run reports at the 70% threshold. |
+| [rollback.yml](.github/workflows/rollback.yml) | Manual dispatch with an existing version | Validate the five versioned images and move their `release` tags after approval. |
 
-The board validator lives in the pure `src/Boards` library, shared by `game-api` and `session-store`: defence in depth, because the store does not trust its caller (any process can reach it until the NetworkPolicy exists), so it refuses an unwinnable or overlapping board itself instead of relying on `game-api` to have checked. One shared copy cannot drift apart.
+**Release approval.** Create the `release` environment with the owner as **required reviewer**, then set the repository variable `RELEASE_ENVIRONMENT_READY=true`. The jobs that move release tags check that variable and wait for approval. On a normal push, `move-release-tag` is skipped by design; publication does not by itself deploy the new images.
 
-The game rules stay pure: `src/Rules` has no clock, randomness or I/O (the rule in the "No clock" row above), so every rule can be tested with plain values.
+Image Updater watches approved `release` tags and writes the GitOps `image-updates` branch. The owner opens and reviews its PR; merging main lets Argo deploy by digest. Version tags are not overwritten. [Release and rollback runbook](docs/runbook.md#release-and-rollback).
 
-## Settings (environment variables)
+Dependabot proposes weekly NuGet, GitHub Actions and configured container-base updates. Updates still need CI and review. Native build artifacts, image inventories and local development tools have separate verification scopes.
 
-| Name | Service | Meaning | Default |
-|---|---|---|---|
-| `RELEASE_LABEL` | `game-api`, `session-store` | The release the image reports in the `X-Lab-Release` response header and in the start-up log line. Leading and trailing spaces are removed. | `unknown`. An empty or blank value also gives `unknown` (Kubernetes writes `value: ""` for an unset label), so a build with no label never claims to be a known-good release. |
-| `SESSION_STORE_URL` | `game-api` | The address of the session-store service, for example `http://127.0.0.1:5057`. Every create, load and save goes there. | None. `game-api` refuses to start when it is missing, empty, or not an `http`/`https` URL, and the error names the setting. |
+## Verification and progress
 
-## Containers (step 18)
+The recorded [v0.1.0 release](https://github.com/islandawolfe-02/Golden-Fleece-Quest-Services/releases/tag/v0.1.0) and [main CI run 47828507604](https://github.com/islandawolfe-02/Golden-Fleece-Quest-Services/actions/runs/47828507604) passed at source revision `328f1f8` on 2026-12-07: **680 .NET tests, 87 Node checks, 12 Python checks and HTTP integration**. That is a dated baseline, not a permanent security clearance. The artifact-policy helper is now included as four additional Python regression tests; current verification is recorded in [the revamp evidence](evidence/mac/2026-12-10-backend-docs-and-artifact-tests.txt).
 
-Five Containerfiles, built with the repo root as the context: `src/GameApi`, `src/SessionStore`, `src/Hint`, `model` and `collector`. Each runs as a numeric non-root user, has a `HEALTHCHECK` on the plan's path, and starts from a base image pinned by digest. The four base-image indexes are verified for `linux/amd64` and `linux/arm64`. The Mac arm64 container smoke test passed on 2026-12-05 with model and collector under the GitOps pod user/filesystem restrictions, including service DNS, collector span writes and forwarding to a local Loki protocol control. All five arm64 images and the rebuilt model/collector amd64 images passed the HIGH/CRITICAL vulnerability and secret scans with OS package inventories present. The model image omits unused npm; the standard-library collector omits pip and its bootstrap copy and uses the pinned OS fixes. Full amd64 service integration, hosted publication, published-image platform checks and real cluster/Loki verification remain pending. `scripts/check-containerfiles.sh` reads the files (it never builds anything) and exits 0 when every rule holds, 1 when one is broken, and 3 (PENDING, not a pass) while a placeholder is left. `scripts/smoke-containers.sh` builds and runs the images; it refuses to run unless `GFQ_SMOKE_ALLOWED=yes` is set, because it is only for CI or the Mac, never the work laptop. The address `0.0.0.0` appears only inside these Containerfiles.
+All five release images were published for amd64 and arm64. The [2026-12-05 runtime evidence](evidence/mac/2026-12-05-runtime-images.txt) records the Mac container and scan scope; the [project status](https://github.com/islandawolfe-02/Golden-Fleece-Quest/blob/main/PROJECT-STATUS.md) links the later deployment and GitOps verification. Image scan results apply to their inventory, architecture and database at execution time.
 
-## Release approval (step 20a)
+### Technical blockers resolved
 
-Moving the `release` tag of the images (the release-tag job in `publish.yml`) and a rollback (`rollback.yml`) both run in a GitHub environment called `release`, so GitHub waits for a reviewer before either job starts. The owner creates the `release` environment on GitHub during the Mac setup, with himself as the required reviewer. **Until that setting exists, these two jobs are PENDING that setting** (nothing here creates it or calls GitHub). The two jobs also share one queue (`release-tag`), and `publish.yml` refuses to push a `vX.Y.Z` tag that already exists for an image.
+| What got in the way | What changed | Evidence |
+|---|---|---|
+| Containerfile checks behaved differently on macOS | Portable matching and regression fixtures made real rule failures observable. | [Mac checks](evidence/mac/2026-12-03-mac-containerfile-check.txt) |
+| Mutation-tool invocation did not match the installed command | The runner uses the pinned local tool correctly and keeps separate target reports. All seven targets met the unchanged 70% threshold. | [Runner correction](evidence/mac/2026-12-03-mac-mutation-runner.txt), [scores](evidence/mutation-survivors.md) |
+| Unused npm/pip inventories caused runtime image findings | Minimal model/collector runtimes remove unused package managers; assessed OS fixes and fresh architecture-specific scans accompany the candidates. | [Runtime images](evidence/mac/2026-12-05-runtime-images.txt) |
+| Solution-level scans did not cover local .NET tools | dotnet-ef and Stryker received separate NuGet inventory scans rather than being treated as application packages. | [Tool inventories](evidence/mac/2026-12-03-local-tool-scans.txt) |
+| CI retained more diagnostic output than needed | Regular CI keeps only its new failure log; mutation reports are scoped to the current run/attempt. Retention is one day, with regression tests now tracked. | [Policy evidence](evidence/mac/2026-12-07-artifact-policy.txt), [tests](tests/Programs/test_artifact_policy.py) |
 
-GitHub creates a missing environment with no reviewers, so both jobs also start with a step that fails unless the repository variable `RELEASE_ENVIRONMENT_READY` is `true`. Mac setup, in this order: (1) create the `release` environment with the owner as required reviewer; (2) only then set the repository variable `RELEASE_ENVIRONMENT_READY` to `true`.
+The remaining operational limits are explicit: a single writer and single-node storage, in-memory secure keys, no player accounts, separate local-tool scan coverage and deployment-specific recovery drills. Historical transcripts retain their original outcomes; current instructions and results live in the linked documents.
 
-## Mutation testing (step 20)
+## Documentation
 
-`dotnet tool restore` installs the pinned local tool Stryker.NET (5.1.0, `.config/dotnet-tools.json`). `bash scripts/run-mutation.sh all` uses a temporary copy under the local home directory (macOS/Linux, or the WSL Linux disk) and, for each pure-logic target (the rules, the board code, the board generator and loader, the move-safety checks, the hint advisor), breaks the code on purpose and re-runs the tests. A change no test notices is a survivor. The score must stay at or above 70 (`stryker-config.json`); the first scores, the tests added for each survivor and the survivors that remain (with a written reason) are in `evidence/mutation-survivors.md`. The tool is for development and CI and is excluded from application projects and published images. The separate NuGet scans of Stryker 5.1.0 and dotnet-ef 10.0.12 on 2026-12-03 found no HIGH/CRITICAL advisories, with complete expected package inventories (see `evidence/mac/2026-12-03-local-tool-scans.txt`). Mac mutation verification passed all seven targets (see `evidence/mutation-survivors.md`); hosted mutation timing and framework/native-binary audits remain pending.
+| Document | Purpose |
+|---|---|
+| **[Runbook](docs/runbook.md)** | Prerequisites, build/test, container checks, releases, logs, storage and troubleshooting. |
+| **[Architecture](docs/architecture.md)** | Service boundaries, settings, encryption, persistence and owned helper-program changes. |
+| **[API endpoints](docs/api-endpoints.md)** | Public/internal contracts; the contract tests validate the endpoint tables. |
+| **[Testing and build rules](docs/testing.md)** | Suite map, source/style gates, mutation commands and evidence scope. |
+| **[Mutation ledger](evidence/mutation-survivors.md)** | Recorded scores, killed survivors and accepted residual cases. |
+| **[Fallback board](boards/README.md)** | Hand-checked 7 × 7 layout and its move budget. |
+| **[Project overview](https://github.com/islandawolfe-02/Golden-Fleece-Quest)** | The whole system, the frontend and the GitOps deployment. |
 
-## Move budget on generated boards (step 22)
+---
 
-A new 7x7 board gets the larger of two numbers: the shortest winning route plus 10 spare moves (`ExtraMovesAllowed`), and 30
-(`MinimumMoveBudget`). Why: on a board where the best route is short, 10 spare moves leave too little room to explore, so 30 is
-the floor (owner decision, 2026-11-30). The 3x3 `reference` board keeps its supplied budget of 6. A session that already exists
-keeps the budget stored with it; only new boards change. The fallback board's budget is 30 (shortest 12 plus 10 is 22, below the floor).
-
-## Crash rule on generated boards (step 21)
-
-On a generated `random-7x7` board a move into a rock or off the edge ends the voyage: the answer is 200, the status becomes `lost`, and position, score and moves stay as they were (the voyage ran into trouble, it did not run out of moves). The supplied rules still refuse such a move; `VoyageRules` (game-api, pure, owned) turns that refusal into the wreck, so `src/Rules` is untouched. The `reference` board keeps the supplied rule (409 `ILLEGAL_ACTION`, state unchanged) on purpose: criterion 2 needs a rejected wall move with unchanged storage, and the supplied checks rely on it. A wreck is told from running out of moves by `movesRemaining` (above 0 for a wreck), so no new stored field or migration was needed. The wreck rule is a mutation-test target (`voyage-rules`).
-
-## Logging and tracing a request id
-
-Every service writes one JSON object per line. A line written while a request runs carries two log scopes: our own `RequestId` (the client's `X-Request-Id`, or the one the service made) and the framework's own `RequestId` scope (a different value, such as `0HN...`), plus `TraceId` and `SpanId`. Because the framework scope has the same name, **search by a line filter on the client's id** (the Grafana dashboards search for the `requestId` text in the line, for example `{app="game-api"} |= "req-123"`), not by a label named `RequestId`. The id the client sent is the one to trace; the framework's value only identifies the server connection.
-
-## Owned changes to the supplied programs that are not C#
-
-| Change | Where | Why | Tests |
-|---|---|---|---|
-| O19: the optional `LISTEN_HOST` setting (default `127.0.0.1`; an IPv4 address only; anything else exits with code 2) | `model/listen-host.mjs` (new), `model/server.mjs`, `collector/collector.py` (each change is wrapped in `P5 owned: O19` markers), and `model/Containerfile` (copies the new file) | A pod that listens on `127.0.0.1` cannot be reached by its Service, so only the pod's environment on the Mac's cluster sets `LISTEN_HOST=0.0.0.0`. On a laptop nothing sets it, so every process stays on `127.0.0.1`. | `tests/Programs/listen-host.test.mjs` (`node --test`) and `tests/Programs/test_listen_host.py` (`unittest`), run by `scripts/run-tests.sh all`. They never start a server on `0.0.0.0`. |
-| O13: in `HINT_MODE=validation` the model passes its impossible answer (`up`) on as a model answer instead of falling back itself | `model/server.mjs` (`advise`, wrapped in `P5 owned: O13` markers) | The C# `hint` service is the validator now: it must see the bad answer to reject it and fall back with reason `validation`. If the model fixed the answer first, the validation fallback could never be shown. The `success` and `timeout` modes are unchanged. | `tests/Programs/model-modes.test.mjs` (`node --test`): the validation test failed first (step 17 RED), the success and timeout tests are guards. |
-
-## Evidence
-
-The raw outputs of the red and green test runs of every step are in `evidence/`, named `step-NN-...`; a re-run gets a new file name and no file is overwritten. The first line of a file from step 20b is the commit the run was made on.
-
-Evidence redacted 2026-11-29: local user names and the local folder path replaced with placeholders; nothing else changed.
+<p align="center"><strong>Golden Fleece Quest</strong> · <a href="LICENSE">Apache-2.0</a><br>The browser asks. The server decides. Git records what runs.</p>

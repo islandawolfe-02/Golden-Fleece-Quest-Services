@@ -1,6 +1,6 @@
-# api-endpoints.md
+# API endpoints
 
-Every endpoint of the three C# services and of the two supplied helper programs, with its purpose, body, answers and error codes. It describes the code as it is now. The tests in `tests/Contract.Tests` read the tables of the three services and compare them with the OpenAPI document each service serves, so a status written here that the service does not declare, or a route the service has that is not written here, fails the build.
+Every endpoint of the three C# services and of the two supplied helper programs, with its purpose, body, answers and error codes. The route tables describe the implementation and are executable input to the contract suite. Operational commands are in [the runbook](runbook.md); service boundaries and settings are in [architecture](architecture.md). The tests in `tests/Contract.Tests` read the tables of the three services and compare them with the OpenAPI document each service serves, so a status written here that the service does not declare, or a route the service has that is not written here, fails the build.
 
 Rules for the tables (the contract test depends on them):
 - A table is read only when its second column is `` `METHOD /path` ``. The heading decides the service: `## S1.` is `game-api`, `### P2a-built` is `session-store`, `### P2b` is `hint`. No other table may use that second-column shape.
@@ -108,7 +108,7 @@ How the hint service reads the model's answer: 200 an answer; 504 or its own tim
 
 The hint service reaches the model only through the egress gateway, which allows one route (`POST /api/hint`) and refuses everything else with 403 and an audit log line. Gateway answers the hint service can see: 403 (destination not allowed), 413 (body over the gateway cap), 429 (gateway rate limit), 502 (model unreachable), 504 (gateway read timeout, set below the model's own 400 ms deadline plus margin). The gateway adds no field to the public API, and the browser never reaches it.
 
-## P4. Additive behaviours (all optional for clients, so the supplied browser checker still passes)
+## P4. Optional move-safety headers
 
 | Behaviour | Where | What the client sees |
 |---|---|---|
@@ -119,7 +119,7 @@ The hint service reaches the model only through the egress gateway, which allows
 
 Example: first `POST /api/sessions/{id}/actions` with `Idempotency-Key: k1` and `{ "type": "move", "direction": "east" }` gives 200 and `ETag: "1"`; the same request again gives the same 200 body with `Idempotent-Replayed: true`. The same key with `south` gives 422. An `If-Match: "0"` after that move gives 412.
 
-Not built (stretch): `GET /api/sessions/{id}/log`, a list of the moves of one session, which would need a moves table.
+The public API has no session move-history endpoint. The browser keeps its local ship log; stored session state remains authoritative. The optional headers above do not remove the encrypted-channel requirement.
 
 ## P5. Rejections by the edge and the service layer (defence in depth)
 
@@ -130,9 +130,9 @@ Each response carries `X-Request-Id`. None mutates state, and the next GET shows
 | 429 Too Many Requests | edge NGINX `limit_req` | above the edge rate | `Retry-After`, `X-Request-Id` | JSON `{ code, message, requestId }` |
 | 429 Too Many Requests | service rate limiter | above the limits in S1 (store 1000 and hint 200 per 10 s as a backstop); health routes never | `Retry-After` (seconds, at least 1), `X-Request-Id` | `{ "code": "TOO_MANY_REQUESTS", "message": "Too many requests; nothing was changed. Try again shortly.", "requestId": "<id>" }` |
 | 413 Content Too Large | edge NGINX `client_max_body_size` | body above the edge limit | `X-Request-Id` | JSON `{ code, message, requestId }` |
-| 413 Content Too Large | service size limit (`Content-Length` check, plus the server limit for chunked bodies) | body above 1 KB (`game-api`), 32 KB (`session-store`), 16 KB (`hint`) | `X-Request-Id` | `{ "code": "PAYLOAD_TOO_LARGE", "message": "The request body is too large; nothing was changed.", "requestId": "<id>" }` |
+| 413 Content Too Large | service size limit (`Content-Length` check, plus the server limit for chunked bodies) | body above 2 KB encrypted / 1 KB after decryption (`game-api`), 32 KB (`session-store`), 16 KB (`hint`) | `X-Request-Id` | `{ "code": "PAYLOAD_TOO_LARGE", "message": "The request body is too large; nothing was changed.", "requestId": "<id>" }` |
 
-The numbers are proposals until the load test on the Mac. The `game-api` limit is per policy, not per client, because all traffic comes from the edge address; the per-client limit is the edge `limit_req`.
+These are the configured limits, not a measured production-capacity claim. Capacity testing should identify its request mix, concurrency and host resources. The `game-api` limit is per policy, not per client, because all traffic comes from the edge address; the per-client limit is the edge `limit_req`.
 
 ## P6. Edge routing
 
