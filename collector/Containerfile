@@ -6,6 +6,7 @@ FROM docker.io/library/python:3.14.10-alpine3.24@sha256:5862d971d1f0ae26b258cefa
 RUN apk add --no-cache --upgrade \
       busybox=1.37.0-r32 busybox-binsh=1.37.0-r32 ssl_client=1.37.0-r32 \
       libcrypto3=3.5.10-r0 libssl3=3.5.10-r0 \
+      sqlite-libs=3.54.1-r0 \
     && rm -rf /usr/local/lib/python3.14/site-packages/pip \
       /usr/local/lib/python3.14/site-packages/pip-*.dist-info \
       /usr/local/lib/python3.14/ensurepip \
