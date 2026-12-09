@@ -1,0 +1,25 @@
+executed on Mac (2026-12-10)
+documentation source: 507fc26f3876c5927dad484985b8bb4f66625b54
+security source: 1fa4a16202107ff36426be03ebdf2ca97616ed60
+scope: isolated combination of docs/backend-showcase and merged main security fixes, with documentation follow-up changes
+command: bash scripts/run-tests.sh all
+exit: 0
+PASS style probes: CS8600, IDE0011, IDE1006
+PASS Rules.Tests: 67/67
+PASS Boards.Tests: 108/108
+PASS Contract.Tests: 16/16
+PASS GameApi.Tests: 254/254
+PASS SessionStore.Tests: 140/140
+PASS Hint.Tests: 95/95
+PASS Node program checks: 87 tests, 87 pass, 0 fail
+PASS Python program checks: 16 tests, including four artifact-policy regression tests
+PASS workflow YAML validation and real local HTTP integration
+PASS documentation: eight Markdown files, 14 Bash examples, local links/anchors, LF and obsolete-context checks
+Hosted security-fix PR checks: CI run 48406075541 and mutation run 48406075475 passed.
+Main publication: run 48408289042, attempt 2, passed at security source 1fa4a16.
+The initial main attempt failed the telemetry test Collector_url_receives_the_action_span_with_the_request_id with HTTP 503 instead of 200. The cause is unconfirmed; the retry did not change source or fix that test.
+Published patched images: sha-1fa4a1620210, all five components, amd64 and arm64 platform indexes verified by the publication workflow.
+Runtime OS fixes: libc6/libc-bin 2.39-0ubuntu8.13 in the three .NET images; sqlite-libs 3.54.1-r0 in Collector.
+Latest published version release remains v0.1.0. Planned v0.1.1 has not been created; release-tag approval and backend GitOps pin adoption are separate steps.
+Dependabot Collector PR 10 proposes a Python minor-version update and failed its unused-pip smoke control; it remains separate from the merged OS package fix.
+This documentation follow-up adds no application or workflow changes. No new container build, vulnerability scan, mutation-score run, version release or cluster change was performed for this follow-up.

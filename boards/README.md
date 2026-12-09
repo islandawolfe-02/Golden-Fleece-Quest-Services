@@ -1,4 +1,4 @@
-# boards
+# Fallback board
 
 `fallback-7x7.json` is the one known-good board. The game uses it when the random board generator cannot make a
 winnable board in `MaximumGenerationAttempts` (100) tries. The service reads and checks it at start-up and stops with
@@ -24,3 +24,5 @@ Budget, worked out on paper (not taken from program output):
   East, East (T1 at 2,0), East, East, South, South (T2 at 4,2), East, East, South, South (T3 at 6,4), South, South (exit).
   None of those cells is a wall.
 - So the shortest route is 12 and the budget is the larger of 12 + `ExtraMovesAllowed` (10) = 22 and `MinimumMoveBudget` (30), so **30**, the `initialMoves` in the file.
+
+The board is stored with the session; it is not regenerated when a saved voyage is loaded. See [backend architecture](../docs/architecture.md) and the [runbook](../docs/runbook.md) for the persistence and verification workflow.

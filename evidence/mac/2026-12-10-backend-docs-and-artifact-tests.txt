@@ -1,0 +1,23 @@
+executed on Mac (2026-12-10)
+source base: 328f1f8b00d88e6e32b123d99b25d8d64afadc21
+branch: docs/backend-showcase (prepared working tree)
+command: bash scripts/run-tests.sh all
+exit: 0; elapsed: 58 seconds
+SDK: 10.0.404; Node: 26.13.1; Python: 3.13.9
+PASS style probes: CS8600, IDE0011, IDE1006
+PASS Rules.Tests: 67/67
+PASS Boards.Tests: 108/108
+PASS Contract.Tests: 16/16
+PASS GameApi.Tests: 254/254
+PASS SessionStore.Tests: 140/140
+PASS Hint.Tests: 95/95
+PASS Node program checks: 87 tests, 87 pass, 0 fail
+PASS Python program checks: 16 tests, including four promoted artifact-policy tests
+PASS workflow YAML validation and real local HTTP integration
+PASS artifact-policy negative controls: missing pipefail, seven-day retention, historical report path and single-platform publication were all rejected
+Test-source audit: 155 existing test files tracked; no ignored non-generated test source under the working tree; one private artifact-policy helper promoted into unittest discovery
+Application source, Containerfiles, workflow execution and global.json unchanged.
+No container rebuild, new vulnerability scan, mutation-score run or live cluster mutation performed for this documentation change.
+Historical transcripts retain their original outcomes; generated reports and private reference documents remain outside normal staging.
+PASS documentation checks: 8 Markdown files and 14 Bash examples; local links, anchors, line endings and obsolete-context removal.
+PASS public banner and five badge URLs; GitHub Markdown rendering retained header, badges, diagram and progress section.
