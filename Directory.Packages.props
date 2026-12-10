@@ -6,7 +6,7 @@
   <ItemGroup>
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.12" />
     <!-- Design-time only (ADR 0014): lets dotnet-ef author migrations. PrivateAssets=all keeps it out of every published image. -->
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" />
     <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.19.0" />
     <!-- ADR 0006: timeout, retry and circuit breaker for the outbound calls (Polly comes with it). Exact pin, no floating version. -->
     <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="10.11.1" />
